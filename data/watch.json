@@ -1,0 +1,57 @@
+{
+ "_readme": "What the weekly run has already read (so it is not read twice) and fingerprints of official pages.",
+ "seen": [
+  "https://arxiv.org/abs/2612.02523",
+  "https://arxiv.org/abs/2612.02536",
+  "https://arxiv.org/abs/2612.02819",
+  "https://arxiv.org/abs/2612.02931",
+  "https://arxiv.org/abs/2612.02934",
+  "https://arxiv.org/abs/2612.02980",
+  "https://arxiv.org/abs/2612.02993",
+  "https://arxiv.org/abs/2612.03014",
+  "https://arxiv.org/abs/2612.03031",
+  "https://arxiv.org/abs/2612.03088",
+  "https://arxiv.org/abs/2612.03352",
+  "https://arxiv.org/abs/2612.03390",
+  "https://arxiv.org/abs/2612.03393",
+  "https://arxiv.org/abs/2612.03441",
+  "https://arxiv.org/abs/2612.03554",
+  "https://arxiv.org/abs/2612.03659",
+  "https://arxiv.org/abs/2612.03799",
+  "https://arxiv.org/abs/2612.03940",
+  "https://arxiv.org/abs/2612.04023",
+  "https://arxiv.org/abs/2612.04039",
+  "https://arxiv.org/abs/2612.04107",
+  "https://arxiv.org/abs/2612.04207",
+  "https://arxiv.org/abs/2612.04231",
+  "https://arxiv.org/abs/2611.31458",
+  "https://arxiv.org/abs/2612.02581",
+  "https://arxiv.org/abs/2612.03249",
+  "https://arxiv.org/abs/2612.03288",
+  "https://arxiv.org/abs/2612.03802",
+  "https://arxiv.org/abs/2612.04135",
+  "https://arxiv.org/abs/2506.09151"
+ ],
+ "pages": {
+  "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
+   "fingerprint": "89c1c6b497ce79a1",
+   "checked": "2026-12-03",
+   "changed": null
+  },
+  "https://csrc.nist.gov/projects/post-quantum-cryptography": {
+   "fingerprint": "8cabd95bf3563e76",
+   "checked": "2026-12-03",
+   "changed": null
+  },
+  "https://csrc.nist.gov/pubs/ir/8547/ipd": {
+   "fingerprint": "3baa50c313334ad1",
+   "checked": "2026-12-03",
+   "changed": null
+  },
+  "https://www.cisa.gov/quantum": {
+   "fingerprint": "9238db50f9d594a7",
+   "checked": "2026-12-03",
+   "changed": null
+  }
+ }
+}

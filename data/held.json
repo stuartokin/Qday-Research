@@ -1,0 +1,13 @@
+{
+ "_readme": "Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.",
+ "held": [
+  {
+   "date": "2026-12-03",
+   "url": "https://arxiv.org/abs/2612.03088",
+   "title": "Benchmark tests AI coding agents on adding NIST post-quantum standards to libraries",
+   "quote": "This paper presents PQCImplement-Bench, a benchmark comprising 15 tasks derived from 14 pull requests across nine repositories and seven programming languages, each pairing a pre-change repository snapshot with a reviewed specification of requirements and interfaces. Given only the problem statement, GPT-6.1-Sol reaches a mean pass rate of 29.0% on the validation vectors and 18.9% on repository tests.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  }
+ ]
+}

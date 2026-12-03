@@ -35,6 +35,43 @@
      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
     }
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "ai",
+   "by": "weekly run",
+   "earliest": "2035-07",
+   "likely": "2038-01",
+   "latest": "2041-01",
+   "labels": {
+    "fast": "Earliest",
+    "weighted": "Most likely",
+    "cautious": "Latest"
+   },
+   "text": {
+    "fast": "Resource estimates keep falling (under one million noisy qubits for RSA-2048, and qLDPC claims of under 100,000), and trapped-ion and neutral-atom hardware now shows below-threshold logical operations, so a fast path in the mid-2030s cannot be ruled out. (claude-opus-5-5) Replicated below‑threshold QEC, improving compilers and decoders, and continuing reductions in resource estimates make an early arrival in the late 2030s plausible if engineering scales quickly. (gpt-5-2025-08-07)",
+    "weighted": "Below-threshold error correction is replicated across platforms, but no machine has run more than tiny logical circuits, and scaling to hundreds of thousands of physical qubits with real-time decoding still needs most of a decade. (claude-opus-5-5) There is still no demonstration of Shor’s algorithm at cryptographic scale and current devices remain far below the qubit counts and system integration a CRQC requires, so the late‑2030s central estimate remains appropriate. (gpt-5-2025-08-07)",
+    "cautious": "Cooling, control electronics, decoding at scale and fabrication yield for million-qubit systems are unsolved engineering problems that could add years. (claude-opus-5-5) Persistent engineering hurdles in cooling, control and integration could stretch timelines, so an early‑2040s bound still fits the conservative tail. (gpt-5-2025-08-07)"
+   },
+   "opinions": [
+    {
+     "model": "claude-opus-5-5",
+     "earliest": "2035-07",
+     "likely": "2038-01",
+     "latest": "2041-01",
+     "reasoning": "I keep the likely date at 2038-01 and the latest at 2041-01, in line with the present position. I set the earliest slightly sooner than the present 2036-01. The reason is the cumulative weight of the resource-estimate reductions already in the evidence: Gidney 2025 and the ECC-256 estimates of 1,193 and 835 logical qubits. Hardware results also add to it: the Helios gate fidelities and the 48 logical qubits on iceberg codes, plus the neutral-atom fault-tolerance elements. Against this, Shor on real hardware remains at toy scale, and the qLDPC estimates are unreplicated preprints. This week's two signals do not move the clock. The constant-adder circuit is a modest arithmetic optimisation. The Fermilab cryogenics study highlights scaling costs rather than a demonstrated result."
+    },
+    {
+     "model": "gpt-5-2025-08-07",
+     "earliest": "2036-01",
+     "likely": "2038-01",
+     "latest": "2041-01",
+     "reasoning": "I keep the range unchanged because the strongest movement remains theoretical and architectural rather than realised at CRQC scale. Replicated below‑threshold surface‑code operation across independent platforms (qec-below-threshold-surface-code; qec-error-correction-threshold) plus real‑time decoding and large‑scale compilers (qec-realtime-decoding; enable-compilers) show the stack is maturing. Resource estimates for RSA‑2048 and ECC have dropped markedly (algo-resource-estimation), but the hardware gap persists and experiments confirm Shor’s algorithm fails under present noise (algo-shor). High‑fidelity trapped‑ion and neutral‑atom advances (arch-trapped-ion; arch-neutral-atom) strengthen feasibility but remain orders of magnitude from the scales implied by those estimates, while cryogenics and control remain material constraints (enable-cryogenics). This week’s signals add an optimal constant‑adder building block and a study cautioning about helium‑plant needs for large superconducting systems; both are relevant but do not move timing (sig-20261203-6c5f85e6; sig-20261203-40600507)."
+    }
+   ],
+   "signals": [],
+   "held": null,
+   "sources": []
   }
  ]
 }

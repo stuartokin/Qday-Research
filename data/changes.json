@@ -1,0 +1,23 @@
+{
+ "_readme": "What's changed, newest first. Written by the weekly run.",
+ "changes": [
+  {
+   "date": "2026-12-03",
+   "kind": "signal",
+   "ref": "sig-20261203-6c5f85e6",
+   "text": "New evidence (none): Optimal constant adder circuit for arithmetic used in Shor's algorithm"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "signal",
+   "ref": "sig-20261203-40600507",
+   "text": "New evidence (none): Fermilab study weighs helium plants for cooling large superconducting quantum computers"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "clock",
+   "ref": "2026-12-03",
+   "text": "Clock reconsidered by both AIs; most likely date unchanged (2038-01)."
+  }
+ ]
+}

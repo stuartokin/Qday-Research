@@ -1,4 +1,62 @@
 {
  "_readme": "Dated evidence events that bear on when Q-Day comes. Each: date, direction (closer / further / none / disputed), title, summary, source {url, title, publisher, date, quote}, about (evidence item ids), by (model or script), checked (date the quote was found in the source), label. Added by the weekly run; never edited (a correction is a new entry with 'corrects').",
- "signals": []
+ "signals": [
+  {
+   "id": "sig-20261203-6c5f85e6",
+   "date": "2026-12-03",
+   "direction": "none",
+   "kind": "other",
+   "title": "Optimal constant adder circuit for arithmetic used in Shor's algorithm",
+   "summary": "A preprint gives an exact circuit that adds a known constant to an n-qubit register using one dirty ancilla and O(n) gates, with depth O(log(n+1)) under all-to-all connectivity. It improves one building block only and gives no new resource estimate for breaking RSA.",
+   "why": "Cheaper arithmetic components can feed into lower overall cost estimates for running Shor's algorithm.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.03014",
+    "title": "A linear-size, logarithmic-depth quantum constant adder with one dirty ancilla",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-03",
+    "quote": "Quantum arithmetic circuits often add known classical constants, for instance when implementing modular arithmetic for Shor's factoring algorithm. We give an exact circuit that performs this addition modulo $2^n$ on an $n$-qubit register. It uses one dirty ancilla and $O(n)$ NOT, CNOT, and Toffoli gates."
+   },
+   "about": [
+    "algo-shor",
+    "algo-resource-estimation"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "It is a preprint on a quantum adder used in Shor’s arithmetic, but it only improves a building block and gives no end-to-end resource reduction for breaking RSA."
+   },
+   "checked": "2026-12-03",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261203-40600507",
+   "date": "2026-12-03",
+   "direction": "none",
+   "kind": "other",
+   "title": "Fermilab study weighs helium plants for cooling large superconducting quantum computers",
+   "summary": "A preprint argues that today's cryocooler precooling for dilution refrigerators looks increasingly unattractive at future quantum data centre scale. It evaluates commercial helium cryogenic plants as an alternative. It is an engineering and cost analysis, not a demonstration, and gives no estimate of when cryptography could be broken.",
+   "why": "Cooling at scale is one practical limit on building a superconducting machine large enough to run Shor's algorithm.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.04207",
+    "title": "Evaluation of Helium Cryogenic Plant Integration for Future Quantum Computing Data Centers: An Efficiency Analysis and Cost Assessment",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-03",
+    "quote": "In particular, the precooling of 3He/4He dilution refrigerators to liquid helium temperatures using present cryocooler technology appears increasingly unattractive at future superconducting qubit-based quantum data center scales."
+   },
+   "about": [
+    "enable-cryogenics",
+    "arch-superconducting",
+    "crqc"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "It evaluates cooling infrastructure for scaling superconducting quantum computers but offers no demonstrated advance or timeline that would change when cryptography could be broken."
+   },
+   "checked": "2026-12-03",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  }
+ ]
 }

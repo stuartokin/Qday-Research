@@ -1,0 +1,96 @@
+{
+ "_readme": "The weekly run's log: what it read, what it found, what it cost. Written by scripts/weekly.mjs.",
+ "runs": [
+  {
+   "date": "2026-12-03",
+   "read": 30,
+   "signals": 2,
+   "held": 1,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5",
+    "gpt-5"
+   ],
+   "costGBP": 0.3456,
+   "monthGBP": 0.3456,
+   "capGBP": 10,
+   "warning": null,
+   "stopped": null,
+   "notes": [],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 14297,
+     "out": 9,
+     "costGBP": 0.0459
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 13958,
+     "out": 1073,
+     "costGBP": 0.0618
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 14185,
+     "out": 151,
+     "costGBP": 0.0478
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 13996,
+     "out": 682,
+     "costGBP": 0.0557
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 14672,
+     "out": 9,
+     "costGBP": 0.0471
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1374,
+     "out": 1485,
+     "costGBP": 0.0133
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1400,
+     "out": 1339,
+     "costGBP": 0.0121
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "clock",
+     "in": 8095,
+     "out": 558,
+     "costGBP": 0.0348
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "clock",
+     "in": 5063,
+     "out": 2748,
+     "costGBP": 0.027
+    }
+   ]
+  }
+ ]
+}
