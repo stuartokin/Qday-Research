@@ -4,6 +4,12 @@ This repo is **Q-Day Observatory**: what breaking RSA and elliptic-curve cryptog
 Owner: Stuart Okin (GitHub `stuartokin`). Live: https://stuartokin.github.io/Qday-Research/ (GitHub Pages from `main`, no build step).
 It appears as a card on the hub, HorizonQ Observatories (https://stuartokin.github.io/).
 
+## Being rebuilt (from 3 Dec 2026)
+
+Read **`docs/PLAN-REBUILD.md`** first: Q-Day Research is being rebuilt to update itself weekly from sourced
+evidence and labelled AI opinion (Claude and OpenAI), absorbing the Quantum Observatory, with nothing hard-coded.
+Stuart's decisions are in its §1. Build in `next/` until switchover.
+
 ## How it is built
 
 - **One self-contained `index.html`**: markup, styles, script and data in a single file. Edit it directly.
