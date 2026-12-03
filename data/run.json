@@ -3,6 +3,24 @@
  "runs": [
   {
    "date": "2026-12-03",
+   "job": "source search",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "costGBP": 0.38,
+   "monthGBP": null,
+   "capGBP": 0.5,
+   "notes": [
+    "Trial run (12 claims, 18 web searches). Not published: a page test failed afterwards, so only its cost is recorded (from the run's log)."
+   ],
+   "calls": []
+  },
+  {
+   "date": "2026-12-03",
    "job": "quote finder",
    "read": 0,
    "signals": 0,

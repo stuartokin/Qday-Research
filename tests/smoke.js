@@ -120,7 +120,7 @@ const tabText = page => page.evaluate(() => {
     // Source badges: a confirmed claim shows its checked quote (escaped); the Sources pane explains the checks
     const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'claims.json'), 'utf8'));
     const c0 = reg.claims.find(c => c.id === 'vendors.json:[0].crypto');
-    c0.status = 'confirmed'; c0.sources[0] = { ...c0.sources[0], status: 'confirmed', quote: 'TEST quote <img src=x onerror=alert(1)>', checked: '2026-12-04' };
+    c0.status = 'confirmed'; c0.sources = [{ ...c0.sources[0], status: 'confirmed', quote: 'TEST quote <img src=x onerror=alert(1)>', checked: '2026-12-04' }];
     await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
     await page.goto(base + '/next/'); await page.waitForTimeout(800);
     await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('vendors'); showVendInfo(vendors[0].n); });

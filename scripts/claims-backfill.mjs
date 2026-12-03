@@ -9,6 +9,7 @@ import { norm } from './verify.mjs';
 import { load, save, counts, claimStatus } from './claims.mjs';
 import { assess, cached } from './sources-check.mjs';
 import { Meter, CapReached, makeAsk } from './ai.mjs';
+import { monthSpent } from './weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const STOP = new Set('the and for with that this from have has are was were its into than their they them which will would been also more most such only over under about after before other these those there where when what while within without across between including'.split(' '));
@@ -66,7 +67,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'agents', 'models.json'), 'utf8'));
-  const budget = +(arg('budget') || 3);
+  // Never more than is left of the month's cap (every job counts toward it)
+  const runs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'run.json'), 'utf8')).runs;
+  const left = Math.max(0, cfg.capGBP - monthSpent(runs, today.slice(0, 7)));
+  const budget = Math.min(+(arg('budget') || 3), left);
+  console.log(`Budget £${budget.toFixed(2)} (£${left.toFixed(2)} left of this month's £${cfg.capGBP} cap).`);
   const meter = new Meter({ ...cfg, capGBP: budget }, 0);
   const ask = makeAsk({ ...cfg, claude: { ...cfg.claude, effort: cfg.quotes?.effort || 'low', maxTokens: cfg.quotes?.maxTokens || 8000 } }, meter);
   const rules = fs.readFileSync(path.join(ROOT, 'agents', 'RULES.md'), 'utf8');

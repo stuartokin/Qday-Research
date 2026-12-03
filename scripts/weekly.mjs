@@ -191,6 +191,9 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
   return { signals, held, retry: [...retry], position, notes };
 }
 
+// What this month's runs have cost so far: every job counts toward the monthly cap (agents/models.json capGBP)
+export const monthSpent = (runs, month) => runs.filter(r => String(r.date).startsWith(month)).reduce((a, r) => a + (+r.costGBP || 0), 0);
+
 // ---- reading and writing data/ -----------------------------------------------------------------------------
 export function loadData() {
   return {
@@ -222,7 +225,7 @@ async function main() {
   console.log(`\n${docs.length} document(s) to read (since ${since}).`);
   if (collectOnly) { docs.forEach(d => console.log(`  ${d.id} ${d.date} ${d.title} — ${d.url}`)); return; }
 
-  const spent = data.run.runs.filter(r => r.date.startsWith(month))  // every job's cost counts toward the cap.reduce((a, r) => a + (r.costGBP || 0), 0);
+  const spent = monthSpent(data.run.runs, month);
   const meter = new Meter(cfg, spent);
   const ask = makeAsk(cfg, meter);
   let res, stopped = null;

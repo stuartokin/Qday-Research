@@ -109,17 +109,7 @@ jobs:
       - name: Check every claim's sources (no AI)
         if: env.MODE != 'collect' && env.MODE != 'dry'
         run: node scripts/sources-check.mjs
-      - name: Find supporting quotes for claims that have none (AI, capped; the script checks every quote)
-        if: env.MODE == 'quotes' || env.MODE == 'full'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node scripts/claims-backfill.mjs --budget="${{ env.MODE == 'quotes' && github.event.inputs.budget || '1' }}"
-      - name: Search the web for sources for claims that still have none (AI, capped; the script checks every page)
-        if: env.MODE == 'search' || env.MODE == 'full'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node scripts/source-search.mjs --budget="${{ env.MODE == 'search' && github.event.inputs.budget || '1' }}"
-      - name: Read, ask the AIs, check
+      - name: Read, ask the AIs, check (first, so the catch-up jobs below can never use up its share of the cap)
         if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -130,6 +120,16 @@ jobs:
             dry) node scripts/weekly.mjs --dry ;;
             *) node scripts/weekly.mjs ;;
           esac
+      - name: Find supporting quotes for claims that have none (AI, capped; the script checks every quote)
+        if: env.MODE == 'quotes' || env.MODE == 'full'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/claims-backfill.mjs --budget="${{ env.MODE == 'quotes' && github.event.inputs.budget || '1' }}"
+      - name: Search the web for sources for claims that still have none (AI, capped; the script checks every page)
+        if: env.MODE == 'search' || env.MODE == 'full'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/source-search.mjs --budget="${{ env.MODE == 'search' && github.event.inputs.budget || '1' }}"
       - name: Only files in data/ changed
         run: |
           CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
@@ -151,3 +151,13 @@ jobs:
             git commit -m "Source check $(date -u +%Y-%m-%d) ($MODE): $SUM"
           fi
           git push origin HEAD:main
+      - name: Record what a run that failed its tests cost (nothing else is published)
+        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search')
+        run: |
+          node -e "const fs=require('fs'),r=JSON.parse(fs.readFileSync('data/run.json'));fs.writeFileSync('/tmp/runs.json',JSON.stringify(r.runs.filter(x=>x.date===new Date().toISOString().slice(0,10))))"
+          git checkout -- data/ && git clean -fdq data/
+          node -e "const fs=require('fs'),r=JSON.parse(fs.readFileSync('data/run.json')),add=JSON.parse(fs.readFileSync('/tmp/runs.json')).filter(x=>!r.runs.some(y=>JSON.stringify(y)===JSON.stringify(x))).map(x=>({...x,notes:[...(x.notes||[]),'Not published: a test failed after this run, so only its cost is recorded.']}));r.runs=[...add,...r.runs];fs.writeFileSync('data/run.json',JSON.stringify(r,null,1)+'\\n')"
+          if [ -z "$(git status --porcelain data/run.json)" ]; then exit 0; fi
+          git config user.name "qday-weekly[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/run.json && git commit -m "Run log $(date -u +%Y-%m-%d): cost of a run whose results were not published" && git push origin HEAD:main

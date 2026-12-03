@@ -13,6 +13,7 @@ import { load, save, counts, claimStatus } from './claims.mjs';
 import { assess, cacheFile, cached, readVia, CACHE } from './sources-check.mjs';
 import { backfill } from './claims-backfill.mjs';
 import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
+import { monthSpent } from './weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DAY = 864e5;
@@ -124,7 +125,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
   const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'agents', 'models.json'), 'utf8'));
-  const budget = +(arg('budget') || base.search.weeklyBudgetGBP || 1);
+  // Never more than is left of the month's cap (every job counts toward it)
+  const runs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'run.json'), 'utf8')).runs;
+  const left = Math.max(0, base.capGBP - monthSpent(runs, today.slice(0, 7)));
+  const budget = Math.min(+(arg('budget') || base.search.weeklyBudgetGBP || 1), left);
+  console.log(`Budget £${budget.toFixed(2)} (£${left.toFixed(2)} left of this month's £${base.capGBP} cap).`);
   const cfg = { ...base, capGBP: budget };
   const meter = new Meter(cfg, 0);
   const search = makeSearch(cfg, meter);

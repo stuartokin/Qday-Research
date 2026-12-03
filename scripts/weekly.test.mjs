@@ -80,3 +80,9 @@ test('answer shapes are strict (every object closed, every field required)', () 
   const walk = s => { if (s.type === 'object') { assert.equal(s.additionalProperties, false); assert.deepEqual(s.required, Object.keys(s.properties)); Object.values(s.properties).forEach(walk); } if (s.type === 'array') walk(s.items); };
   Object.values(SCHEMA).forEach(walk);
 });
+
+test('the monthly spend adds up every job this month', async () => {
+  const { monthSpent } = await import('./weekly.mjs');
+  const runs = [{ date: '2026-12-07', costGBP: 0.4 }, { date: '2026-12-07', job: 'quote finder', costGBP: 0.5 }, { date: '2026-11-30', costGBP: 9 }];
+  assert.equal(monthSpent(runs, '2026-12').toFixed(2), '0.90');
+});
