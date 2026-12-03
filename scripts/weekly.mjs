@@ -38,16 +38,28 @@ const sigId = (date, url, quote) => `sig-${String(date).replace(/-/g, '')}-${cry
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const docBlock = d => `<document id="${d.id}" url="${d.url}" date="${d.date}" from="${d.from}">\n${d.title}\n\n${d.text}\n</document>`;
 
+// Some hosts (arXiv) refuse rapid requests: wait 4 s between requests to the same host, and once 20 s after a 429
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function politeFetch(url, lastHit) {
+  const h = host(url), wait = (lastHit[h] || 0) + 4000 - Date.now();
+  if (wait > 0) await sleep(wait);
+  lastHit[h] = Date.now();
+  try { return await fetchText(url); }
+  catch (e) { if (!/HTTP 429|HTTP 503/.test(e.message)) throw e; await sleep(20000); lastHit[h] = Date.now(); return fetchText(url); }
+}
+
 // ---- collect (no AI) ---------------------------------------------------------------------------------------
 export async function collect({ sources, watch, since, log = console.log }) {
   const scope = new RegExp(sources.scope, 'i');
   const seen = new Set(watch.seen || []);
   const cands = [];
+  const lastHit = {};
   for (const f of sources.feeds) {
     try {
-      const { body } = await fetchText(f.url);
+      const { body } = await politeFetch(f.url, lastHit);
       const items = parseFeed(body);
-      const fresh = items.filter(i => (!i.date || i.date >= since) && scope.test(i.title + ' ' + i.summary) && !seen.has(i.url));
+      const sc = f.scope ? new RegExp(f.scope, 'i') : scope;
+      const fresh = items.filter(i => (!i.date || i.date >= since) && sc.test(i.title + ' ' + i.summary) && !seen.has(i.url));
       log(`feed  ${f.name}: ${items.length} items, ${fresh.length} new and in scope`);
       cands.push(...fresh.map(i => ({ ...i, from: f.name })));
     } catch (e) { log(`feed  ${f.name}: failed (${e.message})`); }
@@ -57,7 +69,7 @@ export async function collect({ sources, watch, since, log = console.log }) {
   const uniq = [...new Map(cands.map(c => [c.url, c])).values()].slice(0, sources.maxItems);
   for (const c of uniq) {
     try {
-      const { body } = await fetchText(c.url);
+      const { body } = await politeFetch(c.url, lastHit);
       const text = htmlToText(body).slice(0, sources.maxCharsPerDoc);
       const date = c.date || pageDate(body);
       if (!date) { log(`skip  ${c.url}: no date`); continue; }

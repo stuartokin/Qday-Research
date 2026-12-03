@@ -1,23 +1,60 @@
 {
- "_readme": "What the weekly run reads. feeds: RSS or Atom; items newer than the last run whose title or summary matches 'scope' are fetched and read. pages: official pages whose text is fingerprinted each week; a changed page is read for deadline or wording changes. Add or remove entries freely; a feed that fails is logged and skipped.",
- "scope": "quantum|post-quantum|\\bPQC\\b|ML-KEM|ML-DSA|SLH-DSA|Kyber|Dilithium|Falcon|SPHINCS|\\bShor|RSA-?2048|lattice|elliptic.curve|ECDSA|ECDH|harvest.now|CNSA|cryptographically relevant|logical qubits?|error.correct|qubits?",
+ "_readme": "What the weekly run reads. feeds: RSS or Atom; items newer than the last run whose title or summary matches 'scope' (or the feed's own 'scope', for feeds where every item mentions quantum) are fetched and read. pages: official pages whose text is fingerprinted each week; a changed page is read for deadline or wording changes. Add or remove entries freely; a feed that fails is logged and skipped.",
+ "scope": "quantum|post-quantum|\\bPQC\\b|ML-KEM|ML-DSA|SLH-DSA|Kyber|Dilithium|Falcon|SPHINCS|\\bShor|RSA-?2048|lattice|elliptic.curve|ECDSA|ECDH|harvest.now|CNSA|cryptographically relevant|logical qubits?|error.correct|fault.tolerant|quantum.safe|quantum.resistant",
  "maxItems": 30,
  "maxCharsPerDoc": 12000,
  "lookbackDays": 8,
  "feeds": [
-  { "name": "arXiv quant-ph and cs.CR (Shor, factoring, resource estimates)", "url": "https://export.arxiv.org/api/query?search_query=(cat:quant-ph+OR+cat:cs.CR)+AND+(abs:Shor+OR+abs:%22RSA-2048%22+OR+abs:%22elliptic+curve+discrete%22+OR+abs:%22resource+estimate%22)&sortBy=submittedDate&sortOrder=descending&max_results=25" },
-  { "name": "arXiv: logical qubits and error correction below threshold", "url": "https://export.arxiv.org/api/query?search_query=cat:quant-ph+AND+(abs:%22logical+qubit%22+OR+abs:%22below+threshold%22)&sortBy=submittedDate&sortOrder=descending&max_results=25" },
-  { "name": "IACR ePrint", "url": "https://eprint.iacr.org/rss/rss.xml" },
-  { "name": "NCSC news", "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml" },
-  { "name": "NIST CSRC", "url": "https://csrc.nist.gov/csrc/media/feeds/metafeeds/all.rss" },
-  { "name": "The Quantum Insider", "url": "https://thequantuminsider.com/feed/" },
-  { "name": "Google Security Blog", "url": "https://security.googleblog.com/feeds/posts/default" },
-  { "name": "Schneier on Security", "url": "https://www.schneier.com/feed/atom/" }
+  {
+   "name": "arXiv quant-ph and cs.CR (Shor, factoring, resource estimates)",
+   "url": "https://export.arxiv.org/api/query?search_query=(cat:quant-ph+OR+cat:cs.CR)+AND+(abs:Shor+OR+abs:%22RSA-2048%22+OR+abs:%22elliptic+curve+discrete%22+OR+abs:%22resource+estimate%22)&sortBy=submittedDate&sortOrder=descending&max_results=25"
+  },
+  {
+   "name": "arXiv: logical qubits and error correction below threshold",
+   "url": "https://export.arxiv.org/api/query?search_query=cat:quant-ph+AND+(abs:%22logical+qubit%22+OR+abs:%22below+threshold%22)&sortBy=submittedDate&sortOrder=descending&max_results=25"
+  },
+  {
+   "name": "IACR ePrint",
+   "url": "https://eprint.iacr.org/rss/rss.xml"
+  },
+  {
+   "name": "NCSC news",
+   "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml"
+  },
+  {
+   "name": "NIST cybersecurity news",
+   "url": "https://www.nist.gov/news-events/cybersecurity/rss.xml"
+  },
+  {
+   "name": "The Quantum Insider",
+   "url": "https://thequantuminsider.com/feed/",
+   "scope": "post-quantum|\\bPQC\\b|ML-KEM|ML-DSA|SLH-DSA|Shor|RSA|elliptic.curve|ECC\\b|cryptograph|encrypt|harvest.now|Q-Day|CNSA|cryptographically relevant|logical qubits?|error.correct|fault.tolerant|quantum.safe|quantum.resistant|break"
+  },
+  {
+   "name": "Google Security Blog",
+   "url": "https://security.googleblog.com/feeds/posts/default"
+  },
+  {
+   "name": "Schneier on Security",
+   "url": "https://www.schneier.com/feed/atom/"
+  }
  ],
  "pages": [
-  { "name": "NCSC: timelines for migration to post-quantum cryptography", "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" },
-  { "name": "NIST: post-quantum cryptography project", "url": "https://csrc.nist.gov/projects/post-quantum-cryptography" },
-  { "name": "NIST IR 8547 (transition to PQC standards)", "url": "https://csrc.nist.gov/pubs/ir/8547/ipd" },
-  { "name": "CISA: post-quantum cryptography initiative", "url": "https://www.cisa.gov/quantum" }
+  {
+   "name": "NCSC: timelines for migration to post-quantum cryptography",
+   "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+  },
+  {
+   "name": "NIST: post-quantum cryptography project",
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+  },
+  {
+   "name": "NIST IR 8547 (transition to PQC standards)",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+  },
+  {
+   "name": "CISA: post-quantum cryptography initiative",
+   "url": "https://www.cisa.gov/quantum"
+  }
  ]
 }
