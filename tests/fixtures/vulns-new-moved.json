@@ -2,7 +2,7 @@
  "updated": "2026-12-03",
  "items": [
   { "name": "TEST Vendor <img src=x onerror=alert(1)>", "cve": "CVE-2026-99999", "year": 2026, "date": "2026-12-01", "cvss": 8.1, "cat": "pki", "cwes": ["CWE-295"],
-    "affects": "TEST affects", "desc": "TEST official description <script>alert(1)</script>", "quote": "TEST official description", "fix": "", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99999", "src": "CISA KEV and NVD", "kev": true, "kevAdded": "2026-12-02", "found": "2026-12-03" },
+    "affects": "TEST affects", "desc": "TEST official description <script>alert(1)</script>", "quote": "TEST official description", "fix": "", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99999", "src": "CISA KEV and NVD", "kev": true, "kevAdded": "2026-12-02", "found": "2099-01-01" },
   { "name": "TEST unscored", "cve": "CVE-2026-99998", "year": 2026, "date": "2026-12-01", "cvss": null, "cat": "pki", "affects": "x", "desc": "y", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99998", "src": "NVD", "kev": false }
  ]
 }

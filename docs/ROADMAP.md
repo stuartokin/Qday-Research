@@ -21,16 +21,29 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   checked source, 5 removed, 26 returned to the queue after a fix). The weekly £1 search carries on with the rest.
 - 2026-12-03: **Step 5** — threats timeline, vendor and organisation verdicts with history and "Report an error",
   both AIs' Stack gauges (`scripts/opinions.mjs`). Live from the next Monday run; nothing shown until then.
+- 2026-12-03: **Sources on every tab** — checked-source badges and links on Plan, sizes, Trends, Threats and Learn,
+  a row of checked sources under each chart. Second source search with a looser prompt (£1.32): 18 more claims
+  found a checked source; 71 removed now (the weekly search carries on).
+- 2026-12-03: **Readiness pass** (`scripts/readiness.mjs`): trial on 5 vendors (£0.75): Cloudflare, AWS, IBM and
+  Microsoft written, all "in use" agreed by both AIs; Google had nothing that passed the checks. Five a week from
+  Monday, each every 90 days.
+- 2026-12-03: **Weekly threat search** (one Claude web search a week) and **new vulnerabilities** from NVD and CISA
+  KEV (no AI; tested on GitHub: works).
+- 2026-12-03: **Weekly takeaways** at the top of each tab, and "How this works". First written on Monday.
 - 2026-12-03: fixed the weekly run's monthly-spend sum (a comment had swallowed it); every AI job now stops at the
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
+- **Clocks redesign**: proofs sent 3 Dec 2026; build when Stuart has given his view.
+- Watch Monday 7 Dec: the first takeaways, threat search and Readiness week; read `data/held.json` for what the
+  checks stopped.
+- Google and others with nothing passing in Readiness: look at why (held reasons in `data/readiness.json`).
 - Watch the first scheduled Monday runs (`data/run.json`, the run summary): what is read, held, verdicts, cost.
 - Check the removed claims (Sources pane, "Removed claims") once the catch-up has finished; if a whole chart goes,
   decide whether it should stay on the page.
 - Fix the known slips: "37 vendors" in the change log (40 records); ML-DSA-65 3,300 vs 3,309 bytes.
-- The methodology pane still describes the original clock (Aggressive 2036 / Source-weighted 2038 / Cautious 2041);
-  rewrite as "How this works" for the weekly clock.
+- The methodology pane's original sections still describe the original clock (Aggressive 2036 / Source-weighted
+  2038 / Cautious 2041); "How this works" now sits above them. Rewrite those sections when the Clocks are redesigned.
 - **Step 3 rest:** Trends, Stack, Learn and the panes read figures from data; a "What's changed" list on the page
   (from `data/changes.json`); a "How this works" pane; a page notice when a week is skipped.
 - `watch.yml` (daily, no AI): fingerprint official pages between runs (the weekly run fingerprints them for now).
@@ -47,4 +60,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- Nothing at present.
+- **Clocks proofs** (sent 3 Dec 2026): go ahead, or changes.
+- **December budget**: £15.85 spent of the £20 cap (3 Dec 2026). Finishing Readiness for the other 50 vendors and
+  organisations now would cost about £10; within the cap it finishes over about ten weeks (five a week). The Monday
+  runs may also stop their catch-up jobs before the month ends (the main reading always runs first). Raise the
+  December cap, or let it run on as it is.

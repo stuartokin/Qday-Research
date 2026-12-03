@@ -121,6 +121,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { items: [] };
   // Not a single source could be read: keep last week's list as it is
   if (log.every(l => /failed/.test(l))) { console.log('Nothing could be read; vulns-new.json left as it was.'); process.exit(0); }
-  const out = { _readme: 'New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept for a year (scripts/vulns-new.mjs, no AI). desc is the official record\'s own words.', updated: today, items: merge(old.items, found, today, cfg) };
+  const out = { _readme: 'New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept 90 days (scripts/vulns-new.mjs, no AI). desc is the official record\'s own words.', updated: today, showDays: cfg.showDays, items: merge(old.items, found, today, cfg) };
   fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
 }

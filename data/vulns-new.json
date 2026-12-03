@@ -1,5 +1,5 @@
 {
- "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept for a year (scripts/vulns-new.mjs, no AI). desc is the official record's own words.",
+ "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept 90 days (scripts/vulns-new.mjs, no AI). desc is the official record's own words.",
  "updated": null,
  "items": []
 }

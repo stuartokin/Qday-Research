@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fromNvd, kevPicks, merge, score, products } from './vulns-new.mjs';
 
-const cfg = JSON.parse(fs.readFileSync(new URL('../agents/vulns.json', import.meta.url), 'utf8'));
+const cfg = { ...JSON.parse(fs.readFileSync(new URL('../agents/vulns.json', import.meta.url), 'utf8')), minScore: 7 };   // the tests use 7; the real setting may differ
 const cve = (o = {}) => ({
   id: 'CVE-2026-0001', published: '2026-11-30T10:00:00.000',
   descriptions: [{ lang: 'en', value: 'Improper certificate validation in Example TLS allows a man-in-the-middle attacker to impersonate servers.' }],

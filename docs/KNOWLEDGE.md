@@ -134,9 +134,10 @@ points go). The weekly run leaves withdrawn evidence out of what the AIs see.
   quote is on the page word for word (the script reads it) and every figure in the sentence is in the quote
   (`checkSentence`); the rest go to `held` with the reason. A stage on a fixed scale (in use / being tested / plan
   published / no public plan / can't tell): a new one needs OpenAI to agree (`readiness2.md`), otherwise
-  `underReview` and the old stage stands. If nothing passes, the earlier entry stays. Ten a week in the full run
-  (`readiness.perWeek`), never done first then oldest, each at most every 28 days; mode `readiness` runs more by
-  hand. Each sentence is a claim (`readiness.json:entities[i].products[j]`), checked weekly like the rest. The page
+  `underReview` and the old stage stands. If nothing passes, the earlier entry stays. A sentence that fails only because
+  its quote was not copied exactly gets a second, cheap call (`readiness-quote.md`) to find the exact words on the
+  page. Five a week in the full run (`readiness.perWeek`, up to £1), never done first then oldest, each at most every
+  90 days (about £0.19 an entity, so about £3.50 a month); mode `readiness` runs more by hand. Each sentence is a claim (`readiness.json:entities[i].products[j]`), checked weekly like the rest. The page
   shows it in the vendor and organisation panels, with the v3.5 text under "Original text".
 - **Threat search** (`scripts/threat-search.mjs`, inside `weekly.mjs` after collecting): one Claude web search for
   the past week's threats to public-key cryptography (`prompts/threat-search.md`, official and papers first, up to
@@ -144,8 +145,8 @@ points go). The weekly run leaves withdrawn evidence out of what the AIs see.
   same extraction, checks and second opinion; threat items appear in the Threats timeline.
 - **New vulnerabilities** (`scripts/vulns-new.mjs`, no AI, before the source check): NVD's data service, records
   changed in the last 8 days with a weakness listed in `agents/vulns.json` (each mapped to a Threats category),
-  CVSS 7 or more; plus CISA KEV entries added in the same days about cryptography (looked up in NVD for the score).
-  `data/vulns-new.json`, kept a year; the page adds scored ones to the Threats chart and list, marked "New", in the
+  CVSS 9 or more (the first real week had about 50 at 7 or more); plus CISA KEV entries added in the same days about cryptography (looked up in NVD for the score).
+  `data/vulns-new.json`, kept 90 days; the page adds scored ones found in the last 30 days to the Threats chart and list, marked "New", in the
   record's own words (escaped). Each description is a claim with the NVD record as source. Mode `collect` prints
   what it would keep without writing.
 - **Takeaways** (`scripts/takeaways.mjs`, inside `weekly.mjs` after the opinions, `data/takeaways.json`): one

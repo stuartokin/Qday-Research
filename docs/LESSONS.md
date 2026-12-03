@@ -50,3 +50,15 @@
     were removed as if searched. Now a claim without an answer is left for the next search (26 returned to the queue).
 20. **Long page tests and session restarts** (3 Dec 2026). A foreground test run was killed by a worker restart; run
     the full page test in the background and read its output file.
+21. **Badges by position break when items are removed** (3 Dec 2026). Withdrawn claims are dropped from lists, so
+    "item 3" may be another item afterwards. Claims are now tagged on the data objects themselves (`tagClaims`)
+    before anything is removed, and a page test checks no item left carries a removed claim's badge.
+22. **Try free runs against real feeds before trusting the numbers** (3 Dec 2026). NVD found about 50 serious
+    crypto-related records in one week at CVSS 7; the chart holds 26 hand-picked ones. The bar is now 9, shown for
+    30 days. The `collect` mode run cost nothing and showed this before anything was published.
+23. **Measure cost per item on a small trial** (3 Dec 2026). The Readiness estimate was about £0.10 an entity; the
+    £1 trial showed about £0.19 (web search results are long). A monthly refresh of all 55 would have cost more than
+    the whole £10 budget; it is now every 90 days.
+24. **Web search quotes are often paraphrases** (3 Dec 2026). Most held Readiness sentences failed only because the
+    quote was not copied exactly from the page. A cheap second call that looks for the exact words on the page the
+    script already read recovers them, and the same checks then apply.

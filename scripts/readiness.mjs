@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { norm, numbersIn } from './verify.mjs';
 import { readPage } from './source-search.mjs';
+import { passages } from './claims-backfill.mjs';
 import { entities, host, ownHost } from './opinions.mjs';
 import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
 import { monthSpent } from './weekly.mjs';
@@ -28,6 +29,7 @@ export const TOOL = {
     stage: { type: 'string', enum: STAGES }, stageWhy: str }),
 };
 export const SCHEMA2 = obj({ stage: { type: 'string', enum: STAGES }, reason: str });
+export const SCHEMA_QUOTE = obj({ quote: str });
 
 // Which entities to do this run: never done first, then the oldest, once a month at most
 export function due(ents, store, today, everyDays = 28) {
@@ -50,7 +52,7 @@ export function checkSentence(e, s, page, official = []) {
   return null;
 }
 
-export async function readinessPass({ ents, store, search, ask, prompts, today, cfg, official = [], read = readPage, max = 10, log = console.log }) {
+export async function readinessPass({ ents, store, search, ask, askQuote = null, prompts, today, cfg, official = [], read = readPage, max = 10, log = console.log }) {
   const todo = due(ents, store, today, cfg.everyDays).slice(0, max);
   const done = [], held = [];
   let stopped = null;
@@ -65,9 +67,16 @@ export async function readinessPass({ ents, store, search, ask, prompts, today, 
     if (r.error) { log(`${e.name}: ${r.error}`); return; }
     const keep = async list => {
       const out = [];
-      for (const s of (list || []).slice(0, 6)) {
+      for (let s of (list || []).slice(0, 6)) {
         const page = /^https:\/\//.test(s.url) ? await read(s.url) : null;
-        const why = checkSentence(e, s, page, official);
+        let why = checkSentence(e, s, page, official);
+        // A sentence whose only fault is a quote not copied exactly: a second, cheap call looks for the exact words
+        // on the page itself (the same checks then apply)
+        if (why === 'quote not on the page word for word' && askQuote) {
+          const q = await askQuote('claude', { job: 'readiness quotes', system: prompts.quote, schema: SCHEMA_QUOTE,
+            user: `<sentence>${s.text}</sentence>\n<page url="${s.url}">\n${passages(page.text, { text: s.text, figures: numbersIn(s.text) }, 4000)}\n</page>` });
+          if (!q.error && q.json.quote?.trim()) { const s2 = { ...s, quote: q.json.quote.trim() }; why = checkSentence(e, s2, page, official); if (!why) s = s2; }
+        }
         if (why) held.push({ date: today, entity: e.name, text: s.text, url: s.url, reason: why, by: r.model });
         else out.push({ text: s.text.trim(), url: s.url, title: s.title || page.title || host(s.url), quote: s.quote, checked: today });
       }
@@ -118,7 +127,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const file = path.join(ROOT, 'data', 'readiness.json');
   const store = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { entities: [] };
   const res = await readinessPass({ ents: entities(J('data/vendors.json'), J('data/orgs.json')), store, today, cfg,
-    search: makeSearch(cfg, meter), ask: makeAsk(cfg, meter), prompts: { readiness: P('readiness.md'), readiness2: P('readiness2.md') },
+    search: makeSearch(cfg, meter), ask: makeAsk(cfg, meter), askQuote: makeAsk({ ...cfg, claude: { ...cfg.claude, effort: 'low', maxTokens: 4000 } }, meter),
+    prompts: { readiness: P('readiness.md'), readiness2: P('readiness2.md'), quote: P('readiness-quote.md') },
     official: J('agents/sources.json').officialHosts || [], max: +(arg('max') || base.readiness.perWeek || 10) });
   store.held = [...res.held, ...(store.held || [])].slice(0, 200);
   fs.writeFileSync(file, JSON.stringify(store, null, 1) + '\n');

@@ -44,9 +44,10 @@ function chkTip(o,k=''){const c=claimOf(o,k);if(!c)return'';const [ic,cl]=CHK[c.
   return `<br><span class="chkm chk-${cl}">${ic} ${escH(chkLab(c))}${s?': '+escH(s.title||'source'):''}</span>`;}
 // A row of the checked sources behind a chart, under it
 function srcRow(id,cs){const svg=$(id);if(!svg)return;let box=$(id+'Src');
-  if(!box){box=document.createElement('div');box.id=id+'Src';box.className='srcrow';svg.after(box);}
+  if(!box){box=document.createElement('details');box.id=id+'Src';box.className='srcrow';svg.after(box);}
   const by=new Map();cs.filter(Boolean).forEach(c=>{const s=bestSrc(c),key=s?s.url:'#'+c.status;const e=by.get(key)||{c,s,n:0};e.n++;by.set(key,e);});
-  box.innerHTML=by.size?`<b>${escH(TX('srcRowHead'))}</b> `+[...by.values()].map(({c,s,n})=>{const [ic,cl]=CHK[c.status]||['○','no'];
+  const n=cs.filter(Boolean).length;box.hidden=!by.size;
+  box.innerHTML=by.size?`<summary>${escH(TX('srcRowHead'))} (${n})</summary>`+[...by.values()].map(({c,s,n})=>{const [ic,cl]=CHK[c.status]||['○','no'];
     return `<span class="chkm chk-${cl}" title="${escH(chkLab(c))}">${ic} ${s?chkLink(s):escH(chkLab(c))}${n>1?` <small>×${n}</small>`:''}</span>`;}).join(' '):'';}
 function chkSummary(){if(!window.claims||!claims.counts)return'';const n=claims.counts,L=claims.labels||{};
   const facts=Object.entries(n).filter(([k])=>k!=='assessment').reduce((a,[,v])=>a+v,0);
@@ -395,7 +396,8 @@ function showSizeInfo(name,e){
 // New vulnerabilities found by the weekly check (data/vulns-new.json, from NVD and CISA KEV; their words are the
 // official records', so they are escaped here). Only scored ones go on the chart.
 function mergeNewVulns(){const n=window.vulnsNew&&vulnsNew.items;if(!n||!window.vulns)return;
-  n.filter(v=>v.cvss!=null&&catMeta[v.cat]&&!vulns.some(x=>x.cve===v.cve)).forEach(v=>{const o={...v,name:escH(v.name),affects:escH(v.affects),desc:escH(v.desc),fix:escH(v.fix||''),src:escH(v.src),url:safeUrl(v.url),cve:escH(v.cve),isNew:true};
+  const from=new Date(Date.now()-(vulnsNew.showDays||30)*864e5).toISOString().slice(0,10);
+  n.filter(v=>v.cvss!=null&&catMeta[v.cat]&&(v.found||v.date)>=from&&!vulns.some(x=>x.cve===v.cve)).forEach(v=>{const o={...v,name:escH(v.name),affects:escH(v.affects),desc:escH(v.desc),fix:escH(v.fix||''),src:escH(v.src),url:safeUrl(v.url),cve:escH(v.cve),isNew:true};
     if(v._c)Object.defineProperty(o,'_c',{value:v._c});vulns.push(o);});}
 function buildVendFilter(){$('vendFilter').innerHTML=Object.entries(vendSectors).map(([k,m])=>`<button class="catchip" data-c="v_${k}" aria-pressed="true" title="Tap to show/hide" onclick="toggleVend('${k}')"><span class="dot" style="background:${m.color}"></span>${m.label}</button>`).join('');}
 function toggleVend(k){vendOff[k]=!vendOff[k];const b=document.querySelector('.catchip[data-c="v_'+k+'"]');if(b){b.classList.toggle('off',vendOff[k]);b.setAttribute('aria-pressed',String(!vendOff[k]));}drawVendors();const vi=$('vendInfo');if(vi)vi.hidden=true;}

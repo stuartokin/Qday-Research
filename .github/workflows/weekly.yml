@@ -10,7 +10,7 @@ name: Weekly run
 # each quote is checked word for word by the script), then searches the web for sources for claims that still have no
 # checked source (scripts/source-search.mjs, Claude with web search, capped at £1 a week; the script reads each page
 # and checks the words). Claims still without a checked source are removed from the page until one is found.
-# It refreshes up to ten vendors' and organisations' Readiness a week (scripts/readiness.mjs, Claude with web search,
+# It refreshes five vendors' and organisations' Readiness a week (scripts/readiness.mjs, Claude with web search,
 # capped at £1 a week): sentences from their own or official pages, each quote and figure checked by the script, and a
 # stage that needs OpenAI to agree.
 # Each week it also searches the web for the past week's threats to public-key cryptography (scripts/threat-search.mjs,

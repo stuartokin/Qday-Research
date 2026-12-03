@@ -60,11 +60,11 @@
   "maxUses": 5,
   "worstInTok": 100000,
   "parallel": 3,
-  "perWeek": 10,
-  "everyDays": 28,
+  "perWeek": 5,
+  "everyDays": 90,
   "weeklyBudgetGBP": 1,
   "shareOfBudget": 0.85,
-  "_note": "The Readiness pass (scripts/readiness.mjs): Claude (the search model above) with web search writes each vendor's and organisation's products and PQC progress as single sentences from its own or official pages; the script checks every quote and figure; OpenAI must agree a new stage. perWeek entities a week in the weekly run (those done longest ago first, each at most every everyDays), up to weeklyBudgetGBP; mode 'readiness' runs more by hand. About £0.10 an entity (estimate, 3 Dec 2026)."
+  "_note": "The Readiness pass (scripts/readiness.mjs): Claude (the search model above) with web search writes each vendor's and organisation's products and PQC progress as single sentences from its own or official pages; the script checks every quote and figure (a cheap second call looks for the exact words when a quote was not copied exactly); OpenAI must agree a new stage. perWeek entities a week in the weekly run (never done first, then oldest; each at most every everyDays), up to weeklyBudgetGBP; mode 'readiness' runs more by hand. The first trial (3 Dec 2026) cost about £0.19 an entity, so all 55 cost about £10: every 90 days keeps it near £3.50 a month."
  },
  "threats": {
   "maxUses": 5,

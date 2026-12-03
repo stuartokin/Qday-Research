@@ -57,3 +57,14 @@ test('when no sentence passes, the earlier entry is kept untouched', async () =>
   assert.equal(entry.stage, 'in use');
   assert.equal(entry.tried, '2026-12-03');
 });
+
+test('a sentence held only for an inexact quote gets a second look for the exact words on the page', async () => {
+  const store = { entities: [] };
+  const res = await readinessPass({ ents: [e], store, today: '2026-12-03', cfg: {}, official: [], prompts: {}, log: () => {},
+    read: async () => page,
+    search: async () => ({ model: 'test-claude', json: { products: [], progress: [{ ...good, quote: 'paraphrased words' }], stage: 'in use', stageWhy: 'x' } }),
+    ask: async () => ({ model: 'test-gpt', json: { stage: 'in use', reason: 'r' } }),
+    askQuote: async () => ({ model: 'test-claude', json: { quote: 'over 50% of human traffic to Cloudflare uses post-quantum key agreement' } }) });
+  assert.equal(res.held.length, 0);
+  assert.equal(store.entities[0].progress[0].quote, 'over 50% of human traffic to Cloudflare uses post-quantum key agreement');
+});

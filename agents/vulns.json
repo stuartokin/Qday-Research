@@ -1,11 +1,11 @@
 {
- "_readme": "What the weekly check for new vulnerabilities reads (scripts/vulns-new.mjs, no AI, no cost). NVD: the official US vulnerability database's data service, asked for records changed in the last lookbackDays with one of these weaknesses (CWE), each mapped to a category of the Threats chart (data/cat-meta.json); only records scored at least minScore (CVSS) and published within keepDays are kept. KEV: CISA's catalogue of vulnerabilities known to be exploited; entries added in the last lookbackDays with one of these weaknesses, or whose description matches 'match', are kept whatever their score. Add or remove weaknesses freely. A KEV entry with none of the weaknesses takes its category from matchCat (first match), else 'proto'.",
+ "_readme": "What the weekly check for new vulnerabilities reads (scripts/vulns-new.mjs, no AI, no cost). NVD: the official US vulnerability database's data service, asked for records changed in the last lookbackDays with one of these weaknesses (CWE), each mapped to a category of the Threats chart (data/cat-meta.json); only records scored at least minScore (CVSS) and published within keepDays are kept; the page shows those found in the last showDays (the first real week found about 50 scored 7 or more, 12 scored 9 or more, so 9 keeps the chart readable). KEV: CISA's catalogue of vulnerabilities known to be exploited; entries added in the last lookbackDays with one of these weaknesses, or whose description matches 'match', are kept whatever their score. Add or remove weaknesses freely. A KEV entry with none of the weaknesses takes its category from matchCat (first match), else 'proto'.",
  "nvd": "https://services.nvd.nist.gov/rest/json/cves/2.0",
  "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
  "lookbackDays": 8,
- "keepDays": 365,
- "minScore": 7,
- "maxItems": 150,
+ "keepDays": 90,
+ "minScore": 9,
+ "maxItems": 60,
  "cwes": {
   "CWE-327": "proto",
   "CWE-326": "proto",
@@ -32,5 +32,6 @@
  "matchCat": {
   "pki": "certificate|signature|private key|X\\.509",
   "lib": "OpenSSL|BoringSSL|wolfSSL|GnuTLS|mbed ?TLS|LibreSSL"
- }
+ },
+ "showDays": 30
 }

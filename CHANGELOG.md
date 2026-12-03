@@ -2,6 +2,16 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5").
 
+## 2026-12-03 — rebuild: sources on every tab, Readiness, threats, takeaways (live page unchanged, still 3.5)
+- Checked-source badges and links on Plan, sizes, Trends, Threats and Learn, and a row of checked sources under
+  each chart. Second source search (pages stating part of a claim count as "partly"): 18 more claims found sources.
+- Readiness: vendors' and organisations' products and post-quantum progress rewritten by AI from their own and
+  official pages, every quote and figure checked by a script, a stage both AIs agree on; the original text kept.
+- Threats: a weekly AI web search for new threats, read and checked like the rest; new vulnerabilities in
+  cryptography, certificates and keys from NVD and CISA KEV (no AI), marked "New".
+- Each tab gets "This week": a short AI-written takeaway from checked sources, every figure checked, reviewed by a
+  second AI. "How this works" heads the methodology pane.
+
 ## 2026-12-03 — rebuild: source search and removal; step 5 (live page unchanged, still 3.5)
 - Claims without a checked source are searched for on the web (official material first, press last); the script
   checks every page itself; claims still without one are removed from the page (listed under Sources) and come back

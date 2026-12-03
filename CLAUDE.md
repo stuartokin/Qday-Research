@@ -37,6 +37,13 @@ that, **withdrawn**: hidden by `next/withdraw.js`, listed under Sources, searche
 official sources only; a change needs both AIs), Stack gauges (`data/stack.json`), and threats (signals with
 `threat` and `meaning`). Everything is labelled AI opinion, not checked by a person, with "Report an error".
 
+## Readiness, threats, takeaways
+
+`scripts/readiness.mjs` (vendors' and organisations' Readiness from their own and official pages; five a week, mode
+`readiness` by hand), `scripts/threat-search.mjs` (weekly web search for threats), `scripts/vulns-new.mjs` (NVD and
+CISA KEV, no AI; settings `agents/vulns.json`), `scripts/takeaways.mjs` ("This week" per tab; `agents/takeaways.json`).
+All AI text is labelled, checked by script (quotes word for word, figures in the quotes) and second-opinioned.
+
 ## Automation: the weekly run
 
 `.github/workflows/weekly.yml` runs on Mondays (05:17 UTC): it reads papers, news and official pages, Claude finds
