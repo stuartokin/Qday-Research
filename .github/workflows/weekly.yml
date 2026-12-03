@@ -153,6 +153,13 @@ jobs:
             git commit -m "Source check $(date -u +%Y-%m-%d) ($MODE): $SUM"
           fi
           git pull --rebase -q origin main && git push origin HEAD:main   # code may have been pushed during the run
+      - name: Keep a failed run's data for 14 days (Actions → this run → Artifacts), so paid results can be checked
+        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search')
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-not-published
+          path: data/
+          retention-days: 14
       - name: Record what a run that failed its tests cost (nothing else is published)
         if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search')
         run: |

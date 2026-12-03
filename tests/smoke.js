@@ -126,7 +126,7 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
     await page.goto(base + '/next/'); await page.waitForTimeout(800);
     await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('vendors'); showVendInfo(vendors[0].n); });
-    const b = await page.evaluate(() => { const x = document.querySelector('#vendInfo .chk-ok'); return x ? { text: x.innerText, imgs: x.querySelectorAll('img').length } : null; });
+    const b = await page.evaluate(() => { const x = [...document.querySelectorAll('#vendInfo .chk-ok')].find(e => /TEST quote/.test(e.textContent)); return x ? { text: x.innerText, imgs: x.querySelectorAll('img').length } : null; });
     T('moved', '/next/', 'a confirmed claim shows its checked quote', !!b && /TEST quote/.test(b.text), JSON.stringify(b));
     T('moved', '/next/', 'quotes are escaped', !!b && b.imgs === 0);
     const sp = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
