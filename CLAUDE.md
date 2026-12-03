@@ -42,7 +42,7 @@ official sources only; a change needs both AIs), Stack gauges (`data/stack.json`
 `.github/workflows/weekly.yml` runs on Mondays (05:17 UTC): it reads papers, news and official pages, Claude finds
 evidence with quotes, `scripts/verify.mjs` checks every quote and figure word for word against the source, OpenAI gives
 a second opinion, both give a view of the clock, and the results are committed to `data/` (only `data/` may change).
-Cost is estimated and capped at £10 a month (`agents/models.json`). Switch off: `"paused": true` in `automation.json`
+Cost is estimated and capped at £10 a month (`agents/models.json`; raised to £20 while Stuart is building, from 3 Dec 2026). Switch off: `"paused": true` in `automation.json`
 here or the master in stuartokin.github.io. Models, prices, sources and prompts live in `agents/`, never in code.
 How it works: `docs/KNOWLEDGE.md`, "The weekly run".
 

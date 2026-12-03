@@ -37,6 +37,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-03 (Stuart): spend about £6 to finish the source search now; happy to go over budget while building.
+  Monthly cap raised to £20 (`agents/models.json`); set it back to £10 at switchover.
 - 2026-12-03 (Stuart): separate code from data and source and validate the data before step 5, so the AIs judge
   from checked evidence. Sites that refuse automated readers stay "blocked" (no archive workarounds).
 - 2026-12-03 (Stuart): fully automated, no human judgement; nothing hard-coded; clock shows the original then
@@ -45,6 +47,4 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- About 170 claims still wait for a source search. December has about £1.80 of the £10 cap left, which the Monday
-  runs need, so the search pauses until January and then does about £1 a week (roughly 25 claims a week). To finish
-  it in one go costs about £6 more, over the cap: Stuart to say yes or no. Hand-started runs count toward the cap.
+- Nothing at present.
