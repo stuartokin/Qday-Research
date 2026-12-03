@@ -19,7 +19,14 @@
 //     not-text       the source is a file the checker cannot read
 //     unchecked      not checked yet
 //     no-source      the claim has no source at all
+//     withdrawn      no checked source could be found, even after a web search (scripts/source-search.mjs): the page
+//                    hides it (scripts and page read `remove`); it comes back by itself if a later search finds one
+//     site           page wording that describes this site itself (a heading, a help line, a disclaimer), not the
+//                    world: no outside source is needed (only page text can be this, never data)
 //     assessment     the site's own judgement
+//
+// Extra fields: sourceSearch { date, model, tried[] } once searched; site: true when the search judged the words
+// describe this site; remove (how the page hides it: 'blank' fields, 'drop' the list item, or 'cut' the words)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -35,71 +42,77 @@ const src = (url, title) => (url && /^https?:\/\//.test(url) ? [{ url, title: ti
 const evList = ev => (ev || []).filter(e => Array.isArray(e) && /^https?:/.test(e[1])).map(e => ({ url: e[1], title: e[0] }));
 
 // Status order, best first: a claim takes the best status among its sources
-export const ORDER = ['confirmed', 'partial', 'quote-missing', 'quote-not-found', 'blocked', 'not-text', 'link-broken', 'unchecked', 'no-source', 'assessment'];
+export const ORDER = ['confirmed', 'partial', 'quote-missing', 'quote-not-found', 'blocked', 'not-text', 'link-broken', 'unchecked', 'no-source', 'withdrawn', 'site', 'assessment'];
 export const LABEL = {
   confirmed: 'Source checked: quote and figures found', partial: 'Source checked: supports part of the claim',
   'quote-missing': 'Source readable; supporting words not found yet', 'quote-not-found': 'Quote no longer in the source',
   blocked: 'Source refuses automated checks', 'link-broken': 'Source link broken', 'not-text': 'Source cannot be read automatically',
-  unchecked: 'Not checked yet', 'no-source': 'No source given', assessment: "The site's own assessment (opinion)",
+  unchecked: 'Not checked yet', 'no-source': 'No source given', withdrawn: 'Removed: no checked source could be found',
+  site: 'Describes this site (no outside source needed)', assessment: "The site's own assessment (opinion)",
 };
 
 // One rule per data file: what is a claim and what is its source
 function* rules() {
   for (const [i, v] of D('vendors.json').entries()) {
     const s = evList(v.ev);
-    yield { file: 'vendors.json', path: `[${i}].prod`, label: `${v.n}: products`, kind: 'fact', text: v.prod, sources: s };
-    yield { file: 'vendors.json', path: `[${i}].crypto`, label: `${v.n}: post-quantum progress`, kind: 'fact', text: v.crypto, sources: s };
+    yield { file: 'vendors.json', path: `[${i}].prod`, label: `${v.n}: products`, kind: 'fact', text: v.prod, sources: s, remove: { blank: ['prod'] } };
+    yield { file: 'vendors.json', path: `[${i}].crypto`, label: `${v.n}: post-quantum progress`, kind: 'fact', text: v.crypto, sources: s, remove: { blank: ['crypto'] } };
     yield { file: 'vendors.json', path: `[${i}].why`, label: `${v.n}: score and reasons`, kind: 'assessment', text: v.why, sources: s };
   }
   for (const [i, o] of D('orgs.json').entries()) {
     const s = evList(o.ev);
-    yield { file: 'orgs.json', path: `[${i}].what`, label: `${o.n}: what it has done`, kind: 'fact', text: o.what, sources: s };
+    yield { file: 'orgs.json', path: `[${i}].what`, label: `${o.n}: what it has done`, kind: 'fact', text: o.what, sources: s, remove: { blank: ['what'] } };
     yield { file: 'orgs.json', path: `[${i}].why`, label: `${o.n}: score and reasons`, kind: 'assessment', text: o.why, sources: s };
   }
   for (const [i, a] of D('attacks.json').entries()) {
-    for (const f of ['method', 'impact']) yield { file: 'attacks.json', path: `[${i}].${f}`, label: `${a.name}: ${f}`, kind: 'fact', text: a[f], sources: src(a.url, a.src) };
+    for (const f of ['method', 'impact']) yield { file: 'attacks.json', path: `[${i}].${f}`, label: `${a.name}: ${f}`, kind: 'fact', text: a[f], sources: src(a.url, a.src), remove: { blank: [f] } };
   }
   for (const [i, v] of D('vulns.json').entries()) {
-    for (const f of ['affects', 'desc']) yield { file: 'vulns.json', path: `[${i}].${f}`, label: `${v.name} (${v.cve}): ${f === 'desc' ? 'what it is' : 'what it affects'}`, kind: 'fact', text: v[f], sources: src(v.url, v.src) };
+    for (const f of ['affects', 'desc']) yield { file: 'vulns.json', path: `[${i}].${f}`, label: `${v.name} (${v.cve}): ${f === 'desc' ? 'what it is' : 'what it affects'}`, kind: 'fact', text: v[f], sources: src(v.url, v.src), remove: { blank: [f] } };
   }
   const m = D('model.json');
-  for (const k of Object.keys(m.targets)) yield { file: 'model.json', path: `targets.${k}.src`, label: `Qubits needed: ${m.targets[k].label}`, kind: 'fact', text: m.targets[k].src, sources: [] };
-  for (const [i, n] of m.ncsc.entries()) yield { file: 'model.json', path: `ncsc[${i}].info`, label: `NCSC ${n.year}: ${n.title}`, kind: 'fact', text: n.info, sources: src(n.href, 'NCSC') };
-  for (const [i, c] of m.components.entries()) yield { file: 'model.json', path: `components[${i}].detail`, label: `Stack: ${c.name}`, kind: 'fact', text: `${c.metric}. ${c.detail}`, sources: src(c.href, c.srcLabel) };
+  for (const k of Object.keys(m.targets)) yield { file: 'model.json', path: `targets.${k}.src`, label: `Qubits needed: ${m.targets[k].label}`, kind: 'fact', text: m.targets[k].src, sources: [], remove: { blank: ['src'] } };
+  for (const [i, n] of m.ncsc.entries()) yield { file: 'model.json', path: `ncsc[${i}].info`, label: `NCSC ${n.year}: ${n.title}`, kind: 'fact', text: n.info, sources: src(n.href, 'NCSC'), remove: { blank: ['info'] } };
+  for (const [i, c] of m.components.entries()) yield { file: 'model.json', path: `components[${i}].detail`, label: `Stack: ${c.name}`, kind: 'fact', text: `${c.metric}. ${c.detail}`, sources: src(c.href, c.srcLabel), remove: { blank: ['metric', 'detail'] } };
   for (const [i, r] of m.regulations.entries()) for (const [j, ms] of (r.milestones || []).entries())
-    yield { file: 'model.json', path: `regulations[${i}].milestones[${j}]`, label: `${r.region} ${r.body}: ${ms[0]}`, kind: 'fact', text: `${ms[0]}: ${ms[1]}`, sources: src(r.href, r.srcLabel) };
-  for (const [i, s] of D('sizes.json').entries()) yield { file: 'sizes.json', path: `[${i}].bytes`, label: `Size: ${s.name}`, kind: 'fact', text: `${s.name}: ${s.bytes} bytes`, sources: src(s.url) };
+    yield { file: 'model.json', path: `regulations[${i}].milestones[${j}]`, label: `${r.region} ${r.body}: ${ms[0]}`, kind: 'fact', text: `${ms[0]}: ${ms[1]}`, sources: src(r.href, r.srcLabel), remove: { drop: true } };
+  for (const [i, s] of D('sizes.json').entries()) yield { file: 'sizes.json', path: `[${i}].bytes`, label: `Size: ${s.name}`, kind: 'fact', text: `${s.name}: ${s.bytes} bytes`, sources: src(s.url), remove: { drop: true } };
   for (const [i, g] of D('gantt.json').entries()) for (const [j, mk] of (g.marks || []).entries())
-    yield { file: 'gantt.json', path: `[${i}].marks[${j}]`, label: `${g.region} ${g.body}: ${mk.y} ${mk.l}`, kind: 'fact', text: `${mk.y}: ${mk.d}`, sources: src(g.url, g.body) };
+    yield { file: 'gantt.json', path: `[${i}].marks[${j}]`, label: `${g.region} ${g.body}: ${mk.y} ${mk.l}`, kind: 'fact', text: `${mk.y}: ${mk.d}`, sources: src(g.url, g.body), remove: { drop: true } };
   for (const f of ['const-data.json', 'cycle-data.json', 'mg-fw.json']) for (const [i, x] of D(f).entries())
-    yield { file: f, path: `[${i}].d`, label: x.n, kind: 'fact', text: x.d, sources: src(x.u, x.s) };
-  for (const [k, t] of Object.entries(D('rec-topics.json'))) yield { file: 'rec-topics.json', path: `${k}.t`, label: `Recommendation: ${k}`, kind: 'fact', text: t.t, sources: evList(t.l) };
+    yield { file: f, path: `[${i}].d`, label: x.n, kind: 'fact', text: x.d, sources: src(x.u, x.s), remove: { blank: ['d'] } };   // other lists point at these by position: keep the name
+  for (const [k, t] of Object.entries(D('rec-topics.json'))) yield { file: 'rec-topics.json', path: `${k}.t`, label: `Recommendation: ${k}`, kind: 'fact', text: t.t, sources: evList(t.l), remove: { blank: ['t'] } };
   const c = D('collapse.json');
   for (const series of ['required', 'builtReported', 'builtRoadmap']) for (const [i, p] of c[series].entries())
-    yield { file: 'collapse.json', path: `${series}[${i}]`, label: `Trends: ${p.ev}`, kind: 'fact', text: `${p.x}: ${p.ev}`, sources: [] };
-  for (const [i, p] of c.vendors.entries()) yield { file: 'collapse.json', path: `vendors[${i}]`, label: `Trends: ${p.name}`, kind: 'fact', text: `${p.y}: ${p.ev}`, sources: [] };
-  for (const [i, p] of D('outlook.json').entries()) yield { file: 'outlook.json', path: `[${i}]`, label: `GRI survey ${p.yr}`, kind: 'fact', text: `${p.yr}: ${p.lo}%–${p.hi}%`, sources: [] };
-  for (const [i, p] of D('gri-curve.json').entries()) yield { file: 'gri-curve.json', path: `[${i}]`, label: `GRI curve ${p.y}`, kind: 'fact', text: `By ${p.y}: ${p.p}%`, sources: [] };
-  for (const [y, n] of Object.entries(D('ransom-volume.json'))) yield { file: 'ransom-volume.json', path: y, label: `Ransomware victims ${y}`, kind: 'fact', text: `${y}: ${n}`, sources: [] };
+    yield { file: 'collapse.json', path: `${series}[${i}]`, label: `Trends: ${p.ev}`, kind: 'fact', text: `${p.x}: ${p.ev}`, sources: [], remove: { drop: true } };
+  for (const [i, p] of c.vendors.entries()) yield { file: 'collapse.json', path: `vendors[${i}]`, label: `Trends: ${p.name}`, kind: 'fact', text: `${p.y}: ${p.ev}`, sources: [], remove: { drop: true } };
+  for (const [i, p] of D('outlook.json').entries()) yield { file: 'outlook.json', path: `[${i}]`, label: `GRI survey ${p.yr}`, kind: 'fact', text: `${p.yr}: ${p.lo}%–${p.hi}%`, sources: [], remove: { drop: true } };
+  for (const [i, p] of D('gri-curve.json').entries()) yield { file: 'gri-curve.json', path: `[${i}]`, label: `GRI curve ${p.y}`, kind: 'fact', text: `By ${p.y}: ${p.p}%`, sources: [], remove: { drop: true } };
+  for (const [y, n] of Object.entries(D('ransom-volume.json'))) yield { file: 'ransom-volume.json', path: y, label: `Ransomware victims ${y}`, kind: 'fact', text: `${y}: ${n}`, sources: [], remove: { drop: true } };
   // Sentences with figures moved out of the page code (data/text.json): each paragraph, row or item with a figure
   const T = D('text.json');
-  const pieces = h => String(h).split(/<\/(?:p|tr|li|h\d|div|td)>/i).map(x => ({ text: plain(x), links: [...x.matchAll(/href="(https?:[^"]+)"/g)].map(m => m[1]) })).filter(x => FIGURE.test(x.text));
+  // Short pieces (under 40 characters: headings, buttons, link names, "last checked" dates) are labels, not claims
+  const pieces = h => String(h).split(/<\/(?:p|tr|li|h\d|div|td)>/i).map(x => ({ raw: x, text: plain(x), links: [...x.matchAll(/href="(https?:[^"]+)"/g)].map(m => m[1]) })).filter(x => FIGURE.test(x.text) && x.text.length >= 40);
   for (const [k, p] of Object.entries(T.panes || {})) if (!['author', 'applog', 'menu', 'glossary'].includes(k))
-    for (const [j, x] of pieces(p.html).entries()) yield { file: 'text.json', path: `panes.${k}[${j}]`, label: `Reference: ${k}`, kind: k === 'vmeth' ? 'assessment' : 'fact', text: x.text, sources: x.links.map(u => ({ url: u, title: null })) };
+    for (const [j, x] of pieces(p.html).entries()) yield { file: 'text.json', path: `panes.${k}[${j}]`, label: `Reference: ${k}`, kind: k === 'vmeth' ? 'assessment' : 'fact', text: x.text, sources: x.links.map(u => ({ url: u, title: null })), remove: { cut: x.raw } };
   for (const [k, p] of Object.entries(T.html || {})) for (const [j, x] of pieces(p.html).entries())
-    yield { file: 'text.json', path: `html.${k}[${j}]`, label: `Page text: ${x.text.slice(0, 50)}`, kind: 'fact', text: x.text, sources: x.links.map(u => ({ url: u, title: null })) };
-  for (const [k, v] of Object.entries(T.strings || {})) if (FIGURE.test(plain(v)) && !/^axis/.test(k))
-    yield { file: 'text.json', path: `strings.${k}`, label: `Page text: ${k}`, kind: /Foot$|Caveat$/.test(k) ? 'assessment' : 'fact', text: plain(v), sources: [] };
-  for (const [i, d] of D('deadlines.json').deadlines.entries()) yield { file: 'deadlines.json', path: `deadlines[${i}].what`, label: d.title, kind: 'fact', text: d.what, sources: src(d.source?.url, d.source?.title), origin: 'Quantum Observatory' };
+    yield { file: 'text.json', path: `html.${k}[${j}]`, label: `Page text: ${x.text.slice(0, 50)}`, kind: 'fact', text: x.text, sources: x.links.map(u => ({ url: u, title: null })), remove: { cut: x.raw } };
+  for (const [k, v] of Object.entries(T.strings || {})) if (FIGURE.test(plain(v)) && plain(v).length >= 40 && !/^axis/.test(k))
+    yield { file: 'text.json', path: `strings.${k}`, label: `Page text: ${k}`, kind: /Foot$|Caveat$/.test(k) ? 'assessment' : 'fact', text: plain(v), sources: [], remove: { blank: true } };
+  for (const [i, d] of D('deadlines.json').deadlines.entries()) yield { file: 'deadlines.json', path: `deadlines[${i}].what`, label: d.title, kind: 'fact', text: d.what, sources: src(d.source?.url, d.source?.title), origin: 'Quantum Observatory', remove: { drop: true } };
   for (const [i, it] of D('evidence/items.json').items.entries()) if (it.evidence?.claim)
-    yield { file: 'evidence/items.json', path: `items[${i}].evidence.claim`, label: it.title, kind: 'fact', text: it.evidence.claim, sources: (it.evidence.sources || []).flatMap(s => src(s.url, s.title)), origin: 'Quantum Observatory' };
+    yield { file: 'evidence/items.json', path: `items[${i}].evidence.claim`, label: it.title, kind: 'fact', text: it.evidence.claim, sources: (it.evidence.sources || []).flatMap(s => src(s.url, s.title)), origin: 'Quantum Observatory', remove: { drop: true } };
 }
 
 const best = statuses => ORDER.find(s => statuses.includes(s)) || 'unchecked';
 export function claimStatus(c) {
   if (c.kind === 'assessment') return 'assessment';
-  if (!c.sources.length) return 'no-source';
-  return best(c.sources.map(s => s.status || 'unchecked'));
+  const s = c.sources.length ? best(c.sources.map(x => x.status || 'unchecked')) : 'no-source';
+  if (s === 'confirmed' || s === 'partial') return s;
+  if (c.site && c.file === 'text.json') return 'site';
+  // Searched the web and still nothing checked: removed from the page until a source is found
+  if (c.sourceSearch?.date) return 'withdrawn';
+  return s;
 }
 
 // Rebuild, keeping what earlier checks found for claims whose words have not changed
@@ -114,8 +127,12 @@ export function build(prev = { claims: [] }, today = new Date().toISOString().sl
       const o = same && was.sources.find(x => x.url === s.url);
       return o ? { ...o, title: s.title || o.title } : { url: s.url, title: s.title, quote: null, quoteBy: null, date: null, checked: null, status: 'unchecked', note: null, foundFigures: [], missingFigures: [] };
     });
+    // Sources the web search found live only here, not in the data file: keep them while the words are unchanged
+    if (same) for (const o of was.sources) if (o.foundBy && !sources.some(x => x.url === o.url)) sources.push(o);
     const c = { id, file: r.file, path: r.path, label: r.label, kind: r.kind, origin: r.origin || 'Q-Day Research v3.5', text: r.text, textHash,
-      figures: [...new Set(numbersIn(r.text))], sources, since: same ? was.since : today };
+      figures: [...new Set(numbersIn(r.text))], sources, since: same ? was.since : today, remove: r.remove || { blank: true } };
+    if (same && was.sourceSearch) c.sourceSearch = was.sourceSearch;
+    if (same && was.site) c.site = true;
     c.status = claimStatus(c);
     claims.push(c);
   }

@@ -30,6 +30,24 @@
  "quotes": {
   "effort": "low",
   "maxTokens": 8000,
-  "_note": "The quote finder (scripts/claims-backfill.mjs) uses the Claude model above at this effort; budget per run set by --budget (default \u00a33)."
+  "_note": "The quote finder (scripts/claims-backfill.mjs) uses the Claude model above at this effort; budget per run set by --budget (default £3)."
+ },
+ "search": {
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "maxTokens": 8000,
+  "maxUses": 6,
+  "usdPerMTok": {
+   "in": 2,
+   "out": 10
+  },
+  "usdPerSearch": 0.01,
+  "worstInTok": 120000,
+  "batch": 4,
+  "retryDays": 28,
+  "weeklyBudgetGBP": 1,
+  "_note": "The source search (scripts/source-search.mjs): Claude with web search proposes pages; the scripts read them and check every quote word for word. Searches cost $10 per 1,000 (list price, 3 Dec 2026). A claim it has searched for and still has no checked source is removed from the page and searched again after retryDays.",
+  "parallel": 3,
+  "shareOfBudget": 0.8
  }
 }

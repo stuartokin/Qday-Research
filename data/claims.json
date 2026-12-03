@@ -10,6 +10,8 @@
   "not-text": "Source cannot be read automatically",
   "unchecked": "Not checked yet",
   "no-source": "No source given",
+  "withdrawn": "Removed: no checked source could be found",
+  "site": "Describes this site (no outside source needed)",
   "assessment": "The site's own assessment (opinion)"
  },
  "counts": {
@@ -20,8 +22,10 @@
   "blocked": 27,
   "not-text": 0,
   "link-broken": 2,
-  "unchecked": 16,
-  "no-source": 94,
+  "unchecked": 15,
+  "no-source": 70,
+  "withdrawn": 0,
+  "site": 0,
   "assessment": 60
  },
  "claims": [
@@ -109,6 +113,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -214,6 +223,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -281,6 +295,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -372,6 +389,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -463,6 +485,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -530,6 +557,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -603,6 +633,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -677,6 +712,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -731,6 +771,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -775,6 +818,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -837,6 +885,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -878,6 +931,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -934,6 +990,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -994,6 +1055,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1051,6 +1117,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -1112,6 +1181,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1190,6 +1264,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1262,6 +1341,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -1306,6 +1388,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1361,6 +1448,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1408,6 +1500,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -1465,6 +1560,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1563,6 +1663,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1617,6 +1722,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -1662,6 +1770,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -1727,6 +1840,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1774,6 +1892,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -1820,6 +1941,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1890,6 +2016,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -1937,6 +2068,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -1982,6 +2116,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2032,6 +2171,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2080,6 +2224,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2108,6 +2255,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2143,6 +2295,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2177,6 +2334,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2209,6 +2369,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2247,6 +2412,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2280,6 +2450,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2325,6 +2498,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2377,6 +2555,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2418,6 +2601,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2462,6 +2648,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2515,6 +2706,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2556,6 +2752,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2599,6 +2798,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2650,6 +2854,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2697,6 +2906,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2738,6 +2950,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -2784,6 +3001,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2831,6 +3053,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -2877,6 +3102,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -2942,6 +3172,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -2989,6 +3224,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -3050,6 +3288,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -3124,6 +3367,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -3178,6 +3426,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -3264,6 +3515,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -3354,6 +3610,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -3420,6 +3681,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -3466,6 +3730,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -3512,6 +3781,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -3553,6 +3827,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -3594,6 +3871,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -3643,6 +3925,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -3685,6 +3972,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -3731,6 +4021,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -3803,6 +4098,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -3853,6 +4153,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -3894,6 +4197,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -3935,6 +4243,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -3974,6 +4287,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4021,6 +4337,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4074,6 +4395,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4114,6 +4440,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4165,6 +4494,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -4216,6 +4550,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -4257,6 +4596,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4302,6 +4644,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -4356,6 +4703,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -4403,6 +4755,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4446,6 +4801,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -4498,6 +4858,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4539,6 +4904,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4600,6 +4968,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4675,6 +5048,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4729,6 +5107,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4775,6 +5156,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4821,6 +5207,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4862,6 +5253,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -4910,6 +5304,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -4970,6 +5369,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -5011,6 +5415,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5069,6 +5476,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -5127,6 +5539,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -5180,6 +5597,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5224,6 +5644,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5281,6 +5706,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -5323,6 +5753,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5364,6 +5797,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5416,6 +5854,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -5457,6 +5900,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5502,6 +5948,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5553,6 +6004,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5600,6 +6056,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5630,6 +6089,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5660,6 +6124,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5688,6 +6157,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5718,6 +6190,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5752,6 +6229,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5787,6 +6269,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5833,6 +6318,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -5880,6 +6370,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -5920,6 +6415,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -5972,6 +6470,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6024,6 +6527,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6065,6 +6573,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6120,6 +6631,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "prod"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6175,6 +6691,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "crypto"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6222,6 +6743,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6285,6 +6809,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -6338,6 +6867,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6390,6 +6922,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6431,6 +6968,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6480,6 +7020,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -6520,6 +7065,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6555,6 +7103,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6583,6 +7136,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6656,6 +7212,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6710,6 +7271,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6740,6 +7304,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -6768,6 +7337,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6799,6 +7371,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -6827,6 +7404,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6861,6 +7441,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -6889,6 +7474,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -6926,6 +7514,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -6954,6 +7547,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7000,6 +7596,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7047,6 +7648,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7078,6 +7682,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7106,6 +7715,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7162,6 +7774,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7203,6 +7820,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7252,6 +7872,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -7292,6 +7917,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7327,6 +7955,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -7355,6 +7988,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7393,6 +8029,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "what"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -7421,6 +8062,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -7457,6 +8101,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7500,6 +8149,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7531,6 +8185,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7565,6 +8224,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -7602,6 +8266,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7637,6 +8306,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7677,6 +8351,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7713,6 +8392,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -7745,6 +8429,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7784,6 +8473,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7815,6 +8509,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7850,6 +8549,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7881,6 +8585,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7915,6 +8624,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -7955,6 +8669,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -7991,6 +8710,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8021,6 +8745,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8058,6 +8787,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8088,6 +8822,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8122,6 +8861,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8156,6 +8900,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8196,6 +8945,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8228,6 +8982,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8265,6 +9024,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8297,6 +9061,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8329,6 +9098,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8366,6 +9140,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8397,6 +9176,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8428,6 +9212,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8458,6 +9247,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8488,6 +9282,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8523,6 +9322,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8551,6 +9355,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -8586,6 +9395,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8618,6 +9432,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8656,6 +9475,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8688,6 +9512,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8726,6 +9555,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8757,6 +9591,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8798,6 +9637,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -8825,6 +9669,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8857,6 +9706,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8884,6 +9738,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8913,6 +9772,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8943,6 +9807,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -8976,6 +9845,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -9022,6 +9896,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9060,6 +9939,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9097,6 +9981,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "method"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -9134,6 +10023,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "impact"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9169,6 +10063,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -9204,6 +10103,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9235,6 +10139,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9270,6 +10179,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9305,6 +10219,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -9336,6 +10255,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9370,6 +10294,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -9409,6 +10338,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9446,6 +10380,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -9481,6 +10420,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9521,6 +10465,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9556,6 +10505,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9587,6 +10541,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -9618,6 +10577,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9649,6 +10613,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -9680,6 +10649,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9710,6 +10684,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -9741,6 +10720,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9772,6 +10756,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9803,6 +10792,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9830,6 +10824,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -9857,6 +10856,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -9892,6 +10896,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9930,6 +10939,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -9962,6 +10976,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -9996,6 +11015,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -10037,6 +11061,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10068,6 +11097,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10105,6 +11139,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10140,6 +11179,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10179,6 +11223,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10216,6 +11265,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10250,6 +11304,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -10282,6 +11341,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -10317,6 +11381,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10354,6 +11423,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10391,6 +11465,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10426,6 +11505,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10461,6 +11545,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -10492,6 +11581,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10519,6 +11613,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -10546,6 +11645,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -10575,6 +11679,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -10602,6 +11711,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "blocked"
   },
   {
@@ -10637,6 +11751,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10675,6 +11794,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10703,6 +11827,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -10737,6 +11866,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -10768,6 +11902,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -10807,6 +11946,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10838,6 +11982,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "affects"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -10869,6 +12018,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "desc"
+    ]
+   },
    "status": "confirmed"
   },
   {
@@ -10888,6 +12042,11 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "src"
+    ]
+   },
    "status": "no-source"
   },
   {
@@ -10908,6 +12067,11 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "src"
+    ]
+   },
    "status": "no-source"
   },
   {
@@ -10939,6 +12103,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "info"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -10970,6 +12139,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "info"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -11001,6 +12175,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "info"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -11055,6 +12234,12 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "metric",
+     "detail"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -11105,6 +12290,12 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "metric",
+     "detail"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -11155,6 +12346,12 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "metric",
+     "detail"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -11195,6 +12392,12 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "metric",
+     "detail"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -11227,6 +12430,12 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "metric",
+     "detail"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -11270,6 +12479,12 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "metric",
+     "detail"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -11311,6 +12526,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -11356,6 +12574,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -11391,6 +12612,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -11426,6 +12650,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -11461,6 +12688,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -11496,6 +12726,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -11531,6 +12764,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -11566,6 +12802,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -11601,6 +12840,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -11633,6 +12875,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11665,6 +12910,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11697,6 +12945,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11732,6 +12983,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -11767,6 +13021,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -11799,6 +13056,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11831,6 +13091,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11847,6 +13110,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -11863,6 +13129,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -11897,6 +13166,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11931,6 +13203,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -11965,6 +13240,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12001,6 +13279,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12035,6 +13316,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12069,6 +13353,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12103,6 +13390,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12141,6 +13431,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -12178,6 +13471,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -12215,6 +13511,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -12249,6 +13548,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12283,6 +13585,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12317,6 +13622,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12353,6 +13661,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12388,6 +13699,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -12420,6 +13734,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -12455,6 +13772,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -12471,6 +13791,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -12487,6 +13810,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -12525,6 +13851,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -12567,6 +13896,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -12604,6 +13936,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -12632,6 +13967,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -12660,6 +14000,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -12688,6 +14033,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -12723,6 +14073,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -12760,6 +14115,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -12799,6 +14159,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -12830,6 +14195,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -12864,6 +14234,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -12901,6 +14276,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -12940,6 +14320,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -12978,6 +14363,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13006,6 +14396,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -13037,6 +14432,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13072,6 +14472,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13100,6 +14505,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -13131,6 +14541,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13162,6 +14577,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13193,6 +14613,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13224,6 +14649,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13252,6 +14682,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -13283,6 +14718,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "d"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13341,6 +14781,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13393,6 +14838,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13423,6 +14873,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -13466,6 +14921,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "quote-missing"
   },
   {
@@ -13512,6 +14972,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13574,6 +15039,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13646,6 +15116,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13692,6 +15167,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13729,6 +15209,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13775,6 +15260,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13821,6 +15311,11 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "blank": [
+     "t"
+    ]
+   },
    "status": "partial"
   },
   {
@@ -13838,6 +15333,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13855,6 +15353,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13873,6 +15374,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13890,6 +15394,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13907,6 +15414,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13924,6 +15434,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13941,6 +15454,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13958,6 +15474,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13975,6 +15494,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -13991,6 +15513,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14009,6 +15534,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14027,6 +15555,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14044,6 +15575,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14061,6 +15595,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14080,6 +15617,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14097,6 +15637,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14115,6 +15658,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14133,6 +15679,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14151,6 +15700,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14168,6 +15720,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14185,6 +15740,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14202,6 +15760,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14219,6 +15780,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14236,6 +15800,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14253,6 +15820,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14270,6 +15840,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14287,6 +15860,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14304,6 +15880,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14321,6 +15900,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14338,6 +15920,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "no-source"
   },
   {
@@ -14354,6 +15939,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "\n  <p><b>What this is:</b> an AI-generated comparative analysis, produced July 2026 from the public sources linked on each vendor card. It has <b>not been independently verified</b>, is a point-in-time snapshot, and is not procurement advice or a regulatory view."
+   },
    "status": "assessment"
   },
   {
@@ -14376,6 +15964,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<p>Q-Day scenarios are anchored to the GRI 2025 expert window (10–15 years): Aggressive 2036, Source-weighted 2038, Cautious 2041. The defence clock is the NCSC 2035 deadline. Headroom = Q-Day − 2035."
+   },
    "status": "no-source"
   },
   {
@@ -14404,6 +15995,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<p>Required qubits are held at the best published floor — Gidney 2025 (~1M for RSA-2048) and Google 2026 (~500k for ECC-256); no source projects lower, so holding flat is conservative. Built follows IBM's published roadmap (Starling ~10k / 2029; Blue Jay ~100k / 2033), extrapolated on its own 2029→2033 slope to the floor. Crossover ≈ 2037 (RSA) / ~2036 (ECC). The vendor range marks when PsiQuantum, Google, IonQ and IBM project reaching ~1M physical qubits (2028–2037); these are aspirational and historically slip."
+   },
    "status": "no-source"
   },
   {
@@ -14437,6 +16031,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>Willow: below-threshold; d=7; 0.143%/cycle; Λ=2.14; 2.4× break-even.<br><a href=\"https://www.nature.com/articles/s41586-024-08449-y\" target=\"_blank\" rel=\"noopener\">Nature 2024 ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -14467,6 +16064,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>Helios: 99.9975% single, 99.921% two-qubit; Nature + Sandia.<br><a href=\"https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html\" target=\"_blank\" rel=\"noopener\">Nature / Sandia ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -14499,6 +16099,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>Quantinuum: 48 (Nov 2025), 94 (Mar 2026).<br><a href=\"https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world\" target=\"_blank\" rel=\"noopener\">Quantinuum ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -14515,57 +16118,15 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>Far below the thousands cited for RSA-2048."
+   },
    "status": "no-source"
   },
   {
    "id": "text.json:panes.evidence[4]",
    "file": "text.json",
    "path": "panes.evidence[4]",
-   "label": "Reference: evidence",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "Gidney 2025: Gidney 2025 ↗",
-   "textHash": "0292c50462e0",
-   "figures": [
-    "2025"
-   ],
-   "sources": [
-    {
-     "url": "https://arxiv.org/abs/2505.15917",
-     "title": null,
-     "quote": null,
-     "quoteBy": null,
-     "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
-    }
-   ],
-   "since": "2026-12-03",
-   "status": "unchecked"
-  },
-  {
-   "id": "text.json:panes.evidence[5]",
-   "file": "text.json",
-   "path": "panes.evidence[5]",
-   "label": "Reference: evidence",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "~3 orders above today's hardware.",
-   "textHash": "dd1fb3adfc4e",
-   "figures": [
-    "3"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:panes.evidence[6]",
-   "file": "text.json",
-   "path": "panes.evidence[6]",
    "label": "Reference: evidence",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
@@ -14591,12 +16152,15 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>Google 2026: ECC-256 ~500k physical (~half of RSA).<br><a href=\"https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/\" target=\"_blank\" rel=\"noopener\">Physics World ↗</a>"
+   },
    "status": "unchecked"
   },
   {
-   "id": "text.json:panes.evidence[7]",
+   "id": "text.json:panes.evidence[5]",
    "file": "text.json",
-   "path": "panes.evidence[7]",
+   "path": "panes.evidence[5]",
    "label": "Reference: evidence",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
@@ -14623,12 +16187,15 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>IBM Starling ~10k (2029); Blue Jay ~100k (2033).<br><a href=\"https://www.ibm.com/quantum/blog/large-scale-ftqc\" target=\"_blank\" rel=\"noopener\">IBM roadmap ↗</a>"
+   },
    "status": "unchecked"
   },
   {
-   "id": "text.json:panes.evidence[8]",
+   "id": "text.json:panes.evidence[6]",
    "file": "text.json",
-   "path": "panes.evidence[8]",
+   "path": "panes.evidence[6]",
    "label": "Reference: evidence",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
@@ -14640,12 +16207,15 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>Scaling toward the ~1M requirement mid-2030s."
+   },
    "status": "no-source"
   },
   {
-   "id": "text.json:panes.evidence[9]",
+   "id": "text.json:panes.evidence[7]",
    "file": "text.json",
-   "path": "panes.evidence[9]",
+   "path": "panes.evidence[7]",
    "label": "Reference: evidence",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
@@ -14673,6 +16243,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<td>NIST FIPS 203/204/205 (Aug 2024); HQC (Mar 2025).<br><a href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -14690,6 +16263,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<p>ECC-256 underpins most TLS, SSH and modern signatures and needs fewer quantum resources than RSA-2048, so for many estates ECC is the nearer threat."
+   },
    "status": "no-source"
   },
   {
@@ -14706,87 +16282,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.b-2[0]",
-   "file": "text.json",
-   "path": "html.b-2[0]",
-   "label": "Page text: NCSC's 2035 deadline",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "NCSC's 2035 deadline",
-   "textHash": "11ec070c792d",
-   "figures": [
-    "2035"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.div-3[0]",
-   "file": "text.json",
-   "path": "html.div-3[0]",
-   "label": "Page text: Defence · NCSC 2035",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "Defence · NCSC 2035",
-   "textHash": "68caa8f74a0c",
-   "figures": [
-    "2035"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.ncscDate-4[0]",
-   "file": "text.json",
-   "path": "html.ncscDate-4[0]",
-   "label": "Page text: 31 Dec 2035",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "31 Dec 2035",
-   "textHash": "627a88ebec35",
-   "figures": [
-    "31",
-    "2035"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.a-5[0]",
-   "file": "text.json",
-   "path": "html.a-5[0]",
-   "label": "Page text: GRI Quantum Threat Timeline 2025 ↗",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "GRI Quantum Threat Timeline 2025 ↗",
-   "textHash": "e4b2de7e018f",
-   "figures": [
-    "2025"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.a-6[0]",
-   "file": "text.json",
-   "path": "html.a-6[0]",
-   "label": "Page text: NCSC 2035 deadline ↗",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "NCSC 2035 deadline ↗",
-   "textHash": "07acda367e74",
-   "figures": [
-    "2035"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "cut": "Capability vs the 2035 deadline — the gap is your headroom. <b>Estimates, not predictions.</b>"
+   },
    "status": "no-source"
   },
   {
@@ -14846,6 +16344,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The inequality comes from Michele Mosca’s 2015 note (which also carries his famous estimate of a 1-in-2 chance of RSA-2048 breaking by 2031): <a class=\"srclink\" href=\"https://eprint.iacr.org/2015/1075\" target=\"_blank\" rel=\"noopener\">the paper (IACR ePrint 2015/1075) ↗</a> <a class=\"srclink\" href=\"https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf\" target=\"_blank\" rel=\"noopener\">Mosca’s SecTor 2016 talk (slides) ↗</a> <a class=\"srclink\" href=\"https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf\" target=\"_blank\" rel=\"noopener\">his NIST workshop deck ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -14864,103 +16365,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.span-9[0]",
-   "file": "text.json",
-   "path": "html.span-9[0]",
-   "label": "Page text: 30 Jun 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "30 Jun 2026",
-   "textHash": "0efb34ef2e3c",
-   "figures": [
-    "30",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.tgtName-10[0]",
-   "file": "text.json",
-   "path": "html.tgtName-10[0]",
-   "label": "Page text: RSA-2048",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "RSA-2048",
-   "textHash": "0d2b46350369",
-   "figures": [
-    "2048"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.segRsa-11[0]",
-   "file": "text.json",
-   "path": "html.segRsa-11[0]",
-   "label": "Page text: RSA-2048",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "RSA-2048",
-   "textHash": "0d2b46350369",
-   "figures": [
-    "2048"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.a-12[0]",
-   "file": "text.json",
-   "path": "html.a-12[0]",
-   "label": "Page text: Gidney 2025 (RSA) ↗",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "Gidney 2025 (RSA) ↗",
-   "textHash": "f316eedef24a",
-   "figures": [
-    "2025"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.a-13[0]",
-   "file": "text.json",
-   "path": "html.a-13[0]",
-   "label": "Page text: Google 2026 (ECC) ↗",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "Google 2026 (ECC) ↗",
-   "textHash": "3548ac626316",
-   "figures": [
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.span-14[0]",
-   "file": "text.json",
-   "path": "html.span-14[0]",
-   "label": "Page text: Cumulative P (2024 survey)",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "Cumulative P (2024 survey)",
-   "textHash": "fdd7a385ffa7",
-   "figures": [
-    "2024"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "cut": "Being exposed on this test is common, and the response is the same one every major authority now gives: start now. Prioritise long-lived data (harvest-now-decrypt-later makes its deadline effectively today), build a cryptographic inventory, choose crypto-agile solutions, and migrate to the NIST standards (ML-KEM / ML-DSA / SLH-DSA) against the NCSC 2028 / 2031 / 2035 milestones."
+   },
    "status": "no-source"
   },
   {
@@ -14993,24 +16400,10 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The 2025 survey is the most pessimistic in the report's seven-year history — a CRQC is now \"quite possible\" within 10 years and \"likely\" within 15. The cumulative curve passes even odds around 2039.<div style=\"margin-top:9px\"><a class=\"srclink\" href=\"https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/\" target=\"_blank\" rel=\"noopener\">GRI 2025 ↗</a>"
+   },
    "status": "unchecked"
-  },
-  {
-   "id": "text.json:html.span-16[0]",
-   "file": "text.json",
-   "path": "html.span-16[0]",
-   "label": "Page text: 30 Jun 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "30 Jun 2026",
-   "textHash": "0efb34ef2e3c",
-   "figures": [
-    "30",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
   },
   {
    "id": "text.json:html.p-17[0]",
@@ -15027,23 +16420,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.span-18[0]",
-   "file": "text.json",
-   "path": "html.span-18[0]",
-   "label": "Page text: 30 Jun 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "30 Jun 2026",
-   "textHash": "0efb34ef2e3c",
-   "figures": [
-    "30",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "cut": "Hardware quality is advancing fast; raw scale and sustained fault-tolerant execution remain the long poles. ECC-256 is the nearer target — fewer resources than RSA-2048."
+   },
    "status": "no-source"
   },
   {
@@ -15061,6 +16440,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Regulator milestones (2024–2035) against the expert Q-Day window · tap a milestone"
+   },
    "status": "no-source"
   },
   {
@@ -15116,6 +16498,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The UK, US and EU all target completion by <b>2035</b> — which is essentially the leading edge of the expert Q-Day window (2036–2041). There is little or no slack: for long-lived data the harvest-now-decrypt-later deadline is already here.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://www.ncsc.gov.uk/guidance/pqc-migration-timelines\" target=\"_blank\" rel=\"noopener\">NCSC ↗</a><a class=\"srclink\" href=\"https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">EU roadmap ↗</a><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -15133,6 +16518,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Dates compiled from public government publications (2025–26). EU / Australia rows link out via Methodology &amp; sources."
+   },
    "status": "no-source"
   },
   {
@@ -15149,6 +16537,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>HNDL:</b> data captured today can be stored and decrypted once a CRQC exists. For anything that must stay secret beyond Q-Day, the effective deadline is already here — not 2035."
+   },
    "status": "no-source"
   },
   {
@@ -15166,6 +16557,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "NIST's finalised post-quantum standards · published 13 Aug 2024"
+   },
    "status": "no-source"
   },
   {
@@ -15184,6 +16578,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "A backup KEM, HQC, was selected in March 2025 (final ~2027); FIPS 206 (FN-DSA / Falcon) is in draft. In plain terms: ML-KEM and ML-DSA are the defaults; the others are fallbacks if one maths family is ever broken."
+   },
    "status": "no-source"
   },
   {
@@ -15201,6 +16598,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>Why size matters:</b> these bytes travel in every TLS handshake, certificate chain and signed firmware image. An ML-DSA-65 signature is ~50× an ECDSA one, so handshakes that fitted in a single network packet now span several — slowing connections, breaking fixed-size buffers in older hardware and protocols, and straining constrained OT devices and low-bandwidth links. The size gap, not the maths, is where most migration pain lives — which is why interoperability testing and crypto-agility sit at the heart of every national migration plan."
+   },
    "status": "no-source"
   },
   {
@@ -15237,24 +16637,10 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Post-quantum keys and signatures are far larger — an ML-DSA-65 signature is ~50× an ECDSA one, and an SLH-DSA signature is ~17KB (≈260× RSA-2048). That inflates TLS handshakes, certificate chains and firmware images, and can break assumptions in older hardware, protocols and buffers — which is why interoperability testing and crypto-agility matter.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC (FIPS 203/204/205) ↗</a>"
+   },
    "status": "unchecked"
-  },
-  {
-   "id": "text.json:html.span-27[0]",
-   "file": "text.json",
-   "path": "html.span-27[0]",
-   "label": "Page text: 30 Jun 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "30 Jun 2026",
-   "textHash": "0efb34ef2e3c",
-   "figures": [
-    "30",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
   },
   {
    "id": "text.json:html.dThreats-28[0]",
@@ -15271,6 +16657,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Critical vulnerabilities in cryptography, certificates, PKI and associated components/OS from the last decade, clustered by type, and real, attributed attacks (2020–2023) that pivoted on cryptographic or certificate trust. Every item links to a primary source. Tap points and cards for detail; use the legend to filter."
+   },
    "status": "no-source"
   },
   {
@@ -15330,24 +16719,10 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "CVSS are NVD base scores where available; PKfail is vendor-rated. Attack diamonds are placed and sized by an editorial impact rating (0–10) reflecting verified scale, not CVSS. A curated, verified selection — not exhaustive. The optional “Attack volume” layer shows annual ransomware victims claimed on extortion sites (1 dot ≈ 50 victims) — illustrative density only, plotted per year and not against the severity axis. Sources: <a class=\"srclink\" href=\"https://www.breachsense.com/ransomware-reports/annual-report-2025/\" target=\"_blank\" rel=\"noopener\">Breachsense annual report ↗</a> <a class=\"srclink\" href=\"https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/\" target=\"_blank\" rel=\"noopener\">Emsisoft 2025 ↗</a> <a class=\"srclink\" href=\"https://www.corvusinsurance.com/blog/q4-ransomware-report\" target=\"_blank\" rel=\"noopener\">Corvus Q4-2023 ↗</a>; earlier years are widely cited tallies not re-verified here; counts are claims and undercount reality."
+   },
    "status": "unchecked"
-  },
-  {
-   "id": "text.json:html.span-30[0]",
-   "file": "text.json",
-   "path": "html.span-30[0]",
-   "label": "Page text: 30 Jun 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "30 Jun 2026",
-   "textHash": "0efb34ef2e3c",
-   "figures": [
-    "30",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
   },
   {
    "id": "text.json:html.div-31[0]",
@@ -15363,23 +16738,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.span-32[0]",
-   "file": "text.json",
-   "path": "html.span-32[0]",
-   "label": "Page text: 30 Jun 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "30 Jun 2026",
-   "textHash": "0efb34ef2e3c",
-   "figures": [
-    "30",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "cut": "⚠ AI analysis, Jul 2026 — scores are one model’s structured reading of public sources and have <b>not been independently verified</b>. Evidence links are provided so you can check every claim. Tap ⓘ for methodology &amp; CSV export."
+   },
    "status": "no-source"
   },
   {
@@ -15397,6 +16758,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Smart meters, substation gateways and SCADA links authenticate with device certificates — on hardware that lives 15–30 years. The shelf-life problem in physical form."
+   },
    "status": "no-source"
   },
   {
@@ -15413,38 +16777,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.button-35[0]",
-   "file": "text.json",
-   "path": "html.button-35[0]",
-   "label": "Page text: N = 3,233",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "N = 3,233",
-   "textHash": "5796c2a11bc3",
-   "figures": [
-    "3233"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.button-36[0]",
-   "file": "text.json",
-   "path": "html.button-36[0]",
-   "label": "Page text: N = RSA-2048",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "N = RSA-2048",
-   "textHash": "31559ccc5944",
-   "figures": [
-    "2048"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>In plain English:</b> pick two large secret prime numbers and multiply them. Anyone can see the result; nobody can feasibly split it back into the two primes. Multiplying is seconds; un-multiplying a 2,048-bit number would take classical computers longer than the age of the universe. Your secret is the ingredients — the world only ever sees the cake."
+   },
    "status": "no-source"
   },
   {
@@ -15464,6 +16799,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>The maths:</b> the public key is N = p×q (plus an exponent e); the private key d satisfies e·d ≡ 1 mod φ(N). Encryption is c = m<sup>e</sup> mod N; only knowing p and q lets you compute d and reverse it. Security = the difficulty of factoring N. The largest number ever factored by open classical effort is RSA-250 (829 bits, months of supercomputer time) — RSA-2048 is astronomically beyond that. <b>Shor’s algorithm factors N in polynomial time</b>, collapsing the entire construction once a large fault-tolerant quantum computer exists."
+   },
    "status": "no-source"
   },
   {
@@ -15511,6 +16849,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>The maths:</b> points on y² = x³ + ax + b (over a finite field) form a group: a chord through two points, reflected, gives their “sum”. The private key is a number k; the public key is Q = kP. Recovering k from Q is the elliptic-curve discrete logarithm problem — 256-bit ECC gives security comparable to 3,072-bit RSA. <b>Shor’s discrete-log variant breaks this too</b>: Google’s 2026 estimates put 256-bit ECC within reach of ~500,000 physical superconducting qubits, and a March 2026 Oratomic/Caltech paper argues P-256 discrete logs could take days on ~26,000 neutral-atom qubits. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al., arXiv ↗</a> <a class=\"srclink\" href=\"https://postquantum.com/security-pqc/10000-qubits-shors/\" target=\"_blank\" rel=\"noopener\">analysis ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -15546,6 +16887,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The neat twist: NIST’s key-management bible is being rewritten right now — the draft SP 800-57 Rev 6 (Dec 2025) folds the post-quantum algorithms of FIPS 203/204/205 into the same lifecycle rules. Good classical key management and PQC migration are becoming one discipline. <a class=\"srclink\" href=\"https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd\" target=\"_blank\" rel=\"noopener\">SP 800-57 Rev 6 draft ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -15562,6 +16906,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Both locks share one weakness: they’re only hard <i>classically</i>. In 1994 Peter Shor showed a quantum computer runs both trapdoors backwards — factoring and curve-unwinding — in polynomial time. No key length saves them; only different mathematics does."
+   },
    "status": "no-source"
   },
   {
@@ -15609,6 +16956,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Requirements keep falling: Gidney (2025) cut RSA-2048 to under a million noisy qubits; Google’s 2026 estimates put 256-bit ECC near ~500k; and the March 2026 Oratomic/Caltech paper argues ~10,000 reconfigurable neutral-atom qubits could suffice — with P-256 discrete logs in days at ~26,000. Track it live on the <b>Trends</b> tab. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al. ↗</a> <a class=\"srclink\" href=\"https://arxiv.org/abs/2505.15917\" target=\"_blank\" rel=\"noopener\">Gidney ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -15626,6 +16976,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>In plain English:</b> in August 2024, after an eight-year global competition, NIST published the replacement locks. Instead of factoring or curve-bouncing, they hide secrets inside noisy high-dimensional lattices (imagine finding one specific point in a 500-dimensional haystack) or inside chains of hash functions. No known quantum shortcut exists for either."
+   },
    "status": "no-source"
   },
   {
@@ -15643,6 +16996,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The workhorse (from CRYSTALS-Kyber). Replaces RSA and elliptic-curve key exchange — already shipping in hybrid TLS at Cloudflare, AWS, Apple and Signal. Public keys 800–1,568 bytes."
+   },
    "status": "no-source"
   },
   {
@@ -15660,6 +17016,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The default signature (from CRYSTALS-Dilithium). Replaces ECDSA/RSA signatures for certificates and code signing. Signatures 2,420–4,595 bytes."
+   },
    "status": "no-source"
   },
   {
@@ -15677,6 +17036,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "The conservative fallback (from SPHINCS+): security rests only on hash functions — older, battle-tested assumptions — at the price of 7.8–49.9 KB signatures. For firmware and long-lived roots of trust."
+   },
    "status": "no-source"
   },
   {
@@ -15742,6 +17104,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "A fourth standard (FN-DSA, from Falcon) is in draft, and NIST selected <b>HQC</b> (code-based) in March 2025 as a backup KEM on different maths — deliberate diversity in case lattices ever fall. Sources: <a class=\"srclink\" href=\"https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based\" target=\"_blank\" rel=\"noopener\">Federal Register (official issuance) ↗</a> <a class=\"srclink\" href=\"https://www.wolfssl.com/what-are-fips-203-204-and-205/\" target=\"_blank\" rel=\"noopener\">wolfSSL explainer ↗</a> <a class=\"srclink\" href=\"https://quantumsecuritydefence.com/insights/nist-fips-standards/\" target=\"_blank\" rel=\"noopener\">size &amp; parameter guide ↗</a> <a class=\"srclink\" href=\"https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption\" target=\"_blank\" rel=\"noopener\">NIST on HQC ↗</a>"
+   },
    "status": "unchecked"
   },
   {
@@ -15758,6 +17123,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "cut": "Toy demonstrations for intuition — real deployments use 2048+ bit moduli, standardised curves over finite fields, and the exact FIPS parameter sets. Classical/quantum time comparisons are illustrative orders of magnitude, not benchmarks."
+   },
    "status": "no-source"
   },
   {
@@ -15774,23 +17142,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:html.span-49[0]",
-   "file": "text.json",
-   "path": "html.span-49[0]",
-   "label": "Page text: 16 Jul 2026",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "16 Jul 2026",
-   "textHash": "58efd6afc3c6",
-   "figures": [
-    "16",
-    "2026"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "cut": "<b>Clocks</b> — live countdowns: estimated Q-Day vs the NCSC 2035 deadline. Switch scenarios to move Q-Day, then run the <b>Mosca exposure test</b> — with optional readiness questionnaires (Executive, Technical or Auditor) that suggest your X and Y, and a copy-as-text result to share."
+   },
    "status": "no-source"
   },
   {
@@ -15807,6 +17161,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -15823,6 +17180,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -15842,54 +17202,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:strings.floorRsa",
-   "file": "text.json",
-   "path": "strings.floorRsa",
-   "label": "Page text: floorRsa",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "~1M floor",
-   "textHash": "93803e6e8af6",
-   "figures": [
-    "1"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:strings.floorEcc",
-   "file": "text.json",
-   "path": "strings.floorEcc",
-   "label": "Page text: floorEcc",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "~500k floor",
-   "textHash": "ab8502d1394a",
-   "figures": [
-    "500"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:strings.griTipHead",
-   "file": "text.json",
-   "path": "strings.griTipHead",
-   "label": "Page text: griTipHead",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "GRI 2024 survey: cumulative P(CRQC)",
-   "textHash": "033a5a59928d",
-   "figures": [
-    "2024"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -15909,6 +17224,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -15926,6 +17244,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -15946,6 +17267,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -15967,6 +17291,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -15984,6 +17311,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -16002,22 +17332,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
-   "status": "no-source"
-  },
-  {
-   "id": "text.json:strings.sizeRsaSig",
-   "file": "text.json",
-   "path": "strings.sizeRsaSig",
-   "label": "Page text: sizeRsaSig",
-   "kind": "fact",
-   "origin": "Q-Day Research v3.5",
-   "text": "RSA-2048 signature",
-   "textHash": "e6fa81e5e551",
-   "figures": [
-    "2048"
-   ],
-   "sources": [],
-   "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "no-source"
   },
   {
@@ -16035,6 +17352,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -16051,6 +17371,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -16067,6 +17390,9 @@
    ],
    "sources": [],
    "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
    "status": "assessment"
   },
   {
@@ -16106,6 +17432,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16151,6 +17480,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16183,6 +17515,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "link-broken"
   },
   {
@@ -16218,6 +17553,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -16247,6 +17585,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "blocked"
   },
   {
@@ -16278,6 +17619,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16317,6 +17661,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "link-broken"
   },
   {
@@ -16346,6 +17693,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "blocked"
   },
   {
@@ -16386,6 +17736,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -16423,6 +17776,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16462,6 +17818,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -16500,6 +17859,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -16531,6 +17893,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16560,6 +17925,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "blocked"
   },
   {
@@ -16597,6 +17965,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16628,6 +17999,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16665,6 +18039,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -16720,6 +18097,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -16750,6 +18130,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -16790,6 +18173,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -17141,6 +18527,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -17511,6 +18900,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -17560,6 +18952,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "blocked"
   },
   {
@@ -17616,6 +19011,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -17705,6 +19103,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -17782,6 +19183,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -17844,6 +19248,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -17872,6 +19279,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -18013,6 +19423,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18050,6 +19463,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "blocked"
   },
   {
@@ -18278,6 +19694,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18350,6 +19769,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18389,6 +19811,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18463,6 +19888,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18501,6 +19929,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -18588,6 +20019,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18635,6 +20069,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18727,6 +20164,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18802,6 +20242,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18857,6 +20300,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18941,6 +20387,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -18993,6 +20442,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19032,6 +20484,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19071,6 +20526,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19110,6 +20568,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19210,6 +20671,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19285,6 +20749,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19483,6 +20950,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19542,6 +21012,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19730,6 +21203,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19782,6 +21258,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "quote-missing"
   },
   {
@@ -19850,6 +21329,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19894,6 +21376,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19941,6 +21426,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -19994,6 +21482,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "confirmed"
   },
   {
@@ -20203,6 +21694,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   },
   {
@@ -20248,6 +21742,9 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
    "status": "partial"
   }
  ]

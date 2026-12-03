@@ -685,7 +685,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 .loadfail{margin:12px;padding:12px;border:1px solid var(--alert);border-radius:8px;font-family:var(--mono)}
 .chk{margin:6px 0 8px;padding:6px 8px;border-left:2px solid var(--muted);font-size:11px;line-height:1.55;color:var(--muted)}
 .chk b{font-weight:600}.chk q{font-style:italic;color:var(--ink)}.chk small{display:block;opacity:.85}
-.chk-ok{border-left-color:var(--defence)}.chk-ok b{color:var(--defence)}.chk-part{border-left-color:var(--threat)}.chk-part b{color:var(--threat)}
+.chk-ok{border-left-color:var(--defence)}.chk-ok b{color:var(--defence)}.chk-part{border-left-color:var(--threat)}.chk-part b{color:var(--threat)}.chk-gone b{font-style:italic}
 .chksum{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line2);border-radius:8px}
 .chksum h3{margin:0 0 6px;font-size:14px}.chksum ul{margin:4px 0 0 18px;padding:0}
 </style>
@@ -1161,6 +1161,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 <div id="fsdim" hidden onclick="exitFS()"></div>
 <div class="tip" id="tip"></div>
 
+<script src="withdraw.js"></script>
 <script>
 /* Loads every data file named in data/manifest.json as a global of the same name, then starts app.js.
    No figures live in the code: they are all in data/. */
@@ -1169,6 +1170,8 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
   try {
     const m = await (await fetch(DATA + 'manifest.json', { cache: 'no-cache' })).json();
     await Promise.all(m.files.map(async f => { window[f.name] = await (await fetch(DATA + f.file, { cache: 'no-cache' })).json(); }));
+    // Claims with no checked source are hidden (withdraw.js); the data files themselves are unchanged
+    if (window.applyWithdrawn && window.claims) window.WITHDRAWN = applyWithdrawn(claims, Object.fromEntries(m.files.map(f => [f.file, window[f.name]])));
     // Sentences with figures live in data/text.json: fill every element marked data-t before the page starts
     document.querySelectorAll('[data-t]').forEach(e => { const t = window.TEXT && TEXT.html && TEXT.html[e.dataset.t]; if (t) e.innerHTML = t.html; });
     const s = document.createElement('script'); s.src = 'app.js?v=' + (document.documentElement.dataset.ver || ''); document.body.appendChild(s);

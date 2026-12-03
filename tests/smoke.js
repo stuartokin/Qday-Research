@@ -66,6 +66,10 @@ const tabText = page => page.evaluate(() => {
         const clk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'clock.json'), 'utf8')); clk.positions = clk.positions.slice(0, 1);
         await page.route('**/data/clock.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(clk) }));
         await page.route('**/data/signals.json', r => r.fulfill({ contentType: 'application/json', body: '{"signals":[]}' }));
+        // nothing removed, so the words can be compared with the live page
+        const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'claims.json'), 'utf8'));
+        reg.claims.forEach(c => { if (c.status === 'withdrawn') c.status = 'no-source'; });
+        await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
       }
       await page.goto(base + p); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(600);
@@ -124,8 +128,34 @@ const tabText = page => page.evaluate(() => {
     T('moved', '/next/', 'a confirmed claim shows its checked quote', !!b && /TEST quote/.test(b.text), JSON.stringify(b));
     T('moved', '/next/', 'quotes are escaped', !!b && b.imgs === 0);
     const sp = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
-    T('moved', '/next/', 'Sources pane explains the checks', /How the sources are checked/.test(sp) && /factual claims/.test(sp), sp.slice(0, 120));
+    T('moved', '/next/', 'Sources pane explains the checks', /How the sources are checked/.test(sp) && /claims:/.test(sp), sp.slice(0, 120));
     T('moved', '/next/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  // Every claim without a confirmed or partly confirmed source removed at once: the page must still work
+  if (PATHS.includes('/next/')) for (const dev of DEVICES) {
+    const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1 });
+    const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'claims.json'), 'utf8'));
+    reg.claims.forEach(c => { if (c.kind === 'fact' && !['confirmed', 'partial'].includes(c.status)) { c.status = 'withdrawn'; c.sourceSearch = { date: '2026-12-04', tried: [] }; } });
+    const loaded = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'manifest.json'), 'utf8')).files.map(f => f.file));
+    const n = reg.claims.filter(c => c.status === 'withdrawn' && loaded.has(c.file)).length;   // the rest are for the weekly run only
+    await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
+    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(600); await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
+    const hidden = await page.evaluate(() => (window.WITHDRAWN || []).length);
+    T(dev.name, 'removed', `the ${n} unconfirmed claims are hidden`, hidden === n, `${hidden} hidden`);
+    for (const t of TABS) {
+      await page.evaluate(t => showView(t), t); await page.waitForTimeout(400);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      T(dev.name, 'removed', `${t} still works, not wider than the screen`, wide <= 1, `${wide}px`);
+    }
+    for (const k of await page.evaluate(() => Object.keys(panes))) await page.evaluate(k => { open_(k); close_(); }, k);
+    await page.evaluate(() => { showView('vendors'); showVendInfo(vendors[0].n); });
+    const gone = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
+    T(dev.name, 'removed', 'Sources pane lists the removed claims', /Removed claims/.test(gone));
+    T(dev.name, 'removed', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
   if (COMPARE) for (const [k, v] of Object.entries(texts)) {

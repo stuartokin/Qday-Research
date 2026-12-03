@@ -24,16 +24,18 @@ function fmtYM(s){const[y,m]=s.split('-');return new Date(Date.UTC(+y,+m-1,1)).t
 const DIR={closer:'Closer',further:'Further',none:'No change',disputed:'AIs disagree'};
 // Source checks (data/claims.json, scripts/sources-check.mjs): a badge per claim, the checked quote when there is one
 const CLAIMS=new Map(((window.claims&&claims.claims)||[]).map(c=>[c.id,c]));
-const CHK={confirmed:['✓','ok'],partial:['≈','part']};
+const CHK={confirmed:['✓','ok'],partial:['≈','part'],withdrawn:['✗','gone']};
+const KIND={official:'official source',paper:'research paper',company:'company source',press:'press',other:'other source'};
 function chk(file,path){const c=CLAIMS.get(file+':'+path);if(!c||c.kind!=='fact')return'';
   const [ic,cl]=CHK[c.status]||['○','no'];const lab=(claims.labels&&claims.labels[c.status])||c.status;
   const s=c.sources.find(x=>x.status===c.status&&x.quote);
-  const q=s?` <q>${escH(s.quote)}</q> <a href="${safeUrl(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(s.title||'source')} ↗</a>`:'';
+  const q=s?` <q>${escH(s.quote)}</q> <a href="${safeUrl(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(s.title||'source')} ↗</a>${s.sourceKind?` <small>(${escH(KIND[s.sourceKind]||s.sourceKind)}, found by web search)</small>`:''}`:'';
   const when=(c.sources.find(x=>x.checked)||{}).checked;
   return `<div class="chk chk-${cl}" title="${escH(lab)}"><b>${ic} ${escH(lab)}</b>${when?` <small>checked ${fmt(when)}</small>`:''}${q}${s&&s.note?` <small>${escH(s.note)}</small>`:''}</div>`;}
 function chkSummary(){if(!window.claims||!claims.counts)return'';const n=claims.counts,L=claims.labels||{};
   const facts=Object.entries(n).filter(([k])=>k!=='assessment').reduce((a,[,v])=>a+v,0);
-  return `<div class="chksum"><h3>How the sources are checked</h3><p>Every factual claim in this page's data is listed with its source. Each week a script (no AI) reads every source and checks that the quoted words and the claim's figures are in it, word for word. Where a claim had no quote, an AI looks for supporting words in the source; the script checks those too, and nothing is shown as checked unless it passes. Scores and ratings are the site's own assessment, shown as opinion.</p><p><b>${facts}</b> factual claims:</p><ul>${Object.entries(n).filter(([k,v])=>v&&k!=='assessment').map(([k,v])=>`<li>${escH(L[k]||k)}: <b>${v}</b></li>`).join('')}</ul></div>`;}
+  const gone=claims.claims.filter(c=>c.status==='withdrawn');
+  return `<div class="chksum"><h3>How the sources are checked</h3><p>Every factual claim in this page's data is listed with its source. Each week a script (no AI) reads every source and checks that the quoted words and the claim's figures are in it, word for word. Where a claim had no quote, an AI looks for supporting words in the source; the script checks those too, and nothing is shown as checked unless it passes. Where a claim had no source, or its sources did not support it, an AI searches the web for one (official material first, press last); the script reads each page it suggests and checks the words itself. A claim that still has no checked source is removed from the page, and searched for again later. Scores and ratings are the site's own assessment, shown as opinion.</p><p><b>${facts}</b> claims:</p><ul>${Object.entries(n).filter(([k,v])=>v&&k!=='assessment').map(([k,v])=>`<li>${escH(L[k]||k)}: <b>${v}</b></li>`).join('')}</ul>${gone.length?`<details><summary>Removed claims (${gone.length})</summary><ul>${gone.map(c=>`<li>${escH(c.label)}: <q>${escH(c.text)}</q> <small>searched ${fmt(c.sourceSearch.date)}</small></li>`).join('')}</ul></details>`:''}</div>`;}
 function signalRow(g){return `<div class="sigrow"><span class="sigdir sig-${escH(g.direction)}">${escH(DIR[g.direction]||g.direction)}</span><time>${fmt(g.date)}</time><span><b>${escH(g.title)}</b> ${escH(g.summary||'')} <a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a><em class="siglab">${escH(g.label||'')}</em></span></div>`;}
 function buildMotion(){
   const box=$('motion');if(!box)return;
@@ -70,7 +72,8 @@ function updatePlanAll(){
 }
 function toggleCard(c){const next=c.getAttribute('aria-expanded')==='true'?'false':'true';const top=c.offsetTop;[...document.querySelectorAll('#view-stack .comp')].filter(k=>Math.abs(k.offsetTop-top)<2).forEach(k=>k.setAttribute('aria-expanded',next));}
 function fitDigits(){document.querySelectorAll('.counter .unit b').forEach(b=>{b.style.fontSize='';let fs=parseFloat(getComputedStyle(b).fontSize),g=0;while(b.scrollWidth>b.clientWidth+0.5&&fs>9&&g<40){fs-=1;b.style.fontSize=fs+'px';g++;}});}
-function crossover(floor){const road=collapse.builtRoadmap,log=Math.log10;const a=road[road.length-2],b=road[road.length-1];const m=(log(b.y)-log(a.y))/(b.x-a.x);return b.x+(log(floor)-log(b.y))/m;}
+// NaN when the points it needs were removed (no checked source): callers then show nothing rather than a guess
+function crossover(floor){const road=collapse.builtRoadmap,log=Math.log10;if(!floor||road.length<2)return NaN;const a=road[road.length-2],b=road[road.length-1];const m=(log(b.y)-log(a.y))/(b.x-a.x);return b.x+(log(floor)-log(b.y))/m;}
 const linkIcon='<svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg>';
 
 /* ============================ NAV + URL STATE ============================ */
@@ -436,7 +439,7 @@ function drawGantt(){
       kbd(dot,g.region+' '+m.y+': '+m.l+' — open detail',e=>{hideTip();showGanttInfo(g,m,e);});
       svg.appendChild(halo);svg.appendChild(dot);
     });
-    svg.appendChild(el('text',{x:px(g.end)+7,y:y+3,fill:cT2,'font-family':'monospace','font-size':8.5,'font-weight':700},g.marks[g.marks.length-1].y));
+    if(g.marks.length)svg.appendChild(el('text',{x:px(g.end)+7,y:y+3,fill:cT2,'font-family':'monospace','font-size':8.5,'font-weight':700},g.marks[g.marks.length-1].y));
   });
 }
 let _coAt=0;
@@ -506,6 +509,7 @@ function drawCollapse(){
   const req=collapse.required.slice();if(tgt==='ecc')req.push({x:2026,y:5e5,ev:TX('eccFloorNote')});
   const rep=collapse.builtReported,road=collapse.builtRoadmap,vend=collapse.vendors;
   const xstar=crossover(floor),ystar=floor,yr=Math.round(xstar);
+  if(!isFinite(xstar)||!req.length||!rep.length){svg.appendChild(el('text',{x:270,y:165,'text-anchor':'middle',fill:cssvar('--faint'),'font-family':'monospace','font-size':11},TX('chartRemoved')));applyTargetText(NaN);return;}
   const x0=2012,x1=Math.max(2044,Math.ceil(xstar)+3);
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=ly=>T+(yTop-ly)/(yTop-yBot)*(H-T-B);
   const cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cInk=cssvar('--ink'),cF=cssvar('--faint');
@@ -565,6 +569,7 @@ function applyTargetText(yr){
   ($('seg'+(tgt==='ecc'?'Ecc':'Rsa'))||{}).classList&&$('seg'+(tgt==='ecc'?'Ecc':'Rsa')).classList.add('on');
   $('tgtName').textContent=model.targets[tgt].label;
   const y=yr||Math.round(crossover(model.targets[tgt].floor));
+  if(!isFinite(y)){$('tkText').textContent=TX('chartRemoved');return;}
   $('tkText').innerHTML=tgt==='ecc'
     ?(TX('eccCrossA')+y+TX('eccCrossB'))
     :(TX('rsaCrossA')+y+TX('rsaCrossB'));
@@ -574,7 +579,7 @@ function setTarget(t){tgt=t;if(charted)drawCollapse();else applyTargetText();syn
 /* ============================ SHARE + LINK ============================ */
 function shareCard(){
   try{
-    const s=model.scenarios[scen],yr=Math.round(crossover(model.targets[tgt].floor)),gap=((qTarget-nTarget)/864e5/365).toFixed(1);
+    const s=model.scenarios[scen],yr=Math.round(crossover(model.targets[tgt].floor))||'—',gap=((qTarget-nTarget)/864e5/365).toFixed(1);
     const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='1200' height='630' fill='#080c0e'/><rect x='0' y='0' width='1200' height='8' fill='#ff9e3d'/><text x='64' y='120' fill='#8fa1a3' font-family='monospace' font-size='26'>Q-DAY OBSERVATORY</text><text x='64' y='215' fill='#eef4f2' font-family='monospace' font-size='58' font-weight='700'>Est. Q-Day: ${fmt(s.date)}</text><text x='64' y='275' fill='#ffd08a' font-family='monospace' font-size='30'>${s.label} scenario</text><text x='64' y='380' fill='#46d4c4' font-family='monospace' font-size='40' font-weight='700'>Headroom vs ${new Date(NCSC_DEADLINE).getUTCFullYear()}: ${gap>=0?'+':''}${gap} yr</text><text x='64' y='445' fill='#a6efe6' font-family='monospace' font-size='28'>Chart crossover (${model.targets[tgt].label}): ~${yr}</text><text x='64' y='555' fill='#5d6e70' font-family='monospace' font-size='22'>Built from verified public sources - estimates, not predictions - views are the author's own</text></svg>`;
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),img=new Image();
     img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qday-snapshot.png';a.click();URL.revokeObjectURL(url);});}catch(e){}};

@@ -7,7 +7,9 @@ name: Weekly run
 #
 # Every run first checks the sources of every claim in data/claims.json (scripts/sources-check.mjs, no AI), then
 # looks for supporting quotes for claims that have none (scripts/claims-backfill.mjs, Claude, capped at £1 a week;
-# each quote is checked word for word by the script).
+# each quote is checked word for word by the script), then searches the web for sources for claims that still have no
+# checked source (scripts/source-search.mjs, Claude with web search, capped at £1 a week; the script reads each page
+# and checks the words). Claims still without a checked source are removed from the page until one is found.
 # Cost: Claude and OpenAI, estimated and capped at £10 a month (agents/models.json); the run stops itself before
 #       passing the cap. Each run's cost is in data/run.json and the run's summary.
 # Can change: files in data/ only (checked before the commit).
@@ -19,12 +21,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish'
+        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish; search = check sources, then search the web for sources for unsupported claims (AI, up to the budget), remove what has none, and publish'
         type: choice
-        options: [full, dry, collect, sources, quotes]
+        options: [full, dry, collect, sources, quotes, search]
         default: full
       budget:
-        description: 'Most the quote finder may spend this run, in £ (quotes and full modes)'
+        description: 'Most the quote finder or the source search may spend this run, in £ (quotes and search modes; full mode uses £1 each)'
         default: '3'
 
 permissions:
@@ -86,7 +88,7 @@ jobs:
     needs: switch
     if: needs.switch.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     permissions:
       contents: write   # commit data/ to main
     env:
@@ -111,9 +113,14 @@ jobs:
         if: env.MODE == 'quotes' || env.MODE == 'full'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node scripts/claims-backfill.mjs --budget="${{ github.event.inputs.budget || '1' }}"
+        run: node scripts/claims-backfill.mjs --budget="${{ env.MODE == 'quotes' && github.event.inputs.budget || '1' }}"
+      - name: Search the web for sources for claims that still have none (AI, capped; the script checks every page)
+        if: env.MODE == 'search' || env.MODE == 'full'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/source-search.mjs --budget="${{ env.MODE == 'search' && github.event.inputs.budget || '1' }}"
       - name: Read, ask the AIs, check
-        if: env.MODE != 'sources' && env.MODE != 'quotes'
+        if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -128,16 +135,16 @@ jobs:
           CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
           if [ -n "$CHANGED" ]; then echo "::error::Unexpected files changed: $CHANGED"; exit 1; fi
       - name: Page tests (nothing is published if these fail)
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search'
         run: cd tests && npm test
       - name: Commit and publish
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search'
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
           git config user.name "qday-weekly[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          SUM=$(node -e "const c=require('./data/claims.json').counts;console.log('sources: '+c.confirmed+' confirmed, '+c.partial+' partial, '+c['quote-missing']+' no quote yet')")
+          SUM=$(node -e "const c=require('./data/claims.json').counts;console.log('sources: '+c.confirmed+' confirmed, '+c.partial+' partial, '+c['quote-missing']+' no quote yet, '+c.withdrawn+' removed')")
           if [ "$MODE" = "full" ]; then
             git commit -m "Weekly run $(date -u +%Y-%m-%d): $(node -e "const r=require('./data/run.json').runs.find(r=>!r.job);console.log(r.signals+' new signal(s), '+r.held+' held, clock '+(r.clockMoved?'moved':'not moved')+', £'+r.costGBP.toFixed(2))"); $SUM"
           else

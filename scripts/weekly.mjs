@@ -168,7 +168,9 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
       `Present position (${prev.by}, ${prev.date}): earliest ${prev.earliest}, likely ${prev.likely}, latest ${prev.latest}.`,
       data.forecast ? `The Quantum Observatory's last range (kept for reference): ${JSON.stringify(data.forecast.estimates)}` : '',
       '', 'Evidence gathered so far (claim; evidence level E1 strongest to E4; first source date):',
-      ...data.items.map((i, k) => [i, k]).filter(([i]) => i.evidence && (i.qdayImpact || ['cryptanalysis', 'resource-estimation'].includes(i.cluster))).map(([i, k]) =>
+      // Evidence whose claim was withdrawn (no checked source found) is left out altogether
+      ...data.items.map((i, k) => [i, k]).filter(([i, k]) => i.evidence && (i.qdayImpact || ['cryptanalysis', 'resource-estimation'].includes(i.cluster)) &&
+        (data.claims || []).find(c => c.id === `evidence/items.json:items[${k}].evidence.claim`)?.status !== 'withdrawn').map(([i, k]) =>
         `- ${i.id}: ${i.title}. ${i.evidence.claim} (${i.evidence.level}; ${i.evidence.sources?.[0]?.date || 'undated'}; ${sourceMark(data.claims, `evidence/items.json:items[${k}].evidence.claim`)})`),
       '', `Signals from the last year (${recent.length}):`,
       ...recent.map(s => `- [${s.id}] ${s.date} ${s.direction}: ${s.title}. Quote: "${s.source.quote}" (${s.source.publisher})`),
