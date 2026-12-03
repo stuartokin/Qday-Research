@@ -32,6 +32,22 @@ function chk(file,path){const c=CLAIMS.get(file+':'+path);if(!c||c.kind!=='fact'
   const q=s?` <q>${escH(s.quote)}</q> <a href="${safeUrl(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(s.title||'source')} ↗</a>${s.sourceKind?` <small>(${escH(KIND[s.sourceKind]||s.sourceKind)}, found by web search)</small>`:''}`:'';
   const when=(c.sources.find(x=>x.checked)||{}).checked;
   return `<div class="chk chk-${cl}" title="${escH(lab)}"><b>${ic} ${escH(lab)}</b>${when?` <small>checked ${fmt(when)}</small>`:''}${q}${s&&s.note?` <small>${escH(s.note)}</small>`:''}</div>`;}
+// Claims marked in the data by withdraw.js (tagClaims): show a claim's check next to it wherever it appears
+function claimOf(o,k=''){const id=o&&o._c&&o._c[k];const c=id&&CLAIMS.get(id);return c&&c.kind==='fact'?c:null;}
+function chkOf(o,k=''){const c=claimOf(o,k);if(!c)return'';const i=c.id.indexOf(':');return chk(c.id.slice(0,i),c.id.slice(i+1));}
+function bestSrc(c){return c&&c.sources.find(x=>x.status===c.status&&x.quote);}
+function chkLab(c){return (claims.labels&&claims.labels[c.status])||c.status;}
+function chkLink(s){return `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(s.title||'source')} ↗</a>`;}
+function chkMini(o,k=''){const c=claimOf(o,k);if(!c)return'';const [ic,cl]=CHK[c.status]||['○','no'];const s=bestSrc(c);
+  return `<span class="chkm chk-${cl}" title="${escH(chkLab(c))}">${ic} ${s?chkLink(s):escH(chkLab(c))}</span>`;}
+function chkTip(o,k=''){const c=claimOf(o,k);if(!c)return'';const [ic,cl]=CHK[c.status]||['○','no'];const s=bestSrc(c);
+  return `<br><span class="chkm chk-${cl}">${ic} ${escH(chkLab(c))}${s?': '+escH(s.title||'source'):''}</span>`;}
+// A row of the checked sources behind a chart, under it
+function srcRow(id,cs){const svg=$(id);if(!svg)return;let box=$(id+'Src');
+  if(!box){box=document.createElement('div');box.id=id+'Src';box.className='srcrow';svg.after(box);}
+  const by=new Map();cs.filter(Boolean).forEach(c=>{const s=bestSrc(c),key=s?s.url:'#'+c.status;const e=by.get(key)||{c,s,n:0};e.n++;by.set(key,e);});
+  box.innerHTML=by.size?`<b>${escH(TX('srcRowHead'))}</b> `+[...by.values()].map(({c,s,n})=>{const [ic,cl]=CHK[c.status]||['○','no'];
+    return `<span class="chkm chk-${cl}" title="${escH(chkLab(c))}">${ic} ${s?chkLink(s):escH(chkLab(c))}${n>1?` <small>×${n}</small>`:''}</span>`;}).join(' '):'';}
 function chkSummary(){if(!window.claims||!claims.counts)return'';const n=claims.counts,L=claims.labels||{};
   const facts=Object.entries(n).filter(([k])=>k!=='assessment').reduce((a,[,v])=>a+v,0);
   const gone=claims.claims.filter(c=>c.status==='withdrawn');
@@ -43,6 +59,18 @@ const curVerdict=h=>[...(h||[])].reverse().find(x=>x.agreed)||null;
 function reportLink(what,url){const u=TX('reportIssueUrl');if(!u)return'';
   const q=`?title=${encodeURIComponent('Error report: '+what)}&body=${encodeURIComponent(`What is wrong (and a source if you have one):\n\n\n---\nItem: ${what}\nPage: ${location.href}${url?'\nSource: '+url:''}`)}`;
   return `<a class="rpt" href="${safeUrl(u+q)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Report an error ↗</a>`;}
+// Readiness written by the Readiness pass (data/readiness.json): checked sentences, the stage both AIs agreed, and
+// the original v3.5 text kept underneath. Returns '' when there is no entry yet (the page then shows the original).
+const RCLS={'in use':'fwd','being tested':'ann','plan published':'ann','no public plan':'same',"can't tell":'unk'};
+function readyEntry(kind,name){const e=window.readiness&&readiness.entities&&readiness.entities.find(x=>x.key===kind+':'+name);return e&&((e.products||[]).length||(e.progress||[]).length)?e:null;}
+function readyBlock(kind,name,orig){const e=readyEntry(kind,name);if(!e)return'';
+  const list=(h,xs)=>xs&&xs.length?`<div class="silbl">${escH(TX(h))}</div><ul class="rlist">${xs.map(x=>`<li>${escH(x.text)}${chkMini(x)}</li>`).join('')}</ul>`:'';
+  const st=e.stage?`<div class="vnow"><span class="vd vd-${RCLS[e.stage]||'unk'}">${escH(e.stage)}</span> <small>${escH(e.stageWhy||'')}</small></div>`:'';
+  return `<div class="ai5 rblock"><div class="silbl">${escH(TX('readyHead'))} <small>${escH(fmt(e.date))}</small></div>${st}
+    ${e.underReview?`<div class="sitext"><i>${escH(TX('readyReview'))}</i> ${escH(e.underReview)}</div>`:''}
+    ${list('readyProducts',e.products)}${list('readyProgress',e.progress)}
+    <small class="ailab">${escH(e.label||'')} Models: ${escH([e.by,e.second&&e.second.model].filter(Boolean).join(' and '))}.</small>${reportLink(name,(e.progress&&e.progress[0]||{}).url)}
+    <details class="rorig"><summary>${escH(TX('readyOrig'))}</summary>${orig}</details></div>`;}
 function verdictBlock(kind,name){const vd=window.verdicts&&verdicts.history&&verdicts.history[kind+':'+name];
   const head=`<div class="silbl">Weekly AI verdict</div>`;
   if(!vd||!vd.length)return `<div class="ai5 vblock">${head}<div class="sitext">${escH(TX('verdictNone'))}</div>${reportLink(name)}</div>`;
@@ -182,7 +210,7 @@ function loadAns(){try{const s=sessionStorage.getItem('qday_assess');if(s){const
 function segId(k){return 'seg'+k[0].toUpperCase()+k.slice(1);}
 function setAssess(m){aMode=m;['exec','tech','auditor'].forEach(k=>$(segId(k)).classList.toggle('on',k===m));$('aNote').textContent=aNotes[m];const pk=$('aPick');if(pk)pk.hidden=true;const s2=$('aStep2');if(s2)s2.hidden=false;buildAssess();scoreAssess();}
 function buildAssess(){
-  $('assessQs').innerHTML=assess[aMode].map((q,i)=>{const cur=aAns[aMode][i];const rec=recTopics[recMap[aMode][i]];const recHtml=rec?`<button class="reccall" aria-expanded="false" onclick="toggleRec(this)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h10a2 2 0 012 2v14l-7-3-7 3z"/></svg>NCSC &amp; international guidance<svg class="ic chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="recbody" hidden><p>${rec.t}</p><div class="reclinks">${rec.l.map(x=>`<a class="srclink" href="${x[1]}" target="_blank" rel="noopener">${linkIcon}${x[0]} ↗</a>`).join('')}</div></div>`:'';return `<div class="aq"><div class="qt"><span class="qn">${i+1}</span><span>${q.q}</span></div><div class="aopts">${q.o.map((o,j)=>`<button class="aopt${cur&&cur.j===j?' on':''}" onclick="pickAns(${i},${j},${o[1]})">${o[0]}</button>`).join('')}</div><div class="qwrow"><span class="qwlab">weight · ${q.dim==='shelf'?'sets X':q.dim==='ag'?'drives Y':'maturity only'}</span><input id="qwIn_${i}" type="range" min="0" max="200" value="${Math.round(qw(i)*100)}" oninput="setQW(${i},this.value)" aria-label="Weight of this question"><output id="qwOut_${i}">${fmtW(qw(i))}</output><button class="qwi" onclick="toggleQwExp(${i})" aria-label="Why this default weight" title="Why this default?">ⓘ</button><button class="qwi" onclick="resetQW1(${i})" aria-label="Reset this weight to its default" title="Reset to default">↺</button></div><div class="qwexp" id="qwExp_${i}" hidden>Default ${fmtW(q.dw||1)} — ${q.wr||''}</div>${recHtml}</div>`;}).join('');
+  $('assessQs').innerHTML=assess[aMode].map((q,i)=>{const cur=aAns[aMode][i];const rec=recTopics[recMap[aMode][i]];const recHtml=rec?`<button class="reccall" aria-expanded="false" onclick="toggleRec(this)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h10a2 2 0 012 2v14l-7-3-7 3z"/></svg>NCSC &amp; international guidance<svg class="ic chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="recbody" hidden><p>${rec.t}${chkMini(rec,'t')}</p><div class="reclinks">${rec.l.map(x=>`<a class="srclink" href="${x[1]}" target="_blank" rel="noopener">${linkIcon}${x[0]} ↗</a>`).join('')}</div></div>`:'';return `<div class="aq"><div class="qt"><span class="qn">${i+1}</span><span>${q.q}</span></div><div class="aopts">${q.o.map((o,j)=>`<button class="aopt${cur&&cur.j===j?' on':''}" onclick="pickAns(${i},${j},${o[1]})">${o[0]}</button>`).join('')}</div><div class="qwrow"><span class="qwlab">weight · ${q.dim==='shelf'?'sets X':q.dim==='ag'?'drives Y':'maturity only'}</span><input id="qwIn_${i}" type="range" min="0" max="200" value="${Math.round(qw(i)*100)}" oninput="setQW(${i},this.value)" aria-label="Weight of this question"><output id="qwOut_${i}">${fmtW(qw(i))}</output><button class="qwi" onclick="toggleQwExp(${i})" aria-label="Why this default weight" title="Why this default?">ⓘ</button><button class="qwi" onclick="resetQW1(${i})" aria-label="Reset this weight to its default" title="Reset to default">↺</button></div><div class="qwexp" id="qwExp_${i}" hidden>Default ${fmtW(q.dw||1)} — ${q.wr||''}</div>${recHtml}</div>`;}).join('');
   $('aresetBtn').hidden=Object.keys(aAns[aMode]).length===0;
 }
 function pickAns(i,j,val){
@@ -254,8 +282,8 @@ function buildStack(){
   $('score').textContent=score+'%';$('ring').style.setProperty('--p',score);
   $('scoreCalc').innerHTML='The simple, unweighted mean of the six readiness values below \u2014 ('+pcts.join(' + ')+') \u00f7 '+pcts.length+' \u2248 '+score+'%. It is a rough orientation aid, not a measurement: a low score on any single long-pole (logical qubits, physical scale, depth) gates the whole attack, so the true picture is closer to the weakest links than to the average.';
 }
-function buildNodes(){$('nodes').innerHTML=model.ncsc.map((n,i)=>`<div class="node"><div class="yr">${n.year}</div><div class="ttl">${n.title}</div><div class="days" data-i="${i}">${daysTo(n.date).toLocaleString('en-GB')} days left</div><div class="act">${n.info}</div><div class="novice">${n.novice}</div><a class="srclink" href="${n.href}" target="_blank" rel="noopener">${linkIcon}${n.srcLabel} ↗</a></div>`).join('');}
-function buildRegs(){$('regs').innerHTML=model.regulations.map(r=>`<div class="regcard"><div class="rtop"><span class="flag">${r.region}</span><span class="rbody">${r.body}</span></div>${r.milestones.map(m=>`<div class="milestone"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}${r.href?`<a class="srclink" href="${r.href}" target="_blank" rel="noopener">${linkIcon}${r.srcLabel} ↗</a>`:`<div class="rsrc">${r.srcLabel}</div>`}</div>`).join('');}
+function buildNodes(){$('nodes').innerHTML=model.ncsc.map((n,i)=>`<div class="node"><div class="yr">${n.year}</div><div class="ttl">${n.title}</div><div class="days" data-i="${i}">${daysTo(n.date).toLocaleString('en-GB')} days left</div><div class="act">${n.info}${chkMini(n,'info')}</div><div class="novice">${n.novice}</div><a class="srclink" href="${n.href}" target="_blank" rel="noopener">${linkIcon}${n.srcLabel} ↗</a></div>`).join('');}
+function buildRegs(){$('regs').innerHTML=model.regulations.map(r=>`<div class="regcard"><div class="rtop"><span class="flag">${r.region}</span><span class="rbody">${r.body}</span></div>${r.milestones.map(m=>`<div class="milestone"><b>${m[0]}</b><span>${m[1]}${chkMini(m)}</span></div>`).join('')}${r.href?`<a class="srclink" href="${r.href}" target="_blank" rel="noopener">${linkIcon}${r.srcLabel} ↗</a>`:`<div class="rsrc">${r.srcLabel}</div>`}</div>`).join('');}
 function buildChangelog(){$('changelog').innerHTML=model.changelog.map(c=>`<div class="logitem"><time>${c.d}</time><span>${c.t} <a class="srclink" href="${c.u}" target="_blank" rel="noopener">${c.s} ↗</a></span></div>`).join('');}
 
 /* ============================ THREATS ============================ */
@@ -266,7 +294,7 @@ function buildCatFilter(){$('catFilter').innerHTML=Object.entries(catMeta).map((
   +`<button class="catchip${volOff?' off':''}" data-c="vol" aria-pressed="${!volOff}" title="Illustrative annual-volume layer" onclick="toggleCat('vol')"><span class="dot" style="background:#ff8a3d;width:5px;height:5px"></span>Attack volume (annual)</button>`;}
 function toggleCat(k){let off;if(k==='vol'){volOff=!volOff;off=volOff;const b=document.querySelector('.catchip[data-c="vol"]');if(b){b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));}drawVulnCluster();return;}if(k.indexOf('atk_')===0){const kk=k.slice(4);atkOff[kk]=!atkOff[kk];off=atkOff[kk];buildAttacks();}else{catOff[k]=!catOff[k];off=catOff[k];buildVulns();}const b=document.querySelector('.catchip[data-c="'+k+'"]');if(b){b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));}drawVulnCluster();}
 function drawVulnCluster(){
-  const svg=$('chartVuln');if(!svg)return;svg.innerHTML='';
+  const svg=$('chartVuln');if(!svg)return;svg.innerHTML='';srcRow('chartVuln',Object.keys(ransomVolume).map(y=>claimOf(ransomVolume,y)));
   const W=540,H=340,L=42,R=18,T=18,B=52;
   const _minY=Math.min.apply(null,vulns.map(v=>v.year).concat(attacks.map(a=>a.year)));
   const _maxY=Math.max.apply(null,vulns.map(v=>v.year).concat(attacks.map(a=>a.year)));
@@ -333,7 +361,7 @@ function buildAttacks(){
   $('attackList').innerHTML=attacks.filter(a=>!atkOff[a.akind]).map(a=>`<div class="atk" role="button" tabindex="0" aria-expanded="false" data-k="${a.name}" onclick="cardTog(this)" onkeydown="cardKey(event,this)"><div class="atop"><span class="aname">${a.name}</span><span class="ayear">${a.year}</span></div><span class="atype">${a.type}</span><div class="arow"><b>Target:</b> ${a.brand}</div><div class="arow"><b>Attribution:</b> ${a.attribution}</div><div class="more-btn">Tap for method, impact &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="amore"><div class="arow"><b>Method:</b> ${a.method}</div>${chk('attacks.json',`[${attacks.indexOf(a)}].method`)}<div class="arow"><b>Impact:</b> ${a.impact}</div>${chk('attacks.json',`[${attacks.indexOf(a)}].impact`)}<div class="arow prevent"><b>✓ Prevented by:</b> ${a.prevented}</div><a class="srclink" href="${a.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${a.src} ↗</a><button class="backg" onclick="backToGraph(event)">↑ Back to graph</button></div></div>`).join('');
 }
 function drawSizes(){
-  const svg=$('chartSizes');if(!svg)return;svg.innerHTML='';
+  const svg=$('chartSizes');if(!svg)return;svg.innerHTML='';srcRow('chartSizes',sizes.map(d=>claimOf(d,'bytes')));
   const W=540,L=8,R=14,T=8,B=30,rowH=42,vpad=70,log=Math.log10;
   const data=sizes.slice().sort((a,b)=>a.bytes-b.bytes),H=T+B+data.length*rowH;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
@@ -354,7 +382,7 @@ function drawSizes(){
 }
 function showSizeInfo(name,e){
   const d=sizes.find(s=>s.name===name);if(!d)return;const box=$('sizeInfo');
-  box.innerHTML=`<button class="cox" onclick="closeCallout('sizeInfo')" aria-label="Close">×</button><div class="siname">${d.name} <span class="sistd ${d.pqc?'pq':'cl'}">${d.std}</span> <span class="sibytes">${(d.approx?'~':'')+d.bytes.toLocaleString('en-GB')} bytes</span></div><div class="silbl">What it is</div><div class="sitext">${d.what}</div><div class="silbl">In plain terms</div><div class="sitext">${d.lay}</div><a class="srclink" href="${d.url}" target="_blank" rel="noopener" style="margin-top:10px">${linkIcon}NIST PQC (FIPS 203/204/205) ↗</a>`;
+  box.innerHTML=`<button class="cox" onclick="closeCallout('sizeInfo')" aria-label="Close">×</button><div class="siname">${d.name} <span class="sistd ${d.pqc?'pq':'cl'}">${d.std}</span> <span class="sibytes">${(d.approx?'~':'')+d.bytes.toLocaleString('en-GB')} bytes</span></div><div class="silbl">What it is</div><div class="sitext">${d.what}</div><div class="silbl">In plain terms</div><div class="sitext">${d.lay}</div>${chkOf(d,'bytes')}<a class="srclink" href="${d.url}" target="_blank" rel="noopener" style="margin-top:10px">${linkIcon}NIST PQC (FIPS 203/204/205) ↗</a>`;
   box.hidden=false;_coAt=Date.now();placeCallout(box,e);
 }
 function buildVendFilter(){$('vendFilter').innerHTML=Object.entries(vendSectors).map(([k,m])=>`<button class="catchip" data-c="v_${k}" aria-pressed="true" title="Tap to show/hide" onclick="toggleVend('${k}')"><span class="dot" style="background:${m.color}"></span>${m.label}</button>`).join('');}
@@ -412,13 +440,14 @@ function showVendInfo(name){
   const v=vendors.find(x=>x.n===name);if(!v)return;const box=$('vendInfo');if(!box)return;
   const col=vendSectors[v.sec].color;
   const bars=v.s.map((sc,i)=>`<div class="vsrow"><span class="vslbl">${sublabels[i]}</span><span class="vsbar"><i style="width:${Math.round(sc/submax[i]*100)}%;background:${col}"></i></span><span class="vsval">${sc}</span></div>`).join('');
+  const vOrig=`<div class="silbl">Products in scope</div><div class="sitext">${v.prod}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].prod`)}
+  <div class="silbl">Cryptographic situation</div><div class="sitext">${v.crypto}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].crypto`)}`;
   const evd=v.ev.map(e=>`<a class="srclink" href="${e[1]}" target="_blank" rel="noopener">${linkIcon}${e[0]} \u2197</a>`).join('');
   box.innerHTML=`<button class="cox" onclick="closeCallout('vendInfo')" aria-label="Close">\u00d7</button>
   <div class="siname">${v.n} <span class="sistd" style="border-color:${col};color:${col}">${vendSectors[v.sec].label}</span> <span class="sibytes">${v.score}/100 \u00b7 ${v.tier}</span></div>
   <div class="vsub">${bars}</div>
   <div class="silbl">Rationale (AI analysis \u2014 unverified)</div><div class="sitext">${v.why}</div>
-  <div class="silbl">Products in scope</div><div class="sitext">${v.prod}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].prod`)}
-  <div class="silbl">Cryptographic situation</div><div class="sitext">${v.crypto}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].crypto`)}
+  ${readyBlock('vendor',v.n,vOrig)||vOrig}
   <div class="silbl">Evidence \u00b7 confidence: ${v.conf}</div><div class="vevd">${evd}</div>
   ${verdictBlock('vendor',v.n)}
   <div class="vfoot">${TX('vendorFoot')}</div>`;
@@ -432,7 +461,7 @@ function vendorCSV(){
   try{const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qday-vendor-crypto-analysis.csv';document.body.appendChild(a);a.click();a.remove();}catch(e){}
 }
 function drawGantt(){
-  const svg=$('chartGantt');if(!svg)return;svg.innerHTML='';
+  const svg=$('chartGantt');if(!svg)return;svg.innerHTML='';srcRow('chartGantt',gantt.flatMap(g=>g.marks).map(m=>claimOf(m)));
   const W=540,L=66,R=16,T=16,B=30,rowH=34,x0=2024,x1=2042;
   const H=T+B+gantt.length*rowH;svg.setAttribute('viewBox','0 0 '+W+' '+H);
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R);
@@ -451,7 +480,7 @@ function drawGantt(){
     svg.appendChild(el('rect',{x:px(g.start),y:y-4,width:Math.max(3,px(g.end)-px(g.start)),height:8,rx:4,fill:cD,opacity:.32}));
     g.marks.forEach(m=>{
       const cx=px(m.y);
-      const tip='<b>'+g.region+' · '+m.y+'</b><br>'+m.l+'<br><span style="opacity:.7">tap for detail</span>';
+      const tip='<b>'+g.region+' · '+m.y+'</b><br>'+m.l+chkTip(m)+'<br><span style="opacity:.7">tap for detail</span>';
       const halo=el('circle',{cx,cy:y,r:13,fill:'transparent',style:'cursor:pointer;pointer-events:all'});
       const dot=el('circle',{cx,cy:y,r:5,fill:cT,stroke:bg,'stroke-width':1.4,style:'cursor:pointer;pointer-events:all'});
       [halo,dot].forEach(t=>{
@@ -470,7 +499,7 @@ let _coAt=0;
 function showGanttInfo(g,m,e){
   const box=$('ganttInfo');if(!box)return;
   const link=g.url?`<a class="srclink" href="${g.url}" target="_blank" rel="noopener" style="margin-top:9px">${linkIcon}${g.region} source ↗</a>`:'<div class="vhint" style="margin-top:8px">No public link for this row — see Methodology &amp; sources.</div>';
-  box.innerHTML=`<button class="cox" onclick="closeCallout('ganttInfo')" aria-label="Close">×</button><div class="siname">${g.region} · ${m.y} <span class="sistd pq">${g.body}</span></div><div class="silbl">${m.l}</div><div class="sitext">${m.d}</div>${link}`;
+  box.innerHTML=`<button class="cox" onclick="closeCallout('ganttInfo')" aria-label="Close">×</button><div class="siname">${g.region} · ${m.y} <span class="sistd pq">${g.body}</span></div><div class="silbl">${m.l}</div><div class="sitext">${m.d}</div>${chkOf(m)}${link}`;
   box.hidden=false;_coAt=Date.now();placeCallout(box,e);
 }
 function closeCallout(id){if(Date.now()-_coAt<450)return;const b=$(id);if(b)b.hidden=true;}
@@ -527,7 +556,7 @@ function hideTip(){$('tip').classList.remove('show');}
 function addPt(svg,cx,cy,r,color,tip){const c=el('circle',{cx,cy,r,fill:cssvar('--bg'),stroke:color,'stroke-width':2,class:'pt',style:'cursor:pointer;pointer-events:all'});c.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});c.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});c.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});tapOpen(c,e=>showTip(svg,e,tip));kbd(c,tip.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),e=>showTip(svg,e,tip));c.addEventListener('blur',hideTip);svg.appendChild(c);}
 
 function drawCollapse(){
-  const svg=$('chartCollapse');svg.innerHTML='';
+  const svg=$('chartCollapse');svg.innerHTML='';srcRow('chartCollapse',[...collapse.required,...collapse.builtReported,...collapse.builtRoadmap].map(p=>claimOf(p)));
   const W=540,H=330,L=46,R=24,T=22,B=46,yBot=0,yTop=9,log=Math.log10;
   const floor=model.targets[tgt].floor;
   const req=collapse.required.slice();if(tgt==='ecc')req.push({x:2026,y:5e5,ev:TX('eccFloorNote')});
@@ -563,16 +592,16 @@ function drawCollapse(){
   svg.appendChild(el('circle',{cx:ix,cy:iy,r:2.6,fill:cInk}));
   svg.appendChild(el('text',{x:ix,y:iy-11,'text-anchor':'middle',fill:cInk,'font-family':'monospace','font-size':10.5,'font-weight':700},'Q-Day \u2248'+yr));
   // data points with tips
-  req.forEach(p=>addPt(svg,px(p.x),py(log(p.y)),3.2,cT,'<b>'+p.x+'</b><br>'+p.ev));
-  rep.forEach(p=>addPt(svg,px(p.x),py(log(p.y)),2.9,cD,'<b>'+p.x+'</b><br>'+p.ev));
-  road.slice(1).forEach(p=>addPt(svg,px(p.x),py(log(p.y)),2.9,cD,'<b>'+p.x+'</b><br>'+p.ev));
+  req.forEach(p=>addPt(svg,px(p.x),py(log(p.y)),3.2,cT,'<b>'+p.x+'</b><br>'+p.ev+chkTip(p)));
+  rep.forEach(p=>addPt(svg,px(p.x),py(log(p.y)),2.9,cD,'<b>'+p.x+'</b><br>'+p.ev+chkTip(p)));
+  road.slice(1).forEach(p=>addPt(svg,px(p.x),py(log(p.y)),2.9,cD,'<b>'+p.x+'</b><br>'+p.ev+chkTip(p)));
   // labels
   svg.appendChild(el('text',{x:px(req[0].x)+3,y:py(log(req[0].y))-8,fill:cT2,'font-family':'monospace','font-size':10,'font-weight':600},'required'));
   svg.appendChild(el('text',{x:px(rep[0].x)+3,y:py(log(rep[0].y))+14,fill:cD2,'font-family':'monospace','font-size':10,'font-weight':600},'built'));
   applyTargetText(yr);
 }
 function drawOutlook(){
-  const svg=$('chartOutlook');svg.innerHTML='';
+  const svg=$('chartOutlook');svg.innerHTML='';srcRow('chartOutlook',[...outlook,...griCurve].map(o=>claimOf(o)));
   const W=540,H=330,L=44,R=20,T=20,B=54,x0=2022,x1=2045;
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=v=>T+(100-v)/100*(H-T-B);
   const cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cInk=cssvar('--ink'),cF=cssvar('--faint');
@@ -584,7 +613,7 @@ function drawOutlook(){
   let d='';griCurve.forEach((g,i)=>{d+=(i?'L':'M')+px(g.y)+' '+py(g.p)+' ';});
   svg.appendChild(el('path',{d,fill:'none',stroke:cD,'stroke-width':2.3,'stroke-linejoin':'round'}));
   svg.appendChild(el('line',{x1:L,y1:py(50),x2:W-R,y2:py(50),stroke:cD2,'stroke-width':1,'stroke-dasharray':'2 4',opacity:.5}));
-  griCurve.forEach(g=>{addPt(svg,px(g.y),py(g.p),3.2,cD2,'<b>'+g.p+'% by '+g.y+TX('griTipHead'));svg.appendChild(el('text',{x:px(g.y),y:py(g.p)-9,'text-anchor':'middle',fill:cD2,'font-family':'monospace','font-size':9},g.p+'%'));});
+  griCurve.forEach(g=>{addPt(svg,px(g.y),py(g.p),3.2,cD2,'<b>'+g.p+'% by '+g.y+TX('griTipHead')+chkTip(g));svg.appendChild(el('text',{x:px(g.y),y:py(g.p)-9,'text-anchor':'middle',fill:cD2,'font-family':'monospace','font-size':9},g.p+'%'));});
 }
 
 /* ============================ TARGET TOGGLE ============================ */
@@ -732,7 +761,7 @@ function drawMgmt(){const svg=$('mgmtSvg');if(!svg)return;svg.innerHTML='';
     g.style.cursor='pointer';g.setAttribute('tabindex','0');
     const show=()=>{_mgSel={t:'f',i:i};drawMgmt();
       const pr=mgPr.filter(p=>p.f.includes(i)).map(p=>p.n).join(' \u00b7 ');
-      $('mgmtOut').innerHTML='<b style="color:'+f.c+'">'+f.n+'</b> \u2014 '+f.d+'<br><span style="opacity:.8">Demands: '+pr+'.</span> <a class="srclink" href="'+f.u+'" target="_blank" rel="noopener">'+f.s+' \u2197</a>';};
+      $('mgmtOut').innerHTML='<b style="color:'+f.c+'">'+f.n+'</b> \u2014 '+f.d+chkMini(f,'d')+'<br><span style="opacity:.8">Demands: '+pr+'.</span> <a class="srclink" href="'+f.u+'" target="_blank" rel="noopener">'+f.s+' \u2197</a>';};
     tapOpen(g,show);g.addEventListener('mouseenter',show);kbd(g,f.n,show);
     svg.appendChild(g);
     svg.appendChild(el('text',{x:LX-22,y:y+2.8,fill:dim?mut:f.c,'font-family':'monospace','font-size':7.4,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none'},f.n));});
@@ -794,7 +823,7 @@ function drawOrgs(){const svg=$('chartOrgs');if(!svg)return;svg.innerHTML='';
 function showOrgInfo(name){const o=orgs.find(x=>x.n===name);if(!o)return;const box=$('orgInfo');const col=orgSectors[o.sec].color;
   box.innerHTML='<button class="cox" onclick="closeCallout(\'orgInfo\')" aria-label="Close">\u00d7</button>'
    +'<b style="color:'+col+'">'+o.n+'</b> <span class="vconf">'+orgSectors[o.sec].label+' \u00b7 readiness '+o.score+'/100 \u00b7 confidence: '+o.conf+'</span>'
-   +'<p style="margin:8px 0 6px">'+o.what+'</p>'+chk('orgs.json','['+orgs.indexOf(o)+'].what')
+   +(()=>{const orig='<p style="margin:8px 0 6px">'+o.what+'</p>'+chk('orgs.json','['+orgs.indexOf(o)+'].what');return readyBlock('org',o.n,orig)||orig;})()
    +'<p style="margin:6px 0;color:var(--muted);font-size:11px;line-height:1.6"><b>Why this score:</b> '+o.why+'</p>'
    +'<div class="vevd">'+o.ev.map(e=>'<a class="srclink" href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+' \u2197</a>').join('')+'</div>'
    +verdictBlock('org',o.n)
@@ -817,7 +846,7 @@ function drawConst(){const svg=$('constSvg');if(!svg)return;svg.innerHTML='';
   svg.appendChild(el('text',{x:cx,y:cy+21,fill:ink,'font-family':'monospace','font-size':7.5,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none'},'MANAGED CRYPTOGRAPHY'));
   nodes.forEach((nd,i)=>{const col=nd.d.g==='std'?'#46d4c4':'#ff9e3d';
     const c=_star(svg,nd.x,nd.y,4.6,col);c.style.cursor='pointer';c.setAttribute('tabindex','0');
-    const show=()=>{$('constOut').innerHTML='<b style="color:'+col+'">'+nd.d.n+'</b> \u2014 '+nd.d.d+' <a class="srclink" href="'+nd.d.u+'" target="_blank" rel="noopener">'+nd.d.s+' \u2197</a>';};
+    const show=()=>{$('constOut').innerHTML='<b style="color:'+col+'">'+nd.d.n+'</b> \u2014 '+nd.d.d+chkMini(nd.d,'d')+' <a class="srclink" href="'+nd.d.u+'" target="_blank" rel="noopener">'+nd.d.s+' \u2197</a>';};
     tapOpen(c,show);c.addEventListener('mouseenter',show);kbd(c,nd.d.n,show);
     svg.appendChild(c);
     const above=nd.y<cy;
@@ -836,7 +865,7 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
     svg.appendChild(el('path',{d:'M'+(ax-4*Math.cos(t)).toFixed(1)+' '+(ay-4*Math.sin(t)).toFixed(1)+' L'+(ax+4*Math.cos(t)).toFixed(1)+' '+(ay+4*Math.sin(t)).toFixed(1)+' L'+(ax+7*Math.cos(a2+Math.PI/2+0.35)).toFixed(1)+' '+(ay+7*Math.sin(a2+Math.PI/2+0.35)).toFixed(1)+' Z',fill:mut,opacity:.5,style:'pointer-events:none'}));
     const g=el('circle',{cx:x,cy:y,r:17,fill:cssvar('--solid')||'#0d1417',stroke:cols[i],'stroke-width':1.6});
     g.style.cursor='pointer';g.setAttribute('tabindex','0');
-    const show=()=>{$('cycleOut').innerHTML='<b style="color:'+cols[i]+'">'+(i+1)+' \u00b7 '+st.n+'</b> \u2014 '+st.d+' <a class="srclink" href="'+st.u+'" target="_blank" rel="noopener">'+st.s+' \u2197</a>';};
+    const show=()=>{$('cycleOut').innerHTML='<b style="color:'+cols[i]+'">'+(i+1)+' \u00b7 '+st.n+'</b> \u2014 '+st.d+chkMini(st,'d')+' <a class="srclink" href="'+st.u+'" target="_blank" rel="noopener">'+st.s+' \u2197</a>';};
     tapOpen(g,show);g.addEventListener('mouseenter',show);kbd(g,st.n,show);
     svg.appendChild(el('circle',{cx:x,cy:y,r:21,fill:cols[i],opacity:.10,style:'pointer-events:none'}));
     svg.appendChild(g);

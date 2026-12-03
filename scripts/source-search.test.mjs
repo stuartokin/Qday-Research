@@ -126,3 +126,11 @@ test('a claim the AI gave no answer about is not removed; it waits for the next 
   assert.equal(claims[1].sourceSearch, undefined);
   assert.equal(r.waiting, 1);
 });
+
+test('a claim with no page found is searched again when the search prompt changes, not otherwise', () => {
+  const c = { kind: 'fact', status: 'withdrawn', sourceSearch: { date: '2026-12-01', tried: [], prompt: 'aaa' } };
+  assert.equal(needsSearch(c, '2026-12-03', 28, 'aaa'), false);
+  assert.equal(needsSearch(c, '2026-12-03', 28, 'bbb'), true);
+  const tried = { ...c, sourceSearch: { ...c.sourceSearch, tried: [{ url: 'https://x', result: 'blocked' }] } };
+  assert.equal(needsSearch(tried, '2026-12-03', 28, 'bbb'), false);
+});

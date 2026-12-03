@@ -7,6 +7,7 @@
 //   node scripts/source-search.mjs [--budget=1] [--max=500]   after scripts/sources-check.mjs in the same run
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { norm } from './verify.mjs';
 import { readSource, SourceError, fingerprint } from './text.mjs';
 import { load, save, counts, claimStatus } from './claims.mjs';
@@ -31,15 +32,17 @@ export const TOOL = {
 };
 
 // Which claims to search for (pure; tested)
-export function needsSearch(c, today, retryDays = 28) {
+// A claim for which no page at all was found is searched again at once when the search prompt changes (promptId).
+export function needsSearch(c, today, retryDays = 28, promptId = null) {
   if (c.kind !== 'fact' || ['confirmed', 'partial', 'site', 'unchecked'].includes(c.status)) return false;
   if (!c.sourceSearch?.date) return true;
+  if (promptId && !(c.sourceSearch.tried || []).length && c.sourceSearch.prompt !== promptId) return true;
   return (Date.parse(today) - Date.parse(c.sourceSearch.date)) / DAY >= retryDays;
 }
 
 // Read a page once (kept in the run's cache for the quote finder), at most one request per site every 2 s
 const lastHit = {};
-async function readPage(url) {
+export async function readPage(url) {
   const hit = cached(url);
   if (hit) return hit;
   const h = (() => { try { return new URL(url).hostname; } catch { return url; } })();
@@ -55,7 +58,7 @@ async function readPage(url) {
 }
 
 // Add what one claim's search found (pure apart from reading pages; tested with a stand-in reader)
-export async function takeAnswer(c, a, { model, today, read = readPage }) {
+export async function takeAnswer(c, a, { model, today, read = readPage, promptId = null }) {
   // No answer about this claim is not the same as "nothing found": leave it to be searched again
   if (!a) return c;
   const tried = [];
@@ -76,7 +79,7 @@ export async function takeAnswer(c, a, { model, today, read = readPage }) {
     c.sources.push(s);
     tried.push({ url: p.url, kind: p.kind, result: s.status });
   }
-  c.sourceSearch = { date: today, model, tried };
+  c.sourceSearch = { date: today, model, tried, ...(promptId ? { prompt: promptId } : {}) };
   return c;
 }
 
@@ -94,7 +97,8 @@ export function settle(c) {
 }
 
 export async function searchAll({ claims, search, ask, prompts, today, cfg, max = 500, read = readPage, log = console.log }) {
-  const todo = claims.filter(c => needsSearch(c, today, cfg.search.retryDays)).slice(0, max);
+  const promptId = createHash('sha256').update(prompts.search || '').digest('hex').slice(0, 10);
+  const todo = claims.filter(c => needsSearch(c, today, cfg.search.retryDays, promptId)).slice(0, max);
   let stopped = null;
   const size = cfg.search.batch || 4, searched = [];
   const batches = []; for (let i = 0; i < todo.length; i += size) batches.push(todo.slice(i, i + size));
@@ -108,7 +112,7 @@ export async function searchAll({ claims, search, ask, prompts, today, cfg, max 
       catch (e) { if (!(e instanceof CapReached)) throw e; stopped = e.message; log(`Stopped: ${stopped}`); return; }
       if (r.error) { log(`${batch[0].label}…: ${r.error}`); continue; }
       const answerFor = k => (r.json.claims || []).find(x => String(x.claim).trim().toLowerCase() === `c${k + 1}`);
-      for (const [k, c] of batch.entries()) { const a = answerFor(k); if (!a) { log(`${c.label}: no answer this time`); continue; } await takeAnswer(c, a, { model: r.model, today, read }); searched.push(c); }
+      for (const [k, c] of batch.entries()) { const a = answerFor(k); if (!a) { log(`${c.label}: no answer this time`); continue; } await takeAnswer(c, a, { model: r.model, today, read, promptId }); searched.push(c); }
       log(`${searched.length}/${todo.length} claims searched (${r.searches} searches in this batch)`);
     }
   }

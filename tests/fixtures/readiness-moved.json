@@ -1,0 +1,11 @@
+{
+ "entities": [
+  {
+   "key": "vendor:Cloudflare", "kind": "vendor", "name": "Cloudflare", "date": "2026-12-03", "tried": "2026-12-03", "by": "test-model-a",
+   "products": [ { "text": "TEST product sentence <img src=x onerror=alert(1)>", "url": "https://www.cloudflare.com/x", "title": "TEST page", "quote": "TEST quote", "checked": "2026-12-03" } ],
+   "progress": [ { "text": "TEST progress sentence with a very-long-unbroken-word-to-check-the-phone-width-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "url": "https://blog.cloudflare.com/y", "title": "TEST blog", "quote": "TEST quote 2", "checked": "2026-12-03" } ],
+   "stage": "in use", "stageWhy": "TEST why", "second": { "model": "test-model-b", "stage": "in use", "reason": "r" },
+   "underReview": "TEST stage under review", "label": "AI-written TEST label"
+  }
+ ]
+}

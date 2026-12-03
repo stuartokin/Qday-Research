@@ -10,6 +10,9 @@ name: Weekly run
 # each quote is checked word for word by the script), then searches the web for sources for claims that still have no
 # checked source (scripts/source-search.mjs, Claude with web search, capped at £1 a week; the script reads each page
 # and checks the words). Claims still without a checked source are removed from the page until one is found.
+# It refreshes up to ten vendors' and organisations' Readiness a week (scripts/readiness.mjs, Claude with web search,
+# capped at £1 a week): sentences from their own or official pages, each quote and figure checked by the script, and a
+# stage that needs OpenAI to agree.
 # It also gives labelled AI opinions (scripts/opinions.mjs): vendor and organisation verdicts from their own or official
 # pages (a change needs both AIs), both AIs' Stack gauges, and a "what this means" line for cryptographic threats.
 # Cost: Claude and OpenAI, estimated and capped per month (capGBP in agents/models.json: £10, raised to £20 while building); the run stops itself before
@@ -23,12 +26,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish; search = check sources, then search the web for sources for unsupported claims (AI, up to the budget), remove what has none, and publish'
+        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish; search = check sources, then search the web for sources for unsupported claims (AI, up to the budget), remove what has none, and publish; readiness = check sources, then rewrite vendors'' and organisations'' Readiness from their own and official pages (AI, up to the budget), and publish'
         type: choice
-        options: [full, dry, collect, sources, quotes, search]
+        options: [full, dry, collect, sources, quotes, search, readiness]
         default: full
       budget:
-        description: 'Most the quote finder or the source search may spend this run, in £ (quotes and search modes; full mode uses £1 each)'
+        description: 'Most the quote finder, the source search or the Readiness pass may spend this run, in £ (quotes, search and readiness modes; full mode uses £1 each)'
         default: '3'
 
 permissions:
@@ -112,7 +115,7 @@ jobs:
         if: env.MODE != 'collect' && env.MODE != 'dry'
         run: node scripts/sources-check.mjs
       - name: Read, ask the AIs, check (first, so the catch-up jobs below can never use up its share of the cap)
-        if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search'
+        if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search' && env.MODE != 'readiness'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -132,15 +135,23 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/source-search.mjs --budget="${{ env.MODE == 'search' && github.event.inputs.budget || '1' }}"
+      - name: Readiness of vendors and organisations from their own and official pages (AI, capped; the script checks every quote)
+        if: env.MODE == 'readiness' || env.MODE == 'full'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          node scripts/readiness.mjs --budget="${{ env.MODE == 'readiness' && github.event.inputs.budget || '1' }}" ${{ env.MODE == 'readiness' && '--max=60' || '' }}
+          node scripts/sources-check.mjs --file=readiness.json   # register the new sentences and check them
       - name: Only files in data/ changed
         run: |
           CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
           if [ -n "$CHANGED" ]; then echo "::error::Unexpected files changed: $CHANGED"; exit 1; fi
       - name: Page tests (nothing is published if these fail)
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness'
         run: cd tests && npm test
       - name: Commit and publish
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness'
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
           git config user.name "qday-weekly[bot]"
@@ -154,14 +165,14 @@ jobs:
           fi
           git pull --rebase -q origin main && git push origin HEAD:main   # code may have been pushed during the run
       - name: Keep a failed run's data for 14 days (Actions → this run → Artifacts), so paid results can be checked
-        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search')
+        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness')
         uses: actions/upload-artifact@v4
         with:
           name: data-not-published
           path: data/
           retention-days: 14
       - name: Record what a run that failed its tests cost (nothing else is published)
-        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search')
+        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness')
         run: |
           node -e "const fs=require('fs'),r=JSON.parse(fs.readFileSync('data/run.json'));fs.writeFileSync('/tmp/runs.json',JSON.stringify(r.runs.filter(x=>x.date===new Date().toISOString().slice(0,10))))"
           git checkout -- data/ && git clean -fdq data/

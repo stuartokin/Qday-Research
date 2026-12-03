@@ -70,6 +70,11 @@ function* rules() {
   for (const [i, v] of D('vulns.json').entries()) {
     for (const f of ['affects', 'desc']) yield { file: 'vulns.json', path: `[${i}].${f}`, label: `${v.name} (${v.cve}): ${f === 'desc' ? 'what it is' : 'what it affects'}`, kind: 'fact', text: v[f], sources: src(v.url, v.src), remove: { blank: [f] } };
   }
+  // Readiness sentences written by the Readiness pass (scripts/readiness.mjs), each with its own page and checked quote
+  const R = fs.existsSync(path.join(ROOT, 'data', 'readiness.json')) ? D('readiness.json') : { entities: [] };
+  for (const [i, e] of R.entities.entries()) for (const f of ['products', 'progress']) for (const [j, x] of (e[f] || []).entries())
+    yield { file: 'readiness.json', path: `entities[${i}].${f}[${j}]`, label: `${e.name}: ${f === 'products' ? 'products' : 'post-quantum progress'}`, kind: 'fact', text: x.text,
+      sources: [{ url: x.url, title: x.title, quote: x.quote, quoteBy: e.by, quoteFound: x.checked }], origin: 'Readiness pass (AI-written)', remove: { drop: true } };
   const m = D('model.json');
   for (const k of Object.keys(m.targets)) yield { file: 'model.json', path: `targets.${k}.src`, label: `Qubits needed: ${m.targets[k].label}`, kind: 'fact', text: m.targets[k].src, sources: [], remove: { blank: ['src'] } };
   for (const [i, n] of m.ncsc.entries()) yield { file: 'model.json', path: `ncsc[${i}].info`, label: `NCSC ${n.year}: ${n.title}`, kind: 'fact', text: n.info, sources: src(n.href, 'NCSC'), remove: { blank: ['info'] } };
@@ -125,7 +130,7 @@ export function build(prev = { claims: [] }, today = new Date().toISOString().sl
     const was = old.get(id), same = was && was.textHash === textHash;
     const sources = r.sources.map(s => {
       const o = same && was.sources.find(x => x.url === s.url);
-      return o ? { ...o, title: s.title || o.title } : { url: s.url, title: s.title, quote: null, quoteBy: null, date: null, checked: null, status: 'unchecked', note: null, foundFigures: [], missingFigures: [] };
+      return o ? { ...o, title: s.title || o.title } : { url: s.url, title: s.title, quote: s.quote || null, quoteBy: s.quoteBy || null, ...(s.quoteFound ? { quoteFound: s.quoteFound } : {}), date: null, checked: null, status: 'unchecked', note: null, foundFigures: [], missingFigures: [] };
     });
     // Sources the web search found live only here, not in the data file: keep them while the words are unchanged
     if (same) for (const o of was.sources) if (o.foundBy && !sources.some(x => x.url === o.url)) sources.push(o);

@@ -18,8 +18,9 @@ For each claim answer:
 - about: "this-site" only if the words describe this website itself (a heading, an instruction to the reader, a
   disclaimer, how the page works) and state nothing about the world; otherwise "world". Words that state any fact,
   figure or date about the world are "world", even if they also describe the page.
-- pages: up to three pages, best first, that state the claim. Leave empty if you find none: do not give a page that
-  is only on the same topic.
+- pages: up to three pages, best first, that state the claim or part of it. A long claim often joins several facts
+  (a list of products, milestones, dates): give a page for each fact you can find, each marked "partly", rather
+  than nothing. Leave empty only if no page states any of it: do not give a page that is only on the same topic.
   - url: the page's own address (the document itself, not a search page or a home page).
   - title: the page's title.
   - kind: official, paper, company, press or other.
@@ -27,4 +28,7 @@ For each claim answer:
     (empty if you could not see the exact words). A script reads the page and checks the quote word for word.
   - supports: yes (the whole claim, including its figures and dates) or partly.
 
-Be strict. A claim whose figures or dates differ from every source you find is not supported: give no page.
+Be strict about figures and dates: a page whose figures or dates differ from the claim does not support it. But a page
+that states one fact of the claim exactly, word for word, is worth giving as "partly", even if the rest is elsewhere or
+nowhere. Try more than one search for each claim: the organisation's own site first, then the standard or paper, then
+specialist press.

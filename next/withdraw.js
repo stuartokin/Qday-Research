@@ -35,5 +35,27 @@
     drops.sort(function (a, b) { return b.i - a.i; }).forEach(function (d) { d.arr.splice(d.i, 1); });
     return gone;
   }
+  // Before anything is removed: mark each claim's place in the data with its id (a hidden `_c` on the object or list
+  // that holds it: _c[field] for a field, _c[''] on a list item that is a claim as a whole), so the page can show a
+  // claim's source next to it even after other items have been dropped and indexes have moved.
+  function tagClaims(claims, data) {
+    var list = (claims && claims.claims) || [];
+    function tag(o, k, id) {
+      if (!o || typeof o !== 'object') return;
+      if (!Object.prototype.hasOwnProperty.call(o, '_c')) Object.defineProperty(o, '_c', { value: {}, enumerable: false });
+      o._c[k] = id;
+    }
+    list.forEach(function (c) {
+      var keys = String(c.path).match(/[^.[\]]+/g) || [], o = data[c.file];
+      if (!o) return;
+      try {
+        for (var i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+        var last = keys[keys.length - 1];
+        tag(o, last, c.id);
+        if (o && o[last] && typeof o[last] === 'object') tag(o[last], '', c.id);
+      } catch (e) { /* path no longer fits */ }
+    });
+  }
   g.applyWithdrawn = applyWithdrawn;
+  g.tagClaims = tagClaims;
 })(typeof window !== 'undefined' ? window : globalThis);

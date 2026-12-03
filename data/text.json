@@ -305,6 +305,12 @@
   "reportIssueUrl": "https://github.com/stuartokin/Qday-Research/issues/new",
   "verdictNone": "Not judged by the weekly run yet. It judges a vendor or organisation when its own pages, or an official source, say something new about its post-quantum work. The score above is the original (Q-Day Research v3.5, July 2026).",
   "threatFeedSub": "Found each week in papers, news and official pages: attacks on cryptography, harvest-now-decrypt-later evidence, real-world breaks and official warnings. Quotes checked against the source; \"what this means\" is AI opinion, not checked by a person.",
-  "threatFeedNone": "Nothing yet: the weekly run (Mondays) adds items here as it finds them."
+  "threatFeedNone": "Nothing yet: the weekly run (Mondays) adds items here as it finds them.",
+  "srcRowHead": "Sources behind this chart, checked word for word:",
+  "readyHead": "Readiness now (AI-written from its own and official pages)",
+  "readyReview": "New stage under review by the AIs:",
+  "readyProducts": "Products in scope",
+  "readyProgress": "Post-quantum progress",
+  "readyOrig": "Original text, 16 Jul 2026"
  }
 }

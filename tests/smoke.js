@@ -46,7 +46,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5').forEach(x => x.remove());
+  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow').forEach(x => x.remove());
   return c.innerText.replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
 
@@ -86,7 +86,7 @@ const tabText = page => page.evaluate(() => {
       }
       // the drawer panes (menu → glossary, sources, methodology …) read the data too
       for (const k of await page.evaluate(() => Object.keys(panes))) {
-        const txt = await page.evaluate(k => { open_(k); const b = document.getElementById('paneBody').cloneNode(true); b.querySelectorAll('.chk, .chksum, .ai5').forEach(x => x.remove()); document.body.appendChild(b); const t = b.innerText.replace(/\s+/g, ' ').trim(); b.remove(); close_(); return t; }, k);
+        const txt = await page.evaluate(k => { open_(k); const b = document.getElementById('paneBody').cloneNode(true); b.querySelectorAll('.chk, .chksum, .ai5, .chkm, .srcrow').forEach(x => x.remove()); document.body.appendChild(b); const t = b.innerText.replace(/\s+/g, ' ').trim(); b.remove(); close_(); return t; }, k);
         T(dev.name, p, `pane ${k} opens`, txt.length > 20, txt.slice(0, 60));
         (texts[`${dev.name} pane:${k}`] ||= {})[p] = txt;
       }
@@ -107,6 +107,7 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/signals.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'signals-moved.json') }));
     await page.route('**/data/verdicts.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'verdicts-moved.json') }));
     await page.route('**/data/stack.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'stack-moved.json') }));
+    await page.route('**/data/readiness.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'readiness-moved.json') }));
     // a reader who last saw the original, with answers that flip when Q-Day moves earlier
     await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function');
@@ -126,7 +127,7 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
     await page.goto(base + '/next/'); await page.waitForTimeout(800);
     await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('vendors'); showVendInfo(vendors[0].n); });
-    const b = await page.evaluate(() => { const x = [...document.querySelectorAll('#vendInfo .chk-ok')].find(e => /TEST quote/.test(e.textContent)); return x ? { text: x.innerText, imgs: x.querySelectorAll('img').length } : null; });
+    const b = await page.evaluate(() => { const x = [...document.querySelectorAll('#vendInfo .chk-ok')].find(e => /TEST quote/.test(e.textContent)); return x ? { text: x.textContent, imgs: x.querySelectorAll('img').length } : null; });
     T('moved', '/next/', 'a confirmed claim shows its checked quote', !!b && /TEST quote/.test(b.text), JSON.stringify(b));
     T('moved', '/next/', 'quotes are escaped', !!b && b.imgs === 0);
     const sp = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
@@ -138,10 +139,17 @@ const tabText = page => page.evaluate(() => {
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
     T('moved', '/next/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
     T('moved', '/next/', 'vendor verdict escaped', !!vv && vv.imgs === 0);
+    const rd = await page.evaluate(() => { const b = document.querySelector('#vendInfo .rblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, orig: !!b.querySelector('details.rorig'), links: b.querySelectorAll('.rlist a').length } : null; });
+    T('moved', '/next/', 'Readiness: checked sentences with their pages, stage, review note, label; original kept underneath', !!rd && /TEST product sentence/.test(rd.text) && /in use/.test(rd.text) && /TEST stage under review/.test(rd.text) && /AI-written TEST label/.test(rd.text) && rd.orig, JSON.stringify(rd).slice(0, 300));
+    T('moved', '/next/', 'Readiness text escaped', !!rd && rd.imgs === 0);
     const ov = await page.evaluate(() => { showOrgInfo(orgs[0].n); return (document.querySelector('#orgInfo .vblock') || {}).textContent || ''; });
     T('moved', '/next/', 'organisation without a verdict says so', /Not judged by the weekly run yet/.test(ov), ov.slice(0, 80));
     const sv = await page.evaluate(() => { showView('stack'); return document.getElementById('stack').textContent; });
     T('moved', '/next/', 'Stack shows both AIs\' views, labelled', /test-model-a/.test(sv) && /TEST stack why/.test(sv) && /AI opinion/.test(sv), sv.slice(0, 120));
+    // Sources shown where the claims are: under the charts, on Plan milestones, in Learn
+    const sr = await page.evaluate(() => { showView('trends'); const t = document.getElementById('chartCollapseSrc'); showView('plan'); const g = document.getElementById('chartGanttSrc');
+      return { trends: t ? t.querySelectorAll('a').length : -1, gantt: g ? g.querySelectorAll('a').length : -1, regs: document.querySelectorAll('#regs .milestone .chkm').length, nodes: document.querySelectorAll('#nodes .chkm').length }; });
+    T('moved', '/next/', 'checked sources linked under the Trends and Plan charts, and on milestones', sr.trends > 0 && sr.gantt > 0 && sr.regs > 0 && sr.nodes > 0, JSON.stringify(sr));
     T('moved', '/next/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
@@ -149,7 +157,7 @@ const tabText = page => page.evaluate(() => {
   if (PATHS.includes('/next/')) {
     const ctx = await browser.newContext({ viewport: DEVICES[1].viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
-    for (const [f, fx] of [['signals', 'signals-moved'], ['verdicts', 'verdicts-moved'], ['stack', 'stack-moved'], ['clock', 'clock-moved']]) await page.route(`**/data/${f}.json`, r => r.fulfill({ path: path.join(__dirname, 'fixtures', fx + '.json') }));
+    for (const [f, fx] of [['signals', 'signals-moved'], ['verdicts', 'verdicts-moved'], ['stack', 'stack-moved'], ['clock', 'clock-moved'], ['readiness', 'readiness-moved']]) await page.route(`**/data/${f}.json`, r => r.fulfill({ path: path.join(__dirname, 'fixtures', fx + '.json') }));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function'); await page.evaluate(() => closeWelcome());
     for (const [t, act] of [['threats', ''], ['vendors', "showVendInfo('Cloudflare')"], ['stack', "document.querySelectorAll('#stack .comp').forEach(c => toggleCard(c))"]]) {
       await page.evaluate(([t, act]) => { showView(t); if (act) eval(act); }, [t, act]); await page.waitForTimeout(300);
@@ -182,6 +190,13 @@ const tabText = page => page.evaluate(() => {
     await page.evaluate(() => { showView('vendors'); showVendInfo(vendors[0].n); });
     const gone = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
     T(dev.name, 'removed', 'Sources pane lists the removed claims', /Removed claims/.test(gone));
+    // What is left still points at its own claim (indexes move when items are removed)
+    const wrong = await page.evaluate(() => { const ids = new Set(window.WITHDRAWN || []), bad = [];
+      const look = (o, where) => { if (o && o._c) for (const [k, id] of Object.entries(o._c)) if (ids.has(id) && (k === '' || o[k])) bad.push(where + ' ' + id); };
+      [...collapse.required, ...collapse.builtReported, ...collapse.builtRoadmap, ...outlook, ...griCurve, ...sizes].forEach(o => look(o, 'item'));
+      gantt.forEach(g => g.marks.forEach(m => look(m, 'mark'))); model.regulations.forEach(r => r.milestones.forEach(m => look(m, 'milestone'))); look(ransomVolume, 'ransom');
+      return bad; });
+    T(dev.name, 'removed', 'items left on the page keep their own source badges', wrong.length === 0, wrong.slice(0, 3).join(' | '));
     T(dev.name, 'removed', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }

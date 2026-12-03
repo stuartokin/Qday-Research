@@ -21580,12 +21580,12 @@
    "remove": {
     "blank": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:strings.sizesFoot",
@@ -21663,13 +21663,13 @@
    "remove": {
     "blank": true
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "deadlines.json:deadlines[0].what",
@@ -21796,7 +21796,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -21814,7 +21813,8 @@
       "note": "could not connect (The operation was aborted due to timeout)"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[3].what",
@@ -21904,7 +21904,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -21915,7 +21914,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[5].what",
@@ -21992,7 +21992,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -22004,7 +22003,8 @@
       "note": "could not connect (The operation was aborted due to timeout)"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[7].what",
@@ -22036,12 +22036,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[8].what",
@@ -22084,12 +22084,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[9].what",
@@ -22172,12 +22172,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[11].what",
@@ -22241,7 +22241,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -22252,7 +22251,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[12].what",
@@ -22319,12 +22319,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[14].what",
@@ -22440,12 +22440,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "deadlines.json:deadlines[17].what",
@@ -22537,12 +22537,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "evidence/items.json:items[0].evidence.claim",

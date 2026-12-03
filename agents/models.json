@@ -55,5 +55,15 @@
   "stackEveryDays": 28,
   "stackMaxStep": 10,
   "_note": "Step 5 (scripts/opinions.mjs): at most this many vendor/organisation verdicts a week (those judged longest ago first); the Stack view runs when there is new evidence or every stackEveryDays; a Stack gauge may move at most stackMaxStep points in one go (a bigger move is held and noted)."
+ },
+ "readiness": {
+  "maxUses": 5,
+  "worstInTok": 100000,
+  "parallel": 3,
+  "perWeek": 10,
+  "everyDays": 28,
+  "weeklyBudgetGBP": 1,
+  "shareOfBudget": 0.85,
+  "_note": "The Readiness pass (scripts/readiness.mjs): Claude (the search model above) with web search writes each vendor's and organisation's products and PQC progress as single sentences from its own or official pages; the script checks every quote and figure; OpenAI must agree a new stage. perWeek entities a week in the weekly run (those done longest ago first, each at most every everyDays), up to weeklyBudgetGBP; mode 'readiness' runs more by hand. About £0.10 an entity (estimate, 3 Dec 2026)."
  }
 }

@@ -686,6 +686,9 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 .chk{margin:6px 0 8px;padding:6px 8px;border-left:2px solid var(--muted);font-size:11px;line-height:1.55;color:var(--muted)}
 .chk b{font-weight:600}.chk q{font-style:italic;color:var(--ink)}.chk small{display:block;opacity:.85}
 .chk-ok{border-left-color:var(--defence)}.chk-ok b{color:var(--defence)}.chk-part{border-left-color:var(--threat)}.chk-part b{color:var(--threat)}.chk-gone b{font-style:italic}
+.chkm{display:inline;margin-left:5px;font-size:10.5px;color:var(--muted);white-space:normal;border:0}.chkm.chk-ok{color:var(--defence)}.chkm.chk-part{color:var(--threat)}.chkm a{color:inherit;text-decoration:underline dotted;overflow-wrap:anywhere}
+.rlist{margin:4px 0 8px;padding-left:18px;font-size:12px;line-height:1.55}.rlist li{margin:3px 0;overflow-wrap:anywhere}.rorig{margin-top:8px;font-size:11.5px;color:var(--muted)}.rorig summary{cursor:pointer}
+.srcrow{margin:6px 2px 2px;font-size:10.5px;line-height:1.7;color:var(--muted)}.srcrow b{font-weight:600;margin-right:4px}.srcrow .chkm{margin-right:8px}
 .ai5 .ailab,.ailab{display:block;color:var(--faint);font-size:10px;line-height:1.5;margin-top:4px}
 .rpt{display:inline-block;margin-top:6px;font-size:10.5px;color:var(--muted);text-decoration:underline}
 .vblock{margin:10px 0 4px}.vnow{margin:2px 0 4px}.vnow time,.vhist time{color:var(--faint);font-size:10.5px}
@@ -1183,7 +1186,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     const m = await (await fetch(DATA + 'manifest.json', { cache: 'no-cache' })).json();
     await Promise.all(m.files.map(async f => { window[f.name] = await (await fetch(DATA + f.file, { cache: 'no-cache' })).json(); }));
     // Claims with no checked source are hidden (withdraw.js); the data files themselves are unchanged
-    if (window.applyWithdrawn && window.claims) window.WITHDRAWN = applyWithdrawn(claims, Object.fromEntries(m.files.map(f => [f.file, window[f.name]])));
+    if (window.applyWithdrawn && window.claims) { const byFile = Object.fromEntries(m.files.map(f => [f.file, window[f.name]])); tagClaims(claims, byFile); window.WITHDRAWN = applyWithdrawn(claims, byFile); }
     // Sentences with figures live in data/text.json: fill every element marked data-t before the page starts
     document.querySelectorAll('[data-t]').forEach(e => { const t = window.TEXT && TEXT.html && TEXT.html[e.dataset.t]; if (t) e.innerHTML = t.html; });
     const s = document.createElement('script'); s.src = 'app.js?v=' + (document.documentElement.dataset.ver || ''); document.body.appendChild(s);

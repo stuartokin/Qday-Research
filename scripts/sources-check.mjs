@@ -3,6 +3,7 @@
 //
 //   node scripts/sources-check.mjs            check every source, update data/claims.json
 //   node scripts/sources-check.mjs --only=N   check at most N sources (for a quick look)
+//   node scripts/sources-check.mjs --file=readiness.json   check only that data file's claims
 //
 // Pages it reads are kept in .agent-run/sources/ for the rest of the same run (the quote finder reads them there).
 import fs from 'node:fs';
@@ -89,7 +90,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const only = +(process.argv.find(a => a.startsWith('--only=')) || '=').split('=')[1] || Infinity;
   const today = new Date().toISOString().slice(0, 10);
   const claims = build(load(), today);
-  const r = await checkAll({ claims, limit: only, today });
+  const file = (process.argv.find(a => a.startsWith('--file=')) || '=').split('=')[1];   // only one data file's claims
+  const r = await checkAll({ claims: file ? claims.filter(c => c.file === file) : claims, limit: only, today });
   save(claims);
   const n = counts(claims);
   console.log(`\n${r.urls} sources: ${r.read} read, ${r.failed} could not be read.`, n);
