@@ -9,6 +9,52 @@
    "held": 0,
    "clockMoved": false,
    "models": [
+    "claude-sonnet-5-5"
+   ],
+   "costGBP": 0.3955,
+   "monthGBP": null,
+   "capGBP": 0.85,
+   "notes": [
+    "Searched for sources for 12 claims (18 web searches); 10 still waiting; cost £0.40 (budget £0.85)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 37729,
+     "out": 973,
+     "searches": 6,
+     "costGBP": 0.1162
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 52436,
+     "out": 1372,
+     "searches": 6,
+     "costGBP": 0.1429
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 47781,
+     "out": 1509,
+     "searches": 6,
+     "costGBP": 0.1365
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "job": "source search",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
     "claude-sonnet-5-5",
     "claude-opus-5-5"
    ],

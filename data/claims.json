@@ -15,17 +15,17 @@
   "assessment": "The site's own assessment (opinion)"
  },
  "counts": {
-  "confirmed": 55,
-  "partial": 248,
-  "quote-missing": 13,
+  "confirmed": 57,
+  "partial": 252,
+  "quote-missing": 8,
   "quote-not-found": 0,
-  "blocked": 5,
+  "blocked": 2,
   "not-text": 0,
-  "link-broken": 2,
+  "link-broken": 0,
   "unchecked": 0,
-  "no-source": 2,
-  "withdrawn": 84,
-  "site": 8,
+  "no-source": 0,
+  "withdrawn": 89,
+  "site": 9,
   "assessment": 60
  },
  "claims": [
@@ -830,7 +830,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2e84712af3291c2a"
+     "fingerprint": "42b3a424f18f31a0",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -896,9 +897,10 @@
       "25519",
       "768"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
-     "searchedFingerprint": "2e84712af3291c2a"
+     "searchedFingerprint": "2e84712af3291c2a",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -944,7 +946,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2e84712af3291c2a"
+     "fingerprint": "42b3a424f18f31a0",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -1798,7 +1801,6 @@
      "prod"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -1810,7 +1812,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[8].crypto",
@@ -2152,7 +2155,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "db28ea047d8a62cd",
+     "fingerprint": "3087d590b1fd315f",
      "changed": "2026-12-03"
     }
    ],
@@ -2185,7 +2188,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 1.",
      "foundFigures": [
       "2025"
      ],
@@ -2207,7 +2210,7 @@
      "missingFigures": [
       "2025"
      ],
-     "fingerprint": "db28ea047d8a62cd",
+     "fingerprint": "3087d590b1fd315f",
      "changed": "2026-12-03"
     }
    ],
@@ -2217,12 +2220,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[10].why",
@@ -2265,7 +2268,7 @@
       "2022"
      ],
      "missingFigures": [],
-     "fingerprint": "db28ea047d8a62cd",
+     "fingerprint": "3087d590b1fd315f",
      "changed": "2026-12-03"
     }
    ],
@@ -2306,12 +2309,12 @@
      "prod"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[11].crypto",
@@ -2413,7 +2416,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "a08df5a84f37b727",
+     "fingerprint": "704d55862b992dd8",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2457,7 +2460,7 @@
       "7.6"
      ],
      "missingFigures": [],
-     "fingerprint": "a08df5a84f37b727",
+     "fingerprint": "704d55862b992dd8",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2499,7 +2502,7 @@
      "missingFigures": [
       "203"
      ],
-     "fingerprint": "a08df5a84f37b727",
+     "fingerprint": "704d55862b992dd8",
      "changed": "2026-12-03"
     }
    ],
@@ -2783,7 +2786,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 2.",
      "foundFigures": [
       "2025"
      ],
@@ -2801,12 +2804,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[14].why",
@@ -2901,14 +2904,15 @@
      "quote": "End-to-end, open IoT software that connects building systems into one ecosystem",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "16756b6a6c188cd4",
+     "fingerprint": "8b79f8ea7f358490",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
      "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
      "checked": "2026-12-03",
      "foundFigures": [],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     },
     {
      "url": "https://www.se.com/us/en/product-category/3900-plc-pac-and-controllers/",
@@ -2919,7 +2923,7 @@
      "quote": "EcoStruxure Control Expert (formerly Unity Pro) is a unique software platform to increase design productivity and performance of your Modicon M340, M580 and M580 Safety, Momentum, Premium, Quantum applications.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "73adcddc030c0f64",
+     "fingerprint": "4efa3a872404353d",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -2928,7 +2932,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "73adcddc030c0f64",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2937,7 +2942,6 @@
      "prod"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -2953,7 +2957,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "vendors.json:[15].crypto",
@@ -3010,12 +3015,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[15].why",
@@ -3133,7 +3138,6 @@
      "prod"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -3150,7 +3154,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "vendors.json:[16].crypto",
@@ -4142,7 +4147,6 @@
      "prod"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -4153,7 +4157,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "vendors.json:[21].crypto",
@@ -4905,7 +4910,6 @@
      "prod"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -4917,7 +4921,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[25].crypto",
@@ -4974,12 +4979,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[25].why",
@@ -5191,12 +5196,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[26].why",
@@ -5814,7 +5819,7 @@
      "missingFigures": [
       "8"
      ],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "36d43128c4bb97e8",
@@ -5879,7 +5884,7 @@
       "25519"
      ],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "36d43128c4bb97e8",
@@ -5929,7 +5934,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-03"
     },
     {
@@ -6157,7 +6162,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "f25d293d0c83b0b9",
+     "fingerprint": "b3fd6ac90c4733f5",
      "changed": "2026-12-03"
     },
     {
@@ -6269,7 +6274,7 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "f25d293d0c83b0b9",
+     "fingerprint": "b3fd6ac90c4733f5",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "201f8f12fdfb6301",
@@ -6327,7 +6332,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "f25d293d0c83b0b9",
+     "fingerprint": "b3fd6ac90c4733f5",
      "changed": "2026-12-03"
     },
     {
@@ -6670,12 +6675,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[34].why",
@@ -6848,12 +6853,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[35].why",
@@ -6992,12 +6997,12 @@
      "crypto"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[36].why",
@@ -7071,7 +7076,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 1.",
      "foundFigures": [
       "5"
      ],
@@ -7088,12 +7093,12 @@
      "prod"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vendors.json:[37].crypto",
@@ -8130,7 +8135,6 @@
      "what"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -8141,7 +8145,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "orgs.json:[5].why",
@@ -8266,7 +8271,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 1.",
      "foundFigures": [
       "2025"
      ],
@@ -8283,7 +8288,6 @@
      "what"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -8294,7 +8298,8 @@
       "result": "no supporting words found"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "orgs.json:[7].why",
@@ -8368,12 +8373,12 @@
      "what"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "orgs.json:[8].why",
@@ -8995,7 +9000,7 @@
       "2016"
      ],
      "missingFigures": [],
-     "fingerprint": "35d4e41b0fc66ae1",
+     "fingerprint": "46bb5f2e1ab3bf8c",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9044,7 +9049,7 @@
      "missingFigures": [
       "25"
      ],
-     "fingerprint": "35d4e41b0fc66ae1",
+     "fingerprint": "46bb5f2e1ab3bf8c",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9393,7 +9398,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "db28ea047d8a62cd",
+     "fingerprint": "3087d590b1fd315f",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -9438,7 +9443,7 @@
      "missingFigures": [
       "71000"
      ],
-     "fingerprint": "db28ea047d8a62cd",
+     "fingerprint": "3087d590b1fd315f",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -10001,7 +10006,7 @@
      "quote": "The US Department of Justice has recovered the majority of the $4.4 million ransom payment paid by Colonial Pipeline to the DarkSide ransomware operation. On May 7th, Colonial Pipeline suffered a DarkSide ransomware attack that forced them to shut down their fuel pipeline operation. This shutdown led to temporary gas shortages on the east coast as people began to rush to stock up on gasoline.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "0120c65ee36105c7",
+     "fingerprint": "58480420482aafa8",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -10200,8 +10205,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "70"
      ],
@@ -10224,7 +10229,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[11].impact",
@@ -10248,8 +10253,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "Figures in the claim not found in the source: 60, 800.",
      "foundFigures": [
       "1500"
      ],
@@ -10274,7 +10279,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[12].method",
@@ -10296,8 +10301,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5"
      ],
@@ -10320,7 +10325,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[12].impact",
@@ -10342,8 +10347,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "11"
      ],
@@ -10366,7 +10371,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[13].method",
@@ -10552,12 +10557,12 @@
      "impact"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[15].method",
@@ -10578,7 +10583,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "6a5b960240be2d73",
@@ -10593,12 +10598,12 @@
      "method"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[15].impact",
@@ -10771,7 +10776,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "0f365ef02b54823f",
+     "fingerprint": "163cd6dfe46d859a",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -10815,7 +10820,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "0f365ef02b54823f",
+     "fingerprint": "163cd6dfe46d859a",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -10853,7 +10858,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2d4a3f1fedb3663a",
+     "fingerprint": "42ed81e000957cf0",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -10897,7 +10902,7 @@
       "25",
       "1"
      ],
-     "fingerprint": "2d4a3f1fedb3663a",
+     "fingerprint": "42ed81e000957cf0",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -11028,12 +11033,12 @@
      "method"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[20].impact",
@@ -11095,7 +11100,6 @@
      "impact"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -11111,7 +11115,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "attacks.json:[21].method",
@@ -11145,7 +11150,7 @@
      "quote": "The cyberattack occurred in April , forcing Co-op to shut down several IT systems to prevent the threat actors from further spreading to devices and ultimately deploying the DragonForce ransomware encryptor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "ab886fdcffc9629d",
+     "fingerprint": "9325255ba4a3f725",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -11154,7 +11159,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "ab886fdcffc9629d",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -11163,7 +11169,6 @@
      "method"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -11174,7 +11179,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "attacks.json:[21].impact",
@@ -11230,7 +11236,6 @@
      "impact"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -11241,7 +11246,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "attacks.json:[22].method",
@@ -11302,7 +11308,7 @@
      "quote": "Screenshots of what looked like the company’s internal systems were even posted on",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "70e2965509dd517e",
+     "fingerprint": "3168bc3df25aabd6",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -11314,7 +11320,8 @@
      ],
      "missingFigures": [],
      "searched": "2026-12-03",
-     "searchedFingerprint": "70e2965509dd517e"
+     "searchedFingerprint": "70e2965509dd517e",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -11323,7 +11330,6 @@
      "method"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -11345,7 +11351,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "attacks.json:[22].impact",
@@ -11679,7 +11686,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "be02c78b42d3fbb1",
+     "fingerprint": "627801672430db05",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -11721,7 +11728,7 @@
      "missingFigures": [
       "750000"
      ],
-     "fingerprint": "be02c78b42d3fbb1",
+     "fingerprint": "627801672430db05",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -11894,7 +11901,6 @@
      "affects"
     ]
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -11916,7 +11922,8 @@
       "note": "the site answered 429"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[3].desc",
@@ -11990,7 +11997,7 @@
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "2f7ac0469a38cee2",
+     "fingerprint": "6082b06f61a898f4",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12031,7 +12038,7 @@
       "4"
      ],
      "missingFigures": [],
-     "fingerprint": "2f7ac0469a38cee2",
+     "fingerprint": "6082b06f61a898f4",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12300,7 +12307,7 @@
      "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1a9ebdfe80141432",
+     "fingerprint": "adcf7b9a804318f2",
      "searched": "2026-12-03",
      "searchedFingerprint": "addd7a71341ab545",
      "changed": "2026-12-03"
@@ -12367,7 +12374,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1a9ebdfe80141432",
+     "fingerprint": "adcf7b9a804318f2",
      "searched": "2026-12-03",
      "searchedFingerprint": "144ea4066343db35",
      "quoteFound": "2026-12-03",
@@ -12405,7 +12412,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8944a7a77c2d17c8",
+     "fingerprint": "03b5b86fdd0c49bb",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12443,7 +12450,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8944a7a77c2d17c8",
+     "fingerprint": "03b5b86fdd0c49bb",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12657,7 +12664,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "1231963ff00f410a",
+     "fingerprint": "acb7b3875e353843",
      "changed": "2026-12-03"
     },
     {
@@ -12730,7 +12737,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "1231963ff00f410a",
+     "fingerprint": "acb7b3875e353843",
      "changed": "2026-12-03"
     },
     {
@@ -12766,7 +12773,7 @@
      "quote": "We carried out this computation against the most common 512-bit prime used for TLS",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "be371408ce38d210",
+     "fingerprint": "971e3868b827bffe",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -12779,7 +12786,8 @@
       "1990"
      ],
      "searched": "2026-12-03",
-     "searchedFingerprint": "be371408ce38d210"
+     "searchedFingerprint": "be371408ce38d210",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -12788,7 +12796,6 @@
      "desc"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -12804,7 +12811,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "vulns.json:[13].affects",
@@ -13090,7 +13098,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "1857cf7d1a3c9dc7",
+     "fingerprint": "8fdc893378687b35",
      "changed": "2026-12-03"
     },
     {
@@ -13124,7 +13132,6 @@
      "affects"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -13135,7 +13142,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "vulns.json:[16].desc",
@@ -13163,7 +13171,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "1857cf7d1a3c9dc7",
+     "fingerprint": "8fdc893378687b35",
      "changed": "2026-12-03"
     }
    ],
@@ -13173,12 +13181,12 @@
      "desc"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vulns.json:[17].affects",
@@ -13474,7 +13482,6 @@
      "affects"
     ]
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -13485,7 +13492,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[20].desc",
@@ -13517,12 +13525,12 @@
      "desc"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vulns.json:[21].affects",
@@ -13556,12 +13564,12 @@
      "affects"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vulns.json:[21].desc",
@@ -13593,7 +13601,6 @@
      "desc"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -13605,7 +13612,8 @@
       "note": "the site answered 429"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vulns.json:[22].affects",
@@ -13742,7 +13750,6 @@
      "affects"
     ]
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -13753,7 +13760,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[23].desc",
@@ -13792,12 +13800,12 @@
      "desc"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "vulns.json:[24].affects",
@@ -13977,7 +13985,7 @@
      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "Figures in the claim not found in the source: 1000.",
@@ -13992,7 +14000,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -14001,7 +14010,6 @@
      "src"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -14012,7 +14020,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "model.json:targets.ecc.src",
@@ -14064,7 +14073,6 @@
      "src"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -14075,7 +14083,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "model.json:ncsc[0].info",
@@ -14358,7 +14367,6 @@
      "detail"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -14368,7 +14376,8 @@
       "result": "already a source"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "model.json:components[3].detail",
@@ -14400,7 +14409,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "c9165084f074fb9a",
+     "fingerprint": "44865c91794e6e5e",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "2bccf484802e8f01",
@@ -14457,9 +14466,11 @@
      "fingerprint": "8ec7caf9e2bde63e",
      "status": "quote-missing",
      "checked": "2026-12-03",
-     "note": "claude-sonnet-5-5's quote is not in the page word for word; looked for supporting words instead.",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
-     "missingFigures": []
+     "missingFigures": [
+      "5"
+     ]
     }
    ],
    "since": "2026-12-03",
@@ -14469,7 +14480,6 @@
      "detail"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -14480,7 +14490,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "model.json:components[5].detail",
@@ -14516,11 +14527,12 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -14950,7 +14962,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -14961,7 +14972,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[3].milestones[1]",
@@ -15016,7 +15028,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15027,7 +15038,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[3].milestones[2]",
@@ -15082,7 +15094,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15093,7 +15104,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[3].milestones[3]",
@@ -15226,7 +15238,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15237,7 +15248,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[4].milestones[2]",
@@ -15294,7 +15306,6 @@
    "remove": {
     "drop": true
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15305,7 +15316,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "model.json:regulations[5].milestones[0]",
@@ -15324,7 +15336,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15336,7 +15347,8 @@
       "note": "could not connect (The operation was aborted due to timeout)"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "model.json:regulations[5].milestones[1]",
@@ -15355,7 +15367,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15367,7 +15378,8 @@
       "note": "could not connect (The operation was aborted due to timeout)"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "sizes.json:[0].bytes",
@@ -15427,7 +15439,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15438,7 +15449,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "sizes.json:[1].bytes",
@@ -15498,7 +15510,6 @@
    "remove": {
     "drop": true
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15509,7 +15520,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "sizes.json:[2].bytes",
@@ -15588,7 +15600,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15604,7 +15615,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "sizes.json:[3].bytes",
@@ -15685,7 +15697,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15701,7 +15712,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "sizes.json:[4].bytes",
@@ -15782,7 +15794,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15798,7 +15809,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "sizes.json:[5].bytes",
@@ -15835,12 +15847,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "sizes.json:[6].bytes",
@@ -15900,7 +15912,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -15916,7 +15927,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "gantt.json:[0].marks[0]",
@@ -16074,7 +16086,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -16086,7 +16097,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[1].marks[1]",
@@ -16123,7 +16135,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -16135,7 +16146,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[1].marks[2]",
@@ -16172,7 +16184,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -16184,7 +16195,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[1].marks[3]",
@@ -16223,7 +16235,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -16235,7 +16246,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[2].marks[0]",
@@ -16309,12 +16321,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[2].marks[2]",
@@ -16371,12 +16383,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[3].marks[1]",
@@ -16395,12 +16407,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "gantt.json:[4].marks[0]",
@@ -16560,7 +16572,6 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -16570,7 +16581,8 @@
       "result": "already a source"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "const-data.json:[1].d",
@@ -16603,12 +16615,12 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "const-data.json:[2].d",
@@ -16641,12 +16653,12 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "const-data.json:[3].d",
@@ -16851,12 +16863,12 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "const-data.json:[8].d",
@@ -16991,7 +17003,6 @@
      "d"
     ]
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -17007,7 +17018,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "cycle-data.json:[0].d",
@@ -17083,12 +17095,12 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "cycle-data.json:[2].d",
@@ -17199,12 +17211,12 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "cycle-data.json:[5].d",
@@ -17401,7 +17413,6 @@
      "d"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -17412,7 +17423,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "mg-fw.json:[4].d",
@@ -17606,12 +17618,12 @@
      "t"
     ]
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "rec-topics.json:agility.t",
@@ -17661,12 +17673,12 @@
      "t"
     ]
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "rec-topics.json:migrate.t",
@@ -18081,12 +18093,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:required[1]",
@@ -18111,7 +18123,7 @@
      "quote": "Title: How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits Authors: Craig Gidney , Martin Ekerå",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "3847dffb9e1f5907",
+     "fingerprint": "4f1226c167047339",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -18123,14 +18135,14 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "3847dffb9e1f5907",
      "quoteFound": "2026-12-03",
-     "supports": "yes"
+     "supports": "yes",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18141,7 +18153,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:required[2]",
@@ -18187,7 +18200,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18198,7 +18210,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:builtReported[0]",
@@ -18218,12 +18231,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:builtReported[1]",
@@ -18267,7 +18280,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18278,7 +18290,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:builtReported[2]",
@@ -18298,7 +18311,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18310,7 +18322,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:builtReported[3]",
@@ -18335,7 +18348,7 @@
      "quote": "At the Summit, the company showcased the 'IBM Osprey' - its new 433-quantum bit (qubit) processor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "74bc0deaf8172500",
+     "fingerprint": "3220f41d0d5c3427",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -18347,14 +18360,14 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "74bc0deaf8172500",
      "quoteFound": "2026-12-03",
-     "supports": "yes"
+     "supports": "yes",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18365,7 +18378,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:builtReported[4]",
@@ -18409,7 +18423,6 @@
    "remove": {
     "drop": true
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18420,7 +18433,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "collapse.json:builtReported[5]",
@@ -18440,12 +18454,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:builtRoadmap[0]",
@@ -18464,12 +18478,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:builtRoadmap[1]",
@@ -18515,7 +18529,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18526,7 +18539,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:builtRoadmap[2]",
@@ -18572,7 +18586,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18583,7 +18596,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:vendors[0]",
@@ -18603,12 +18617,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:vendors[1]",
@@ -18628,12 +18642,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "collapse.json:vendors[2]",
@@ -18660,7 +18674,7 @@
      "quote": "2030: Scale out to over 2,000,000 physical qubits (via many linked modules), yielding 40,000-80,000 logical qubits in total.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "73b2961d178da8b2",
+     "fingerprint": "1d356304c72a79bd",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -18672,14 +18686,14 @@
       "40",
       "80"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18690,7 +18704,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:vendors[3]",
@@ -18710,12 +18725,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "outlook.json:[0]",
@@ -18736,12 +18751,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "outlook.json:[1]",
@@ -18762,12 +18777,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "outlook.json:[2]",
@@ -18813,7 +18828,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18824,7 +18838,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "gri-curve.json:[0]",
@@ -18866,7 +18881,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18877,7 +18891,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "gri-curve.json:[1]",
@@ -18919,7 +18934,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18930,7 +18944,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "gri-curve.json:[2]",
@@ -18972,7 +18987,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -18983,7 +18997,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "gri-curve.json:[3]",
@@ -19027,7 +19042,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19038,7 +19052,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "ransom-volume.json:2019",
@@ -19058,12 +19073,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "ransom-volume.json:2020",
@@ -19083,12 +19098,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "ransom-volume.json:2021",
@@ -19108,12 +19123,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "ransom-volume.json:2022",
@@ -19155,7 +19170,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19166,7 +19180,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "ransom-volume.json:2023",
@@ -19208,7 +19223,6 @@
    "remove": {
     "drop": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19219,7 +19233,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "ransom-volume.json:2024",
@@ -19239,12 +19254,12 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "ransom-volume.json:2025",
@@ -19264,7 +19279,6 @@
    "remove": {
     "drop": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19276,7 +19290,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:panes.vmeth[0]",
@@ -19320,12 +19335,12 @@
    "remove": {
     "cut": "<p>Q-Day scenarios are anchored to the GRI 2025 expert window (10–15 years): Aggressive 2036, Source-weighted 2038, Cautious 2041. The defence clock is the NCSC 2035 deadline. Headroom = Q-Day − 2035."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:panes.methodology[1]",
@@ -19361,7 +19376,7 @@
      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "Figures in the claim not found in the source: 2026, 500, 256, 2029, 2033, 2037, 2036, 2028.",
@@ -19385,14 +19400,14 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<p>Required qubits are held at the best published floor — Gidney 2025 (~1M for RSA-2048) and Google 2026 (~500k for ECC-256); no source projects lower, so holding flat is conservative. Built follows IBM's published roadmap (Starling ~10k / 2029; Blue Jay ~100k / 2033), extrapolated on its own 2029→2033 slope to the floor. Crossover ≈ 2037 (RSA) / ~2036 (ECC). The vendor range marks when PsiQuantum, Google, IonQ and IBM project reaching ~1M physical qubits (2028–2037); these are aspirational and historically slip."
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19403,7 +19418,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:panes.evidence[0]",
@@ -19446,7 +19462,6 @@
    "remove": {
     "cut": "<td>Willow: below-threshold; d=7; 0.143%/cycle; Λ=2.14; 2.4× break-even.<br><a href=\"https://www.nature.com/articles/s41586-024-08449-y\" target=\"_blank\" rel=\"noopener\">Nature 2024 ↗</a>"
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19456,7 +19471,8 @@
       "result": "already a source"
      }
     ]
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:panes.evidence[1]",
@@ -19486,7 +19502,7 @@
       "99.921"
      ],
      "missingFigures": [],
-     "fingerprint": "c9165084f074fb9a",
+     "fingerprint": "44865c91794e6e5e",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "c9165084f074fb9a",
@@ -19498,12 +19514,12 @@
    "remove": {
     "cut": "<td>Helios: 99.9975% single, 99.921% two-qubit; Nature + Sandia.<br><a href=\"https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html\" target=\"_blank\" rel=\"noopener\">Nature / Sandia ↗</a>"
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "text.json:panes.evidence[2]",
@@ -19548,12 +19564,12 @@
    "remove": {
     "cut": "<td>Quantinuum: 48 (Nov 2025), 94 (Mar 2026).<br><a href=\"https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world\" target=\"_blank\" rel=\"noopener\">Quantinuum ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:panes.evidence[3]",
@@ -19572,12 +19588,12 @@
    "remove": {
     "cut": "<td>Far below the thousands cited for RSA-2048."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:panes.evidence[4]",
@@ -19621,12 +19637,12 @@
    "remove": {
     "cut": "<td>Google 2026: ECC-256 ~500k physical (~half of RSA).<br><a href=\"https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/\" target=\"_blank\" rel=\"noopener\">Physics World ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:panes.evidence[5]",
@@ -19671,12 +19687,12 @@
    "remove": {
     "cut": "<td>IBM Starling ~10k (2029); Blue Jay ~100k (2033).<br><a href=\"https://www.ibm.com/quantum/blog/large-scale-ftqc\" target=\"_blank\" rel=\"noopener\">IBM roadmap ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:panes.evidence[6]",
@@ -19696,12 +19712,12 @@
    "remove": {
     "cut": "<td>Scaling toward the ~1M requirement mid-2030s."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:panes.evidence[7]",
@@ -19773,7 +19789,6 @@
    "remove": {
     "cut": "<td>NIST FIPS 203/204/205 (Aug 2024); HQC (Mar 2025).<br><a href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC ↗</a>"
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19784,7 +19799,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "text.json:panes.hndl[0]",
@@ -19828,7 +19844,6 @@
    "remove": {
     "cut": "<p>ECC-256 underpins most TLS, SSH and modern signatures and needs fewer quantum resources than RSA-2048, so for many estates ECC is the nearer threat."
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19839,7 +19854,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-1[0]",
@@ -19858,13 +19874,13 @@
    "remove": {
     "cut": "Capability vs the 2035 deadline — the gap is your headroom. <b>Estimates, not predictions.</b>"
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:html.p-7[0]",
@@ -19964,7 +19980,6 @@
    "remove": {
     "cut": "The inequality comes from Michele Mosca’s 2015 note (which also carries his famous estimate of a 1-in-2 chance of RSA-2048 breaking by 2031): <a class=\"srclink\" href=\"https://eprint.iacr.org/2015/1075\" target=\"_blank\" rel=\"noopener\">the paper (IACR ePrint 2015/1075) ↗</a> <a class=\"srclink\" href=\"https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf\" target=\"_blank\" rel=\"noopener\">Mosca’s SecTor 2016 talk (slides) ↗</a> <a class=\"srclink\" href=\"https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf\" target=\"_blank\" rel=\"noopener\">his NIST workshop deck ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -19976,7 +19991,8 @@
       "note": "the site answered 403"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-8[0]",
@@ -19997,12 +20013,12 @@
    "remove": {
     "cut": "Being exposed on this test is common, and the response is the same one every major authority now gives: start now. Prioritise long-lived data (harvest-now-decrypt-later makes its deadline effectively today), build a cryptographic inventory, choose crypto-agile solutions, and migrate to the NIST standards (ML-KEM / ML-DSA / SLH-DSA) against the NCSC 2028 / 2031 / 2035 milestones."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.t2-15[0]",
@@ -20048,12 +20064,12 @@
    "remove": {
     "cut": "The 2025 survey is the most pessimistic in the report's seven-year history — a CRQC is now \"quite possible\" within 10 years and \"likely\" within 15. The cumulative curve passes even odds around 2039.<div style=\"margin-top:9px\"><a class=\"srclink\" href=\"https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/\" target=\"_blank\" rel=\"noopener\">GRI 2025 ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-17[0]",
@@ -20073,12 +20089,12 @@
    "remove": {
     "cut": "Hardware quality is advancing fast; raw scale and sustained fault-tolerant execution remain the long poles. ECC-256 is the nearer target — fewer resources than RSA-2048."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-19[0]",
@@ -20098,13 +20114,13 @@
    "remove": {
     "cut": "Regulator milestones (2024–2035) against the expert Q-Day window · tap a milestone"
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:html.tGantt-20[0]",
@@ -20208,7 +20224,6 @@
    "remove": {
     "cut": "The UK, US and EU all target completion by <b>2035</b> — which is essentially the leading edge of the expert Q-Day window (2036–2041). There is little or no slack: for long-lived data the harvest-now-decrypt-later deadline is already here.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://www.ncsc.gov.uk/guidance/pqc-migration-timelines\" target=\"_blank\" rel=\"noopener\">NCSC ↗</a><a class=\"srclink\" href=\"https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">EU roadmap ↗</a><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -20219,7 +20234,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-21[0]",
@@ -20239,13 +20255,13 @@
    "remove": {
     "cut": "Dates compiled from public government publications (2025–26). EU / Australia rows link out via Methodology &amp; sources."
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:html.hndlBox-22[0]",
@@ -20264,12 +20280,12 @@
    "remove": {
     "cut": "<b>HNDL:</b> data captured today can be stored and decrypted once a CRQC exists. For anything that must stay secret beyond Q-Day, the effective deadline is already here — not 2035."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-23[0]",
@@ -20313,7 +20329,6 @@
    "remove": {
     "cut": "NIST's finalised post-quantum standards · published 13 Aug 2024"
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -20324,7 +20339,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "text.json:html.p-24[0]",
@@ -20345,12 +20361,12 @@
    "remove": {
     "cut": "A backup KEM, HQC, was selected in March 2025 (final ~2027); FIPS 206 (FN-DSA / Falcon) is in draft. In plain terms: ML-KEM and ML-DSA are the defaults; the others are fallbacks if one maths family is ever broken."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-25[0]",
@@ -20370,12 +20386,12 @@
    "remove": {
     "cut": "<b>Why size matters:</b> these bytes travel in every TLS handshake, certificate chain and signed firmware image. An ML-DSA-65 signature is ~50× an ECDSA one, so handshakes that fitted in a single network packet now span several — slowing connections, breaking fixed-size buffers in older hardware and protocols, and straining constrained OT devices and low-bandwidth links. The size gap, not the maths, is where most migration pain lives — which is why interoperability testing and crypto-agility sit at the heart of every national migration plan."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.tSize-26[0]",
@@ -20405,7 +20421,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 3 of 8.",
      "foundFigures": [
       "203",
       "204",
@@ -20427,12 +20443,12 @@
    "remove": {
     "cut": "Post-quantum keys and signatures are far larger — an ML-DSA-65 signature is ~50× an ECDSA one, and an SLH-DSA signature is ~17KB (≈260× RSA-2048). That inflates TLS handshakes, certificate chains and firmware images, and can break assumptions in older hardware, protocols and buffers — which is why interoperability testing and crypto-agility matter.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC (FIPS 203/204/205) ↗</a>"
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.dThreats-28[0]",
@@ -20452,13 +20468,13 @@
    "remove": {
     "cut": "Critical vulnerabilities in cryptography, certificates, PKI and associated components/OS from the last decade, clustered by type, and real, attributed attacks (2020–2023) that pivoted on cryptographic or certificate trust. Every item links to a primary source. Tap points and cards for detail; use the legend to filter."
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:html.p-29[0]",
@@ -20557,13 +20573,13 @@
    "remove": {
     "cut": "CVSS are NVD base scores where available; PKfail is vendor-rated. Attack diamonds are placed and sized by an editorial impact rating (0–10) reflecting verified scale, not CVSS. A curated, verified selection — not exhaustive. The optional “Attack volume” layer shows annual ransomware victims claimed on extortion sites (1 dot ≈ 50 victims) — illustrative density only, plotted per year and not against the severity axis. Sources: <a class=\"srclink\" href=\"https://www.breachsense.com/ransomware-reports/annual-report-2025/\" target=\"_blank\" rel=\"noopener\">Breachsense annual report ↗</a> <a class=\"srclink\" href=\"https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/\" target=\"_blank\" rel=\"noopener\">Emsisoft 2025 ↗</a> <a class=\"srclink\" href=\"https://www.corvusinsurance.com/blog/q4-ransomware-report\" target=\"_blank\" rel=\"noopener\">Corvus Q4-2023 ↗</a>; earlier years are widely cited tallies not re-verified here; counts are claims and undercount reality."
    },
-   "status": "partial",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "partial"
   },
   {
    "id": "text.json:html.div-31[0]",
@@ -20582,13 +20598,13 @@
    "remove": {
     "cut": "⚠ AI analysis, Jul 2026 — scores are one model’s structured reading of public sources and have <b>not been independently verified</b>. Evidence links are provided so you can check every claim. Tap ⓘ for methodology &amp; CSV export."
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:html.p-33[0]",
@@ -20608,12 +20624,12 @@
    "remove": {
     "cut": "Smart meters, substation gateways and SCADA links authenticate with device certificates — on hardware that lives 15–30 years. The shelf-life problem in physical form."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-34[0]",
@@ -20632,12 +20648,12 @@
    "remove": {
     "cut": "<b>In plain English:</b> pick two large secret prime numbers and multiply them. Anyone can see the result; nobody can feasibly split it back into the two primes. Multiplying is seconds; un-multiplying a 2,048-bit number would take classical computers longer than the age of the universe. Your secret is the ingredients — the world only ever sees the cake."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-37[0]",
@@ -20685,7 +20701,6 @@
    "remove": {
     "cut": "<b>The maths:</b> the public key is N = p×q (plus an exponent e); the private key d satisfies e·d ≡ 1 mod φ(N). Encryption is c = m<sup>e</sup> mod N; only knowing p and q lets you compute d and reverse it. Security = the difficulty of factoring N. The largest number ever factored by open classical effort is RSA-250 (829 bits, months of supercomputer time) — RSA-2048 is astronomically beyond that. <b>Shor’s algorithm factors N in polynomial time</b>, collapsing the entire construction once a large fault-tolerant quantum computer exists."
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -20696,7 +20711,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-38[0]",
@@ -20773,12 +20789,12 @@
    "remove": {
     "cut": "<b>The maths:</b> points on y² = x³ + ax + b (over a finite field) form a group: a chord through two points, reflected, gives their “sum”. The private key is a number k; the public key is Q = kP. Recovering k from Q is the elliptic-curve discrete logarithm problem — 256-bit ECC gives security comparable to 3,072-bit RSA. <b>Shor’s discrete-log variant breaks this too</b>: Google’s 2026 estimates put 256-bit ECC within reach of ~500,000 physical superconducting qubits, and a March 2026 Oratomic/Caltech paper argues P-256 discrete logs could take days on ~26,000 neutral-atom qubits. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al., arXiv ↗</a> <a class=\"srclink\" href=\"https://postquantum.com/security-pqc/10000-qubits-shors/\" target=\"_blank\" rel=\"noopener\">analysis ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-39[0]",
@@ -20829,12 +20845,12 @@
    "remove": {
     "cut": "The neat twist: NIST’s key-management bible is being rewritten right now — the draft SP 800-57 Rev 6 (Dec 2025) folds the post-quantum algorithms of FIPS 203/204/205 into the same lifecycle rules. Good classical key management and PQC migration are becoming one discipline. <a class=\"srclink\" href=\"https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd\" target=\"_blank\" rel=\"noopener\">SP 800-57 Rev 6 draft ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-40[0]",
@@ -20876,7 +20892,6 @@
    "remove": {
     "cut": "Both locks share one weakness: they’re only hard <i>classically</i>. In 1994 Peter Shor showed a quantum computer runs both trapdoors backwards — factoring and curve-unwinding — in polynomial time. No key length saves them; only different mathematics does."
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -20887,7 +20902,8 @@
       "result": "quote-missing"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-41[0]",
@@ -20954,21 +20970,22 @@
       "10000",
       "26000"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
-     "searchedFingerprint": "2e84712af3291c2a"
+     "searchedFingerprint": "2e84712af3291c2a",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "Requirements keep falling: Gidney (2025) cut RSA-2048 to under a million noisy qubits; Google’s 2026 estimates put 256-bit ECC near ~500k; and the March 2026 Oratomic/Caltech paper argues ~10,000 reconfigurable neutral-atom qubits could suffice — with P-256 discrete logs in days at ~26,000. Track it live on the <b>Trends</b> tab. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al. ↗</a> <a class=\"srclink\" href=\"https://arxiv.org/abs/2505.15917\" target=\"_blank\" rel=\"noopener\">Gidney ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-42[0]",
@@ -21013,7 +21030,6 @@
    "remove": {
     "cut": "<b>In plain English:</b> in August 2024, after an eight-year global competition, NIST published the replacement locks. Instead of factoring or curve-bouncing, they hide secrets inside noisy high-dimensional lattices (imagine finding one specific point in a 500-dimensional haystack) or inside chains of hash functions. No known quantum shortcut exists for either."
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -21024,7 +21040,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-43[0]",
@@ -21044,12 +21061,12 @@
    "remove": {
     "cut": "The workhorse (from CRYSTALS-Kyber). Replaces RSA and elliptic-curve key exchange — already shipping in hybrid TLS at Cloudflare, AWS, Apple and Signal. Public keys 800–1,568 bytes."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-44[0]",
@@ -21069,12 +21086,12 @@
    "remove": {
     "cut": "The default signature (from CRYSTALS-Dilithium). Replaces ECDSA/RSA signatures for certificates and code signing. Signatures 2,420–4,595 bytes."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-45[0]",
@@ -21094,12 +21111,12 @@
    "remove": {
     "cut": "The conservative fallback (from SPHINCS+): security rests only on hash functions — older, battle-tested assumptions — at the price of 7.8–49.9 KB signatures. For firmware and long-lived roots of trust."
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:html.p-46[0]",
@@ -21189,12 +21206,12 @@
    "remove": {
     "cut": "A fourth standard (FN-DSA, from Falcon) is in draft, and NIST selected <b>HQC</b> (code-based) in March 2025 as a backup KEM on different maths — deliberate diversity in case lattices ever fall. Sources: <a class=\"srclink\" href=\"https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based\" target=\"_blank\" rel=\"noopener\">Federal Register (official issuance) ↗</a> <a class=\"srclink\" href=\"https://www.wolfssl.com/what-are-fips-203-204-and-205/\" target=\"_blank\" rel=\"noopener\">wolfSSL explainer ↗</a> <a class=\"srclink\" href=\"https://quantumsecuritydefence.com/insights/nist-fips-standards/\" target=\"_blank\" rel=\"noopener\">size &amp; parameter guide ↗</a> <a class=\"srclink\" href=\"https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption\" target=\"_blank\" rel=\"noopener\">NIST on HQC ↗</a>"
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:html.p-47[0]",
@@ -21213,13 +21230,13 @@
    "remove": {
     "cut": "Toy demonstrations for intuition — real deployments use 2048+ bit moduli, standardised curves over finite fields, and the exact FIPS parameter sets. Classical/quantum time comparisons are illustrative orders of magnitude, not benchmarks."
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:html.li-48[0]",
@@ -21238,13 +21255,13 @@
    "remove": {
     "cut": "<b>Clocks</b> — live countdowns: estimated Q-Day vs the NCSC 2035 deadline. Switch scenarios to move Q-Day, then run the <b>Mosca exposure test</b> — with optional readiness questionnaires (Executive, Technical or Auditor) that suggest your X and Y, and a copy-as-text result to share."
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:strings.headroomIfMet",
@@ -21263,13 +21280,13 @@
    "remove": {
     "blank": true
    },
-   "status": "site",
-   "site": true,
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "text.json:strings.csvCaveat",
@@ -21337,7 +21354,6 @@
    "remove": {
     "blank": true
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -21348,7 +21364,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:strings.eccCrossA",
@@ -21396,7 +21413,6 @@
    "remove": {
     "blank": true
    },
-   "status": "partial",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -21407,7 +21423,8 @@
       "result": "partial"
      }
     ]
-   }
+   },
+   "status": "partial"
   },
   {
    "id": "text.json:strings.eccCrossB",
@@ -21427,12 +21444,12 @@
    "remove": {
     "blank": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:strings.rsaCrossA",
@@ -21455,12 +21472,12 @@
    "remove": {
     "blank": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:strings.rsaCrossB",
@@ -21484,12 +21501,12 @@
    "remove": {
     "blank": true
    },
-   "status": "withdrawn",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
     "tried": []
-   }
+   },
+   "status": "withdrawn"
   },
   {
    "id": "text.json:strings.rsaRealN",
@@ -21531,7 +21548,6 @@
    "remove": {
     "blank": true
    },
-   "status": "confirmed",
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
@@ -21542,7 +21558,8 @@
       "result": "confirmed"
      }
     ]
-   }
+   },
+   "status": "confirmed"
   },
   {
    "id": "text.json:strings.rsaSmallN",
@@ -21563,7 +21580,12 @@
    "remove": {
     "blank": true
    },
-   "status": "no-source"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "text.json:strings.sizesFoot",
@@ -21641,7 +21663,13 @@
    "remove": {
     "blank": true
    },
-   "status": "no-source"
+   "status": "site",
+   "site": true,
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "deadlines.json:deadlines[0].what",
@@ -21768,7 +21796,25 @@
    "remove": {
     "drop": true
    },
-   "status": "link-broken"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.cyber.gov.au/sites/default/files/2025-09/Planning%20for%20post-quantum%20cryptography%20(September%202025).pdf",
+      "kind": "official",
+      "result": "link-broken",
+      "note": "could not connect (The operation was aborted due to timeout)"
+     },
+     {
+      "url": "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/ism/cyber-security-guidelines/guidelines-for-cryptography",
+      "kind": "official",
+      "result": "link-broken",
+      "note": "could not connect (The operation was aborted due to timeout)"
+     }
+    ]
+   }
   },
   {
    "id": "deadlines.json:deadlines[3].what",
@@ -21832,13 +21878,44 @@
      "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://postquantum.com/cnsa-2-0/complete-guide/",
+     "title": "CNSA 2.0: Complete Guide to NSA's PQC Requirements",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Starting January 1, 2027, all new acquisitions for National Security Systems must support CNSA 2.0 algorithms",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "1dfdb4e9f2eccf16",
+     "quoteFound": "2026-12-03",
+     "supports": "yes",
+     "status": "confirmed",
+     "note": null,
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2.0"
+     ],
+     "missingFigures": []
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "blocked"
+   "status": "confirmed",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://postquantum.com/cnsa-2-0/complete-guide/",
+      "kind": "press",
+      "result": "confirmed"
+     }
+    ]
+   }
   },
   {
    "id": "deadlines.json:deadlines[5].what",
@@ -21915,7 +21992,19 @@
    "remove": {
     "drop": true
    },
-   "status": "link-broken"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.cyber.gov.au/sites/default/files/2025-07/22.%20ISM%20-%20Guidelines%20for%20cryptography%20(June%202025).pdf",
+      "kind": "official",
+      "result": "link-broken",
+      "note": "could not connect (The operation was aborted due to timeout)"
+     }
+    ]
+   }
   },
   {
    "id": "deadlines.json:deadlines[7].what",
@@ -21947,7 +22036,12 @@
    "remove": {
     "drop": true
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "deadlines.json:deadlines[8].what",
@@ -21990,7 +22084,12 @@
    "remove": {
     "drop": true
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "deadlines.json:deadlines[9].what",
@@ -22073,7 +22172,12 @@
    "remove": {
     "drop": true
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "deadlines.json:deadlines[11].what",
@@ -22108,13 +22212,47 @@
       "2031"
      ],
      "fingerprint": "d616b26cd91a21c8"
+    },
+    {
+     "url": "https://www.elisity.com/blog/post-quantum-cryptography-executive-order-eo-14412",
+     "title": "EO 14412: the post-quantum cryptography executive order",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "EO 14412 requires OMB guidance that moves federal high value assets (HVAs) and high impact systems to post-quantum key establishment by December 31, 2030 and post-quantum digital signatures by December 31, 2031.",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "34864c03c9a9f556",
+     "quoteFound": "2026-12-03",
+     "supports": "yes",
+     "status": "confirmed",
+     "note": null,
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "14412",
+      "4",
+      "31",
+      "2031"
+     ],
+     "missingFigures": []
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "quote-missing"
+   "status": "confirmed",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.elisity.com/blog/post-quantum-cryptography-executive-order-eo-14412",
+      "kind": "press",
+      "result": "confirmed"
+     }
+    ]
+   }
   },
   {
    "id": "deadlines.json:deadlines[12].what",
@@ -22181,7 +22319,12 @@
    "remove": {
     "drop": true
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "deadlines.json:deadlines[14].what",
@@ -22297,7 +22440,12 @@
    "remove": {
     "drop": true
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "deadlines.json:deadlines[17].what",
@@ -22389,7 +22537,12 @@
    "remove": {
     "drop": true
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "evidence/items.json:items[0].evidence.claim",
@@ -22581,10 +22734,11 @@
       "2602.11457",
       "100000"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://eprint.iacr.org/2026/280",
@@ -22777,9 +22931,10 @@
       "2602.11457",
       "100000"
      ],
-     "fingerprint": "8fe0cf2607d53e96",
+     "fingerprint": "631f0d80d346a9ec",
      "searched": "2026-12-03",
-     "searchedFingerprint": "8fe0cf2607d53e96"
+     "searchedFingerprint": "8fe0cf2607d53e96",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -23149,10 +23304,11 @@
       "2607.13816",
       "835"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -24176,15 +24332,16 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "Figures found in the source: 0 of 4.",
-     "foundFigures": [],
-     "missingFigures": [
+     "note": "Figures found in the source: 4 of 4.",
+     "foundFigures": [
       "2019",
       "50",
       "14",
       "150"
      ],
-     "fingerprint": "8ec7caf9e2bde63e"
+     "missingFigures": [],
+     "fingerprint": "3f1d5a8e4b860f6c",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
