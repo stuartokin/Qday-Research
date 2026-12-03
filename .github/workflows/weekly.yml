@@ -5,6 +5,9 @@ name: Weekly run
 # for a second opinion, asks both for their view of the clock, and publishes the results in data/.
 # Mondays, early morning UTC. Plan: docs/PLAN-REBUILD.md §6. How it works: docs/KNOWLEDGE.md, "The weekly run".
 #
+# Every run first checks the sources of every claim in data/claims.json (scripts/sources-check.mjs, no AI), then
+# looks for supporting quotes for claims that have none (scripts/claims-backfill.mjs, Claude, capped at £1 a week;
+# each quote is checked word for word by the script).
 # Cost: Claude and OpenAI, estimated and capped at £10 a month (agents/models.json); the run stops itself before
 #       passing the cap. Each run's cost is in data/run.json and the run's summary.
 # Can change: files in data/ only (checked before the commit).
@@ -16,9 +19,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost)'
+        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish'
         type: choice
-        options: [full, dry, collect]
+        options: [full, dry, collect, sources, quotes]
+      budget:
+        description: 'Most the quote finder may spend this run, in £ (quotes and full modes)'
+        default: '3'
         default: full
 
 permissions:
@@ -98,7 +104,16 @@ jobs:
           (cd tests && npm install --no-audit --no-fund && npx playwright install --with-deps chromium)
       - name: Script tests (nothing runs if these fail)
         run: cd scripts && npm test
+      - name: Check every claim's sources (no AI)
+        if: env.MODE != 'collect' && env.MODE != 'dry'
+        run: node scripts/sources-check.mjs
+      - name: Find supporting quotes for claims that have none (AI, capped; the script checks every quote)
+        if: env.MODE == 'quotes' || env.MODE == 'full'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/claims-backfill.mjs --budget="${{ github.event.inputs.budget || '1' }}"
       - name: Read, ask the AIs, check
+        if: env.MODE != 'sources' && env.MODE != 'quotes'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -113,14 +128,19 @@ jobs:
           CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
           if [ -n "$CHANGED" ]; then echo "::error::Unexpected files changed: $CHANGED"; exit 1; fi
       - name: Page tests (nothing is published if these fail)
-        if: env.MODE == 'full'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes'
         run: cd tests && npm test
       - name: Commit and publish
-        if: env.MODE == 'full'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes'
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
           git config user.name "qday-weekly[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git commit -m "Weekly run $(date -u +%Y-%m-%d): $(node -e "const r=require('./data/run.json').runs[0];console.log(r.signals+' new signal(s), '+r.held+' held, clock '+(r.clockMoved?'moved':'not moved')+', £'+r.costGBP.toFixed(2))")"
+          SUM=$(node -e "const c=require('./data/claims.json').counts;console.log('sources: '+c.confirmed+' confirmed, '+c.partial+' partial, '+c['quote-missing']+' no quote yet')")
+          if [ "$MODE" = "full" ]; then
+            git commit -m "Weekly run $(date -u +%Y-%m-%d): $(node -e "const r=require('./data/run.json').runs.find(r=>!r.job);console.log(r.signals+' new signal(s), '+r.held+' held, clock '+(r.clockMoved?'moved':'not moved')+', £'+r.costGBP.toFixed(2))"); $SUM"
+          else
+            git commit -m "Source check $(date -u +%Y-%m-%d) ($MODE): $SUM"
+          fi
           git push origin HEAD:main

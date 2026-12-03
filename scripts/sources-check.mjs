@@ -1,0 +1,89 @@
+// The source checker (no AI, no cost). For every claim in data/claims.json, reads each source and records:
+// can it be read; is the stored quote still there word for word; which of the claim's figures appear in it.
+//
+//   node scripts/sources-check.mjs            check every source, update data/claims.json
+//   node scripts/sources-check.mjs --only=N   check at most N sources (for a quick look)
+//
+// Pages it reads are kept in .agent-run/sources/ for the rest of the same run (the quote finder reads them there).
+import fs from 'node:fs';
+import path from 'node:path';
+import { readSource, SourceError, fingerprint } from './text.mjs';
+import { norm, numbersIn } from './verify.mjs';
+import { build, load, save, counts, claimStatus, hash } from './claims.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const CACHE = path.join(ROOT, '.agent-run', 'sources');
+
+const hasNumber = (normText, n) => new RegExp(`(^|[^\\d.,])${n.replace(/\./g, '\\.')}(?![\\d]|[.,]\\d)`).test(normText.replace(/(\d),(?=\d{3}\b)/g, '$1'));
+
+// Judge one source of one claim against the source's text (pure; tested)
+export function assess(claim, source, text, today) {
+  const t = norm(text);
+  const found = claim.figures.filter(n => hasNumber(t, n));
+  const missing = claim.figures.filter(n => !found.includes(n));
+  let status, note = null;
+  if (source.quote) {
+    if (!t.includes(norm(source.quote))) { status = 'quote-not-found'; note = 'The stored quote is no longer in the source.'; }
+    else if (missing.length) { status = 'partial'; note = `Not in the source: ${missing.join(', ')}.`; }
+    else status = 'confirmed';
+  } else {
+    status = 'quote-missing';
+    if (claim.figures.length) note = `Figures found in the source: ${found.length} of ${claim.figures.length}.`;
+  }
+  return { ...source, status, note, checked: today, foundFigures: found, missingFigures: missing };
+}
+
+export const cacheFile = url => path.join(CACHE, hash(url) + '.json');
+export function cached(url) { const f = cacheFile(url); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }
+
+// Read every source once: at most 6 at a time, 2 s apart on the same site
+async function readAll(urls, log) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  const lastHit = {}, out = new Map();
+  const host = u => { try { return new URL(u).hostname; } catch { return u; } };
+  const queue = [...urls];
+  async function worker() {
+    for (let u; (u = queue.shift());) {
+      const h = host(u), wait = (lastHit[h] || 0) + 2000 - Date.now();
+      lastHit[h] = Date.now() + Math.max(0, wait);
+      if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      let res;
+      try { const s = await readSource(u); res = { ok: true, ...s, fingerprint: fingerprint(s.text) }; }
+      catch (e) { res = { ok: false, kind: e instanceof SourceError ? e.kind : 'link-broken', note: e.message }; }
+      out.set(u, res);
+      fs.writeFileSync(cacheFile(u), JSON.stringify({ url: u, ...res }));
+      log(`${res.ok ? 'read ' : res.kind.padEnd(5)} ${u}${res.ok ? ` (${res.kind}, ${res.text.length} chars)` : ' — ' + res.note}`);
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker));
+  return out;
+}
+
+export async function checkAll({ claims, limit = Infinity, today, log = console.log }) {
+  const urls = [...new Set(claims.flatMap(c => c.sources.map(s => s.url)))].slice(0, limit);
+  const pages = await readAll(urls, log);
+  for (const c of claims) {
+    c.sources = c.sources.map(s => {
+      const p = pages.get(s.url);
+      if (!p) return s;
+      if (!p.ok) return { ...s, status: p.kind, note: p.note, checked: today };
+      const a = assess(c, s, p.text, today);
+      if (s.fingerprint && s.fingerprint !== p.fingerprint) a.changed = today;
+      return { ...a, fingerprint: p.fingerprint };
+    });
+    c.status = claimStatus(c);
+  }
+  return { read: [...pages.values()].filter(p => p.ok).length, failed: [...pages.values()].filter(p => !p.ok).length, urls: urls.length };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  const only = +(process.argv.find(a => a.startsWith('--only=')) || '=').split('=')[1] || Infinity;
+  const today = new Date().toISOString().slice(0, 10);
+  const claims = build(load(), today);
+  const r = await checkAll({ claims, limit: only, today });
+  save(claims);
+  const n = counts(claims);
+  console.log(`\n${r.urls} sources: ${r.read} read, ${r.failed} could not be read.`, n);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    `### Source check ${today}\n\n${r.urls} sources: ${r.read} read, ${r.failed} could not be read.\n\n| Status | Claims |\n|---|---|\n${Object.entries(n).map(([k, v]) => `| ${k} | ${v} |`).join('\n')}\n`);
+}

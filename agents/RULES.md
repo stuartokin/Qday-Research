@@ -19,4 +19,7 @@ Quantum Observatory's `agents/_decisions.md`.
    and peer-reviewed or preprint papers can be `closer` or `further`.
 7. **Date by the source, not by today.** The script dates each item from its document.
 8. **Be plain.** British English, short sentences, no hype. Say what was shown and what it does not show.
-9. **Personal capacity.** Never mention the site owner's employer or job.
+9. **Confirmed and unconfirmed evidence.** Evidence you are given is marked "source confirmed" (a script found the
+   quote and figures in the source), "partly confirmed" or "UNCONFIRMED". Do not rest an opinion on unconfirmed
+   evidence alone; if you use it, say it is unconfirmed.
+10. **Personal capacity.** Never mention the site owner's employer or job.

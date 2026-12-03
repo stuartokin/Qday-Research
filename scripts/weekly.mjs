@@ -34,6 +34,13 @@ export const loadPrompts = () => {
   return { extract: p('extract'), second: p('second'), clock: p('clock') };
 };
 
+// How the AIs see a claim's source check (RULES.md rule 9)
+export const sourceMark = (claims = [], id) => {
+  const c = claims.find(x => x.id === id);
+  if (!c) return 'source not checked';
+  return c.status === 'confirmed' ? 'source confirmed: quote and figures found' : c.status === 'partial' ? 'source partly confirmed' : `UNCONFIRMED (${c.status})`;
+};
+
 const sigId = (date, url, quote) => `sig-${String(date).replace(/-/g, '')}-${crypto.createHash('sha256').update(url + '|' + norm(quote)).digest('hex').slice(0, 8)}`;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const docBlock = d => `<document id="${d.id}" url="${d.url}" date="${d.date}" from="${d.from}">\n${d.title}\n\n${d.text}\n</document>`;
@@ -161,8 +168,8 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
       `Present position (${prev.by}, ${prev.date}): earliest ${prev.earliest}, likely ${prev.likely}, latest ${prev.latest}.`,
       data.forecast ? `The Quantum Observatory's last range (kept for reference): ${JSON.stringify(data.forecast.estimates)}` : '',
       '', 'Evidence gathered so far (claim; evidence level E1 strongest to E4; first source date):',
-      ...data.items.filter(i => i.evidence && (i.qdayImpact || ['cryptanalysis', 'resource-estimation'].includes(i.cluster))).map(i =>
-        `- ${i.id}: ${i.title}. ${i.evidence.claim} (${i.evidence.level}; ${i.evidence.sources?.[0]?.date || 'undated'})`),
+      ...data.items.map((i, k) => [i, k]).filter(([i]) => i.evidence && (i.qdayImpact || ['cryptanalysis', 'resource-estimation'].includes(i.cluster))).map(([i, k]) =>
+        `- ${i.id}: ${i.title}. ${i.evidence.claim} (${i.evidence.level}; ${i.evidence.sources?.[0]?.date || 'undated'}; ${sourceMark(data.claims, `evidence/items.json:items[${k}].evidence.claim`)})`),
       '', `Signals from the last year (${recent.length}):`,
       ...recent.map(s => `- [${s.id}] ${s.date} ${s.direction}: ${s.title}. Quote: "${s.source.quote}" (${s.source.publisher})`),
       '', `New this week: ${signals.length ? signals.map(s => s.id).join(', ') : 'none (first run: give your starting view)'}.`,
@@ -190,6 +197,7 @@ export function loadData() {
     run: readJson('data/run.json', { _readme: 'The weekly run\'s log: what it read, what it found, what it cost. Written by scripts/weekly.mjs.', runs: [] }),
     held: readJson('data/held.json', { _readme: 'Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.', held: [] }),
     changes: readJson('data/changes.json', { _readme: "What's changed, newest first. Written by the weekly run.", changes: [] }),
+    claims: readJson('data/claims.json', { claims: [] }).claims,
     watch: readJson('data/watch.json', { _readme: 'What the weekly run has already read (so it is not read twice) and fingerprints of official pages.', seen: [], pages: {} }),
   };
 }
@@ -203,7 +211,7 @@ async function main() {
   const day = today.toISOString().slice(0, 10), month = day.slice(0, 7);
   const cfg = readJson('agents/models.json'), sources = readJson('agents/sources.json');
   const data = loadData();
-  const last = data.run.runs[0];
+  const last = data.run.runs.find(r => !r.job);
   const since = new Date(Math.min(today - sources.lookbackDays * 864e5, last ? Date.parse(last.date) : Infinity)).toISOString().slice(0, 10);
 
   const { docs, pages } = process.env.QDAY_DOCS
@@ -212,7 +220,7 @@ async function main() {
   console.log(`\n${docs.length} document(s) to read (since ${since}).`);
   if (collectOnly) { docs.forEach(d => console.log(`  ${d.id} ${d.date} ${d.title} — ${d.url}`)); return; }
 
-  const spent = data.run.runs.filter(r => r.date.startsWith(month)).reduce((a, r) => a + (r.costGBP || 0), 0);
+  const spent = data.run.runs.filter(r => r.date.startsWith(month))  // every job's cost counts toward the cap.reduce((a, r) => a + (r.costGBP || 0), 0);
   const meter = new Meter(cfg, spent);
   const ask = makeAsk(cfg, meter);
   let res, stopped = null;

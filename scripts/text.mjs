@@ -62,3 +62,42 @@ export function parseFeed(xml) {
 }
 
 export const fingerprint = text => crypto.createHash('sha256').update(String(text).replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16);
+
+// ---- reading any source: HTML or PDF, with failures sorted into kinds (for the source checker) -------------
+export async function pdfToText(buf) {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, useSystemFonts: false, verbosity: 0 }).promise;
+  const pages = [];
+  for (let i = 1; i <= Math.min(doc.numPages, 400); i++) {
+    const c = await (await doc.getPage(i)).getTextContent();
+    pages.push(c.items.map(t => t.str + (t.hasEOL ? '\n' : ' ')).join(''));
+  }
+  // join words split by a line-end hyphen ("crypto-\ngraphy")
+  return pages.join('\n').replace(/(\w)-\n(\w)/g, '$1$2').replace(/[ \t]+/g, ' ');
+}
+
+export class SourceError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } }
+
+// → { text, kind: 'html' | 'pdf', title } or throws SourceError('blocked' | 'link-broken' | 'not-text')
+export async function readSource(url, { timeoutMs = 45000 } = {}) {
+  let r;
+  try {
+    r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.5', 'Accept-Language': 'en-GB,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
+  } catch (e) { throw new SourceError('link-broken', `could not connect (${e.cause?.code || e.message})`); }
+  if ([401, 403, 429, 451, 503].includes(r.status)) throw new SourceError('blocked', `the site answered ${r.status}`);
+  if (r.status === 404 || r.status === 410) throw new SourceError('link-broken', `the site answered ${r.status} (not found)`);
+  if (!r.ok) throw new SourceError('link-broken', `the site answered ${r.status}`);
+  const type = r.headers.get('content-type') || '';
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (/pdf/i.test(type) || buf.subarray(0, 5).toString() === '%PDF-') {
+    try { return { text: await pdfToText(buf), kind: 'pdf', title: null }; }
+    catch (e) { throw new SourceError('not-text', `PDF could not be read (${e.message})`); }
+  }
+  if (!/html|xml|text\/plain/i.test(type)) throw new SourceError('not-text', `not a page (${type})`);
+  const body = buf.toString('utf8');
+  const text = htmlToText(body);
+  // Pages that are only a bot check or a script shell
+  if (text.length < 200 || /verify you are human|enable javascript (and cookies )?to continue|attention required|access denied|checking your browser/i.test(text.slice(0, 2000)))
+    throw new SourceError('blocked', 'the site showed a robot check or an empty page');
+  return { text, kind: 'html', title: titleOf(body) };
+}

@@ -8,6 +8,7 @@
     "weekly": "node weekly.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
+    "@anthropic-ai/sdk": "^1.17.0",
+    "pdfjs-dist": "^6.5.438"
   }
 }
