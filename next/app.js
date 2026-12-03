@@ -9,6 +9,37 @@ const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'
 const daysTo=d=>Math.max(0,Math.ceil((new Date(d)-new Date())/864e5));
 const cssvar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const nowYear=()=>new Date().getFullYear();
+/* ============================ THE CLOCK (from data/clock.json) ============================
+   Nothing about Q-Day is typed into the code. The scenarios are the latest position in the clock's history:
+   positions[0] is the original (v3.5); the weekly run adds a position each Monday (scripts/clock.mjs). */
+const clockNow=clock.positions[clock.positions.length-1],clockFirst=clock.positions[0];
+const AXES={fast:'earliest',weighted:'likely',cautious:'latest'};
+model.scenarios=Object.fromEntries(Object.entries(AXES).map(([k,a])=>[k,{label:clockNow.labels[k],year:+clockNow[a].slice(0,4),date:clockNow[a]+'-01T00:00:00Z',text:clockNow.text[k]}]));
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?escH(u):'#';
+function monthsBetween(a,b){const[ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return(by-ay)*12+(bm-am);}
+function fmtYM(s){const[y,m]=s.split('-');return new Date(Date.UTC(+y,+m-1,1)).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});}
+const DIR={closer:'Closer',further:'Further',none:'No change',disputed:'AIs disagree'};
+function signalRow(g){return `<div class="sigrow"><span class="sigdir sig-${escH(g.direction)}">${escH(DIR[g.direction]||g.direction)}</span><time>${fmt(g.date)}</time><span><b>${escH(g.title)}</b> ${escH(g.summary||'')} <a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a><em class="siglab">${escH(g.label||'')}</em></span></div>`;}
+function buildMotion(){
+  const box=$('motion');if(!box)return;
+  const P=clock.positions,d=monthsBetween(clockFirst.likely,clockNow.likely);
+  const moved=d===0?'the same as the original':`${Math.abs(d)} month${Math.abs(d)===1?'':'s'} ${d<0?'earlier':'later'} than the original`;
+  let h=`<div class="mhead"><span class="mlab">${d<0?'↙ Closer':d>0?'↗ Further':'Motion'}</span> Most likely Q-Day <b>${fmtYM(clockNow.likely)}</b>, ${moved} (${escH(clockFirst.by)}, ${fmt(clockFirst.date)}).</div>`;
+  h+=`<div class="mtrail" aria-label="How the most likely date has moved">${P.filter((p,i)=>i===0||i===P.length-1||p.likely!==P[i-1].likely).map(p=>`<span class="mstep${p.kind==='original'?' orig':''}"><small>${fmt(p.date)}</small>${fmtYM(p.likely)}</span>`).join('<span class="marr" aria-hidden="true">→</span>')}</div>`;
+  if(P.length===1){
+    h+=`<p class="mnote">This is the original estimate. From the first weekly run it is recalculated every Monday from new evidence and the opinions of two AIs; each move shows here with the evidence behind it.</p>`;
+  }else{
+    h+=`<div class="mops"><div class="mwarn">⚠ ${escH(clock.label)} · ${fmt(clockNow.date)}</div>`+
+      (clockNow.opinions||[]).map(o=>`<div class="mop"><b>${escH(o.model)}</b> <span>earliest ${fmtYM(o.earliest)} · most likely ${fmtYM(o.likely)} · latest ${fmtYM(o.latest)}</span><p>${escH(o.reasoning)}</p></div>`).join('')+
+      (clockNow.held?`<p class="mnote">${escH(clockNow.held)}</p>`:'')+`</div>`;
+    const why=(clockNow.signals||[]).map(id=>signals.signals.find(g=>g.id===id)).filter(Boolean);
+    if(why.length)h+=`<div class="msub">Why it moved</div>`+why.map(signalRow).join('');
+  }
+  const recent=[...signals.signals].sort((a,b)=>b.date.localeCompare(a.date));
+  h+=`<button class="disc" aria-expanded="false" data-target="sigAll" onclick="toggle(this)" style="margin-top:10px">All signals (${recent.length})<svg class="ic chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="disc-body" id="sigAll" hidden>${recent.length?recent.map(signalRow).join(''):'<p class="mnote">No signals yet: the weekly run adds them from new research, hardware results, expert surveys and government announcements, each with its source.</p>'}</div>`;
+  box.innerHTML=h;
+}
 let scen='weighted',tgt='rsa',qTarget=new Date(model.scenarios.weighted.date);
 const nTarget=new Date(NCSC_DEADLINE);
 function toggle(btn){const open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));const t=$(btn.dataset.target);if(t)t.hidden=open;if(btn.classList.contains('sechead'))updatePlanAll();}
@@ -87,6 +118,11 @@ function mosca(){
   $('zScale').textContent='Z \u2248 '+Z+'y (to '+model.scenarios[scen].year+')';
   const r=$('mResult'),exposed=need>Z,over=need-Z;
   r.className='mresult '+(exposed?'exposed':'ok');
+  try{const k='qday_mosca',key=X+','+Y+','+scen,all=JSON.parse(localStorage.getItem(k)||'{}'),was=all[key],mv=$('moscaMoved');
+    if(mv){mv.hidden=!(was&&was.pos!==clockNow.date&&was.exposed!==exposed);
+      if(!mv.hidden)mv.textContent='Your answer changed because Q-Day moved on '+fmt(clockNow.date)+' (see Motion above).';}
+    delete all[key];all[key]={pos:clockNow.date,exposed};const ks=Object.keys(all);ks.slice(0,Math.max(0,ks.length-30)).forEach(x=>delete all[x]);
+    localStorage.setItem(k,JSON.stringify(all));}catch(e){}
   $('mVerdict').textContent=exposed?('Exposed \u2014 X + Y > Z by ~'+over+' year'+(over===1?'':'s')):'On track \u2014 X + Y \u2264 Z';
   $('mDetail').textContent=exposed
     ?('You need ~'+need+' years (X '+X+' + Y '+Y+') but only ~'+Z+' remain before this scenario\u2019s Q-Day. Data with this shelf-life should be migrated now \u2014 harvest-now-decrypt-later already applies.')
@@ -791,7 +827,7 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
   svg.appendChild(el('text',{x:cx,y:cy+8,fill:mut,'font-family':'monospace','font-size':7.2,'text-anchor':'middle',style:'pointer-events:none'},'= go round again'));
 }
 
-buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
+buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
 applyTargetText();setScenario(scen);mosca();
 tick();setInterval(tick,1000);

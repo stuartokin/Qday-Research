@@ -120,6 +120,14 @@
   {
    "name": "cycleData",
    "file": "cycle-data.json"
+  },
+  {
+   "name": "clock",
+   "file": "clock.json"
+  },
+  {
+   "name": "signals",
+   "file": "signals.json"
   }
  ]
 }

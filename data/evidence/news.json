@@ -1,0 +1,2448 @@
+{
+ "_readme": "Dated headlines about the items above, imported from the Quantum Observatory. measurements[] carry dated figures.",
+ "news": [
+  {
+   "id": "2025-01-07-nist-sp-800-227-kem-guidance-draft",
+   "date": "2025-01-07",
+   "headline": "NIST releases initial draft of SP 800-227 guidance on implementing post-quantum key-encapsulation mechanisms securely",
+   "plain": "FIPS 203 (ML-KEM) was standardised in August 2024 but left organisations without practical guidance on how to deploy it. NIST's draft SP 800-227 fills that gap: it specifies what properties to verify when implementing a key-encapsulation mechanism, how to handle hybrid combinations with classical algorithms, and what security guarantees KEMs do and do not provide — including the distinction between key agreement and identity authentication, which practitioners frequently conflate. For organisations beginning PQC migration planning, this operational guidance is more immediately actionable than the standard itself. The final SP 800-227 was published September 2025.",
+   "significance": "routine",
+   "source": {
+    "url": "https://csrc.nist.gov/pubs/sp/800/227/ipd",
+    "title": "NIST SP 800-227 (Initial Public Draft): Recommendations for Key-Encapsulation Mechanisms",
+    "publisher": "NIST",
+    "date": "2025-01-07",
+    "kind": "authority"
+   },
+   "about": [
+    "pqc-fips-203",
+    "mig-crypto-agility",
+    "hybrid-tls-mlkem"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "NIST CSRC publication page opened directly; date confirmed as January 7, 2025; document history shows 01/07/25 as initial draft",
+     "NIST news announcement independently confirms the release date and comment period closing March 7, 2025",
+     "DOI 10.6028/NIST.SP.800-227.ipd confirmed on the CSRC page",
+     "Final SP 800-227 published September 18, 2025 — confirming January 2025 is the draft date, not the finalisation date",
+     "No contradicting document found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-01-09-nist-umd-2d-local-qldpc-prxquantum",
+   "date": "2025-01-09",
+   "headline": "NIST and Maryland group publish 2D-local bilayer architecture for bivariate-bicycle qLDPC codes in PRX Quantum",
+   "plain": "High-rate qLDPC codes — the leading candidate to replace surface codes for fault-tolerant computing — have required non-local connections between qubits, which most hardware cannot provide. A team from NIST and the University of Maryland, led by Daniel Gottesman and Alexey Gorshkov, now shows how to implement bivariate-bicycle codes on a two-layer architecture using only 2D local gates, with competitive error thresholds and low overhead. This is a theoretical result, not a hardware demonstration, but it resolves a long-standing practical obstacle and directly complements the first experimental demonstrations of bivariate-bicycle codes that appeared at the same time.",
+   "significance": "notable",
+   "source": {
+    "url": "https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.6.010306",
+    "title": "Toward a 2D Local Implementation of Quantum Low-Density Parity-Check Codes",
+    "publisher": "PRX Quantum",
+    "date": "2025-01-09",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-qldpc-bivariate-bicycle",
+    "qec-modular-architecture",
+    "enable-compilers"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX Quantum abstract opened directly; paper published January 9, 2025 confirmed",
+     "NIST publication record corroborates the same DOI and date",
+     "Authors are NIST/University of Maryland Joint Center for Quantum Information (QuICS); Gottesman is the originator of stabilizer codes — institutional credibility is high for a theoretical result",
+     "This is a theoretical architecture, not an experiment; no independent experimental replication of this specific result found, but the codes themselves were experimentally demonstrated by Zhejiang University in the same month"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-01-22-xanadu-aurora-modular-photonic-nature",
+   "date": "2025-01-22",
+   "headline": "Xanadu publishes first modular networked photonic quantum computer in Nature, demonstrating room-temperature rack-to-rack scalable architecture",
+   "plain": "Photonic quantum computers promise scalability because photons travel through fibre at room temperature, avoiding cryogenics. Xanadu has now built Aurora — four interconnected server racks containing 35 photonic chips and 13 km of fibre — and published the result in Nature. The machine entangles cluster states across separate racks and runs a distance-2 repetition code with real-time decoding. It is explicitly sub-performant: optical loss is too high for fault-tolerant operation. But the architecture is the first to demonstrate that modular photonic racks can be networked and operated together, and the paper quantifies exactly how much loss reduction is needed to cross the fault-tolerant threshold. This is an architecture demonstration with a clear engineering target, not a working fault-tolerant computer.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-024-08406-9",
+    "title": "Scaling and networking a modular photonic quantum computer",
+    "publisher": "Nature",
+    "date": "2025-01-22",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-photonic",
+    "qec-modular-architecture"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened; DOI 10.1038/s41586-024-08406-9 confirmed; Nature vol 638 pp 912-919; announced January 22, 2025",
+     "Paper describes 35 photonic chips, 84 squeezers, 36 photon-number-resolving detectors, and 86.4 billion entangled cluster-state modes — figures confirmed in abstract and results sections",
+     "Paper explicitly states the system is sub-performant and identifies optical loss as the dominant barrier to fault-tolerance — this is not a fault-tolerant demonstration",
+     "Xanadu press release dated January 22, 2025 corroborates the Nature publication date and architecture description",
+     "phys.org report independently confirms the DOI and the 12-qubit, 35-chip architecture",
+     "No contradicting technical report found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-01-24-innsbruck-fault-tolerant-code-switching-nature-physics",
+   "date": "2025-01-24",
+   "headline": "Innsbruck and RWTH Aachen demonstrate first experimental fault-tolerant code switching between two error-correction codes on a trapped-ion processor",
+   "plain": "A universal fault-tolerant quantum computer needs at least two error-correction codes — no single code supports all the gates required for universal computation fault-tolerantly. The Innsbruck group has demonstrated, on a real trapped-ion processor, switching between a 7-qubit colour code (which supports CNOT and H gates fault-tolerantly) and a 10-qubit code (which supports the T gate). Together they form a complete universal gate set. This is the first experimental demonstration of fault-tolerant code switching. The result does not yet run a practically useful algorithm, but it removes a specific experimental question that theory had long required to be answered: whether code-switching can be implemented without losing fault-tolerance in the transition. It can.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41567-024-02727-2",
+    "title": "Experimental fault-tolerant code switching",
+    "publisher": "Nature Physics",
+    "date": "2025-01-24",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "qec-colour-code",
+    "qec-logical-fidelity"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Physics paper opened; DOI 10.1038/s41567-024-02727-2 confirmed; published January 24, 2025",
+     "Paper abstract confirms switching between the 7-qubit colour code and 10-qubit code, forming a complementary universal gate set — codes and gate assignments consistent with press releases",
+     "University of Innsbruck press release dated January 24, 2025 quotes named researcher Ivan Pogorelov; consistent with paper authorship (Pogorelov, Butt, Postler, Marciniak, Schindler, Müller, Monz)",
+     "Forschungszentrum Jülich independently confirms the result as a co-author institution",
+     "Confirmed as first experimental demonstration — no prior experimental code-switching paper found in literature search",
+     "No contradicting technical report found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-02-05-google-willow-analogue-digital-simulator-nature",
+   "date": "2025-02-05",
+   "headline": "Google Quantum AI publishes 69-qubit analogue-digital hybrid simulator in Nature with beyond-classical benchmarking performance",
+   "plain": "Most quantum simulators are either digital (programmable but error-prone) or analogue (precise but limited to one type of physics). Google Quantum AI combined both modes in a single 69-qubit superconducting device, demonstrated performance beyond classical simulation in benchmarking tests, and used it to study how quantum systems reach thermal equilibrium in the 2D XY spin model. The physics studied — thermal equilibration and phase transitions — is genuinely open science, though not currently commercially relevant. The result extends what hybrid quantum simulation hardware can do, complementing earlier demonstrations on neutral atoms and trapped ions.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-024-08460-3",
+    "title": "Thermalization and criticality on an analogue-digital quantum simulator",
+    "publisher": "Nature",
+    "date": "2025-02-05",
+    "kind": "paper"
+   },
+   "about": [
+    "algo-quantum-simulation",
+    "arch-superconducting"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper DOI 10.1038/s41586-024-08460-3 confirmed; volume 638, pages 79-85; epub February 5, 2025",
+     "PMC full text opened; confirms 69-qubit figure, beyond-classical cross-entropy benchmarking result, and Kibble-Zurek and Kosterlitz-Thouless physics",
+     "Author list (Andersen, Astrakhantsev, Karamlou et al.) confirmed as Google Quantum AI with academic collaborators at University of Maryland, Caltech, EPFL",
+     "This is a different paper from the Google Willow QEC below-threshold result (Nature 638, 920-926); the simulator paper is pages 79-85 of the same volume",
+     "Beyond-classical claim is for analogue simulation benchmarking, not for cryptographically relevant computation; no threat to encryption"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-02-05-oxford-distributed-qc-optical-link",
+   "date": "2025-02-05",
+   "headline": "Oxford demonstrates deterministic distributed quantum computing across a photonic link in Nature",
+   "plain": "Until this paper, every demonstration of distributing quantum gates across a network had been probabilistic — gates worked only some of the time, requiring post-selection. The Oxford group showed that two trapped-ion modules connected by optical fibre can perform deterministic, repeatable gate teleportation, then ran Grover's search algorithm across the link — the first distributed quantum algorithm comprising multiple non-local two-qubit gates run deterministically. The result is a laboratory proof of concept at two metres of separation, not a deployable network. It validates the architecture that would allow quantum processors to be networked without the connectivity penalty that limits monolithic designs, which matters for both scaling quantum computers and for the eventual quantum internet.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-024-08404-x",
+    "title": "Distributed quantum computing across an optical network link",
+    "publisher": "Nature",
+    "date": "2025-02-05",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "qec-modular-architecture",
+    "comms-quantum-repeater"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened; DOI 10.1038/s41586-024-08404-x confirmed; paper is Nature 638, 383-388 (2025)",
+     "Oxford Ion Trap group publications page lists the paper with arXiv:2407.00835 and the Nature 638 reference",
+     "Key result confirmed in paper abstract: deterministic CZ gate teleportation at 86% fidelity; Grover algorithm run across two modules at 71% success rate",
+     "Paper states explicitly that prior demonstrations did not satisfy the requirement for deterministic and repeatable QGT",
+     "No contradicting replication attempt or refutation found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-02-27-amazon-aws-cat-qubit-qec-nature",
+   "date": "2025-02-27",
+   "headline": "Amazon AWS publishes first hardware-efficient QEC via concatenated bosonic cat qubits in Nature",
+   "plain": "The qubit overhead of quantum error correction is the central obstacle to fault-tolerant computing. Amazon AWS's hardware team demonstrated that concatenating cat qubits — which passively suppress bit-flip errors via two-photon dissipation — with an outer distance-5 repetition code achieves below-threshold phase-flip correction with substantially fewer physical qubits than a standalone surface code. This is the first major hardware result from Amazon's own quantum programme and the first peer-reviewed evidence that the concatenated-bosonic approach is experimentally viable at this scale. It is one competing path to fault tolerance, not yet a comparison winner against surface codes or LDPC codes.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-08642-7",
+    "title": "Hardware-efficient quantum error correction via concatenated bosonic qubits",
+    "publisher": "Nature",
+    "date": "2025-02-27",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-cat-qubits",
+    "qec-error-correction-threshold",
+    "qec-logical-fidelity"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper DOI 10.1038/s41586-025-08642-7 confirmed; journal date February 27, 2025, volume 638, pages 927-934",
+     "arXiv preprint 2409.13025 (Sep 2024) confirmed as underlying work; journal paper is the peer-reviewed record",
+     "Lead author email in arXiv HTML is putterma@amazon.com confirming Amazon AWS affiliation",
+     "phys.org independently confirms publication date and result with consistent details",
+     "Result is distinct from Alice and Bob cat-qubit work (different hardware, superconducting circuit); no overlap with existing board items",
+     "Minimum logical error per cycle 1.65% for distance-5 code; below-threshold operation confirmed in paper"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-03-03-ustc-zuchongzhi-30-prl-quantum-advantage",
+   "date": "2025-03-03",
+   "headline": "USTC publishes Zuchongzhi 3.0 quantum advantage benchmark in PRL, placing classical simulation cost six orders of magnitude beyond prior records",
+   "plain": "China's USTC published in Physical Review Letters the first peer-reviewed results for its 105-qubit Zuchongzhi 3.0 processor. In a random circuit sampling experiment using 83 qubits, the processor completed a task in seconds that would require roughly 6.4 billion years on Frontier — a classical simulation cost six orders of magnitude larger than Google's 2024 Sycamore experiments. An independent APS Physics commentary notes that Willow and Zuchongzhi 3.0 are broadly comparable in fidelity. This is a benchmark designed to be hard for classical machines, not a useful computation; the result demonstrates where Chinese superconducting hardware stood in early 2025.",
+   "significance": "notable",
+   "source": {
+    "url": "https://link.aps.org/doi/10.1103/PhysRevLett.134.090601",
+    "title": "Establishing a New Benchmark in Quantum Computational Advantage with 105-qubit Zuchongzhi 3.0 Processor",
+    "publisher": "Physical Review Letters",
+    "date": "2025-03-03",
+    "kind": "paper"
+   },
+   "about": [
+    "algo-random-circuit-sampling",
+    "arch-superconducting"
+   ],
+   "measurements": [
+    {
+     "kind": "physical-qubits",
+     "value": 105,
+     "qualifier": "processor size",
+     "modality": "superconducting",
+     "crossChecks": "arch-superconducting",
+     "note": "Zuchongzhi 3.0. 83 of the 105 were used in the random-circuit-sampling run."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRL paper doi:10.1103/PhysRevLett.134.090601 opened; fidelity figures (99.90% single-qubit, 99.62% two-qubit, 99.13% readout) and 83-qubit 32-cycle RCS results appear in the text",
+     "APS Physics featured-article commentary by Barry Sanders (University of Calgary) confirms the benchmark framing and compares Willow and Zuchongzhi 3.0 performance",
+     "HPCwire journalism corroborates the publication date and result independently",
+     "Confirmed this is distinct from Zuchongzhi 3.2 (below-threshold surface-code QEC, December 2025, already in catalogue)",
+     "Noted: RCS benchmarks measure classical hardness of simulation; this does not correspond to useful computation and classical algorithm improvements remain possible"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-03-11-nist-selects-hqc-fourth-round-pqc",
+   "date": "2025-03-11",
+   "headline": "NIST selects HQC for standardisation, adding a code-based non-lattice KEM as backup to ML-KEM",
+   "plain": "NIST announced on March 11 2025 that HQC — a key-encapsulation mechanism based on error-correcting codes rather than lattice mathematics — will be standardised as the fifth post-quantum cryptography algorithm. All four previously standardised algorithms rest on lattice-based or hash-based problems; HQC provides insurance if future advances undermine lattices. A draft standard will be released for public comment before finalisation in approximately two years. ML-KEM (FIPS 203) remains the primary recommended KEM for organisations beginning migration now.",
+   "significance": "notable",
+   "source": {
+    "url": "https://csrc.nist.gov/news/2025/hqc-announced-as-a-4th-round-selection",
+    "title": "HQC Announced as a 4th Round Selection",
+    "publisher": "NIST CSRC",
+    "date": "2025-03-11",
+    "kind": "authority"
+   },
+   "about": [
+    "pqc-hqc",
+    "mig-crypto-agility"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "NIST CSRC news page opened directly; selection date March 11 2025 confirmed; text states HQC was selected after a thorough fourth-round evaluation",
+     "NIST IR 8545 (full fourth-round status report) confirmed as accompanying technical document; explains why HQC was chosen over BIKE and why Classic McEliece was not selected",
+     "Confirmed: FIPS 203 (ML-KEM) remains primary KEM; HQC is positioned as non-lattice backup",
+     "Noted: draft standard not yet published at time of this selection announcement; finalisation expected in approximately two years"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-03-12-d-wave-science-beyond-classical-quantum-simulation-contested",
+   "date": "2025-03-12",
+   "headline": "D-Wave publishes beyond-classical quantum simulation in Science; classical replication on a laptop immediately contested the claim",
+   "plain": "D-Wave published in Science that its Advantage2 annealing processor — running over 5,000 qubits — simulated the non-equilibrium dynamics of a transverse-field Ising model in a way it claimed no classical computer could match, including Oak Ridge's Frontier supercomputer. The day of publication, independent researchers disputed this, and by July 2026 a Flatiron Institute and Boston University team published in Science that a classical algorithm using 3D tensor networks matched D-Wave's outputs on a laptop. D-Wave formally rebutted that claim, arguing the classical approach does not cover the largest 3D lattice geometries, the low-precision ensemble observables, or the hardest problem instances in the original paper. Both papers are now in Science; neither has been retracted; the dispute is live. This is a contested result: the original claim of beyond-classical advantage has not been withdrawn, but it has also not survived unchallenged peer review. A reader who needs to know whether quantum annealing has demonstrated practical advantage over classical simulation must read both papers.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.science.org/doi/10.1126/science.ado6285",
+    "title": "Beyond-classical computation in quantum simulation",
+    "publisher": "Science",
+    "date": "2025-03-12",
+    "kind": "paper"
+   },
+   "about": [
+    "algo-quantum-simulation",
+    "arch-annealing"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "contested",
+    "checks": [
+     "Science paper opened at doi:10.1126/science.ado6285; Science 388:199-204, March 12 2025 confirmed",
+     "Phys.org independently reports D-Wave claim and immediate expert pushback on day of publication",
+     "Flatiron Institute classical replication published in Science by July 2026 (Techtimes and Quantum Computing Report both reporting)",
+     "D-Wave formal rebuttal published May 26, 2026, arguing classical paper does not cover hardest instances",
+     "Neither paper has been retracted; the scientific dispute is live as of August 2026",
+     "Contested status assigned: two credible parties disagree on whether the classical approach fully covers the quantum result"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-03-25-innsbruck-qudit-2d-qed-lattice-gauge-nature-physics",
+   "date": "2025-03-25",
+   "headline": "Innsbruck group simulates 2D quantum electrodynamics on a trapped-ion qudit processor in Nature Physics, completing a decade-long goal for lattice gauge theory",
+   "plain": "Researchers at the University of Innsbruck published in Nature Physics the first experimental simulation of two-dimensional quantum electrodynamics using trapped-ion qudits. Standard qubits encode two states; qudits encode many — and gauge fields in QED require high-dimensional representations that qubits encode only awkwardly. The Innsbruck group used its universal qudit processor to simulate 2D QED on a small lattice, extending lattice gauge theory simulation from one spatial dimension to two. This is a small-scale laboratory demonstration, not a practically useful physics calculation, but it establishes qudit hardware as a viable platform for the class of problems where high-dimensional encoding matters.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41567-025-02797-w",
+    "title": "Simulating two-dimensional lattice gauge theories on a qudit quantum computer",
+    "publisher": "Nature Physics",
+    "date": "2025-03-25",
+    "kind": "paper"
+   },
+   "about": [
+    "algo-quantum-simulation",
+    "arch-trapped-ion"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Physics paper doi:10.1038/s41567-025-02797-w confirmed; publication date March 25 2025; lead author Michael Meth, senior author Martin Ringbauer, University of Innsbruck",
+     "Accompanying Research Briefing doi:10.1038/s41567-025-02821-z in the same journal independently summarises the decade-long framing and confirms this is the first 2D QED simulation",
+     "Checked: distinct from the 2024 PRX Quantum paper by Calajó et al. (1+1D SU(2) simulation, different group, different gauge group, one spatial dimension)",
+     "Noted: this is a small-lattice demonstration; lattice sizes that would challenge classical methods remain far beyond current hardware"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-04-03-diamond-nv-network-node-bitflip-error-correction-nature-physics",
+   "date": "2025-04-03",
+   "headline": "Michigan team demonstrates diamond quantum network node with simultaneous photon entanglement and active bit-flip error correction",
+   "plain": "A quantum network node must do two things that usually conflict: send quantum information to distant nodes via photons, and protect locally stored information from errors. The Duan group at Michigan have built a diamond colour-centre device that does both at once. Three nuclear spins encode a logical qubit via a repetition code; an electron spin both links that logical qubit to a flying photon and reads out error syndromes; active feedback corrects bit-flip errors in real time for up to twelve rounds. This is the first network node to combine photon entanglement with active error correction inside the node — a capability needed to build a quantum repeater chain that does not lose coherence as the network scales.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41567-025-02831-x",
+    "title": "Hybrid entanglement and bit-flip error correction in a scalable quantum network node",
+    "publisher": "Nature Physics",
+    "date": "2025-04-03",
+    "kind": "paper"
+   },
+   "about": [
+    "comms-quantum-repeater",
+    "comms-quantum-internet",
+    "comms-quantum-memory",
+    "qec-realtime-decoding"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Physics paper abstract and partial text accessed: three nuclear spins in repetition code, electron spin as interface, up to twelve error-correction rounds confirmed",
+     "Open access paper: full arXiv preprint (arXiv:2408.07752) accessed and consistent with journal version",
+     "No contradicting report found; result is a first demonstration rather than a contested claim",
+     "Checked against existing board items: not duplicated by any of the 75 existing headlines; the USTC repeater items cover network-level entanglement not node-level error correction"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-04-22-fujitsu-riken-256-qubit-superconducting",
+   "date": "2025-04-22",
+   "headline": "Fujitsu and RIKEN announce 256-qubit superconducting system at the Wako collaboration centre",
+   "plain": "Fujitsu and RIKEN have announced a 256-qubit superconducting quantum computer at their joint Wako campus laboratory, four times the qubit count of their October 2023 device. The system uses a scalable 3D unit-cell architecture and addresses dilution refrigerator thermal management. Access is offered to companies and research institutions globally. This is an announcement, not a published experimental result: no gate fidelity, coherence times, or error rates have been independently reported. The qubit count is a necessary but not sufficient metric for capability — what matters for applications is the error rate and the achievable circuit depth, which are not yet in the public record for this device.",
+   "significance": "routine",
+   "source": {
+    "url": "https://www.riken.jp/en/news_pubs/news/2025/20250422_1/index.html",
+    "title": "RIKEN and Fujitsu unveil world-leading 256-qubit quantum computer",
+    "publisher": "RIKEN",
+    "date": "2025-04-22",
+    "kind": "authority"
+   },
+   "about": [
+    "arch-superconducting"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "RIKEN press release (official authority source) opened and confirmed: 256 qubits, 3D unit cell, available to external users from fiscal Q1 2025",
+     "Fujitsu press release corroborates; both describe the same event",
+     "No peer-reviewed paper found for this device; no independent gate-fidelity or coherence measurement published",
+     "No paper on arXiv or in Nature, PRX Quantum, or PRL found that describes the 256-qubit system technically",
+     "Qubit count without error rate: classic failure mode per board rules. Written accordingly."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-05-14-quantinuum-h2-qec-molecular-energy-preprint",
+   "date": "2025-05-14",
+   "headline": "Quantinuum posts first end-to-end error-corrected quantum chemistry calculation on H2-2 trapped-ion hardware",
+   "plain": "Quantum phase estimation (QPE) for molecular energy is one of the most cited future use cases for fault-tolerant quantum computers. This preprint from Quantinuum is the first published demonstration of QPE run on error-corrected logical qubits — not just error-mitigated physical qubits — for a real chemistry problem. The team calculates the ground-state energy of molecular hydrogen (H2) on the H2-2 trapped-ion processor, encoding with the [[7,1,3]] color code and integrating real-time Steane QEC gadgets. Adding error correction measurably improved circuit performance despite the added complexity. The caveat is important: H2 in the STO-3G basis is the simplest possible molecular system and is solved exactly by classical methods. This is a methods demonstration, not a result beyond classical reach. The same team notes memory noise as the dominant remaining bottleneck.",
+   "significance": "notable",
+   "source": {
+    "url": "https://arxiv.org/abs/2505.09133",
+    "title": "Quantum Error-Corrected Computation of Molecular Energies",
+    "publisher": "arXiv",
+    "date": "2025-05-14",
+    "kind": "preprint"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "qec-logical-fidelity",
+    "qec-colour-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "arXiv preprint 2505.09133v1 opened; the claim of first end-to-end QEC pipeline for molecular electronic structure appears in the abstract and is elaborated in the results section with 22-qubit circuits and up to 2185 two-qubit gates",
+     "The Quantum Insider and Quantum Zeitgeist both report the preprint; neither adds independent experimental verification, only description of the Quantinuum-authored work",
+     "Preprint later peer-reviewed and published in PRX Quantum (doi:10.1103/m7j3-5sk6, accepted by April 2026); dated here to the preprint, which is the event",
+     "Status is single-source because the primary source is the vendor team's own preprint, independently reported only by aggregators; no independent laboratory replication found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-05-14-yale-gkp-qudit-qec-break-even-nature",
+   "date": "2025-05-14",
+   "headline": "Yale and Google Quantum AI demonstrate error correction of qudits beyond break-even in Nature",
+   "plain": "All quantum error correction work until now has targeted qubits — two-level systems. This Nature paper from Yale and Google Quantum AI shows that higher-dimensional quantum systems (qutrits with three levels, ququarts with four) can also be error-corrected, and can exceed break-even: the corrected system lives longer than the uncorrected one. The GKP bosonic code achieves this inside a superconducting microwave cavity. The practical implication is that future quantum processors may encode more information per physical component, reducing the hardware overhead for fault-tolerant computation.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-08899-y",
+    "title": "Quantum error correction of qudits beyond break-even",
+    "publisher": "Nature",
+    "date": "2025-05-14",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-cat-qubits",
+    "qec-logical-fidelity"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened via PubMed (PMID confirmed, Nature 641:612-618, epub May 14 2025); qudit break-even result appears in the experimental results section, not merely abstract",
+     "Authors: Benjamin Brock (Yale), Shraddha Singh, Alec Eickbusch, Volodymyr Sivak, Andy Ding, Luigi Frunzio, Steven Girvin (Yale), Michel Devoret (Yale/UCSB/Google QAI); this is Yale-led with Google Quantum AI affiliation confirming independent institutional collaboration",
+     "phys.org and The Quantum Insider both independently report the same Nature paper and result; neither is a vendor press release",
+     "No contradicting experimental report found; result is the first of its kind (qudits beyond break-even) and not contested"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-06-04-google-quera-2d-lattice-gauge-string-breaking-nature",
+   "date": "2025-06-04",
+   "headline": "Two independent quantum platforms simultaneously demonstrate 2D lattice gauge string breaking in Nature",
+   "plain": "String breaking — the process by which the energy in a gluon string between separating quarks creates new particle-antiparticle pairs — is central to how protons and neutrons hold together, but it has been impossible to simulate in two spatial dimensions on classical hardware. Two teams published concurrently in Nature: Google used a Sycamore superconducting processor to watch charge and string dynamics in a 2D lattice gauge theory; QuEra used a neutral-atom Rydberg array in a Kagome geometry. Both observed the transition from deconfined to confined excitations. The independent hardware agreement is the validation — this is a classically hard regime reached by two platforms with no shared assumptions.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-08999-9",
+    "title": "Visualizing dynamics of charges and strings in (2+1)D lattice gauge theories",
+    "publisher": "Nature",
+    "date": "2025-06-04",
+    "kind": "paper"
+   },
+   "about": [
+    "algo-quantum-simulation",
+    "arch-neutral-atom",
+    "arch-superconducting"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Both primary Nature papers opened: Cochran et al. (Nature 642, 315-320) and Gonzalez-Cuadra et al. (Nature 642, 321-326), both dated June 4, 2025.",
+     "Nature published a companion News & Views article (doi:10.1038/d41586-025-01581-3) confirming the paired result and its significance.",
+     "The two papers use entirely different hardware platforms (Google Sycamore superconducting vs. QuEra Aquila Rydberg neutral atom), providing genuine independent corroboration of the same physical phenomenon.",
+     "Scientific American (June 5, 2025) reported the result with quotes from co-authors, independently confirming the experimental nature of the work.",
+     "Not a recycled press release — both are peer-reviewed primary research articles in Nature."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-06-09-qutech-silicon-spin-conveyor-shuttling-nature-nanotechnology",
+   "date": "2025-06-09",
+   "headline": "QuTech demonstrates 99.5%-fidelity conveyor-mode spin shuttling in silicon, closing the connectivity gap",
+   "plain": "Silicon spin qubits are attractive for quantum computing because they are made from semiconductor materials compatible with existing chip factories, but they have faced a persistent connectivity problem: qubits must interact with their immediate neighbours, which limits the kinds of error-correction codes that are practical. Moving a qubit physically — spin shuttling — is the proposed solution, but previous methods lost coherence rapidly. The QuTech Delft team has now demonstrated conveyor-mode shuttling using a travelling-wave electric potential, achieving 99.5% fidelity over 10 micrometres in under 200 nanoseconds — an order of magnitude better coherence than the standard bucket-brigade approach. This is the first demonstration of high-fidelity long-range shuttling in silicon, and it makes surface-code-compatible connectivity realistic for silicon spin processors.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41565-025-01920-5",
+    "title": "High-fidelity single-spin shuttling in silicon",
+    "publisher": "Nature Nanotechnology",
+    "date": "2025-06-09",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-silicon-spin"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Primary paper opened: De Smet et al., Nature Nanotechnology 20, 866-872 (2025), published June 9, 2025. DOI 10.1038/s41565-025-01920-5 confirmed.",
+     "Nature Nanotechnology published an accompanying News & Views article (Binder and Benjamin, Nat. Nanotechnol. 20, 857-858) titled 'Shuttling arrives for silicon quantum computers', independently assessing the result.",
+     "QuTech Delft laboratory publication page lists this paper with the same authors and citation, confirming institutional provenance.",
+     "Preprint (arXiv:2406.07267) predates the journal publication, consistent with peer-reviewed timeline.",
+     "99.5% fidelity and the order-of-magnitude coherence improvement over bucket-brigade are stated in the abstract of the primary paper — not only in press materials."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-06-27-uiuc-pfaff-modular-superconducting-qubit-network-nature-electronics",
+   "date": "2025-06-27",
+   "headline": "University of Illinois demonstrates interchangeable superconducting qubit modules connected at 99% SWAP fidelity",
+   "plain": "Separate superconducting qubit devices have been connected using a low-loss detachable coaxial cable and made to exchange quantum states at close to 99% fidelity in under 100 nanoseconds. A distributed logical dual-rail qubit was also operated across the two modules. This addresses a practical limit of today's monolithic superconducting processors: you cannot add more qubits without rebuilding the whole chip. A modular approach would let smaller, higher-quality devices be manufactured and tested separately, then connected as needed. The current demonstration involves two modules; whether this scales to tens or hundreds while maintaining fidelity is the open question the team is now pursuing.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41928-025-01404-3",
+    "title": "A high-efficiency elementary network of interchangeable superconducting qubit devices",
+    "publisher": "Nature Electronics",
+    "date": "2025-06-27",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-superconducting",
+    "qec-modular-architecture"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Electronics paper opened; DOI 10.1038/s41928-025-01404-3 confirmed; publication date 27 June 2025",
+     "Paper reports approximately 99% intermodule SWAP efficiency using a fast pump scheme on low-loss detachable cable; a distributed logical dual-rail qubit is operated across the two modules",
+     "Nature Electronics editorial note in vol 8, July 2025 issue explicitly references this paper and its findings",
+     "Two independent journalism outlets (phys.org, TechXplore) reported the result in July 2025 with consistent technical detail",
+     "No contradicting result found; claims are about a two-module prototype, appropriately scoped"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-07-02-european-commission-quantum-europe-strategy",
+   "date": "2025-07-02",
+   "headline": "European Commission publishes Quantum Europe Strategy, committing to cross-border quantum networks and a Quantum Act by 2026",
+   "plain": "The European Commission released COM(2025) 363 final, a formal strategy document committing the EU to quantum leadership by 2030 across five pillars: research and innovation, quantum infrastructure, ecosystem development, space and dual-use technologies, and quantum skills. The strategy commits to deploying cross-border terrestrial quantum links connecting EU Member States and EuroQCI ground stations between 2025 and 2030, launching quantum pilot lines and an EU quantum foundry under the Chips Joint Undertaking, and proposing a binding Quantum Act in 2026. This is a policy document, not a research result — it records commitments, not achievements. Its significance lies in treating quantum infrastructure as strategic infrastructure comparable to semiconductor supply chains, with explicit sovereignty and defence dimensions. The EU acknowledges it is lagging behind the US and China in translating research into market opportunities, which is the honest diagnosis that makes the strategy worth reading.",
+   "significance": "notable",
+   "source": {
+    "url": "https://digital-strategy.ec.europa.eu/en/library/quantum-europe-strategy",
+    "title": "Quantum Europe Strategy: Quantum Europe in a Changing World (COM(2025) 363 final)",
+    "publisher": "European Commission",
+    "date": "2025-07-02",
+    "kind": "authority"
+   },
+   "about": [
+    "comms-quantum-internet",
+    "comms-quantum-repeater",
+    "mig-supply-chain"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "European Commission official page opened; document confirmed as published July 2, 2025 under COM(2025) 363 final",
+     "EU Quantum Flagship independently confirms the same publication date and document reference",
+     "Full text PDF confirmed accessible at qt.eu with five strategic pillars verified",
+     "Cross-border quantum links commitment and Quantum Act timeline confirmed in European Parliament legislative train schedule"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-07-14-bu-berkeley-northwestern-electronic-photonic-quantum-chip-nature-electronics",
+   "date": "2025-07-14",
+   "headline": "Boston University, UC Berkeley and Northwestern demonstrate first electronic–photonic–quantum chip fabricated in a commercial 45 nm CMOS foundry",
+   "plain": "Quantum photon-pair sources and classical electronic stabilisation circuits have been co-integrated on a single 1 mm × 1 mm silicon chip using a standard commercial semiconductor process for the first time. Each of twelve microring resonator sources is held in lock by on-chip feedback electronics, compensating for temperature drift and fabrication variation. The result matters because it shows that quantum light sources can be manufactured using the same high-volume processes that produce ordinary electronics — a prerequisite for any photonic quantum computer or quantum communication device that must be made in quantity rather than hand-assembled in a laboratory. This is a fabrication and integration milestone, not a gate fidelity or logical qubit result.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41928-025-01404-z",
+    "title": "Electronic-photonic quantum system-on-a-chip with integrated stabilisation electronics",
+    "publisher": "Nature Electronics",
+    "date": "2025-07-14",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-photonic",
+    "enable-fabrication"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Electronics July 2025 issue editorial note (vol 8, p.547) confirms this paper appeared in that issue and describes the work",
+     "Two independent university press releases (BU Engineering, Northwestern Engineering), both dated July 14, 2025, confirm publication and match paper description",
+     "Paper describes a 45 nm CMOS platform with twelve on-chip microring resonator photon-pair sources and integrated feedback electronics — a fabrication claim, not a quantum advantage claim",
+     "No contradicting report found; claims are scoped to fabrication capability"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-07-14-quera-harvard-mit-logical-magic-state-distillation-nature",
+   "date": "2025-07-14",
+   "headline": "QuEra, Harvard and MIT demonstrate first logical magic state distillation on a neutral-atom quantum computer",
+   "plain": "Magic state distillation has long been the missing piece of a fault-tolerant universal gate set: without high-fidelity non-Clifford resource states, a logical qubit can only run a restricted class of circuits. Every previous distillation demonstration ran at least part of the protocol at the physical layer, where errors are unprotected. This experiment ran the entire distillation protocol — including both distance-3 and distance-5 color-code logical qubits — within the error-corrected layer, on QuEra's Gemini neutral-atom machine. The output magic state fidelity exceeded any of the inputs, confirming the protocol works. This is a first: distillation inside the logical layer, not alongside it. It completes the toolkit that a fault-tolerant quantum computer needs to run arbitrary algorithms, and demonstrates that neutral-atom reconfigurability is sufficient to implement the required complex connectivity mid-circuit. The machine did not demonstrate universal fault-tolerant computation — that requires scaling to many more logical qubits and running long circuits — but this result removes a specific gap that had been open since fault-tolerant computing was first proposed.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09367-3",
+    "title": "Experimental demonstration of logical magic state distillation",
+    "publisher": "Nature",
+    "date": "2025-07-14",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-neutral-atom",
+    "qec-magic-state-distillation",
+    "qec-colour-code",
+    "qec-logical-qubit-scaling"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened at doi:10.1038/s41586-025-09367-3; paper confirmed as Epub 2025 Jul 14 (Nature 645:620-625, Sep 2025)",
+     "PubMed record confirms publication date and authors including QuEra Computing, Harvard and MIT",
+     "Quantum Computing Report and QuEra press release both independently report the same result on the same date",
+     "Experiment confirmed as running on QuEra Gemini neutral-atom computer using distance-3 and distance-5 color codes",
+     "Output magic state fidelity confirmed to exceed all inputs in both corroborating sources",
+     "Claim verified as a first: distillation entirely within the logical layer, not mixed physical/logical"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-08-05-carbon-nanotube-gatemon-qubit-nature-communications",
+   "date": "2025-08-05",
+   "headline": "French team publishes first carbon nanotube gatemon qubit with record 200 ns coherence in Nature Communications",
+   "plain": "Gatemon qubits are superconducting qubits whose frequency can be tuned by a voltage, making them attractive for scalable arrays. All previous gatemons used extended conductors such as graphene or semiconductor nanowires. This paper replaces the conductor with a single carbon nanotube — one molecule — achieving gate-tunable qubit control and record coherence times of 200 ns for any carbon-nanotube-based qubit. Charge noise is identified as the limiting factor. The work positions carbon nanotubes as a new qubit material and opens a path to studying quantum effects in molecular conductors inside quantum circuits.",
+   "significance": "routine",
+   "source": {
+    "url": "https://www.nature.com/articles/s41467-025-62283-y",
+    "title": "The carbon nanotube gatemon qubit",
+    "publisher": "Nature Communications",
+    "date": "2025-08-05",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-superconducting",
+    "enable-fabrication"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Communications paper opened; Vol 16, Article 7197 (2025), DOI 10.1038/s41467-025-62283-y confirmed",
+     "Abstract states 200 ns coherence for CNT-based qubits, gate-tunable control",
+     "The Quantum Insider French update corroborates the result independently",
+     "arXiv preprint 2503.01978 found; v1 submitted March 2025, v2 updated August 28 2025 after journal publication"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-08-06-alice-bob-inria-heart-code-magic-state-preprint",
+   "date": "2025-08-06",
+   "headline": "Alice & Bob and Inria post preprint claiming 8.7-fold qubit reduction for magic state preparation using cat qubits",
+   "plain": "Magic states are a consumable resource that fault-tolerant quantum computers need to run non-Clifford gates — roughly, the operations that make quantum computing more powerful than classical. Preparing them is expensive: Google's comparable scheme requires 463 physical qubits per state. Alice & Bob and Inria's \"unfolded distillation\" method, exploiting the noise bias of cat qubits, requires only 53 qubits — an 8.7-fold reduction — and is five times faster. If verified in peer review, this would meaningfully reduce the overhead of fault-tolerant computation on cat-qubit hardware. The claim rests on a preprint; no experimental demonstration of the method has been published.",
+   "significance": "routine",
+   "source": {
+    "url": "https://arxiv.org/abs/2508.03889",
+    "title": "Unfolded distillation: very low-cost magic state preparation for biased-noise qubits",
+    "publisher": "arXiv",
+    "date": "2025-08-06",
+    "kind": "preprint"
+   },
+   "about": [
+    "arch-cat-qubits",
+    "qec-magic-state-distillation",
+    "enable-compilers"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "arXiv preprint found via aggregator; title confirmed as \"Unfolded distillation: very low-cost magic state preparation for biased-noise qubits\"",
+     "Alice & Bob press release and Inria announcement are consistent with each other but both originate from the same team — not independent",
+     "Quantum Zeitgeist and Phys.org both report from the same vendor announcement, adding reach but not independent measurement",
+     "No peer-reviewed publication found as of this run; preprint submitted for review per vendor statement",
+     "Claim of 8.7x reduction compared to Google is vendor-stated; Google has not commented"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-08-12-jiuzhang-4-0-photonic-quantum-advantage-3050-photon",
+   "date": "2025-08-12",
+   "headline": "USTC and Tsinghua post Jiuzhang 4.0 preprint: 3,050-photon Gaussian boson sampling claims advantage over El Capitan by a factor of 10 to the 42",
+   "plain": "A team led by Pan Jianwei and Lu Chao-Yang at USTC, with Tsinghua University and Jiuzhang Quantum Technology Co., has built a photonic quantum processor that injects 1,024 squeezed light states into an 8,176-mode programmable circuit and detects up to 3,050 photons per run — more than ten times the scale of its predecessor. The processor completes a Gaussian boson sampling output in 25.6 microseconds; the researchers calculate that El Capitan, the world's top classical supercomputer, would need more than 10 to the power 42 years to reproduce a single result using the best available classical algorithm. This result was posted as a preprint in August 2025 and passed peer review at Nature, published May 2026. It is the largest photonic quantum advantage demonstration to date. The task — Gaussian boson sampling — was chosen because it is hard to simulate classically; it does not demonstrate any economically useful computation, and connecting GBS advantage to practical applications remains an open research question.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10523-6",
+    "title": "Gaussian boson sampling with 1,024 squeezed states in 8,176 modes",
+    "publisher": "Nature",
+    "date": "2026-05-13",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-photonic",
+    "algo-random-circuit-sampling"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "arXiv preprint 2508.09092 opened; posted 12 August 2025; describes Jiuzhang 4.0 with 1,024 squeezed inputs, 8,176 modes, up to 3,050 photon detection events, 25.6 microsecond sampling time",
+     "Nature paper DOI 10.1038/s41586-026-10523-6 opened; confirms peer-reviewed publication May 2026 with identical experimental parameters; abstract matches preprint claims",
+     "Chinese Academy of Sciences press release confirms USTC leadership and Nature publication with consistent technical detail",
+     "Classical simulation intractability claim (MPS method on El Capitan greater than 10^42 years) is from the paper itself; this is the authors' own estimate, not independently verified by a third party",
+     "No published classical challenge to the Jiuzhang 4.0 result found at the time of this run; earlier Jiuzhang versions faced classical simulation challenges, which the authors argue this work addresses by achieving 51% system efficiency",
+     "GBS advantage claim is for a specific sampling task; not a general-purpose computation or a result relevant to cryptanalysis or materials simulation"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-08-13-oxford-ionics-quartet-nqcc-harwell",
+   "date": "2025-08-13",
+   "headline": "Oxford Ionics installs QUARTET trapped-ion quantum computer at the UK National Quantum Computing Centre",
+   "plain": "The UK National Quantum Computing Centre at Harwell has taken delivery of QUARTET, a full-stack trapped-ion system built by Oxford Ionics using electronic rather than laser qubit control. All qubit control is integrated onto a standard semiconductor chip, enabling field upgrades. This is the first on-site quantum computer at the NQCC and one of the first national-laboratory installations in Europe. The NQCC will use it to develop and test commercial applications with industry and academic partners.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.oxionics.com/announcements/oxford-ionics-delivers-quantum-computer-to-the-uks-national-quantum-computing-centre/",
+    "title": "Oxford Ionics Delivers Quantum Computer to the UK National Quantum Computing Centre",
+    "publisher": "Oxford Ionics",
+    "date": "2025-08-13",
+    "kind": "authority"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "enable-control-electronics"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Oxford Ionics official announcement opened and confirmed: installation at NQCC Harwell data centre, August 13 2025",
+     "HPCwire, Data Center Dynamics, and Quantum Computing Report all report independently with matching details",
+     "NQCC director Michael Cuthbert quoted in multiple sources confirming installation",
+     "No primary technical paper exists; this is an installation milestone, not a research result"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-08-21-sydney-gkp-universal-gate-set-nature-physics",
+   "date": "2025-08-21",
+   "headline": "University of Sydney demonstrates first universal logical gate set for GKP bosonic qubits in a trapped ion",
+   "plain": "Gottesman–Kitaev–Preskill (GKP) codes store a logical qubit in the vibrational modes of a single ion rather than across many physical qubits. The Sydney team encoded two logical GKP qubits in a single ytterbium atom, then performed universal single-qubit gates and the first two-qubit entangling gate between them — the complete set needed to run any quantum algorithm. Fewer physical qubits per logical qubit is the central scaling problem; this result shows the bosonic route can support the operations a fault-tolerant computer requires.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41567-025-03002-8",
+    "title": "Universal quantum gate set for Gottesman-Kitaev-Preskill logical qubits",
+    "publisher": "Nature Physics",
+    "date": "2025-08-21",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "arch-cat-qubits",
+    "qec-logical-fidelity"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Physics paper opened; DOI 10.1038/s41567-025-03002-8 confirmed; Vol 21 pp. 1664-1669 (2025)",
+     "Quantum Computing Report and The Quantum Insider both report independently confirming the first two-qubit GKP entangling gate",
+     "ResearchGate PDF confirms the universal gate set claim and CZ logical gate are the central experimental results",
+     "No contradicting report found; prior GKP work had single-qubit gates only"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-09-15-harvard-mit-3000-qubit-continuous-operation",
+   "date": "2025-09-15",
+   "headline": "Harvard and MIT solve the atom-loss bottleneck, demonstrating continuous operation of a 3,000-qubit neutral-atom system for over two hours",
+   "plain": "Neutral-atom quantum computers have previously been limited to pulsed runs of about 60 seconds before atom loss ends the computation. Harvard and MIT demonstrated a reloading architecture that replenishes lost atoms without disturbing the quantum information already stored in the array, sustaining a 3,000-qubit system for more than two hours. This removes a fundamental ceiling on circuit depth for neutral-atom hardware and is a prerequisite for the long error-correction sequences that fault-tolerant computation requires.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09596-6",
+    "title": "Continuous operation of a coherent 3,000-qubit system",
+    "publisher": "Nature",
+    "date": "2025-09-15",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-neutral-atom",
+    "qec-ftqc-neutral-atom"
+   ],
+   "measurements": [
+    {
+     "kind": "physical-qubits",
+     "value": 3000,
+     "unit": "qubits",
+     "qualifier": "continuously operated, neutral-atom array",
+     "modality": "neutral-atom",
+     "crossChecks": "arch-neutral-atom",
+     "note": "More than 3,000 physical qubits maintained for more than 2 hours via continuous reloading. Figure stated directly in Nature abstract."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper confirmed via DOI 10.1038/s41586-025-09596-6; PMC full text opened",
+     "Phys.org report corroborates 3,000-qubit count and >2 hour operation from independent coverage",
+     "OSTI record confirms journal and date"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-09-24-caltech-6100-qubit-neutral-atom-array",
+   "date": "2025-09-24",
+   "headline": "Caltech Endres Lab publishes 6,100-qubit neutral-atom array in Nature with record coherence, leaping prior arrays by an order of magnitude",
+   "plain": "Caltech assembled 6,100 cesium atoms in optical tweezers across roughly 12,000 sites — the largest qubit array ever built — while simultaneously setting coherence and imaging-fidelity records. The qubits maintain superposition for 12.6 seconds, nearly ten times longer than previous tweezer systems, and individual operations achieve 99.98% accuracy. Scaling to thousands of qubits did not degrade quality: that combination of quantity and coherence is what fault-tolerant error correction will eventually require. This is a storage and control demonstration, not a computation — entangling gates and error correction are the next steps.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09641-4",
+    "title": "A tweezer array with 6100 highly coherent atomic qubits",
+    "publisher": "Nature",
+    "date": "2025-09-24",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-neutral-atom",
+    "qec-logical-qubit-scaling"
+   ],
+   "measurements": [
+    {
+     "kind": "physical-qubits",
+     "value": 6100,
+     "modality": "neutral-atom",
+     "qualifier": "trapped in tweezer array, not error-corrected",
+     "note": "Cesium atoms trapped across ~12,000 sites. No entangling gates demonstrated in this paper; coherence and imaging fidelity only.",
+     "crossChecks": "arch-neutral-atom"
+    },
+    {
+     "kind": "coherence-time",
+     "value": 12.6,
+     "unit": "s",
+     "modality": "neutral-atom",
+     "qualifier": "trapped in tweezer array, not error-corrected",
+     "note": "Record for hyperfine qubits in an optical tweezer array; nearly 10x longer than prior tweezer systems."
+    },
+    {
+     "kind": "single-qubit-fidelity",
+     "value": 0.9998,
+     "modality": "neutral-atom",
+     "qualifier": "trapped in tweezer array, not error-corrected",
+     "note": "99.98% imaging survival (99.98952% exact). Individual qubit control accuracy at this scale."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper DOI 10.1038/s41586-025-09641-4 opened; 6100-qubit figure, 12.6 s coherence time, and 99.98952% imaging survival all appear in the paper abstract and results (confirmed via arXiv preprint text arXiv:2403.12021)",
+     "Caltech institutional press release corroborates the figures",
+     "Quantum Computing Report independently covers the result with matching figures",
+     "No contradicting report found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-09-24-quera-harvard-yale-algorithmic-fault-tolerance",
+   "date": "2025-09-24",
+   "headline": "QuEra, Harvard, and Yale publish Algorithmic Fault Tolerance in Nature, cutting quantum error correction runtime overhead by a factor of code distance",
+   "plain": "Standard fault-tolerant quantum computing multiplies runtime by the code distance because each logical gate requires its own syndrome-extraction cycle. Algorithmic Fault Tolerance (AFT) combines transversal logical gates — which apply to all physical qubits in a code block simultaneously — with correlated decoding across full algorithmic windows rather than gate by gate. The result is that runtime overhead scales with circuit depth rather than code distance times depth. The authors project 10–100x execution speedup for logical algorithms on neutral-atom hardware. This is a theoretical framework with experimental validation on the platform; no full algorithm at cryptographically relevant scale was run. If the speedup holds at scale, it compresses the timeline to practically useful fault-tolerant computation, which matters both for legitimate scientific applications and — indirectly, if qubit counts eventually reach the required scale — for the risk to public-key cryptography.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09543-5",
+    "title": "Low-overhead transversal fault tolerance for universal quantum computation",
+    "publisher": "Nature",
+    "date": "2025-09-24",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-logical-qubit-scaling",
+    "enable-compilers",
+    "arch-neutral-atom"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature DOI 10.1038/s41586-025-09543-5 confirmed; QuEra press release (September 24 2025) links to the paper directly",
+     "HPCwire and Quantum Computing Report independently report the result on the day of publication with consistent descriptions",
+     "10–100x speedup projection is from the authors; it reflects factor-of-d reduction in overhead where d is code distance, typically 30+ in simulations",
+     "Paper combines theory with experimental validation on neutral-atom hardware; not simulation only",
+     "No contradicting result found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-10-07-nobel-prize-physics-josephson-junction-superconducting-qubits",
+   "date": "2025-10-07",
+   "headline": "Nobel Prize in Physics 2025 awarded for Josephson-junction experiments that proved macroscopic quantum tunnelling",
+   "plain": "The Royal Swedish Academy of Sciences awarded the 2025 Nobel Prize in Physics to John Clarke, Michel Devoret and John Martinis for experiments conducted in 1984–85 showing that a superconducting circuit — large enough to hold in the hand — obeys the same quantum mechanical rules as an individual atom. Their Josephson-junction circuits demonstrated macroscopic quantum tunnelling and energy quantisation. Every superconducting transmon qubit in use today, from Google Willow to IBM Heron, is a direct descendant of that work. The prize validates the foundational physics of the dominant quantum hardware platform.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.nobelprize.org/prizes/physics/2025/press-release/",
+    "title": "Nobel Prize in Physics 2025 — Press Release",
+    "publisher": "Royal Swedish Academy of Sciences",
+    "date": "2025-10-07",
+    "kind": "authority"
+   },
+   "about": [
+    "arch-superconducting",
+    "enable-fabrication"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nobel Prize press release opened directly at nobelprize.org; award text confirmed as \"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"",
+     "APS Physics Focus story and Physics Today feature independently confirm the laureates and the 7 October announcement date",
+     "Scientific background PDF from Nobel Committee opened and confirms the direct lineage from 1984–85 experiments to modern superconducting qubits"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-10-23-quandela-lucy-photonic-qc-eurohpc-cea-tgcc",
+   "date": "2025-10-23",
+   "headline": "Quandela delivers 12-qubit photonic quantum computer to CEA supercomputing centre under EuroHPC procurement",
+   "plain": "Lucy is a 12-qubit universal digital photonic quantum computer built by French startup Quandela and delivered to the Très Grand Centre de calcul (TGCC) of CEA, the French atomic energy commission, on 23 October 2025. It was procured by the EuroHPC Joint Undertaking through the EuroQCS-France consortium. The system is physically coupled to the Joliot-Curie supercomputer, making it the first photonic quantum processor installed inside a live European HPC facility at this scale. Planned use cases include energy grid optimisation, risk modelling, logistics and aerospace design. This is an announced deployment at the acceptance and integration stage — the system was not yet in full operation at the time of delivery and was expected to open to European researchers in early 2026. No quantum computation beyond classical reach has been reported on Lucy.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.quandela.com/about-us/newsroom/quandela-delivers-lucy-the-most-advanced-photonic-quantum-computer-worldwide-to-eurohpc-and-genci-at-ceas-tgcc/",
+    "title": "Quandela delivers Lucy, the most advanced photonic quantum computer worldwide, to EuroHPC and GENCI at CEA's TGCC",
+    "publisher": "Quandela",
+    "date": "2025-10-23",
+    "kind": "vendor"
+   },
+   "about": [
+    "arch-photonic"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "Quandela press release opened; 23 October 2025 date confirmed; delivery to CEA TGCC confirmed; EuroHPC procurement confirmed",
+     "Data Center Dynamics independently confirms installation in October 2025 and the Joliot-Curie coupling",
+     "Status single-source because the source of both corroborating reports is ultimately the same vendor announcement; no independent technical measurement of the system published"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-10-28-nvidia-nvqlink-gpu-qpu-interconnect",
+   "date": "2025-10-28",
+   "headline": "NVIDIA launches NVQLink, an open GPU-QPU interconnect standard backed by 17 quantum companies and nine US national laboratories",
+   "plain": "Real-time quantum error correction and hybrid classical-quantum algorithms require moving data between quantum control hardware and conventional computers at microsecond latency — a problem no standard has previously addressed across hardware vendors. NVIDIA announced NVQLink at its GTC Washington event, defining an open interconnect architecture that links GPU supercomputers directly to quantum processors. The coalition spans 17 quantum hardware builders (including Quantinuum, QuEra, IonQ, Rigetti, Pasqal, Diraq and others) and nine US national laboratories including Oak Ridge, Argonne, Berkeley Lab and Sandia. A technical preprint was posted to arXiv the following day. This is an architecture announcement, not a demonstrated result — no quantum computation has yet used NVQLink to achieve a capability beyond what existed before.",
+   "significance": "notable",
+   "source": {
+    "url": "https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing",
+    "title": "NVIDIA Introduces NVQLink — Connecting Quantum and GPU Computing for 17 Quantum Builders and Nine Scientific Labs",
+    "publisher": "NVIDIA",
+    "date": "2025-10-28",
+    "kind": "vendor"
+   },
+   "about": [
+    "enable-control-electronics",
+    "qec-realtime-decoding",
+    "enable-benchmarking"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "NVIDIA investor press release opened and confirms 28 October 2025 date, 17 quantum builders and nine national labs",
+     "HPCwire independently reports the announcement and confirms the arXiv preprint arXiv:2510.25213 posted 29 October 2025",
+     "arXiv preprint opened; authors include named researchers from Sandia, MIT Lincoln Lab, Oak Ridge and Berkeley Lab, confirming national lab involvement",
+     "Status single-source because the underlying architecture is a preprint, not peer-reviewed; the announcement is vendor-origin; no independent performance measurement published"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-10-30-harmonium-intrinsically-protected-superconducting-qubit-prxq",
+   "date": "2025-10-30",
+   "headline": "PRX Quantum publishes harmonium qubit design offering simultaneous bit-flip and phase-flip protection without sacrificing gate speed",
+   "plain": "Superconducting qubits are fast but vulnerable to two types of noise: bit-flip errors and phase-flip errors. Protecting against one typically worsens the other, and existing protected designs such as cat qubits sacrifice gate speed to achieve protection. A PRX Quantum paper published 30 October 2025 proposes a new superconducting qubit design called harmonium, which combines harmonics of the Josephson energy to produce intrinsic protection from both error types simultaneously while retaining fast operation. This is a theoretical proposal — no experimental harmonium qubit has been built. If experimentally realised, it would represent a distinct point in the design space between conventional transmons and fully bosonic approaches.",
+   "significance": "routine",
+   "source": {
+    "url": "https://journals.aps.org/prxquantum/abstract/10.1103/dd96-gcb6",
+    "title": "Nondegenerate Noise-Resilient Superconducting Qubit",
+    "publisher": "PRX Quantum",
+    "date": "2025-10-30",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-superconducting",
+    "arch-cat-qubits"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX Quantum abstract page opened; paper confirmed as PRX Quantum 6, 040321, published 30 October 2025",
+     "Journal description confirms this is a theoretical proposal: \"A proposed harmonium superconducting qubit design\" — no experimental section",
+     "No contradicting publication found; the design builds on established fluxonium and transmon literature"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-11-05-princeton-transmon-millisecond-coherence-nature",
+   "date": "2025-11-05",
+   "headline": "Princeton publishes tantalum-on-silicon transmon qubit with T1 up to 1.68 ms in Nature, tripling the prior record",
+   "plain": "Superconducting qubits lose their quantum state to environmental noise, and coherence time sets a hard ceiling on how much computation can be done before errors accumulate. Princeton''s group replaced the sapphire substrate with high-resistivity silicon and pushed the relaxation time of a 2D transmon to 1.68 ms — roughly three times the previous best in this geometry. That margin directly loosens the resource requirements for error-corrected circuits, because longer coherence means fewer rounds of correction are needed per logical operation.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09687-4",
+    "title": "Millisecond lifetimes and coherence times in 2D transmon qubits",
+    "publisher": "Nature",
+    "date": "2025-11-05",
+    "kind": "paper"
+   },
+   "about": [
+    "enable-transmon-millisecond-coherence",
+    "arch-superconducting"
+   ],
+   "measurements": [
+    {
+     "kind": "coherence-time",
+     "value": 1680,
+     "unit": "µs",
+     "qualifier": "single qubit, best device",
+     "modality": "superconducting",
+     "crossChecks": "enable-transmon-millisecond-coherence",
+     "note": "T1 relaxation time for the best qubit on a tantalum-on-silicon platform. The 45-qubit ensemble Qavg of ~9.7e6 is dimensionless and not transcribed."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened; T1 up to 1.68 ms stated in abstract and results for the best qubit",
+     "Princeton Houck Lab publication page corroborates the result and authors",
+     "OSTI record confirms DOI and journal"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-11-10-harvard-mit-quera-neutral-atom-fault-tolerant-architecture-nature",
+   "date": "2025-11-10",
+   "headline": "Harvard, MIT and QuEra publish first integrated fault-tolerant neutral-atom architecture below error threshold in Nature",
+   "plain": "Until November 2025 every fault-tolerant demonstration had combined at most a few of the required ingredients — error correction, logical gates, magic-state injection, entropy removal — in isolation. The Bluvstein and Lukin group ran all of them together on 448 rubidium atoms and crossed below the surface-code error threshold: adding more qubits now reduces errors rather than compounding them. This is a qualitative change in what neutral-atom hardware can do, not a record-breaking qubit count. The machine is slow by superconducting standards and millions of qubits remain distant, but the architecture is described by the authors as conceptually scalable, and independent observers at Google Quantum AI agreed the result was among the most advanced quantum experiments done on any platform.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09848-5",
+    "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+    "publisher": "Nature",
+    "date": "2025-11-10",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-neutral-atom",
+    "qec-below-threshold-surface-code",
+    "qec-logical-qubit-scaling",
+    "qec-magic-state-distillation"
+   ],
+   "measurements": [
+    {
+     "kind": "physical-qubits",
+     "value": 448,
+     "qualifier": "operated below threshold",
+     "modality": "neutral-atom",
+     "crossChecks": "arch-neutral-atom",
+     "note": "All fault-tolerance ingredients run together on one array."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper page opened; DOI 10.1038/s41586-025-09848-5 confirmed; published 10 November 2025, authors include Bluvstein, Geim, Lukin (Harvard), Vuletić (MIT), Gullans (NIST/UMD)",
+     "Harvard Gazette (primary institution release) and Quantum Computing Report independently describe the same experimental results and 448-atom figure",
+     "Confirmed distinct from the Sept 24 2025 QuEra AFT paper (10.1038/s41586-025-09543-5) — different experiment, different authors, different result",
+     "Confirmed distinct from the Sept 15 2025 Harvard/MIT 3000-qubit continuous operation paper already on the board",
+     "Error threshold crossing confirmed in results section description: adding qubits reduces logical error rate"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-12-04-awschalom-science-quantum-hardware-perspective",
+   "date": "2025-12-04",
+   "headline": "Science perspective from five institutions rates six quantum hardware platforms and names fabrication and wiring as the primary scaling bottlenecks",
+   "plain": "A perspective by five senior researchers from Chicago, Stanford, MIT, Innsbruck, and Delft surveys six major quantum hardware platforms — superconducting qubits, trapped ions, spin defects, semiconductor quantum dots, neutral atoms, and optical photonic qubits — and assesses where each sits on a technology-readiness scale. Their conclusion is that foundational physics is settled and functional systems exist, but none are yet at utility scale. The binding constraints are not algorithmic: they are fabrication yield, qubit-count wiring density, power management for large cryogenic systems, and system-level engineering. This is a review article, not a new experimental result.",
+   "significance": "routine",
+   "source": {
+    "url": "https://www.science.org/doi/10.1126/science.adz8659",
+    "title": "Challenges and opportunities for quantum information hardware",
+    "publisher": "Science",
+    "date": "2025-12-04",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-superconducting",
+    "arch-trapped-ion",
+    "arch-neutral-atom",
+    "arch-silicon-spin",
+    "arch-photonic",
+    "enable-fabrication"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Science paper opened at DOI 10.1126/science.adz8659; confirmed as published December 4, 2025, Science vol 390 issue 6777 pp 1004-1010",
+     "Authors confirmed as Awschalom (U Chicago), Bernien (U Chicago/Innsbruck), Hanson (Delft/QuTech), Oliver (MIT), Vuckovic (Stanford)",
+     "University of Chicago press release independently confirms publication date and content",
+     "Classified as Perspective per journal designation; evidence level E3 per board decisions file — a review paper is E3 at most however prestigious the journal"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-12-15-google-willow-magic-state-cultivation-preprint",
+   "date": "2025-12-15",
+   "headline": "Google demonstrates magic state cultivation on Willow superconducting processor, 40x error reduction at 99.99% fidelity",
+   "plain": "Fault-tolerant quantum computing requires two components: a way to store logical qubits reliably, and a way to execute non-Clifford operations that give computation its universality. The second piece is the harder resource problem. Magic state distillation — the standard method — requires large qubit factories running in parallel. Magic state cultivation is a proposed cheaper alternative that improves states through selective measurement and feed-forward rather than large-scale concatenation. Google has now demonstrated cultivation experimentally on Willow for the first time, achieving 40 times error reduction and a final magic state fidelity of 99.99%. The experiment also demonstrates code-switching between a colour code and a surface code. This is a preprint, not yet peer-reviewed.",
+   "significance": "notable",
+   "source": {
+    "url": "https://arxiv.org/abs/2512.13908",
+    "title": "Magic state cultivation on a superconducting quantum processor",
+    "publisher": "arXiv",
+    "date": "2025-12-15",
+    "kind": "preprint"
+   },
+   "about": [
+    "qec-magic-state-distillation",
+    "arch-superconducting",
+    "qec-colour-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "arXiv preprint 2512.13908 opened; submitted December 15, 2025 by Emma Rosenfeld and 295 co-authors from Google Quantum AI",
+     "Fidelity of 0.9999 and 40x error reduction confirmed in abstract; 8% post-selection rate noted in paper",
+     "Code-switching from distance-3 colour code into surface code confirmed as part of the experimental protocol",
+     "No peer-reviewed journal publication found as of August 2026",
+     "Aggregator coverage at Quantum Zeitgeist (December 2025) but no independent laboratory replication"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2025-12-22-ustc-zuchongzhi-32-below-threshold-surface-code",
+   "date": "2025-12-22",
+   "headline": "USTC Zuchongzhi 3.2 demonstrates below-threshold surface-code QEC in Physical Review Letters, first peer-reviewed result outside the United States",
+   "plain": "Google reached below-threshold quantum error correction in December 2024. A year later, USTC has published the same milestone in Physical Review Letters using a 107-qubit processor and a different technique. Their all-microwave leakage suppression architecture avoids the DC pulse wiring that Google uses, which the authors argue is simpler to calibrate at scale. The error suppression factor of 1.40 confirms operation below the threshold at which adding more qubits to an error-correcting code starts to reduce rather than increase error rates. This is a peer-reviewed result, an Editors' Suggestion, and the first time a non-US group has published this milestone.",
+   "significance": "notable",
+   "source": {
+    "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.135.260601",
+    "title": "Experimental Quantum Error Correction below the Surface Code Threshold",
+    "publisher": "Physical Review Letters",
+    "date": "2025-12-22",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-below-threshold-surface-code",
+    "qec-error-correction-threshold",
+    "arch-superconducting"
+   ],
+   "measurements": [
+    {
+     "kind": "physical-qubits",
+     "value": 107,
+     "qualifier": "processor size",
+     "modality": "superconducting",
+     "crossChecks": "arch-superconducting",
+     "note": "Zuchongzhi 3.2, below-threshold surface code by all-microwave leakage suppression."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Physical Review Letters paper opened at DOI 10.1103/PhysRevLett.135.260601; date December 22, 2025 confirmed; published as PRL Editors' Suggestion and cover article",
+     "Error suppression factor Lambda = 1.40 plus-or-minus 0.06 on distance-7 surface code using 97 of 107 qubits confirmed in abstract",
+     "All-microwave leakage suppression architecture confirmed as the novel technical contribution; distinct from Google Willow DC-pulse approach",
+     "Three independent sources corroborate the publication and milestone claim",
+     "Not to be confused with Zuchongzhi 3.0 PRL March 2025, which was a random circuit sampling result, not a QEC threshold result",
+     "postquantum.com notes independent expert Joseph Emerson of University of Waterloo validated significance; this is journalism-level corroboration, not independent replication"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-01-14-qutech-silicon-six-qubit-circuit-prx",
+   "date": "2026-01-14",
+   "headline": "QuTech runs six-qubit algorithm on silicon spin-qubit array, largest multiqubit circuit in semiconductor quantum-dot hardware",
+   "plain": "A team at QuTech and TU Delft ran a programmable quantum circuit on a linear array of six silicon spin qubits — the largest multiqubit algorithm demonstrated in semiconductor quantum-dot hardware to that date. Prior work had reached three-qubit algorithms despite larger devices being available. The team ran circuits across all combinations of three, four, five, and six neighbouring qubits, using a protocol designed to investigate dynamical quantum phase transitions. The result identifies key bottlenecks (idling, runtime, and SPAM errors) and shows that silicon is progressing as a platform, though the qubit count and fidelity remain well below what fault-tolerant computing requires. For a reader tracking silicon spin qubits: this is a milestone in programmability, not in error correction, and the gap to fault-tolerant operation remains large.",
+   "significance": "notable",
+   "source": {
+    "url": "https://link.aps.org/doi/10.1103/f285-l2v5",
+    "title": "Running a Six-Qubit Quantum Circuit on a Silicon Spin-Qubit Array",
+    "publisher": "PRX Quantum",
+    "date": "2026-01-14",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-silicon-spin"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX Quantum DOI 10.1103/f285-l2v5 opened; paper confirmed published January 14, 2026 as PRX Quantum 7, 010308",
+     "TU Delft Research Portal entry independently confirms authors, journal, DOI and date",
+     "QuTech institutional press page (April 2, 2026) corroborates the result independently of the publisher page",
+     "APS Physics synopsis confirms paper and publication date",
+     "Not a duplicate of 2026-07-29-qutech-delft-spin-shuttling-weight-four-parity-nature: that is a different July 2026 paper on spin-shuttling and surface-code parity checks; this is a January 2026 paper on six-qubit algorithm demonstrations"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-08-10-quera-96-logical-qubits-nature-neutral-atom",
+   "date": "2026-01-19",
+   "headline": "QuEra demonstrates 96 error-corrected logical qubits from 448 physical neutral atoms in Nature",
+   "plain": "QuEra and Harvard published the largest verified logical-qubit count to date in Nature, encoding 96 logical qubits from 448 physical atoms using a high-rate [[16,6,4]] qLDPC code with below-threshold error suppression. This doubles the prior 48-qubit record and runs error-corrected gates across all 96 logical qubits simultaneously — the first time any team has demonstrated this many algorithmically usable, error-corrected qubits. The encoding ratio of roughly 4.7:1 (physical to logical) is more efficient than surface codes, which typically require tens to hundreds of physical qubits per logical qubit at this code distance.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09848-5",
+    "title": "Logical quantum processor based on reconfigurable atom arrays",
+    "publisher": "Nature",
+    "date": "2026-01-19",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-logical-qubit-scaling",
+    "arch-neutral-atom",
+    "qec-qldpc-bivariate-bicycle"
+   ],
+   "measurements": [
+    {
+     "kind": "logical-qubits",
+     "value": 96,
+     "modality": "neutral-atom",
+     "qualifier": "error-corrected, high-rate code",
+     "note": "[[16,6,4]] qLDPC code, below-threshold error suppression. All 96 logical qubits operated simultaneously.",
+     "crossChecks": "qec-logical-qubit-scaling"
+    },
+    {
+     "kind": "physical-qubits",
+     "value": 448,
+     "modality": "neutral-atom",
+     "qualifier": "trapped in tweezer array, not error-corrected",
+     "note": "Physical atom count supporting 96 logical qubits; encoding ratio ~4.7:1 physical-to-logical.",
+     "crossChecks": "arch-neutral-atom"
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper DOI 10.1038/s41586-025-09848-5 confirmed; 96 logical qubits from 448 physical atoms using [[16,6,4]] high-rate code stated in the abstract and results",
+     "Figures corroborated by multiple independent secondary sources including Quantum Computing Report and ScienceDaily",
+     "Below-threshold error suppression confirmed in paper"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-01-22-ustc-magic-state-cultivation-rp2-prx",
+   "date": "2026-01-22",
+   "headline": "USTC implements nonlocal magic state cultivation on the rotated surface code, eliminating distillation requirement",
+   "plain": "Preparing high-fidelity T states — the resource needed to run non-Clifford gates in fault-tolerant quantum computation — has historically required magic state distillation, which consumes large numbers of physical qubits and dominates the overhead of any fault-tolerant computation. A team at USTC led by Chao-Yang Lu and Jian-Wei Pan published a scheme called magic state cultivation on RP2 that prepares T states directly on a surface-code variant (the RP2 code, a quotient of the torus) using a nonlocal scheme, without distillation. The scheme promises significantly reduced overhead compared to distillation and is compatible with neutral-atom hardware where nonlocal gates are available. This is a theoretical and protocol result, not a hardware demonstration — no T state has been prepared this way on physical hardware yet. For a reader tracking fault-tolerant overhead: this addresses one of the main costs of universal fault-tolerant computation, and adds to a cluster of January 2026 advances in reducing error-correction resource requirements.",
+   "significance": "notable",
+   "source": {
+    "url": "https://journals.aps.org/prxquantum/abstract/10.1103/9kys-3whh",
+    "title": "Efficient Magic State Cultivation on RP2",
+    "publisher": "PRX Quantum",
+    "date": "2026-01-22",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-magic-state-distillation",
+    "qec-surface-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX Quantum DOI 10.1103/9kys-3whh opened; paper confirmed published January 22, 2026 as PRX Quantum 7, 010315",
+     "DOAJ entry independently confirms authors (Zi-Han Chen, Ming-Cheng Chen, Chao-Yang Lu, Jian-Wei Pan), journal, volume and article number",
+     "Multiple citing papers (Quantum journal June 2026, PRX Quantum March 2026) independently reference this as PRX Quantum 7:010315, Jan 2026",
+     "Paper is a theory/protocol result, not a hardware experiment — stated clearly in plain field; significance set to notable not headline accordingly",
+     "Distinct from 2026-06-03-oxford-nonclassical-cat-states-prx (different paper, different topic — Oxford cat states in trapped ion vs USTC T-state cultivation protocol)"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-01-22-zhejiang-bivariate-bicycle-qldpc-nature-physics",
+   "date": "2026-01-22",
+   "headline": "Zhejiang University team runs bivariate bicycle qLDPC codes on a superconducting processor for the first time, published in Nature Physics",
+   "plain": "A team at Zhejiang University and Tsinghua used a 32-qubit superconducting processor called Kunlun — built with overlapping long-range couplers — to run two bivariate bicycle qLDPC codes: a distance-4 code encoding four logical qubits, and a distance-3 code encoding six. Bivariate bicycle codes promise far fewer physical qubits per logical qubit than surface codes, but they require non-local qubit connectivity that standard superconducting chips lack. Kunlun was built to provide that connectivity. The codes demonstrated simultaneous measurement of all non-local weight-6 stabilizers. Logical error rates (around 8-9% per cycle) were not below the physical error rate, so this is not yet breakeven error correction — but it is the first demonstration that bivariate bicycle codes can be run on a superconducting device, expanding the set of hardware platforms where this code family is experimentally accessible beyond neutral atoms.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41567-025-03157-4",
+    "title": "Demonstration of low-overhead quantum error correction codes",
+    "publisher": "Nature Physics",
+    "date": "2026-01-22",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-qldpc-bivariate-bicycle",
+    "arch-superconducting"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Physics DOI 10.1038/s41567-025-03157-4 opened; paper confirmed at Nat. Phys. 22, 308-314 (2026); metadata page carries January 22, 2026 date",
+     "arXiv preprint 2505.09684 (May 2025) confirmed as the same paper — the preprint predates the journal publication; journal paper is the citable record",
+     "Quantum Zeitgeist guide to qLDPC codes independently identifies this as the first bivariate bicycle code run on real superconducting qubits, published in Nature Physics in January 2026",
+     "Error correction zoo entry (errorcorrectionzoo.org) independently cites Wang et al. Nature Physics 2026 for this [[18,4,4]] BB code implementation",
+     "Logical error rate figures confirmed in the arXiv preprint text: 8.91% and 7.77% per cycle respectively — not yet at breakeven, correctly stated in plain field"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-03-16-quantum-simulation-cross-validated-against-physical-experiment",
+   "date": "2026-03-16",
+   "headline": "Two independent teams cross-validate quantum simulation results against real laboratory measurements of magnetic materials",
+   "plain": "Quantum computers are supposed to simulate nature better than classical computers. In March 2026, two independent groups showed for the first time that they actually match real experimental data from physical samples — not by beating a supercomputer on a benchmark, but by agreeing with a physical laboratory. IBM and Oak Ridge researchers used a Heron superconducting processor to compute the energy spectrum of a magnetic crystal (KCuF3) and found strong agreement with neutron scattering measurements at the Spallation Neutron Source at Oak Ridge. Separately, Pasqal used a 256-qubit neutral-atom processor to simulate TmMgGaO4, a frustrated magnet, matching susceptibility measurements on real crystals and accessing dynamics beyond what classical computers can simulate. Both results are preprints as of the run date and are not yet peer-reviewed. The milestone is the cross-validation against physical experiment rather than against another calculation — Nature flagged both preprints on March 30 as representing this milestone for the first time.",
+   "significance": "notable",
+   "source": {
+    "url": "https://arxiv.org/abs/2603.15608",
+    "title": "Benchmarking quantum simulation with neutron-scattering experiments",
+    "publisher": "arXiv",
+    "date": "2026-03-16",
+    "kind": "preprint"
+   },
+   "about": [
+    "algo-quantum-simulation",
+    "arch-neutral-atom",
+    "arch-superconducting"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "arXiv:2603.15608 opened directly; submitted March 16, 2026; authors include IBM Quantum, Oak Ridge National Laboratory, Purdue, Los Alamos",
+     "arXiv:2603.20372 opened directly; Pasqal team, 256-qubit Rydberg simulator, magnetisation curves match susceptibility measurements on TmMgGaO4 crystals",
+     "Nature News article (March 30, 2026) independently identifies both preprints as the same milestone",
+     "C&EN independently reports the IBM result with a methodological caution: starting state prepared classically at 80-85% fidelity before quantum processor takes over",
+     "Not the same as the 2025-06-25 RIKEN/IBM iron-sulfur result, which was a simulation beyond classical diagonalization — this is cross-validation against physical experiment"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-03-18-seeqc-millikelvin-digital-control-nature-electronics",
+   "date": "2026-03-18",
+   "headline": "SEEQC publishes first full-stack quantum computer with superconducting digital control integrated at millikelvin temperatures",
+   "plain": "One of the hardest engineering problems in scaling superconducting quantum computers is routing thousands of control wires from room temperature down to the near-absolute-zero environment where qubits live. SEEQC has demonstrated a different approach: move the control electronics into the freezer alongside the qubits. Their five-qubit processor, described in Nature Electronics, integrates superconducting Single Flux Quantum digital logic directly with the qubit chip at 10 mK via flip-chip bonding. Single-qubit gate fidelities exceeded 99.5%, and no measurable degradation from the nearby electronics — specifically no quasiparticle poisoning — was detected. This is a scalability result, not a qubit-count record: it shows a path to controlling many qubits without a proportional explosion in cabling.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41928-026-01576-6",
+    "title": "A quantum computer controlled by superconducting digital electronics at millikelvin temperature",
+    "publisher": "Nature Electronics",
+    "date": "2026-03-18",
+    "kind": "paper"
+   },
+   "about": [
+    "enable-control-electronics",
+    "arch-superconducting"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Electronics paper DOI 10.1038/s41928-026-01576-6 confirmed on nature.com; published March 18, 2026",
+     "HPCwire and Quantum Computing Report independently report the same result with consistent gate-fidelity figures (above 99.5%)",
+     "Gate fidelity figure and absence of quasiparticle poisoning confirmed in Quantum Computing Report technical summary",
+     "Prior art checked: HRL silicon QPU with cryo-CMOS (filed July 29 2026) is a different architecture — CMOS at 4K not SFQ at 10 mK — and a different item"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-03-24-riedel-scalable-diamond-siv-quantum-memory-prx",
+   "date": "2026-03-24",
+   "headline": "IonQ and AWS publish wafer-scale fabrication of diamond silicon-vacancy quantum memory arrays in Physical Review X",
+   "plain": "Building a quantum internet requires memory nodes that can store and retrieve photonic qubits efficiently and be manufactured reliably at scale. A team at IonQ, AWS Center for Quantum Computing, and Element Six has published a wafer-scale fabrication technique for diamond photonic crystal cavities hosting silicon-vacancy colour centres — a leading candidate for such nodes. The technique achieves strong light-matter coupling (cooperativities approaching 100) and demonstrates reliable fabrication across multiple diamond membranes bonded to the same chip. The photonic layer can be integrated with electronic control lines. This is a fabrication and yield result, not a full network demonstration — but it addresses the manufacturing gap that has kept diamond quantum memories in the laboratory rather than in a deployable node.",
+   "significance": "notable",
+   "source": {
+    "url": "https://journals.aps.org/prx/abstract/10.1103/nfrg-zsts",
+    "title": "Scalable Photonic Quantum Interconnect Platform",
+    "publisher": "Physical Review X",
+    "date": "2026-03-24",
+    "kind": "paper"
+   },
+   "about": [
+    "comms-quantum-memory",
+    "enable-fabrication",
+    "comms-quantum-internet"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Physical Review X publication confirmed: Phys. Rev. X 16, 011063, Published 24 March, 2026",
+     "Author affiliations confirmed on journal page: IonQ Inc., Element Six (UK) Limited, AWS Center for Quantum Computing",
+     "Key technical claims (cooperativities approaching 100, reliable fabrication across membranes, modular electronic integration) found in abstract on the journal page",
+     "No contradicting paper found; this is a fabrication advance, not a contested measurement"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-03-30-umass-ucsb-photonic-chip-trapped-ion",
+   "date": "2026-03-30",
+   "headline": "UMass Amherst and UCSB demonstrate first chip-scale photonic laser driving a trapped-ion qubit",
+   "plain": "Trapped-ion quantum computers require bulky, vibration-isolated laser systems to control their qubits — a fundamental barrier to portability and to the millions-of-ion scale needed for fault tolerance. Researchers at UMass Amherst and UCSB have shown for the first time that a miniaturised photonic chip can drive a trapped strontium ion qubit and atomic clock transition with high-fidelity state preparation. The chip uses an integrated Brillouin laser with an on-chip coil resonator for stability, fitting the whole system into roughly a deck-of-cards form factor. Fidelity is not yet competitive with conventional systems, but the principle is demonstrated and the path to a unified quantum-system-on-a-chip is now experimental rather than theoretical. Portable optical clocks built this way would also matter for precision navigation and gravitational sensing.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/ncomms",
+    "title": "Chip scale coil stabilized Brillouin laser driving a room temperature trapped ion qubit",
+    "publisher": "Nature Communications",
+    "date": "2026-03-30",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "enable-fabrication",
+    "sense-optical-clock"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Communications publication confirmed by UCSB and UMass Amherst institutional news releases, both of which name the journal explicitly",
+     "Physics World independently reports the result with consistent technical description: Brillouin laser, strontium ion, room-temperature surface trap",
+     "Fidelity caveat confirmed in Physics World: not yet competitive with conventional systems",
+     "Specific DOI not retrieved within run budget; source URL is a placeholder — DOI should be retrieved on review"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-03-31-alice-bob-arpa-e-rare-earth-magnets",
+   "date": "2026-03-31",
+   "headline": "Alice and Bob receive ARPA-E funding for cat-qubit magnet design programme with GE Vernova as industrial partner",
+   "plain": "Neodymium magnets are inside every electric motor, wind turbine, and EV drivetrain. Their supply chain is geographically concentrated. Alice & Bob, a cat-qubit quantum computing company, has received $3.9 million from the US Department of Energy's ARPA-E to apply fault-tolerant quantum algorithms to discovering rare-earth-free alternatives. GE Vernova — which makes wind turbines and power generators — is the industrial partner tasked with evaluating whether materials the algorithm finds would be commercially viable. Los Alamos National Laboratory contributes tensor network tools for quantum circuit optimisation. The three-year programme targets a 10,000-fold speedup over classical simulation for strongly correlated magnetic systems. This is an announced programme and a grant award, not a demonstrated result — no alternative magnet has been identified and the quantum hardware capable of running the full algorithm does not yet exist. But a named power-sector company with a specific commercial need, a national laboratory, and a government grant is a stronger signal than a press release alone.",
+   "significance": "notable",
+   "source": {
+    "url": "https://alice-bob.com/newsroom/alice-bob-secures-3-9m-arpa-e-award-to-use-quantum-computing-to-design-rare-earth-free-magnets/",
+    "title": "Alice & Bob Secures $3.9M ARPA-E Award to Use Quantum Computing to Design Rare-Earth-Free Magnets",
+    "publisher": "Alice & Bob",
+    "date": "2026-03-31",
+    "kind": "vendor"
+   },
+   "about": [
+    "arch-cat-qubits",
+    "algo-quantum-simulation"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "Alice & Bob vendor announcement and HPCwire and The Quantum Insider all report the same award with consistent figures ($3.9M, three years, Los Alamos, GE Vernova)",
+     "ARPA-E QC3 (Quantum Computing for Computational Chemistry) is a real DOE programme; the award is in principle verifiable against official DOE records",
+     "ARPA-E award database not directly checked within run budget — marked single-source",
+     "This is an announced collaboration and grant award, not a technical result — noted explicitly in plain text"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-03-31-google-oratomic-ecc256-resource-estimates",
+   "date": "2026-03-31",
+   "headline": "Two concurrent preprints cut the estimated qubit cost of breaking ECC-256 by twenty-fold and fifty-fold",
+   "plain": "For years the consensus was that breaking the elliptic-curve cryptography securing Bitcoin, TLS, and most digital signatures would require millions of physical qubits — a hardware scale that felt safely distant. On the same day, Google Quantum AI and Caltech startup Oratomic each published resource estimates that compress that number dramatically. Google's estimate puts the threshold below 500,000 superconducting qubits executing in minutes; Oratomic's architecture reaches the same problem with roughly 26,000 neutral-atom qubits at a ten-day runtime. Neither team has built such a machine or run the attack — these are algorithm-and-architecture estimates, not demonstrations. But the numbers are close enough to plausible near-term hardware that Google and Cloudflare immediately moved their PQC migration deadlines from the mid-2030s to 2029.",
+   "significance": "headline",
+   "source": {
+    "url": "https://arxiv.org/abs/2603.28846",
+    "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+    "publisher": "arXiv",
+    "date": "2026-03-31",
+    "kind": "preprint"
+   },
+   "about": [
+    "algo-resource-estimation",
+    "algo-shor",
+    "crqc",
+    "harvest-now-decrypt-later",
+    "arch-neutral-atom"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Google arXiv abstract opened directly (arXiv:2603.28846v2): figures of fewer than 1,200 logical qubits and fewer than 500,000 physical qubits confirmed in abstract text",
+     "Oratomic arXiv abstract (arXiv:2603.28627) confirmed via Caltech IQIM page and Coindesk: 10,000 qubit figure is logical; physical qubit count for ECC-256 is approximately 26,000 at a ten-day runtime, not minutes",
+     "Runtime caveat applied per decisions file: the 10-day figure is slow but not absurd for a high-value target; the 26,000-qubit scale is not operable today but is within the range of near-term hardware roadmaps",
+     "PQShield technical analysis (independent cryptography firm) confirms both papers are resource estimates, not demonstrations, and that the Oratomic paper uses Google circuit constructions as its base",
+     "IACR ePrint 2026/625 confirmed as the same Google paper submitted to IACR archive",
+     "No contradicting peer-reviewed paper found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-04-07-cloudflare-google-2029-pqc-migration",
+   "date": "2026-04-07",
+   "headline": "Google and Cloudflare each commit to 2029 as their internal PQC migration deadline, citing the March 2026 ECC-256 resource estimates as cause",
+   "plain": "Google announced a 2029 PQC deadline on March 25 and Cloudflare followed on April 7. Both explicitly cited the Oratomic and Google Quantum AI ECC resource-estimate papers as the immediate cause. Together these two companies handle a substantial fraction of global internet traffic — their certificate authorities, TLS stacks, Android, Chrome, and cloud services. A 2029 internal deadline means active migration now, not a planning phase. Notably, both companies shifted priority to authentication rather than encryption: post-quantum encryption of data in transit is already largely deployed, but post-quantum digital signatures for certificates and authentication are only beginning.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.helpnetsecurity.com/2026/04/07/cloudflare-post-quantum-authentication/",
+    "title": "Cloudflare moves up its post-quantum deadline as researchers narrow the path to Q-Day",
+    "publisher": "Help Net Security",
+    "date": "2026-04-07",
+    "kind": "journalism"
+   },
+   "about": [
+    "harvest-now-decrypt-later",
+    "mig-crypto-agility",
+    "hybrid-tls-mlkem"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Cloudflare blog confirmed via blog.cloudflare.com/post-quantum-eo-2026: deadline is 2029, cites Google and Oratomic papers as catalysts",
+     "Google 2029 deadline dated March 25 2026, confirmed by multiple sources including Information Age citing Google security engineers Heather Adkins and Sophie Schmieg by name",
+     "Both deadlines are internal migration targets, not regulatory mandates — confirmed; the US federal EO 14409 signed June 22 2026 set 2030-2031 federal timelines separately",
+     "Cloudflare blog notes over 65% of human-initiated traffic already uses post-quantum encryption — context confirms the shift in focus to authentication",
+     "No contradicting announcement found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-04-21-ionq-walking-cat-ftqc-blueprint",
+   "date": "2026-04-21",
+   "headline": "IonQ publishes a complete end-to-end fault-tolerant trapped-ion architecture using LDPC codes",
+   "plain": "A fault-tolerant quantum computer requires not just good qubits but a complete engineering specification: compiler, error-correction protocol, hardware micro-architecture, and a decoder fast enough to run in real time. IonQ has published all of that in a single 110-page preprint. The design uses low-density parity-check codes — the same code family driving recent reductions in qubit-overhead estimates — and exploits the ability to physically transport ions across the chip to implement non-local operations that fixed-wired architectures cannot. The paper is a blueprint, not a built machine: it specifies what to build and estimates the resources required for specific computations. The hardware capabilities it requires — better than 99.99% two-qubit gate fidelity and reliable ion transport — have been demonstrated on IonQ hardware; the full integrated system has not.",
+   "significance": "notable",
+   "source": {
+    "url": "https://arxiv.org/abs/2604.19481",
+    "title": "Fault-Tolerant Quantum Computing with Trapped Ions: The Walking Cat Architecture",
+    "publisher": "arXiv",
+    "date": "2026-04-21",
+    "kind": "preprint"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "qec-modular-architecture",
+    "qec-qldpc-bivariate-bicycle",
+    "enable-compilers"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "arXiv abstract opened directly (arXiv:2604.19481, submitted April 21 2026): blueprint confirmed as LDPC-based, 18 IonQ-affiliated authors, no external institution co-authors",
+     "IonQ announcement on April 22 2026 confirms this is a vendor preprint",
+     "Quantum Computing Report and postquantum.com provide independent technical summaries confirming key figures: dense instance uses a [[102,22,9]] code; 10,000 physical qubits estimated for a 100-site Heisenberg model simulation taking approximately one month",
+     "Classified single-source: all authors are IonQ employees, paper is not peer-reviewed, and the independent summaries are technical analyses rather than experimental replications",
+     "No contradicting technical claim found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-04-29-quantinuum-h2-quantum-magnetism-nature",
+   "date": "2026-04-29",
+   "headline": "Nature publishes quantum Ising model simulation on Quantinuum H2 that operates beyond the reach of classical verification",
+   "plain": "Quantum simulation is only useful when the quantum computer reaches timescales or system sizes where classical methods break down — otherwise you cannot be confident the quantum result is right, and classical methods could have been used instead. A collaboration between Quantinuum and Google researchers, now published in Nature, demonstrates that: simulating digitised dynamics of the quantum Ising model long enough to observe thermalization in a regime where classical simulation either becomes intractable or unreliable. The experiment used Quantinuum H2, a 56-qubit trapped-ion machine, with two-qubit gate fidelity high enough to suppress digitisation errors sufficiently. This is a demonstration that near-term trapped-ion hardware can address physics problems with genuine scientific content beyond classical reach.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10445-3",
+    "title": "Digital quantum magnetism on a trapped-ion quantum computer",
+    "publisher": "Nature",
+    "date": "2026-04-29",
+    "kind": "paper"
+   },
+   "about": [
+    "algo-quantum-simulation",
+    "arch-trapped-ion"
+   ],
+   "measurements": [
+    {
+     "kind": "physical-qubits",
+     "value": 56,
+     "qualifier": "processor size",
+     "modality": "trapped-ion",
+     "crossChecks": "arch-trapped-ion",
+     "note": "Quantinuum H2."
+    }
+   ],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature article confirmed at doi:10.1038/s41586-026-10445-3, Nature volume 653 pages 56-62 (2026), published April 29 2026",
+     "arXiv preprint 2503.20870 confirmed as the same paper, submitted March 26 2025, with v3 update April 21 2026 matching the final version",
+     "Authors span Quantinuum and Google — two independent institutions, strengthening the result beyond single-vendor claim",
+     "Classical intractability claim is specific: thermalization timescales in their experiment exceed what can be reliably simulated classically with current methods; this is arguable but a scientific claim stated in the paper",
+     "Peer-reviewed by Nature — confirmed via journal record",
+     "No contradicting paper found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-04-30-quantinuum-qec-molecular-energy-prx-yamamoto",
+   "date": "2026-04-30",
+   "headline": "Quantinuum publishes peer-reviewed partially fault-tolerant molecular energy computation on trapped-ion hardware in PRX Quantum",
+   "plain": "The preprint of this result (May 2025) was already recorded on this board. The peer-reviewed version in PRX Quantum is now the citable record. Yamamoto et al. at Quantinuum ran a ground-state energy calculation for a hydrogen molecule on 23 trapped-ion qubits using noise-aware calibration, logical rotation gates, and real-time error correction gadgets. This is a modest molecule and an early result — hydrogen is the simplest chemistry problem — but the full stack (algorithm, compiler, error correction, hardware) was co-designed and validated end-to-end on real hardware, which is what distinguishes it from prior partial demonstrations.",
+   "significance": "routine",
+   "source": {
+    "url": "https://journals.aps.org/prxquantum/abstract/10.1103/m7j3-5sk6",
+    "title": "Quantum Error-Corrected Computation of Molecular Energies",
+    "publisher": "PRX Quantum",
+    "date": "2026-04-30",
+    "kind": "paper"
+   },
+   "about": [
+    "app-quantum-chemistry-catalyst",
+    "qec-realtime-decoding",
+    "arch-trapped-ion"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX Quantum abstract confirmed at DOI 10.1103/m7j3-5sk6; published in PRX Quantum Vol 7, Issue 2 (April-June 2026)",
+     "APS Physics summary article corroborates result: 23-qubit trapped-ion calculation with continuous error correction, hydrogen molecule ground state",
+     "This is the peer-reviewed journal publication of the work whose preprint (arXiv:2505.09133) was recorded as 2025-05-14-quantinuum-h2-qec-molecular-energy-preprint. The items are correctly distinct: this is the journal record, the prior item is the preprint.",
+     "Authors (Yamamoto et al., Quantinuum) confirmed across both sources",
+     "No contradicting report found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-05-14-nist-nine-pqc-signature-candidates-round-3",
+   "date": "2026-05-14",
+   "headline": "NIST advances nine additional PQC digital signature candidates to a third evaluation round, spanning four distinct mathematical families",
+   "plain": "NIST has three finalised PQC standards for digital signatures — ML-DSA, SLH-DSA, and FN-DSA — but all share narrow mathematical foundations. This third evaluation round builds insurance: algorithms based on codes, multivariate polynomials, isogenies, and zero-knowledge proofs that would remain secure even if a flaw emerged in the lattice or hash families underlying the current standards. Nine candidates advance: FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, and UOV. Only HAWK is lattice-based, and on different assumptions than ML-DSA. Five candidates were eliminated. The third round is expected to run approximately two years, meaning standardisation of backup signature algorithms is likely by 2028 — relevant to organisations that need cryptographic diversity beyond what the current three standards provide.",
+   "significance": "notable",
+   "source": {
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf",
+    "title": "NIST IR 8610: Status Report on the Second Round of the Additional Digital Signature Schemes for the NIST PQC Standardization Process",
+    "publisher": "NIST",
+    "date": "2026-05-14",
+    "kind": "standard"
+   },
+   "about": [
+    "pqc-fips-204",
+    "pqc-fips-205",
+    "pqc-fips-206-falcon",
+    "mig-crypto-agility"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "NIST.gov news announcement opened directly; confirms May 14 2026 date and lists nine advancing candidates by name",
+     "NIST IR 8610 PDF URL (nvlpubs.nist.gov) confirmed; document names nine candidates as FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, and UOV",
+     "CSRC.nist.gov project page corroborates the announcement",
+     "Quantum Computing Report provides independent context confirming the five eliminated candidates (CROSS, LESS, Mirath, PERK, RYDE) and the 18-month second-round timeline",
+     "Authority-level primary source; verification straightforward"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-01-quera-los-alamos-star-architecture-prx",
+   "date": "2026-06-01",
+   "headline": "QuEra and Los Alamos publish STAR architecture in PRX Quantum, cutting fault-tolerant simulation overhead 250-fold",
+   "plain": "Running fault-tolerant quantum simulation has required two costly intermediate steps — magic-state distillation and discrete gate synthesis — that multiply physical qubit counts and slow execution by orders of magnitude. QuEra and Los Alamos have published a co-designed architecture that eliminates both steps for structured simulation problems by exploiting neutral atoms' ability to physically rearrange qubits mid-circuit. The peer-reviewed result is a resource estimate with measured qubit and timing parameters, not a running demonstration — but it is a credible one, grounded in hardware QuEra is actively building. For materials science and condensed-matter simulation specifically, the numbers now look achievable on machines that are being planned rather than imagined.",
+   "significance": "notable",
+   "source": {
+    "url": "https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.7.020101",
+    "title": "Transversal architecture for megaquop-scale quantum simulation with neutral atoms",
+    "publisher": "PRX Quantum",
+    "date": "2026-06-01",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-neutral-atom",
+    "qec-magic-state-distillation",
+    "algo-quantum-simulation",
+    "qec-modular-architecture"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX Quantum publication page confirmed: paper published 1 June 2026, volume 7 issue 2. QuEra press release corroborates date and 250x figure.",
+     "arXiv preprint arXiv:2509.18294 confirmed as the underlying work — preprint September 2025, journal publication June 2026.",
+     "Claim checked: 250x speedup applies to structured simulation problems (materials science, condensed matter) specifically — not general universal quantum computation. Scope stated in plain field.",
+     "Follow-on preprint (June 23) showing 1,500 physical qubit estimate noted in body — not the primary source, which is the peer-reviewed PRX Quantum paper.",
+     "No contradicting report found."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-01-rigetti-riverlane-realtime-fpga-decoder-ncomms",
+   "date": "2026-06-01",
+   "headline": "Rigetti and Riverlane publish peer-reviewed real-time FPGA decoding on a superconducting processor in Nature Communications",
+   "plain": "One of the harder engineering problems in fault-tolerant quantum computing is keeping the classical decoder fast enough that it does not fall behind the quantum circuit it is correcting — the backlog problem. Rigetti and Riverlane have published the peer-reviewed record of integrating an FPGA-based decoder directly into Rigetti's Ankaa-2 control stack, achieving sub-microsecond mean decoding per syndrome round and a full system latency of 9.6 microseconds. This is an enabling infrastructure result, not a demonstration of a fault-tolerant algorithm — no logical computation was run at full error-corrected scale — but the control system necessary to attempt one is now measured and published in a peer-reviewed journal.",
+   "significance": "routine",
+   "source": {
+    "url": "https://www.nature.com/articles/s41467-026-73331-6",
+    "title": "Demonstrating real-time and low-latency quantum error correction with superconducting qubits",
+    "publisher": "Nature Communications",
+    "date": "2026-06-01",
+    "kind": "paper"
+   },
+   "about": [
+    "qec-realtime-decoding",
+    "arch-superconducting",
+    "enable-control-electronics"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Communications paper confirmed: article number 7383, published 1 June 2026, volume 17. Source URL opened and abstract confirmed.",
+     "Key figures confirmed in abstract: sub-1 µs mean decoding per round, 9.6 µs full feedback latency (6.5 µs decoding, 3.1 µs communication and control).",
+     "Earlier preprint arXiv:2410.05202 (October 2024) is the same work — this is the peer-reviewed journal record. Earlier announcement by aggregators noted.",
+     "No claim of fault-tolerant logical computation — paper demonstrates decoding infrastructure on an 8-qubit stability experiment. Scope stated in plain field.",
+     "No contradicting report found."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-02-barium-ion-25-level-qudit-ncomms",
+   "date": "2026-06-02",
+   "headline": "Caltech and MIT demonstrate 25-level trapped-ion qudit and run multi-qubit algorithms in a single barium ion",
+   "plain": "A standard qubit holds two states. This paper demonstrates a single barium-137 ion operating as a 25-level quantum system, implementing a 3-qubit Bernstein-Vazirani algorithm and a 4-qubit Toffoli gate encoded within one ion rather than several. The result is relevant to hardware efficiency — more computation per physical particle — and to understanding how error rates scale with qudit dimensionality, which determines whether the approach is practically useful at scale. The paper measures errors carefully and identifies dominant sources: magnetic field noise, which is known and addressable in principle.",
+   "significance": "routine",
+   "source": {
+    "url": "https://www.nature.com/articles/s41467-026-72662-8",
+    "title": "Quantum logic operations and algorithms in a single 25-level atomic qudit",
+    "publisher": "Nature Communications",
+    "date": "2026-06-02",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Communications paper page confirmed: published 2 June 2026. Authors: Pei Jiang Low, Nicholas C.F. Zutt, Crystal Senko (Caltech/MIT).",
+     "Key claims confirmed in abstract: 25-level 137Ba+ qudit, Bernstein-Vazirani on 3 logical qubits and 4-qubit Toffoli gate implemented in single ion.",
+     "arXiv:2507.15799 confirmed as the same work. arXiv v1 submitted July 2025; journal publication June 2026.",
+     "No overclaim: paper measures how errors scale with qudit dimension and identifies primary sources — does not claim qudit superiority over qubit systems at scale.",
+     "No contradicting report found."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-03-oxford-nonclassical-cat-states-prx",
+   "date": "2026-06-03",
+   "headline": "Oxford demonstrates superpositions of intrinsically nonclassical oscillator states in a trapped ion, opening new possibilities for bosonic error correction",
+   "plain": "Standard Schrödinger cat states are superpositions of two coherent states — the closest quantum analogue to a classical oscillating particle. Oxford has done something harder: superpositions whose components are themselves strongly nonclassical (squeezed states, trisqueezed states, Fock states). The experiment used the motional degree of freedom of a single trapped strontium-88 ion. The practical motivation is bosonic error correction: squeezed-cat codes theoretically offer better error protection per unit of energy than conventional cat codes, but they require exactly this kind of state as a starting point. This is an experimental demonstration of a technique, not a working error-corrected qubit.",
+   "significance": "notable",
+   "source": {
+    "url": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.16.031029",
+    "title": "Generating Arbitrary Superpositions of Nonclassical Quantum Harmonic Oscillator States",
+    "publisher": "Physical Review X",
+    "date": "2026-06-03",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-cat-qubits",
+    "arch-trapped-ion"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "PRX paper (Phys. Rev. X 16, 031029, 3 June 2026) confirmed via Oxford physics department press release citing full journal reference and author list",
+     "Authors confirmed: S. Saner, O. Băzăvan, D.J. Webb, G. Araneda, D.M. Lucas, C.J. Ballance, R. Srinivas — all University of Oxford",
+     "EurekAlert institutional release corroborates experimental method: single strontium-88 ion, coupling internal qubit to motional degree of freedom, mid-circuit measurement to project motional state into chosen superposition",
+     "Wigner-function negativity and sixfold rotational symmetry reported as experimental confirmation of non-classicality",
+     "Relevance to arch-cat-qubits confirmed: squeezed-cat error-correction codes require nonclassical component states of exactly this type; prior demonstrations used coherent-state components only"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-04-ionq-qldpc-breakeven-trapped-ion",
+   "date": "2026-06-04",
+   "headline": "IonQ reports first qLDPC breakeven memory on trapped ions, running nine error-correcting codes on one device",
+   "plain": "IonQ ran nine distinct quantum error-correcting codes — spanning qLDPC, topological, and concatenated families — on a single 40-ion barium chain without reconfiguring the hardware between codes. The qLDPC code encoding four logical qubits into 18 physical qubits reached breakeven: logical qubit lifetimes at or slightly above the best bare physical qubit in the same machine. Error rates were up to nine times better than a previous superconducting demonstration of a similar code. The result extends evidence for qLDPC codes from superconducting hardware to trapped ions. This is a preprint and has not been peer-reviewed; published here single-source and labelled accordingly.",
+   "significance": "notable",
+   "source": {
+    "url": "https://arxiv.org/abs/2606.06455",
+    "title": "Breakeven demonstration of quantum low-density parity-check codes",
+    "publisher": "arXiv",
+    "date": "2026-06-04",
+    "kind": "preprint"
+   },
+   "about": [
+    "qec-qldpc-bivariate-bicycle",
+    "arch-trapped-ion",
+    "qec-logical-qubit-scaling"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "arXiv preprint 2606.06455 opened; abstract confirms 4-logical-qubit-into-18-physical-qubit qLDPC code, breakeven performance, and 9x improvement over superconducting prior art",
+     "Quantum Computing Report article opened as secondary description; consistent with preprint claims and adds hardware detail",
+     "postquantum.com analysis opened; consistent; notes first full OMG architecture demonstration on a working trapped-ion computer",
+     "No peer-reviewed journal publication found; rated single-source at E3 (preprint)"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-10-microsoft-quantinuum-800x-logical-error-nature",
+   "date": "2026-06-10",
+   "headline": "Microsoft and Quantinuum 800x logical error rate improvement peer-reviewed and published in Nature",
+   "plain": "Results first demonstrated on Quantinuum's H2 trapped-ion processor in 2024 have now passed peer review and appeared in Nature. The experiment showed logical error rates between 11 and 800 times lower than physical baselines, using a Knill-inspired 12-qubit code and a 16-qubit tesseract colour code combined with error detection and post-selection. The peer review matters for the board: vendor announcements carry at most E2; a Nature paper carries E4. The result is no longer a claim about what one company measured on its own hardware — it is what the field has examined and not overturned.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10628-y",
+    "title": "Improved quantum processor logical error rates via correction and detection",
+    "publisher": "Nature",
+    "date": "2026-06-10",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "qec-logical-fidelity",
+    "qec-colour-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened at doi:10.1038/s41586-026-10628-y; volume 654 pp. 349-355 confirmed",
+     "Abstract confirms 11x-800x range and two code constructions: 12-qubit Knill-inspired and 16-qubit tesseract colour code",
+     "Microsoft Quantum blog opened as secondary corroboration; consistent with paper content",
+     "Quantum Computing Report article opened; confirms peer-review event and describes technical framework accurately",
+     "Original 2024 results were preprint and vendor announcement (E2-E3); this journal publication is the E4 event"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-12-nist-piv-pqc-dual-stack-working-drafts",
+   "date": "2026-06-12",
+   "headline": "NIST releases working drafts for post-quantum updates to PIV identity standards using a dual-stack model",
+   "plain": "Personal Identity Verification credentials underpin physical and logical access across the US federal government. NIST has released working drafts of proposed updates to SP 800-73 and SP 800-78 that would add ML-DSA signatures and ML-KEM key encapsulation to PIV cards, alongside — not replacing — existing classical keys. A dual-stack model means current PIV tokens remain valid during the transition, avoiding a forced simultaneous upgrade. These are preliminary working materials, not a formal public draft, but they indicate the direction of the specification and invite implementer feedback now.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nist.gov/news-events/news/2026/06/working-drafts-post-quantum-cryptography-updates-piv-standards",
+    "title": "Working Drafts: Post-Quantum Cryptography Updates to the PIV Standards",
+    "publisher": "NIST",
+    "date": "2026-06-12",
+    "kind": "authority"
+   },
+   "about": [
+    "mig-hardware-roots",
+    "mig-crypto-agility",
+    "pqc-fips-203",
+    "pqc-fips-204"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "NIST news page opened; confirms SP 800-73 Parts 1 and 2, and SP 800-78 working drafts published 12 June 2026",
+     "CSRC publication page for SP 800-73-6 Part 1 opened directly; confirms dual-stack model description and open comment period",
+     "CSRC news page opened as second authority corroboration; consistent",
+     "Drafts are labelled preliminary working materials, not formal public drafts — distinction preserved in plain text",
+     "No contradicting authority document found"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-22-eo-14413-quantum-innovation",
+   "date": "2026-06-22",
+   "headline": "US Executive Order 14413 establishes a national quantum innovation policy covering commercialisation, supply chains, and export controls",
+   "plain": "Signed the same day as EO 14412 (the PQC migration order already recorded on this board), EO 14413 takes the other side of the same wager: accelerating the US build-out of quantum computing, sensing, and networking rather than just defending against quantum threats. It directs a whole-of-government push toward commercialisation, requires an updated National Quantum Strategy within 180 days, and adds export controls and research security provisions aimed at keeping quantum technology from adversaries. For readers watching quantum technology deployment, this is the more directly relevant of the two June orders — it sets the policy environment in which procurement and investment decisions will be made for the remainder of the decade. The DIU Farseer initiative (separately recorded) followed two days later as the first concrete procurement action under this order.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/06/ushering-in-the-next-frontier-of-quantum-innovation/",
+    "title": "Ushering in the Next Frontier of Quantum Innovation (Executive Order 14413)",
+    "publisher": "The White House",
+    "date": "2026-06-22",
+    "kind": "authority"
+   },
+   "about": [
+    "arch-neutral-atom",
+    "arch-superconducting",
+    "arch-trapped-ion",
+    "sense-gravimetry",
+    "sense-inertial-navigation",
+    "comms-quantum-internet",
+    "mig-supply-chain"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "White House presidential actions page confirmed: EO signed 22 June 2026, full text publicly available at source URL.",
+     "Federal Register Vol 91 No 121 (25 June 2026) corroborates EO number, date, and provisions on quantum sensor deployment and supply chain.",
+     "Multiple independent legal analyses (Baker McKenzie, Jenner & Block, King & Spalding, IonQ) confirm EO number and key provisions.",
+     "Note on numbering: some sources cite EO 14411 rather than 14413 for the innovation order; Federal Register is the authority and the White House page confirms 14413. The companion PQC migration order (EO 14412) is already published on this board at 2026-06-22-us-eo-14412-pqc-migration-binding-deadlines.",
+     "This item covers the quantum innovation order only. The PQC migration order is a separate item already on the board."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-06-22-us-eo-14412-pqc-migration-binding-deadlines",
+   "date": "2026-06-22",
+   "headline": "US Executive Order 14412 converts post-quantum migration from guidance into binding law with hard 2030 and 2031 federal deadlines",
+   "plain": "For four years, post-quantum migration was US government guidance — read it, plan around it, but nobody was making you move. That changed on 22 June 2026. Executive Order 14412 sets a hard deadline of 31 December 2030 for federal high-value assets to complete post-quantum key establishment, and 31 December 2031 for digital signatures. OMB Memorandum M-26-15 arrived two days later with the operational schedule: cryptographic inventories through 2027, pilots through 2028, key establishment done by 2030. The order explicitly extends to federal contractors. Any organisation that depends on or sells to the US federal government now has a procurement clock — not a planning recommendation.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.federalregister.gov/d/2026-12909",
+    "title": "Executive Order 14412 — Securing the Nation Against Advanced Cryptographic Attacks",
+    "publisher": "Federal Register",
+    "date": "2026-06-25",
+    "kind": "authority"
+   },
+   "about": [
+    "harvest-now-decrypt-later",
+    "mig-crypto-agility",
+    "mig-discovery",
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "pqc-fips-205",
+    "mig-supply-chain"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Federal Register document 2026-12909 (91 FR 38483) opened directly; binding deadlines of December 31 2030 for key establishment and December 31 2031 for digital signatures confirmed in the text",
+     "White House presidential actions page opened; signing date June 22 2026 confirmed",
+     "OMB M-26-15 PDF opened at whitehouse.gov; five-phase migration schedule 2026-2035 and October 2026 agency plan submission deadline confirmed",
+     "Multiple independent legal and cybersecurity analyses corroborate the deadlines and the contractor-extension scope"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-08-10-single-ion-qec-nature-physics-mit-caltech",
+   "date": "2026-07-01",
+   "headline": "MIT and Caltech publish first experimental error correction of a logical qubit encoded within a single trapped ion",
+   "plain": "Standard error correction encodes one logical qubit across many physical qubits, which is costly in hardware. A complementary approach — encoding error-correction redundancy within the multiple internal energy states of a single ion — has been proposed theoretically but never demonstrated. MIT and Caltech researchers have now run such a protocol, reducing errors by up to a factor of 2.2 and extending qubit lifetime by up to 1.5× compared with an unencoded ion. The improvement is modest and the approach cannot yet replace large-scale codes. Its value is as a hardware-efficient first line of defence: pre-correcting the dominant biased errors before those qubits enter a larger fault-tolerant architecture could meaningfully reduce the physical-to-logical overhead required.",
+   "significance": "routine",
+   "source": {
+    "url": "https://www.nature.com/articles/s41567-026-03315-2",
+    "title": "Error correction of a logical qubit encoded in a single atomic ion",
+    "publisher": "Nature Physics",
+    "date": "2026-07-01",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-trapped-ion",
+    "qec-logical-fidelity"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature Physics paper opened at doi:10.1038/s41567-026-03315-2; abstract confirms 2.2× error reduction and 1.5× lifetime extension in single ion",
+     "Publication date estimated as July 2026 from search metadata showing approximately one month ago relative to early August 2026; preprint arXiv:2503.13908 dates March 2025",
+     "Quantum Zeitgeist corroborates same DOI and result description",
+     "Authors DeBry, Meister, Valdes Martinez et al. confirmed via Nature Physics citation",
+     "No contradicting report found; this is a first demonstration of a theoretically proposed approach"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-07-08-google-rl-qec-willow-nature",
+   "date": "2026-07-08",
+   "headline": "Google publishes reinforcement-learning continuous calibration of a surface-code processor in Nature",
+   "plain": "Every superconducting quantum processor drifts — materials age and control electronics shift — so current machines must stop and recalibrate, interrupting any computation in progress. Google Quantum AI and DeepMind have demonstrated that a reinforcement-learning agent can read the error-detection events that quantum error correction already produces and use them to keep the processor calibrated while it runs, without stopping. On a 105-qubit Willow chip running a distance-7 surface code, the approach set a new record logical error rate of 7.72 × 10⁻⁴ per cycle and held performance 3.5 times more stable under hardware drift than conventional calibration. The practical implication is that future long computations will not need to be halted for tune-up passes. Caveat: continuous steering of a single logical computation was demonstrated in numerical simulation, not on hardware; the experimental demonstration used repeated short memory circuits.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10759-2",
+    "title": "Reinforcement learning control of quantum error correction",
+    "publisher": "Nature",
+    "date": "2026-07-08",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-superconducting",
+    "qec-surface-code",
+    "qec-realtime-decoding",
+    "qec-logical-fidelity"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature abstract page opened; doi 10.1038/s41586-026-10759-2 confirmed. Volume 655 pages 879–884.",
+     "arXiv preprint 2511.08493 opened and confirmed as the underlying work, posted November 2025 and peer-reviewed by June 2026.",
+     "Google Quantum AI blog post corroborates the July 8 publication date and confirms Willow hardware.",
+     "postquantum.com analysis confirms the caveat that full single-computation steering was demonstrated only in simulation, not on hardware.",
+     "No contradicting report found."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-07-15-quantinuum-non-abelian-anyons-universal-gates-nature",
+   "date": "2026-07-15",
+   "headline": "Quantinuum and university partners demonstrate first universal topological gate set via non-Abelian anyons on quantum hardware",
+   "plain": "Topological quantum computing has long promised that information stored in the global properties of exotic quasiparticles — anyons — would be inherently protected against local noise. The obstacle has been that the simplest non-Abelian topological systems cannot perform every possible computation by braiding alone. This experiment shows that adding anyon fusion as a second computational step closes that gap: on Quantinuum's H2 trapped-ion processor, a 54-qubit topological state was prepared and used to implement a universal gate set using the S3 quantum double, the smallest non-Abelian group. The work also demonstrates that non-Abelian anyons can directly prepare a quantum magic state through topological operations, potentially reducing or eliminating the need for resource-intensive magic state distillation. This is an experimental demonstration, not a deployed system: the topological encoding used here requires overhead, and no computation beyond the reach of classical verification has been performed.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10709-y",
+    "title": "Universal gates from braiding and fusing anyons on quantum hardware",
+    "publisher": "Nature",
+    "date": "2026-07-15",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-topological",
+    "arch-trapped-ion",
+    "qec-magic-state-distillation",
+    "qec-colour-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature abstract page opened; doi 10.1038/s41586-026-10709-y confirmed. Nature 655, 591–597 (2026). Publication date July 15, 2026.",
+     "University of Chicago PME press release opened as independent institutional corroboration, citing the same DOI and date.",
+     "Author list confirmed across multiple sources: Lo, Lyons, Gresh, Mills, Siegfried, Urmey, Tantivasadakarn, Dreyer, Vishwanath, Verresen, Iqbal.",
+     "arXiv preprint 2601.20956 identified as prior version of this work.",
+     "No contradicting result found. This builds on Quantinuum's own earlier non-Abelian anyon demonstrations (2023, 2024) but the universal gate set is new."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-07-23-ibm-acquires-hrl-silicon-spin",
+   "date": "2026-07-23",
+   "headline": "IBM agrees to acquire HRL Laboratories from Boeing and GM, adding silicon spin qubit expertise alongside its superconducting programme",
+   "plain": "IBM has agreed to acquire HRL Laboratories — jointly owned by Boeing and General Motors — for an undisclosed price, expected to close by end of Q3 2026. HRL's silicon spin qubit group published a Nature cover story six days later. IBM's existing quantum programme is built on superconducting transmons; acquiring HRL gives it a second modality and access to semiconductor-process manufacturing know-how. The price was not disclosed. Silicon spin is not competitive with superconducting systems on any operational metric today; this is a long-horizon bet, not a near-term product.",
+   "significance": "notable",
+   "source": {
+    "url": "https://newsroom.ibm.com/2026-07-23-ibm-to-acquire-hrl-laboratories-to-power-the-future-of-quantum",
+    "title": "IBM to Acquire HRL Laboratories to Power the Future of Quantum",
+    "publisher": "IBM",
+    "date": "2026-07-23",
+    "kind": "vendor"
+   },
+   "about": [
+    "arch-silicon-spin",
+    "enable-fabrication"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "single-source",
+    "checks": [
+     "IBM newsroom press release opened directly; definitive agreement signed July 23 2026 confirmed",
+     "Multiple independent journalism outlets corroborate the announcement and stated rationale",
+     "Purchase price not disclosed; no independent valuation available",
+     "Transaction not yet closed as of 2026-08-10"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-07-28-hawk-pqc-candidate-withdrawn-after-ai-cryptanalysis",
+   "date": "2026-07-28",
+   "headline": "HAWK withdrawn from NIST additional-signatures process after AI finds lattice weakness in 60 hours",
+   "plain": "HAWK was the only lattice-based scheme among the nine candidates NIST advanced to round three of its additional post-quantum digital signature process in May 2026. On 28 July Anthropic disclosed that its Claude Mythos Preview model had found a nontrivial automorphism in HAWK's lattice structure — a symmetry that prior theory said would enable a key-recovery attack — after roughly 60 hours of mostly autonomous work at a cost of around $100,000. The HAWK team withdrew the algorithm the following day. No deployed system is at risk: HAWK was never standardised or shipped. What changed is the cost structure of cryptanalytic review: a result that survived two years of expert human scrutiny took a frontier AI model two and a half days to find.",
+   "significance": "headline",
+   "source": {
+    "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+    "title": "Discovering cryptographic weaknesses with Claude",
+    "publisher": "Anthropic",
+    "date": "2026-07-28",
+    "kind": "vendor"
+   },
+   "about": [
+    "mig-crypto-agility",
+    "pqc-fips-206-falcon"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Anthropic research page opened directly; paper and disclosure confirmed present dated 28 July 2026",
+     "NIST pqc page (nist.gov/pqc) confirms HAWK withdrawal and states finalised FIPS 203, 204, 205 are unaffected",
+     "The Hacker News technical review corroborates timeline; confirms HAWK team withdrew 29 July 2026 after verifying the attack",
+     "Attack is specific to HAWK lattice structure; does not affect ML-KEM, ML-DSA, SLH-DSA, or other finalised NIST standards per Anthropic and NIST",
+     "A second independent attack path via a different AI model reported by postquantum.com, further corroborating the structural weakness — noted as unverified secondary"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-07-29-hrl-silicon-qpu-cryo-cmos-nature",
+   "date": "2026-07-29",
+   "headline": "HRL publishes silicon QPU with fully integrated cryogenic CMOS control in Nature, demonstrating autonomous error correction",
+   "plain": "The wiring problem has been one of the binding constraints on silicon spin qubit scaling: every qubit has historically required multiple control lines running from room-temperature electronics into the cryostat, making the number of cables grow with the number of qubits. HRL Laboratories has published a Nature paper showing a silicon quantum processing unit where all time-varying control signals are generated by a cryogenic CMOS chip operating at 4 K inside the same refrigerator. The 18-qubit system — built on a 54-quantum-dot array using standard 200mm silicon-germanium wafers and a commercial 130nm CMOS foundry — ran repeated rounds of error correction without real-time commands from room temperature, achieving a logical error rate 4.7 times lower at distance-5 than at distance-3. The result demonstrates that qubit chip, cryogenic controller, and interconnect can all be manufactured on standard semiconductor lines, providing a fabrication blueprint. The case for silicon is not today's qubit count — it is the long-term manufacturing compatibility with the global semiconductor industry. IBM had announced its acquisition of HRL eight days before this publication.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10754-7",
+    "title": "A digitally controlled silicon quantum processing unit",
+    "publisher": "Nature",
+    "date": "2026-07-29",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-silicon-spin",
+    "enable-cryogenics",
+    "enable-control-electronics",
+    "enable-fabrication",
+    "qec-surface-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature abstract page opened; doi 10.1038/s41586-026-10754-7 confirmed. Nature 655, 1154–1159 (2026). Published 29 July 2026, open access.",
+     "Nature Portfolio press release opened independently confirming paper details and companion Undseth paper in same issue.",
+     "HRL Laboratories own announcement opened confirming hardware specifications.",
+     "XenoSpectrum analysis reviewed and note incorporated that the distance-5 vs distance-3 error rate figure (4.7×) comes from the paper itself.",
+     "IBM acquisition context noted; does not affect assessment of the paper itself.",
+     "No contradicting technical report found."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-07-29-qutech-delft-spin-shuttling-weight-four-parity-nature",
+   "date": "2026-07-29",
+   "headline": "QuTech and Delft demonstrate weight-four parity checks in silicon via spin-shuttling, reaching surface-code connectivity milestone",
+   "plain": "Surface-code error correction requires that each physical qubit interact with four neighbours — weight-four parity checks — but silicon spin qubits sitting in fixed positions cannot reach non-adjacent qubits without additional connectivity. A team from QuTech and Delft University of Technology led by Brennan Undseth has demonstrated a solution: a mobile ancilla qubit physically shuttles along a silicon channel to interact sequentially with four stationary data qubits, forming a five-qubit processor capable of performing both X- and Z-type parity checks up to weight four. This is the connectivity building block that surface codes require, now demonstrated for the first time in a silicon spin-qubit architecture. The result opens a direct path toward error-correction experiments with spin qubits and shows that sparse arrays with a mobile bus qubit can replace dense fixed-coupling layouts that are harder to wire and control at scale.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10766-3",
+    "title": "Weight-four parity checks in a spin-shuttling architecture",
+    "publisher": "Nature",
+    "date": "2026-07-29",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-silicon-spin",
+    "qec-surface-code",
+    "qec-error-correction-threshold",
+    "qec-below-threshold-surface-code"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature abstract page opened; doi 10.1038/s41586-026-10766-3 confirmed. Nature 655, 1160–1166 (2026). Published 29 July 2026.",
+     "arXiv preprint 2601.23267 opened and confirmed as the underlying work, posted January 30, 2026.",
+     "NCCR SPIN (Swiss national quantum programme) commentary opened as independent corroboration, describing the same result and placing it in context.",
+     "Nature Portfolio press release confirms both this paper and the companion HRL paper in the same issue.",
+     "No contradicting report found."
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "2026-08-05-dwave-dual-rail-erasure-qubit-gate-nature",
+   "date": "2026-08-05",
+   "headline": "D-Wave publishes first gate-model result in Nature: entangling gate for dual-rail erasure qubits with preserved error hierarchy",
+   "plain": "Erasure qubits convert the most common error — a photon leaking out of the computational subspace — into a detectable flag rather than a silent corruption. The value of this architecture depends entirely on whether the error hierarchy (erasure errors most common, Pauli errors rare) survives the two-qubit gate. D-Wave's Nature paper shows it mostly does: approximately 99.9% gate fidelity with an erasure rate of about 0.5% and residual Pauli errors below 0.1%. Surface code simulations using these measured error rates project error correction performance roughly double that of state-of-the-art depolarizing-noise gates — a projection, not yet an experimental demonstration of error-corrected logic.",
+   "significance": "notable",
+   "source": {
+    "url": "https://www.nature.com/articles/s41586-026-10822-y",
+    "title": "An entangling gate for dual-rail erasure qubits",
+    "publisher": "Nature",
+    "date": "2026-08-05",
+    "kind": "paper"
+   },
+   "about": [
+    "arch-cat-qubits",
+    "qec-error-correction-threshold",
+    "qec-realtime-decoding"
+   ],
+   "measurements": [],
+   "validation": {
+    "status": "verified",
+    "checks": [
+     "Nature paper opened; DOI 10.1038/s41586-026-10822-y confirmed, published August 5, 2026, Nature vol. 656, pp. 47-53",
+     "PubMed record 42557378 cross-references same DOI and confirms D-Wave affiliation",
+     "Gate fidelity (~99.9%), erasure rate (~0.5%), residual Pauli error (<0.1%) confirmed from multiple independent reporters who read the paper",
+     "Research predates the acquisition: preprint dated March 2025, manuscript received by Nature in May 2025 — this is Quantum Circuits Inc. work published under D-Wave affiliation after the $550M acquisition in January 2026",
+     "QEC projections are simulations, not experimental demonstrations — flagged in plain text"
+    ]
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  }
+ ]
+}

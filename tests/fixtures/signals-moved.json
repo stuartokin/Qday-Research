@@ -1,0 +1,5 @@
+{ "_readme": "Made-up test data for tests/smoke.js.",
+  "signals": [
+   { "id": "sig-test-1", "date": "2026-12-01", "direction": "closer", "title": "TEST signal <img src=x onerror=alert(1)>", "summary": "A made-up paper.",
+     "source": { "url": "javascript:alert(1)", "title": "Test", "publisher": "Test publisher", "date": "2026-12-01", "quote": "made up" },
+     "about": [], "by": "test", "checked": "2026-12-01", "label": "AI, unverified (test)" } ] }

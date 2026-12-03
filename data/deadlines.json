@@ -1,0 +1,490 @@
+{
+ "_readme": "Government and standards deadlines, each with its source. Imported from the Quantum Observatory; the weekly run keeps them current and records wording changes.",
+ "deadlines": [
+  {
+   "id": "fips-203-204-205-published",
+   "title": "First three post-quantum standards published",
+   "jurisdiction": "US",
+   "authority": "NIST",
+   "date": "2024-08-13",
+   "kind": "published",
+   "status": "met",
+   "what": "NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) as final standards — the point from which migration could begin against a fixed target.",
+   "plain": "The replacement algorithms became official, so there was finally something definite to migrate to.",
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "pqc-fips-205"
+   ],
+   "source": {
+    "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+    "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+    "publisher": "NIST",
+    "date": "2024-08-13"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "cmvp-fips-140-2-historical",
+   "title": "FIPS 140-2 certificates move to CMVP Historical status: new procurements must specify FIPS 140-3",
+   "jurisdiction": "US",
+   "authority": "NIST CMVP",
+   "date": "2026-09-21",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "NIST CMVP will move all remaining active FIPS 140-2 validated cryptographic module certificates to Historical status on September 21, 2026. Per the NIST FIPS 140-3 transition page: \"FIPS 140-2 modules can remain active for 5 years after validation or until September 21, 2026, when the FIPS 140-2 validations will be moved to the historical list. Even on the historical list, CMVP supports the purchase and use of these modules for existing systems.\" New procurements should require FIPS 140-3 validated modules.",
+   "plain": "From 21 September 2026, every cryptographic module validated only under FIPS 140-2 is listed as Historical by NIST. Federal agencies and their suppliers should not cite these certificates in new procurements; only FIPS 140-3 validated modules qualify. Existing deployments may continue, but new contracts must specify 140-3 validation.",
+   "about": [
+    "mig-hardware-roots",
+    "mig-discovery",
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "pqc-fips-205"
+   ],
+   "source": {
+    "url": "https://csrc.nist.gov/projects/fips-140-3-transition-effort",
+    "title": "FIPS 140-3 Transition Effort",
+    "publisher": "NIST CMVP",
+    "date": "2026-04-13"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "asd-ism-pqc-plan-2026",
+   "title": "ASD ISM: refined PQC transition plan required by end 2026",
+   "jurisdiction": "AU",
+   "authority": "ASD",
+   "date": "2026-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "The ASD Planning for Post-Quantum Cryptography guidance and ISM (December 2024) recommend that by the end of 2026 organisations should have a refined plan for their transition to PQC. The plan should account for security goals, risk tolerances, dependencies and the value of data. ISM-2073 (September 2025) separately requires a PQC transition plan to be developed, implemented and maintained as an ongoing control.",
+   "plain": "Australian government systems must have a completed post-quantum cryptography transition plan by end of 2026. The plan must account for asset sensitivity, system dependencies, and data value. This is the first of three ASD milestones before the 2030 cessation deadline.",
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://www.cyber.gov.au/business-government/secure-design/quantum/planning-for-post-quantum-cryptography",
+    "title": "Planning for post-quantum cryptography",
+    "publisher": "Australian Signals Directorate",
+    "date": "2024-12-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "eu-2026-start",
+   "title": "EU: first steps taken and national roadmaps established",
+   "jurisdiction": "EU",
+   "authority": "NIS Cooperation Group",
+   "date": "2026-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "By 31.12.2026 at least the First Steps have been implemented by all Member States, and initial national post-quantum transition roadmaps have been established by all Member States.",
+   "plain": "Every EU country should have begun, not merely planned, and should have a national roadmap on paper by the end of 2026.",
+   "about": [
+    "mig-crypto-agility"
+   ],
+   "source": {
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+    "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography",
+    "publisher": "European Commission",
+    "date": "2025-06-23"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "cnsa2-2027-acquisitions",
+   "title": "US: new national-security acquisitions must support CNSA 2.0",
+   "jurisdiction": "US",
+   "authority": "NSA",
+   "date": "2027-01-01",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "From this date new acquisitions for US national security systems are required to support the CNSA 2.0 algorithm suite.",
+   "plain": "Anything newly bought for national-security use has to speak the new algorithms.",
+   "about": [
+    "cnsa-2-timeline"
+   ],
+   "source": {
+    "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+    "title": "Commercial National Security Algorithm Suite 2.0",
+    "publisher": "NSA",
+    "date": "2022-09-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "ncsc-2028-discover",
+   "title": "UK: discovery and migration plan complete",
+   "jurisdiction": "UK",
+   "authority": "NCSC",
+   "date": "2028-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "Define migration goals, complete a full discovery of where cryptography is used, and build a prioritised plan — engaging suppliers on the post-quantum support you will need.",
+   "plain": "Find every place you rely on vulnerable encryption, and write the plan to replace it.",
+   "about": [
+    "mig-discovery",
+    "mig-supply-chain",
+    "crypto-bill-of-materials"
+   ],
+   "source": {
+    "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+    "title": "Timelines for migration to post-quantum cryptography",
+    "publisher": "NCSC",
+    "date": "2025-03-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "asd-ism-pqc-cessation-2030",
+   "title": "ASD ISM: cessation of traditional asymmetric cryptography by end 2030",
+   "jurisdiction": "AU",
+   "authority": "ASD",
+   "date": "2030-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "The ASD Information Security Manual (December 2024, ISM-1917 Rev 1) states that RSA, DH, ECDH and ECDSA will not be approved beyond 2030. New cryptographic equipment and software must support ML-DSA-87, ML-KEM-1024, SHA-384, SHA-512 and AES-256 by no later than 2030. Applies across classification levels NC, OS, P, S, TS. ISM-2073 (Sep-25) separately requires a PQC transition plan to be developed, implemented and maintained.",
+   "plain": "Australian government systems must stop using RSA, DH, ECDH and ECDSA by end of 2030 under the ISM. New procurements must already support the replacement algorithms (ML-KEM, ML-DSA). Commonwealth agencies must comply; industry guidance follows the same timeline.",
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "cnsa-2-timeline",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://www.cyber.gov.au/sites/default/files/2024-12/22.%20ISM%20-%20Guidelines%20for%20Cryptography%20(December%202024).pdf",
+    "title": "ISM Guidelines for Cryptography (December 2024)",
+    "publisher": "Australian Signals Directorate",
+    "date": "2024-12-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "cnsa2-2030-networking",
+   "title": "US: exclusive CNSA 2.0 use for networking and software signing",
+   "jurisdiction": "US",
+   "authority": "NSA",
+   "date": "2030-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "Exclusive use of CNSA 2.0 algorithms required for networking equipment and software signing in US national security systems.",
+   "plain": "Old algorithms stop being allowed in network kit and software signing.",
+   "about": [
+    "cnsa-2-timeline"
+   ],
+   "source": {
+    "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+    "title": "Commercial National Security Algorithm Suite 2.0",
+    "publisher": "NSA",
+    "date": "2022-09-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "eo-14412-2030-key-establishment",
+   "title": "EO 14412: post-quantum key establishment on federal high value assets",
+   "jurisdiction": "US",
+   "authority": "The White House",
+   "date": "2030-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "Executive Order 14412 section 4(b)(ii) requires agencies to transition all high value assets and high impact systems to use post-quantum cryptography for key establishment by December 31, 2030. The requirement reaches agencies through guidance the Director of OMB was given 90 days to issue.",
+   "plain": "The systems the US federal government treats as its most important have to stop using todays key exchange by the end of 2030. Key establishment first, signatures a year later — because a key agreed today can be recorded today and broken later, while a signature cannot be forged in retrospect.",
+   "about": [
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://www.federalregister.gov/d/2026-12909",
+    "title": "Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks",
+    "publisher": "Federal Register",
+    "date": "2026-06-25"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "eu-2030-critical",
+   "title": "EU: high-risk use cases transitioned",
+   "jurisdiction": "EU",
+   "authority": "NIS Cooperation Group",
+   "date": "2030-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "By 31.12.2030 the post-quantum transition for high-risk use cases has been completed, and planning and pilots for medium-risk use cases have been completed. The Commission puts it as: protection of critical infrastructures should be transitioned as soon as possible and no later than the end of 2030.",
+   "plain": "The systems a country cannot do without are meant to be quantum-safe five years before everything else.",
+   "about": [
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+    "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography",
+    "publisher": "European Commission",
+    "date": "2025-06-23"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "nist-2030-deprecated",
+   "title": "US: classical public-key cryptography deprecated",
+   "jurisdiction": "US",
+   "authority": "NIST",
+   "date": "2030-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "NIST IR 8547 deprecates 112-bit-security RSA, ECDSA, EdDSA, DH and ECDH after 2030 — still permitted, but carrying a stated risk.",
+   "plain": "From 2031 the old algorithms are officially on notice: allowed, but you are expected to be leaving them.",
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "mig-crypto-agility"
+   ],
+   "source": {
+    "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+    "title": "NIST IR 8547 (ipd): Transition to Post-Quantum Cryptography Standards",
+    "publisher": "NIST",
+    "date": "2024-11-12"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "eo-14412-2031-signatures",
+   "title": "EO 14412: post-quantum digital signatures on federal high value assets",
+   "jurisdiction": "US",
+   "authority": "The White House",
+   "date": "2031-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "Executive Order 14412 section 4(b)(iii) requires agencies to transition all high value assets and high impact systems to use post-quantum cryptography for digital signatures by December 31, 2031 — a year after the same systems must have moved for key establishment.",
+   "plain": "Federal signing keys get a year longer than federal key exchange. Signatures are checked at the moment they are used, so a quantum computer arriving later cannot forge one after the fact — which is why they are second in the queue rather than first.",
+   "about": [
+    "mig-crypto-agility"
+   ],
+   "source": {
+    "url": "https://www.federalregister.gov/d/2026-12909",
+    "title": "Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks",
+    "publisher": "Federal Register",
+    "date": "2026-06-25"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "ncsc-2031-priorities",
+   "title": "UK: highest-priority migrations complete",
+   "jurisdiction": "UK",
+   "authority": "NCSC",
+   "date": "2031-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "The most critical systems and the longest-lived secrets migrated, with infrastructure in place and the plan refined to finish on schedule.",
+   "plain": "Upgrade your most important and most sensitive systems first, and get set up to finish the rest.",
+   "about": [
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+    "title": "Timelines for migration to post-quantum cryptography",
+    "publisher": "NCSC",
+    "date": "2025-03-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "cnsa2-2033-cloud",
+   "title": "US: exclusive CNSA 2.0 use for web services and cloud",
+   "jurisdiction": "US",
+   "authority": "NSA",
+   "date": "2033-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "Exclusive use of CNSA 2.0 algorithms required for web services and cloud in US national security systems — the end state of the CNSA 2.0 timeline.",
+   "plain": "The last category has to be migrated; nothing classical remains.",
+   "about": [
+    "cnsa-2-timeline"
+   ],
+   "source": {
+    "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+    "title": "Commercial National Security Algorithm Suite 2.0",
+    "publisher": "NSA",
+    "date": "2022-09-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "eu-2035-medium-risk",
+   "title": "EU: medium-risk use cases transitioned",
+   "jurisdiction": "EU",
+   "authority": "NIS Cooperation Group",
+   "date": "2035-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "By 31.12.2035 the post-quantum transition for medium-risk use cases has been completed, and the transition for low-risk use cases has been completed as much as feasible. Planning and pilots for medium-risk use cases were due five years earlier, by the end of 2030.",
+   "plain": "Everything that is not critical gets a further five years, to the end of 2035 — but the planning and pilots for it were meant to be finished by 2030.",
+   "about": [
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+    "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography",
+    "publisher": "European Commission",
+    "date": "2025-06-23"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "ncsc-2035-complete",
+   "title": "UK: migration to post-quantum cryptography complete",
+   "jurisdiction": "UK",
+   "authority": "NCSC",
+   "date": "2035-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "Migration complete across all systems, services and products, with post-quantum cryptography the default.",
+   "plain": "Everything is quantum-safe.",
+   "about": [
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://www.ncsc.gov.uk/news/pqc-migration-roadmap-unveiled",
+    "title": "PQC migration roadmap unveiled",
+    "publisher": "NCSC",
+    "date": "2025-03-01"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "nist-2035-disallowed",
+   "title": "US: classical public-key cryptography disallowed",
+   "jurisdiction": "US",
+   "authority": "NIST",
+   "date": "2035-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "NIST IR 8547 disallows RSA, ECDSA, EdDSA, DH and ECDH after 2035 at every parameter size — the point at which the classical algorithms stop being approved at all.",
+   "plain": "After 2035 the old algorithms are simply not allowed, whatever key size you use.",
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "pqc-fips-205",
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+    "title": "NIST IR 8547 (ipd): Transition to Post-Quantum Cryptography Standards",
+    "publisher": "NIST",
+    "date": "2024-11-12"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "omb-m-26-15-2035-full-migration",
+   "title": "OMB M-26-15 Phase 5: full migration of remaining federal civilian systems by 2035",
+   "jurisdiction": "US",
+   "authority": "OMB",
+   "date": "2035-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "OMB Memorandum M-26-15, \"Execution of the Migration to Post-Quantum Cryptography\" (June 24, 2026), Phase 5 requires completion of migration of remaining federal civilian information systems to post-quantum cryptography by 2035, based on risk assessment and availability of commercial offerings. Phases 1-4 run from strategy and discovery in 2026 to digital-signature migration for high-value assets in 2031. The memorandum also sets an interim objective to mitigate as much quantum risk as feasible by 31 December 2030.",
+   "plain": "All US federal civilian agencies must complete migration of remaining IT systems to quantum-resistant cryptography by 2035. This is the capstone of a five-phase plan set by OMB M-26-15; high-priority systems face earlier 2030 and 2031 deadlines under EO 14412. The 2035 date is in a memorandum, not a statute, and could be revised by a subsequent administration.",
+   "about": [
+    "harvest-now-decrypt-later",
+    "crypto-bill-of-materials",
+    "mig-hardware-roots",
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "pqc-fips-205"
+   ],
+   "source": {
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+    "title": "Execution of the Migration to Post-Quantum Cryptography",
+    "publisher": "Office of Management and Budget",
+    "date": "2026-06-24"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "us-federal-2035",
+   "title": "US: federal migration deadline",
+   "jurisdiction": "US",
+   "authority": "White House / OMB",
+   "date": "2035-12-31",
+   "kind": "deadline",
+   "status": "upcoming",
+   "what": "The US federal migration target for systems vulnerable to a cryptographically relevant quantum computer.",
+   "plain": "US federal systems are expected to be quantum-safe by the end of 2035.",
+   "about": [
+    "harvest-now-decrypt-later"
+   ],
+   "source": {
+    "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+    "title": "Quantum-Readiness: Migration to Post-Quantum Cryptography",
+    "publisher": "CISA / NSA / NIST",
+    "date": "2023-08-21"
+   },
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  }
+ ]
+}

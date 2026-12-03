@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tests for Q-Day Research. See tests/README.md.",
   "scripts": {
-    "test": "node smoke.js && node figures.js",
+    "test": "node --test *.test.mjs && node figures.js && node smoke.js",
     "smoke": "node smoke.js",
     "figures": "node figures.js"
   },

@@ -1,0 +1,2955 @@
+{
+ "_readme": "Q-Day evidence imported from the Quantum Observatory (scripts/import-observatory.mjs). Each item: claim, evidence level (E1 strongest to E4), dated sources, metrics, and the Observatory's Q-Day impact (-3 further … +3 closer) with its reasoning.",
+ "items": [
+  {
+   "id": "algo-grover",
+   "title": "Grover search",
+   "summary": "Quantum search algorithm offering quadratic speedup over classical unstructured search, demonstrated with better-than-classical success probability on IBM superconducting hardware using error detection and dynamical decoupling.",
+   "plain": "Grover's algorithm lets a quantum computer find a needle in a haystack database in roughly the square root of the number of steps a classical computer would need. It has been run on real quantum hardware and shown to beat classical computers — though only on small problem sizes so far. Its main practical relevance is that it would halve the effective key length of symmetric encryption (e.g. AES-128 becomes as hard as AES-64 against a quantum attacker), which is why NIST built it into its post-quantum security level definitions.",
+   "area": "algorithms",
+   "cluster": null,
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Maximum qubits with better-than-classical success probability",
+     "value": "5",
+     "unit": "qubits",
+     "note": "On IBM transmon hardware; 99.5% success at 2 qubits with [[4,2,2]] QED code"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Grover search at scale would halve the effective security of symmetric ciphers. Demonstrated only at 5 qubits — far from cryptographically relevant scale. Directly informs NIST PQC security category definitions (Category 1 = AES-128 Grover hardness) and so sets the bar for PQC migration urgency, giving it a marginal positive impact on Q-Day framing without constituting a near-term threat.",
+   "evidence": {
+    "claim": "Pokharel and Lidar (2024) report better-than-classical success probabilities for a complete Grover search algorithm on up to 5 qubits using two IBM superconducting transmon platforms, achieving 99.5% success probability at 2 qubits via the [[4,2,2]] quantum error-detection code and dynamical decoupling. This is the first demonstration of quantum algorithmic breakeven via quantum error detection for Grover search.",
+    "level": "E4",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41534-023-00794-6",
+      "title": "Better-than-classical Grover search via quantum error detection and suppression",
+      "publisher": "npj Quantum Information",
+      "date": "2024-02-20",
+      "identifier": "npj Quantum Information 10, 23 (2024)",
+      "doi": "10.1038/s41534-023-00794-6",
+      "role": "primary",
+      "note": "Peer-reviewed. Preprint arXiv:2211.04543 submitted November 2022."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "crqc",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "algo-resource-estimation",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "algo-resource-estimation",
+   "title": "Cryptanalytic resource estimation",
+   "summary": "Estimates of the quantum resources needed to break RSA-2048 and ECC-256. The 2025 leading surface-code estimate is under one million noisy physical qubits (Gidney 2025). A 2026 qLDPC preprint claims under 100,000 physical qubits (Pinnacle Architecture, Iceberg Quantum). Both are algorithmic advances with no hardware change.",
+   "plain": "Resource estimation asks how powerful a quantum computer needs to be before it can break the encryption protecting the internet. The answer has dropped sharply in recent years — not because anyone built a bigger machine, but because researchers found smarter algorithms. In May 2025, Craig Gidney at Google Quantum AI showed that a quantum computer with fewer than one million noisy physical qubits could factor a 2048-bit RSA key in under a week, assuming 0.1% gate error rates and 1-microsecond surface code cycles. The previous best estimate from 2019 required 20 million qubits for the same task. In February 2026, Iceberg Quantum published a preprint claiming the Pinnacle Architecture — using quantum LDPC codes instead of surface codes — could reduce the count further to under 100,000 qubits at the same error-rate assumption, though on a more demanding architecture. This paper has not been peer-reviewed and Craig Gidney has noted concerns about its assumptions. Separately, a French research team at Inria showed in 2026 that breaking ECC-256 needs only about 1,193 logical qubits. These are theoretical resource estimates — no machine exists that could run any of these circuits — but the gap between current hardware and the required machine has narrowed substantially on the algorithmic side.",
+   "area": "algorithms",
+   "cluster": "cryptanalysis",
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Physical qubits to factor RSA-2048 (surface code, 2019 baseline)",
+     "value": "20000000",
+     "unit": "physical qubits",
+     "note": "Gidney and Ekerå (arXiv:1905.09749; Quantum 5, 433, 2021). 8-hour runtime; 0.1% gate error, 1 µs surface code cycle, 10 µs reaction time, nearest-neighbour 2D grid. The baseline all subsequent estimates reduce from."
+    },
+    {
+     "name": "Physical qubits to factor RSA-2048 (surface code)",
+     "value": "<1000000",
+     "unit": "physical qubits",
+     "note": "Gidney 2025 (arXiv:2505.15917). Assumes 0.1% gate error, 1 µs surface code cycle, 10 µs reaction time, nearest-neighbour 2D grid. Runtime under one week."
+    },
+    {
+     "name": "Physical qubits to factor RSA-2048 (qLDPC, Pinnacle Architecture)",
+     "value": "<100000",
+     "unit": "physical qubits",
+     "note": "Webster et al. 2026 (arXiv:2602.11457, Iceberg Quantum). Assumes 10^-3 gate error, 1 µs code cycle, 10 µs reaction time. Preprint, not peer-reviewed. Runtime approximately one month."
+    },
+    {
+     "name": "Reduction vs 2019 estimate (surface code)",
+     "value": "20",
+     "unit": "times fewer qubits",
+     "note": "Prior Gidney+Ekerå 2019 estimate (arXiv:1905.09749) was 20 million qubits in 8 hours under same physical assumptions."
+    },
+    {
+     "name": "Logical qubits for ECC-256 ECDLP (2020 baseline)",
+     "value": "2124",
+     "unit": "logical qubits",
+     "note": "Häner, Jaques, Naehrig, Roetteler, Soeken (arXiv:2001.09580; PQCrypto 2020). Prior state of the art explicitly cited by Chevignard 2026 as the baseline their 1,193-qubit result improved on."
+    },
+    {
+     "name": "Logical qubits for ECC-256",
+     "value": "1193",
+     "unit": "logical qubits",
+     "note": "Chevignard/Fouque/Schrottenloher EUROCRYPT 2026 (ePrint 2026/280). Width-optimised; high gate count. Luo et al. arXiv:2607.13816 claims further reduction to 835 logical qubits but at ~20x more Toffoli gates than Chevignard/Babbush alternatives; not peer-reviewed."
+    },
+    {
+     "name": "Physical qubits for ECC-256/P-256 ECDLP (neutral-atom qLDPC, few-days runtime)",
+     "value": "26000",
+     "unit": "physical qubits",
+     "note": "Cain et al. arXiv:2603.28627. Neutral-atom qLDPC, 1ms cycle, ~10 days. Contested framing; 10K/117-yr variant excluded per decisions file."
+    }
+   ],
+   "qdayImpact": 3,
+   "qdayReasoning": "The resource estimates for breaking RSA-2048 have fallen from 20 million physical qubits (Gidney+Ekerå 2019) to under one million (Gidney 2025, surface code) to a claimed under 100,000 (Pinnacle Architecture, Iceberg Quantum, 2026 preprint using qLDPC codes) — without any hardware advancing. The Gidney 2025 result is the most credible current estimate: it uses the same conservative assumptions as 2019, is from Google Quantum AI, and is widely cited. The Pinnacle Architecture result is a preprint from a startup, uses a more demanding architecture (qLDPC requires higher connectivity and more complex decoders than surface code), and has not been independently validated. Craig Gidney has noted specific concerns with its assumptions. If the Pinnacle claim holds under scrutiny, it would represent a further tenfold reduction. Together, the trajectory of estimates from 2019-2026 — two to three orders of magnitude — is the strongest signal that algorithmic improvements alone are materially narrowing the gap between demonstrated hardware and a CRQC. Impact raised to +3 from +2: the 2019-to-2025 reduction alone would have been scored +2, but the further 2026 preprint (even at E3) accelerates a trend that now spans three orders of magnitude. Cain et al. (Oratomic/Caltech, arXiv:2603.28627) additionally estimate 26,000 neutral-atom qubits for P-256 ECDLP in ~10 days via high-rate qLDPC at 1ms cycle — neutral-atom-specific, unreviewed, framing contested; included for completeness of the space-time tradeoff landscape.",
+   "evidence": {
+    "claim": "Gidney (Google Quantum AI, arXiv:2505.15917, May 2025) estimates that a 2048-bit RSA integer can be factored in under one week by a quantum computer with fewer than one million noisy qubits, under the same assumptions as Gidney+Ekerå 2019 (0.1% gate error, 1 µs surface code cycle, 10 µs reaction time, nearest-neighbour 2D grid). The twenty-fold qubit reduction comes from approximate residue arithmetic, yoked surface code storage, and reduced magic-state distillation overhead. Chevignard, Fouque, and Schrottenloher (EUROCRYPT 2026, ePrint 2026/280) separately estimate ECC-256 requires 1,193 logical qubits, down from 2,124 in Häner et al. (arXiv:2001.09580, PQCrypto 2020). Luo et al. (arXiv:2607.13816, July 2026) claim 835. Babbush et al. (arXiv:2603.28846, March 2026) give <1,200 for secp256k1 and <500,000 physical qubits, with circuits withheld under responsible disclosure. None is a demonstration; all are estimates for machines that do not exist. Webster et al. (Iceberg Quantum, arXiv:2602.11457, February 2026) claim qLDPC codes reduce RSA-2048 to under 100,000 physical qubits at ~one-month runtime — a further tenfold reduction from Gidney 2025, not peer-reviewed. Independent replication of the full resource counts for any of these estimates has not been published.",
+    "level": "E3",
+    "verified": "2026-08-19",
+    "sources": [
+     {
+      "url": "https://quantum-journal.org/papers/q-2021-04-15-433/",
+      "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+      "publisher": "Quantum",
+      "date": "2021-04-15",
+      "identifier": "Quantum 5, 433 (2021); arXiv:1905.09749",
+      "doi": "10.22331/q-2021-04-15-433",
+      "role": "corroborating",
+      "note": "Gidney and Ekerå. Peer-reviewed. Sets the 20 M qubit / 8-hour RSA-2048 baseline at 0.1% gate error, 1 µs surface code cycle, 10 µs reaction time. The baseline Gidney 2025 reduces from."
+     },
+     {
+      "url": "https://arxiv.org/abs/2001.09580",
+      "title": "Improved quantum circuits for elliptic curve discrete logarithms",
+      "publisher": "PQCrypto 2020 / Springer LNCS 12100",
+      "date": "2020-01-27",
+      "identifier": "arXiv:2001.09580; DOI 10.1007/978-3-030-44223-1_23",
+      "doi": "10.1007/978-3-030-44223-1_23",
+      "role": "corroborating",
+      "note": "Häner, Jaques, Naehrig, Roetteler, Soeken. Peer-reviewed conference paper. Estimates 2,124 logical qubits for ECC-256 ECDLP. Explicit prior-state-of-art cited by Chevignard 2026 EUROCRYPT."
+     },
+     {
+      "url": "https://arxiv.org/abs/2505.15917",
+      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
+      "publisher": "arXiv",
+      "date": "2025-05-21",
+      "identifier": "arXiv:2505.15917",
+      "doi": "10.48550/arXiv.2505.15917",
+      "role": "preprint",
+      "note": "Craig Gidney, Google Quantum AI. Confirmed as preprint-only — not peer-reviewed as of access date. CC BY 4.0. The current leading surface-code estimate. Confirmed: <1M qubits, <1 week, 0.1%/1µs/10µs assumptions, ~20x reduction vs 2019."
+     },
+     {
+      "url": "https://eprint.iacr.org/2026/280",
+      "title": "Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves",
+      "publisher": "IACR ePrint / EUROCRYPT 2026",
+      "date": "2026-03-01",
+      "identifier": "ePrint 2026/280",
+      "doi": null,
+      "role": "corroborating",
+      "note": "Chevignard, Fouque, Schrottenloher (Inria/Univ Rennes). Peer-reviewed at EUROCRYPT 2026. ECC-256 at 1,193 logical qubits (P-256). ePrint correction note (last revised June 2026): abstract had swapped P-224 (1,098) and P-256 (1,193) values. Correct P-256 figure is 1,193."
+     },
+     {
+      "url": "https://arxiv.org/abs/2602.11457",
+      "title": "The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes",
+      "publisher": "arXiv",
+      "date": "2026-02-12",
+      "identifier": "arXiv:2602.11457",
+      "doi": "10.48550/arXiv.2602.11457",
+      "role": "corroborating",
+      "note": "Webster, Berent, Chandra et al., Iceberg Quantum (Sydney). Preprint, not peer-reviewed. Claims <100,000 physical qubits using qLDPC codes at 10^-3 error rate; runtime ~1 month. Gidney has noted concerns about assumptions. v2 posted May 2026."
+     },
+     {
+      "url": "https://arxiv.org/abs/2603.28846",
+      "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+      "publisher": "arXiv",
+      "date": "2026-03-30",
+      "identifier": "arXiv:2603.28846v2",
+      "doi": "10.48550/arXiv.2603.28846",
+      "role": "corroborating",
+      "note": "Babbush, Zalcman, Gidney et al. (Google Quantum AI, Stanford, Berkeley, Ethereum Foundation). ECDLP-256 on secp256k1 in <1,200 logical qubits and <90M Toffoli gates; <500,000 physical qubits at 1e-3, minutes-scale. Circuits withheld under responsible disclosure, validated by ZK proof. Trail of Bits found vulnerabilities in the Rust prover (April 2026), patched; scientific claims unaffected. Schrottenloher arXiv:2606.02235 corroborates with full circuits. E3 per 2026-08-16 precedent: arXiv preprint with co-authors outside sponsoring institution."
+     },
+     {
+      "url": "https://arxiv.org/abs/2607.13816",
+      "title": "Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition",
+      "publisher": "arXiv",
+      "date": "2026-07-15",
+      "identifier": "arXiv:2607.13816",
+      "doi": "10.48550/arXiv.2607.13816",
+      "role": "corroborating",
+      "note": "Luo et al. (Peking University / Tsinghua / CAS). Preprint, not peer-reviewed. Claims 835 logical qubits for ECC-256 via space-efficient modular inversion. Uses ~20x more Toffoli gates than Chevignard/Babbush alternatives. Supersedes same group arXiv:2604.02311. Abstract cites Chevignard P-256 as 1,098 — confirmed error; 1,098 is the P-224 figure per ePrint 2026/280 correction note."
+     },
+     {
+      "url": "https://arxiv.org/abs/2603.28627",
+      "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
+      "publisher": "arXiv",
+      "date": "2026-03-30",
+      "identifier": "arXiv:2603.28627",
+      "doi": "10.48550/arXiv.2603.28627",
+      "role": "corroborating",
+      "note": "Cain, Xu, King, Picard, Levine, Endres, Preskill, Huang, Bluvstein; Oratomic and Caltech. Preprint, not peer-reviewed. 26,000 physical qubits for P-256 ECDLP in ~10 days using high-rate lifted-product qLDPC on neutral-atom hardware with 1ms stabilizer cycle. The 10,000-qubit minimum requires ~117 years and is excluded per board scope (decisions file space/time rule). Contested framing: scirate review notes estimates from different optimization regimes may be combined non-self-consistently."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "crqc",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "algo-shor",
+     "relation": "enables"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "algo-shor",
+   "title": "Hardware gap to Shor at cryptographic scale",
+   "summary": "The largest number factored by Shor's algorithm on real quantum hardware is 21. Breaking RSA-2048 or ECC-256 requires hundreds to thousands of error-corrected logical qubits on hardware that does not yet exist. Resource estimates in 2025-2026 quantify the gap; experimental work characterises current hardware limits.",
+   "plain": "Shor's algorithm, proven correct in 1994, could break RSA and elliptic-curve cryptography if run on a large enough fault-tolerant quantum computer. The key word is if. The largest number factored using Shor's algorithm on real quantum hardware is 21 — a result from 2012 that has not been exceeded on actual hardware, even though classical simulators have gone further. Claims of larger factorisations on quantum hardware (N=35, 143, 56,153) either rely on compile-time tricks that assume prior knowledge of the answer, or use methods that are not Shor's algorithm. Breaking RSA-2048 requires thousands of error-corrected logical qubits running billions of gates; the best machines today hold tens of logical qubits. A December 2025 experimental study ran Shor circuits on cloud quantum processors and found noise overwhelms the algorithmic structure far below cryptographically relevant integers. The 2025-2026 algorithmic papers have sharpened the resource estimates — down to 835 logical qubits for ECC-256 and under one million physical qubits for RSA-2048 — without closing the hardware gap. Those are calculations of what a future machine would need, not demonstrations.",
+   "area": "algorithms",
+   "cluster": "cryptanalysis",
+   "readiness": "emerging",
+   "metrics": [
+    {
+     "name": "Largest integer factored by Shor on real quantum hardware",
+     "value": "21",
+     "unit": null,
+     "note": "Factored using 10 qubits in 2012; N=35 claimed with compile-time simplifications requiring prior knowledge. Willsch et al. 2025 and Bagourd et al. 2025 confirm this ceiling."
+    },
+    {
+     "name": "Physical qubits to factor RSA-2048 (surface code, 2019 baseline)",
+     "value": "20000000",
+     "unit": "physical qubits",
+     "note": "Gidney and Ekerå (arXiv:1905.09749; Quantum 5, 433, 2021). 8-hour runtime; 0.1% gate error, 1 µs surface code cycle, 10 µs reaction time. Baseline for all subsequent reductions."
+    },
+    {
+     "name": "Physical qubits for RSA-2048 (surface code, leading estimate)",
+     "value": "<1000000",
+     "unit": "physical qubits",
+     "note": "Gidney 2025 (arXiv:2505.15917). Assumes 0.1% gate error, 1 µs surface code cycle. Runtime under one week."
+    },
+    {
+     "name": "Logical qubits for ECC-256 ECDLP (2020 baseline)",
+     "value": "2124",
+     "unit": "logical qubits",
+     "note": "Häner, Jaques, Naehrig, Roetteler, Soeken (arXiv:2001.09580; PQCrypto 2020). Prior state of the art; the baseline Chevignard 2026 EUROCRYPT explicitly improves on to reach 1,193."
+    },
+    {
+     "name": "Logical qubits for ECC P-256 / secp256k1 ECDLP (best current estimate)",
+     "value": "835",
+     "unit": "logical qubits",
+     "note": "Luo et al. arXiv:2607.13816, July 2026. Down from 1,193 (Chevignard, EUROCRYPT 2026). Preprint only; not peer-reviewed. Uses ~20x more Toffoli gates than Chevignard/Babbush alternatives; width-optimised at cost of depth."
+    },
+    {
+     "name": "Logical qubits for ECC-256 ECDLP (peer-reviewed estimate)",
+     "value": "1193",
+     "unit": "logical qubits",
+     "note": "Chevignard et al. EUROCRYPT 2026 (IACR eprint 2026/280). Down from 2,124 (Häner et al. arXiv:2001.09580, PQCrypto 2020). Gate count is O(n^4)."
+    },
+    {
+     "name": "Logical qubits for secp256k1 ECDLP (Babbush et al. estimate)",
+     "value": "<1200",
+     "unit": "logical qubits",
+     "note": "Babbush et al. arXiv:2603.28846 (Google Quantum AI / Stanford / Ethereum Foundation, March 2026). Preprint; circuits withheld under responsible disclosure; validated by ZK proof. Maps to <500,000 physical qubits in minutes on surface code at 10^-3 error rate."
+    }
+   ],
+   "qdayImpact": 2,
+   "qdayReasoning": "Two independent groups — Chevignard/Fouque/Schrottenloher (Inria/Univ Rennes, EUROCRYPT 2026) and Babbush et al. (Google Quantum AI / Stanford / Ethereum Foundation, arXiv:2603.28846, March 2026) — estimated ECC-256 discrete logarithm at under 1,200 logical qubits from different algorithmic angles; a July 2026 preprint (Luo et al., arXiv:2607.13816) reduces this further to 835 logical qubits using a space-efficient modular inversion circuit. Babbush et al. additionally map this to under 500,000 physical qubits in minutes on a surface-code superconducting architecture at 10^-3 error rate. Combined with Gidney 2025 reducing RSA-2048 physical qubits to under one million, the algorithmic cost of a CRQC has fallen substantially in 2025-2026 without any hardware advance. This is scored +2: the hardware gap remains enormous — current best machines hold tens of logical qubits against a requirement of hundreds to thousands — but the algorithmic gap has narrowed faster than most risk models assumed, which is a material signal to migration planners.",
+   "evidence": {
+    "claim": "The largest number factored by Shor''s algorithm on real digital quantum hardware is 21, achieved with 10 qubits in 2012; numbers above 35 on digital QC rely on compile-time simplifications requiring prior knowledge of the answer, which Willsch et al. (NIC Symposium 2025, arXiv:2410.14397, Forschungszentrum Jülich) formally prove cause algorithm failure under noise. Bagourd et al. (ETH Zurich / armasuisse, arXiv:2512.15330, December 2025) experimentally ran Shor order-finding circuits on cloud superconducting processors and found that noise overwhelms algorithmic structure before cryptographically relevant integers are reached, confirming a substantial gap between current hardware and deployed key sizes. On the algorithmic side, the 2019 baseline (Gidney and Ekerå, arXiv:1905.09749, Quantum 5, 433) required 20 million physical qubits for RSA-2048 in 8 hours; Gidney 2025 (arXiv:2505.15917) reduces this to under one million in under one week under the same hardware assumptions. For ECC-256, Häner et al. (arXiv:2001.09580, PQCrypto 2020) set the 2,124 logical qubit baseline; Chevignard, Fouque and Schrottenloher (EUROCRYPT 2026, IACR eprint 2026/280) estimate 1,193 logical qubits; Luo et al. (arXiv:2607.13816, July 2026) subsequently claim 835 via a space-efficient circuit. None of these are demonstrations; all are resource estimates for future fault-tolerant machines. No machine capable of running these circuits exists.",
+    "level": "E3",
+    "verified": "2026-08-19",
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/2512.15330",
+      "title": "Practical Challenges in Executing Shor''s Algorithm on Existing Quantum Platforms",
+      "publisher": "arXiv",
+      "date": "2025-12-17",
+      "identifier": "arXiv:2512.15330",
+      "doi": "10.48550/arXiv.2512.15330",
+      "role": "primary",
+      "note": "Bagourd, Jang-Jaccard, Lenders, Mermoud, Hoefler, Hempel; ETH Zurich / armasuisse. Preprint v3. Experimentally characterises hardware gap on cloud quantum processors. CC BY 4.0."
+     },
+     {
+      "url": "https://arxiv.org/abs/2410.14397",
+      "title": "The State of Factoring on Quantum Computers",
+      "publisher": "NIC Symposium 2025 / arXiv",
+      "date": "2024-10-18",
+      "identifier": "arXiv:2410.14397; NIC Series 52, 239-250 (2025)",
+      "doi": "10.48550/arXiv.2410.14397",
+      "role": "corroborating",
+      "note": "Willsch et al.; Forschungszentrum Jülich / FH Aachen. Conference proceedings NIC Symposium 2025. Formally proves Shor fails under noise; confirms N<=35 ceiling on digital QC hardware. v2 updated May 2025."
+     },
+     {
+      "url": "https://quantum-journal.org/papers/q-2021-04-15-433/",
+      "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+      "publisher": "Quantum",
+      "date": "2021-04-15",
+      "identifier": "Quantum 5, 433 (2021); arXiv:1905.09749",
+      "doi": "10.22331/q-2021-04-15-433",
+      "role": "corroborating",
+      "note": "Gidney and Ekerå. Peer-reviewed. Sets the 20 M qubit / 8-hour RSA-2048 baseline. The starting point of the qubit-reduction trend."
+     },
+     {
+      "url": "https://arxiv.org/abs/2001.09580",
+      "title": "Improved quantum circuits for elliptic curve discrete logarithms",
+      "publisher": "PQCrypto 2020 / Springer LNCS 12100",
+      "date": "2020-01-27",
+      "identifier": "arXiv:2001.09580; DOI 10.1007/978-3-030-44223-1_23",
+      "doi": "10.1007/978-3-030-44223-1_23",
+      "role": "corroborating",
+      "note": "Häner, Jaques, Naehrig, Roetteler, Soeken. Peer-reviewed. 2,124 logical qubits for ECC-256 ECDLP. Baseline cited by Chevignard 2026 EUROCRYPT."
+     },
+     {
+      "url": "https://eprint.iacr.org/2026/280",
+      "title": "Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves",
+      "publisher": "EUROCRYPT 2026 / IACR Cryptology ePrint Archive",
+      "date": "2026-03-01",
+      "identifier": "IACR eprint 2026/280",
+      "doi": null,
+      "role": "corroborating",
+      "note": "Chevignard, Fouque, Schrottenloher. Peer-reviewed at EUROCRYPT 2026. Achieves 1,193 logical qubits for P-256. ePrint correction note (last revised June 2026): abstract originally swapped P-224 (1,098) and P-256 (1,193) values; corrected P-256 value is 1,193."
+     },
+     {
+      "url": "https://arxiv.org/abs/2607.13816",
+      "title": "Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition",
+      "publisher": "arXiv",
+      "date": "2026-07-15",
+      "identifier": "arXiv:2607.13816",
+      "doi": "10.48550/arXiv.2607.13816",
+      "role": "corroborating",
+      "note": "Luo, Yang, Luo, Wang, Su, Sun, Li, Li; Peking University / Tsinghua / CAS. Preprint, not peer-reviewed. Claims 835 logical qubits for ECC-256 via space-efficient modular inversion. Uses ~20x more Toffoli gates than Chevignard/Babbush alternatives. Supersedes same group arXiv:2604.02311. Abstract cites Chevignard P-256 as 1,098 — confirmed error; 1,098 is the P-224 figure per ePrint 2026/280 correction note."
+     },
+     {
+      "url": "https://arxiv.org/abs/2603.28846",
+      "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+      "publisher": "arXiv",
+      "date": "2026-03-30",
+      "identifier": "arXiv:2603.28846",
+      "doi": "10.48550/arXiv.2603.28846",
+      "role": "corroborating",
+      "note": "Babbush, Zalcman, Gidney et al. (Google Quantum AI / Stanford / Ethereum Foundation / UC Berkeley). Preprint, not peer-reviewed. Circuits withheld under responsible disclosure; ZK proof used. Trail of Bits found memory safety and logic vulnerabilities in Google Rust prover (April 2026); Google patched, scientific claims described as unaffected. E3 per 2026-08-16 decisions precedent."
+     },
+     {
+      "url": "https://arxiv.org/abs/2505.15917",
+      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
+      "publisher": "arXiv",
+      "date": "2025-05-21",
+      "identifier": "arXiv:2505.15917",
+      "doi": "10.48550/arXiv.2505.15917",
+      "role": "corroborating",
+      "note": "Craig Gidney, Google Quantum AI. Preprint. <1M qubits, <1 week, same hardware assumptions as Gidney+Ekerå 2019. The 20x qubit reduction from the 2019 baseline."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "algo-resource-estimation",
+     "relation": "depends-on"
+    },
+    {
+     "to": "crqc",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-annealing",
+   "title": "Quantum annealing",
+   "summary": "Analogue quantum optimisation via adiabatic evolution of a programmable spin Hamiltonian. D-Wave 2025 Science paper claimed beyond-classical reach; a 2026 Science paper by Tindall et al. showed classical BP-TNS methods match in 2D and 3D regimes. D-Wave disputes the scope.",
+   "plain": "A quantum annealer is a special-purpose quantum computer that encodes an optimisation problem as a network of interacting magnets (spins), then lets quantum tunnelling find the lowest-energy — i.e. best — solution. D-Wave has shipped cloud-accessible annealers with thousands of qubits. A 2025 Science paper claimed the system outpaced the world fastest classical supercomputer on a physics simulation task. A 2026 Science paper by Tindall et al. at the Flatiron Institute showed classical tensor-network methods using belief propagation can match D-Wave results on two- and three-dimensional spin-glass geometries. D-Wave disputes the scope: they argue Tindall did not attempt the most complex lattice geometry, the largest 3D simulations, the low-precision ensembles where correlations grow fastest, or the fourth-order observables. The scientific question of whether the original advantage claim survives is unresolved. Readiness moves to experimental pending resolution.",
+   "area": "architectures",
+   "cluster": "analogue",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "qubits (Advantage2 prototype)",
+     "value": "5000",
+     "unit": "physical qubits",
+     "note": "Pegasus graph topology"
+    },
+    {
+     "name": "task",
+     "value": "spin-glass quench dynamics",
+     "unit": null,
+     "note": "two-, three-, and infinite-dimensional models"
+    },
+    {
+     "name": "classical comparison",
+     "value": "Frontier supercomputer (ORNL)",
+     "unit": null,
+     "note": "MPS and PEPS tensor-network methods could not match annealer accuracy within reasonable time (King et al. 2025); BP-TNS methods did match in 2D/3D regimes (Tindall et al. 2026)"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "King et al. (Science 2025, DOI 10.1126/science.ado6285) demonstrate that D-Wave superconducting quantum annealers generate samples in close agreement with Schrodinger-equation solutions for spin-glass quench dynamics, outpacing tensor-network and neural-network classical methods within a reasonable time frame. Tindall et al. (Science 2026, DOI 10.1126/science.adx2728; preprint arXiv:2503.05693) subsequently showed that belief-propagation tensor-network (BP-TNS) classical methods can simulate the same spin-glass dynamics in 2D and 3D lattice geometries with state-of-the-art accuracy using modest computational resources. D-Wave disputes the scope of Tindall et al.: their comment (arXiv:2504.06283) states Tindall did not attempt the most complex lattice geometry, did not reproduce the largest 3D simulations, did not simulate low-precision ensembles where correlations grow fastest, and did not produce full-state or fourth-order observables. The classical-simulability question remains scientifically unresolved. Readiness moved from demonstrated to experimental pending independent resolution of the scope dispute.",
+    "level": "E4",
+    "verified": "2026-08-09",
+    "sources": [
+     {
+      "url": "https://www.science.org/doi/10.1126/science.ado6285",
+      "title": "Beyond-classical computation in quantum simulation",
+      "publisher": "Science",
+      "date": "2025-04-11",
+      "identifier": "Science 388, 6743 (2025)",
+      "doi": "10.1126/science.ado6285",
+      "role": "primary",
+      "note": "Lead author A.D. King and most co-authors are D-Wave employees or shareholders; independent academic collaborators from Jagiellonian University and UBC participated. Preprint arXiv:2403.00910."
+     },
+     {
+      "url": "https://www.science.org/doi/10.1126/science.adx2728",
+      "title": "Dynamics of disordered quantum systems with two- and three-dimensional tensor networks",
+      "publisher": "Science",
+      "date": "2026-05-22",
+      "identifier": "Science 392, 6800: 868 (2026)",
+      "doi": "10.1126/science.adx2728",
+      "role": "corroborating",
+      "note": "Tindall, Mello, Fishman, Stoudenmire, Sels; Flatiron Institute and Boston University. Peer-reviewed rebuttal showing BP-TNS matches D-Wave in 2D/3D regimes. Confirmed published May 2026. D-Wave disputes scope via arXiv:2504.06283."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "algo-quantum-simulation",
+     "relation": "enables"
+    },
+    {
+     "to": "arch-superconducting",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-cat-qubits",
+   "title": "Bosonic and cat qubits",
+   "summary": "Superconducting cat qubits exploit the symmetry of coherent states to passively suppress bit-flip errors, allowing a hardware-efficient outer repetition code to handle phase-flip errors and together realise a logical qubit with below-threshold error correction.",
+   "plain": "A cat qubit is a type of superconducting qubit whose quantum states are chosen so that one of the two main error types (bit-flips) occurs extremely rarely on its own. By combining many cat qubits with a simple error-correcting wrapper, you need far fewer physical components to build one reliable logical qubit than with conventional approaches.",
+   "area": "architectures",
+   "cluster": "hardware",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "logical error per cycle (distance-3 repetition code)",
+     "value": "1.75",
+     "unit": "%",
+     "note": "Average minimum measured logical error per cycle for distance-3 code sections; distance-5 achieved 1.65%"
+    },
+    {
+     "name": "outer repetition code distance",
+     "value": "5",
+     "unit": null,
+     "note": "Distance-5 repetition code applied to cat qubit array"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Hardware-efficient bosonic encodings reduce the physical qubit overhead required for fault-tolerant logical qubits. If cat-qubit approaches scale, they lower the physical qubit bar for a CRQC, potentially accelerating timelines modestly — but replication and scaling to useful logical qubit counts remain undemonstrated.",
+   "evidence": {
+    "claim": "AWS/Caltech demonstrated a logical qubit memory formed from concatenated bosonic cat qubits with an outer distance-5 repetition code operating below threshold, achieving minimum logical error per cycle of 1.65–1.75% and confirming intrinsic bit-flip suppression.",
+    "level": "E4",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-025-08642-7",
+      "title": "Hardware-efficient quantum error correction via concatenated bosonic qubits",
+      "publisher": "Nature",
+      "date": "2025-02-26",
+      "identifier": "Nature 638, 927-934 (2025)",
+      "doi": "10.1038/s41586-025-08642-7",
+      "role": "primary",
+      "note": null
+     },
+     {
+      "url": "https://arxiv.org/abs/2409.13025",
+      "title": "Hardware-efficient quantum error correction via concatenated bosonic qubits",
+      "publisher": "arXiv",
+      "date": "2024-09-19",
+      "identifier": "arXiv:2409.13025",
+      "doi": null,
+      "role": "preprint",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "competes-with"
+    },
+    {
+     "to": "arch-superconducting",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-neutral-atom",
+   "title": "Neutral atom arrays",
+   "summary": "Reconfigurable optical-tweezer arrays of neutral atoms demonstrate magic state distillation on logical qubits and a full fault-tolerant architecture. Two peer-reviewed Nature papers in 2025-2026 establish the platform as a leading contender for fault-tolerant quantum computation.",
+   "plain": "Uncharged atoms held in place by focused laser beams, like marbles in invisible tweezers. Because the tweezers can be moved during a calculation, the wiring diagram is rearranged on the fly rather than fixed at manufacture. That flexibility is a real advantage for error correction. In July 2025, a QuEra/Harvard/MIT team demonstrated the first-ever magic state distillation performed entirely on error-corrected logical qubits — closing the last major gap in the fault-tolerant toolbox on this platform. In January 2026, a Harvard/MIT team using up to 448 atoms demonstrated all the key elements of a universal fault-tolerant architecture: surface code operation 2.14 times below the error-correction threshold, transversal gates, lattice surgery, and state teleportation using 3D codes.",
+   "area": "architectures",
+   "cluster": null,
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Code distances (magic state distillation)",
+     "value": "d=3, d=5",
+     "unit": null,
+     "note": "Colour code on QuEra Gemini; 5-to-1 distillation protocol; output fidelity exceeds all inputs"
+    },
+    {
+     "name": "Atoms in fault-tolerant architecture demonstration",
+     "value": "448",
+     "unit": "atoms",
+     "note": "Bluvstein et al. Nature 649 (2026); reconfigurable neutral-atom array"
+    },
+    {
+     "name": "Surface code error suppression factor",
+     "value": "2.14",
+     "unit": "Λ (times below threshold)",
+     "note": "Bluvstein et al. Nature 649, 39-46 (2026); ±0.13; independent of and matching Google Willow superconducting result"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Magic state distillation on logical qubits (QuEra/Harvard/MIT, Nature 2025) completes the fault-tolerant gate set for the neutral-atom platform, removing the last major gap in the technical roadmap. The 2.14(13)x below-threshold surface code performance (Bluvstein et al., Nature 2026) independently corroborates the Google Willow result on a different hardware modality, strengthening confidence that below-threshold QEC is not platform-specific. Together these results modestly accelerate the overall trajectory toward a fault-tolerant machine, though the hardware gap — tens of logical qubits demonstrated versus hundreds to thousands required for a CRQC — remains very large. Scored +1: necessary milestones achieved, not ones that change near-term Q-Day timelines.",
+   "evidence": {
+    "claim": "Logical magic state distillation was demonstrated on a neutral-atom processor using dynamically reconfigurable atom transport (QuEra/Harvard/MIT, Nature 645, 620-625, July 2025): the 5-to-1 distillation protocol on d=3 and d=5 colour-code qubits produced output fidelity exceeding all input states — the first time magic state distillation was performed entirely within the protected logical layer. A separate paper (Bluvstein et al., Nature 649, 39-46, January 2026) demonstrated all key elements of a universal fault-tolerant quantum processing architecture using up to 448 atoms, including surface code 2.14(13)x below-threshold performance, transversal gates, lattice surgery, and transversal teleportation with 3D [[15,1,3]] codes.",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09367-3",
+      "title": "Experimental demonstration of logical magic state distillation",
+      "publisher": "Nature",
+      "date": "2025-07-14",
+      "identifier": "Nature 645, 620-625 (2025)",
+      "doi": "10.1038/s41586-025-09367-3",
+      "role": "primary",
+      "note": "QuEra / Harvard / MIT. First demonstration of magic state distillation entirely on logical qubits. 5-to-1 protocol on d=3 and d=5 colour-code qubits on QuEra Gemini neutral-atom platform. Confirmed via nature.com and multiple secondary sources."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09848-5",
+      "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+      "publisher": "Nature",
+      "date": "2026-01-01",
+      "identifier": "Nature 649, 39-46 (2026)",
+      "doi": "10.1038/s41586-025-09848-5",
+      "role": "corroborating",
+      "note": "Bluvstein, Geim, Li, Evered et al.; Harvard / MIT / Caltech / Maryland. Reconfigurable arrays of up to 448 atoms. Surface code 2.14(13)x below-threshold, transversal gates, lattice surgery, transversal teleportation with 3D [[15,1,3]] codes. Confirmed via nature.com abstract, phys.org, postquantum.com. Publisher correction Nature 650, E3 (2026) — figure label in Fig 3d corrected from \"corrected decoding\" to \"correlated decoding\" only; results unchanged."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-magic-state-distillation",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "arch-trapped-ion",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-photonic",
+   "title": "Photonic quantum computing",
+   "summary": "Quantum computing using photons as qubits. PsiQuantum demonstrated a manufacturable silicon-photonics platform in a commercial 300mm foundry in 2025, achieving >99% component fidelities. No fault-tolerant logical operations demonstrated.",
+   "plain": "Photonic quantum computers use particles of light (photons) as qubits instead of superconducting circuits or trapped atoms. Photons have a natural advantage: they barely interact with their environment, so they do not need to be cooled to near absolute zero to preserve quantum states. The challenge is that photons also barely interact with each other, making two-qubit gates hard without tricks involving measurement and feed-forward. In 2025, PsiQuantum published in Nature a manufacturable silicon-photonics chipset (called Omega) built in GlobalFoundries' standard 300mm semiconductor fab, reporting component fidelities above 99%. This is a component-level demonstration in a commercial process — the milestone is manufacturability, not computation. A working fault-tolerant photonic quantum computer has not been demonstrated.",
+   "area": "architectures",
+   "cluster": "qubit-modalities",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "state preparation and measurement fidelity (dual-rail)",
+     "value": "99.98",
+     "unit": "percent",
+     "note": "PsiQuantum Omega chipset, conditional on photon detection; Nature 641, 876-883 (2025)"
+    },
+    {
+     "name": "two-qubit fusion gate fidelity",
+     "value": "99.22",
+     "unit": "percent",
+     "note": "Conditional on photon detection; Nature 641, 876-883 (2025)"
+    },
+    {
+     "name": "chip-to-chip interconnect fidelity (42 m fibre)",
+     "value": "99.72",
+     "unit": "percent",
+     "note": "Conditional on photon detection; Nature 641, 876-883 (2025)"
+    },
+    {
+     "name": "Hong-Ou-Mandel interference visibility",
+     "value": "99.50",
+     "unit": "percent",
+     "note": "Between independent photon sources; conditional on photon detection; Nature 641, 876-883 (2025)"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "PsiQuantum published in Nature (May 2025, Nature 641, 876-883) a peer-reviewed experimental demonstration of a manufacturable silicon-photonics platform for quantum computing, built at GlobalFoundries. The Omega chipset demonstrated >99% fidelities for state preparation and measurement (99.98%), Hong-Ou-Mandel interference (99.50%), two-qubit fusion gates (99.22%), and chip-to-chip interconnects over 42 m of fibre (99.72%) — all conditional on photon detection and not accounting for optical loss. This is a component-level milestone demonstrating manufacturability in a commercial 300mm process; fault-tolerant logical computation has not been demonstrated. No independent replication by a different institution has been published.",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-025-08820-7",
+      "title": "A manufacturable platform for photonic quantum computing",
+      "publisher": "Nature",
+      "date": "2025-05-22",
+      "identifier": "Nature 641, 876-883 (2025)",
+      "doi": "10.1038/s41586-025-08820-7",
+      "role": "primary",
+      "note": "PsiQuantum team. Peer-reviewed experimental paper in Nature. Component fidelities >99% conditional on photon detection. Confirmed via nature.com abstract and postquantum.com analysis. No independent replication by a different institution at time of access — E5 not warranted. E4 correct per schema rules for peer-reviewed experimental papers."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-024-08406-9",
+      "title": "Scaling and networking a modular photonic quantum computer",
+      "publisher": "Nature",
+      "date": "2025-01-22",
+      "identifier": "Nature 638, 912-919 (2025)",
+      "doi": "10.1038/s41586-024-08406-9",
+      "role": "corroborating",
+      "note": "Aghaee Rad et al. Modular photonic architecture with network interconnects; Xanadu."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-superconducting",
+     "relation": "competes-with"
+    },
+    {
+     "to": "arch-neutral-atom",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-silicon-spin",
+   "title": "Silicon spin qubits",
+   "summary": "Electron or hole spins in silicon quantum dots used as qubits; two-qubit gate fidelity above 99% demonstrated in both research and industry-compatible 300 mm foundry environments.",
+   "plain": "Silicon spin qubits trap individual electrons in tiny pockets of silicon and use their quantum magnetic property (spin) as a qubit. Silicon is attractive because it is the material the entire semiconductor industry already knows how to manufacture with exquisite precision. Recent experiments have crossed the 99% two-qubit gate fidelity threshold — a rough benchmark for fault-tolerant operation — in both university-lab devices and chips made in standard chipmaking factories.",
+   "area": "architectures",
+   "cluster": "solid-state spin",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "two-qubit gate fidelity (Si MOS research device)",
+     "value": ">99",
+     "unit": "percent",
+     "note": "Tanttu et al., Nature Physics 2024; consistent and repeatable"
+    },
+    {
+     "name": "two-qubit gate fidelity (300 mm foundry device)",
+     "value": ">99",
+     "unit": "percent",
+     "note": "Steinacker et al., Nature 646, 81-87 (2025); industry-compatible SiMOS unit cells; four devices on same wafer"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Silicon spin qubit fidelity crossing 99% in foundry-compatible devices is a necessary (not sufficient) condition for eventual scale-up. It modestly shortens the projected gap to fault-tolerant hardware but does not change near-term CRQC timelines because qubit count, connectivity, and classical control at scale remain unsolved.",
+   "evidence": {
+    "claim": "Tanttu et al. (Nature Physics 2024) demonstrate consistent and repeatable above-99% fidelity two-qubit gates in Si MOS quantum dot devices by characterising and mitigating physical error sources. Steinacker et al. (Nature 646, 2025) replicate >99% two-qubit fidelity in industry-compatible SiMOS unit cells manufactured in a 300 mm foundry environment, with SPAM fidelities reaching 99.9% across four devices on the same wafer.",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41567-024-02614-w",
+      "title": "Assessment of the errors of high-fidelity two-qubit gates in silicon quantum dots",
+      "publisher": "Nature Physics",
+      "date": "2024-08-20",
+      "identifier": "Nature Physics 20, 1804-1809 (2024)",
+      "doi": "10.1038/s41567-024-02614-w",
+      "role": "primary",
+      "note": "UNSW Sydney-led collaboration. Demonstrates >99% two-qubit gate fidelity, tying errors to physical origins."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09531-9",
+      "title": "Industry-compatible silicon spin-qubit unit cells exceeding 99% fidelity",
+      "publisher": "Nature",
+      "date": "2025-09-24",
+      "identifier": "Nature 646, 81-87 (2025)",
+      "doi": "10.1038/s41586-025-09531-9",
+      "role": "corroborating",
+      "note": "Steinacker, Dumoulin Stuyck, Dzurak et al.; UNSW / Diraq / imec / KU Leuven. Two-qubit operations >99% fidelity on chips from a 300 mm semiconductor foundry. SPAM fidelity up to 99.9%. All four separate devices on same wafer exceed threshold. Confirmed via nature.com abstract and PubMed (Oct 2025 issue, epub Sep 24)."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-superconducting",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "depends-on"
+    },
+    {
+     "to": "enable-fabrication",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-superconducting",
+   "title": "Superconducting transmon",
+   "summary": "Lithographed circuits at millikelvin. Fast gates and mature fabrication; needs large dilution refrigerators.",
+   "plain": "Tiny circuits printed on a chip and chilled to a hundredth of a degree above absolute zero, where they behave as artificial atoms. Fast, and built with adapted semiconductor manufacturing, which is why it scaled quickest. The cost is enormous refrigeration and a dense forest of wiring.",
+   "area": "architectures",
+   "cluster": null,
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "Nighthawk qubits",
+     "value": "120",
+     "unit": null,
+     "note": "with 218 tunable couplers; IBM vendor statement — no source in evidence.sources"
+    },
+    {
+     "name": "Willow distance",
+     "value": "7",
+     "unit": null,
+     "note": "101 qubits, below threshold"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "Google demonstrated below-threshold surface code memory on a superconducting processor; IBM has shipped successive transmon processors on a published roadmap.",
+    "level": "E4",
+    "verified": "2026-08-04",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-024-08449-y",
+      "publisher": "Nature",
+      "date": "2025",
+      "identifier": "Nature 638, 920-926 (2025)",
+      "doi": null,
+      "role": "primary",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-trapped-ion",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "enable-cryogenics",
+     "relation": "depends-on"
+    },
+    {
+     "to": "enable-control-electronics",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "arch-trapped-ion",
+   "title": "Trapped-ion QCCD",
+   "summary": "Ions shuttled between zones in a vacuum trap. Highest gate fidelities and all-to-all connectivity; slower clock speed. Peer-reviewed Nature paper (Ransford et al. 2026) confirms 99.921% two-qubit gate fidelity on 98-qubit Helios.",
+   "plain": "Individual charged atoms held still in a vacuum by electric fields and manipulated with lasers. Every atom is identical, which makes them exceptionally accurate, and any one can be moved next to any other. The drawback is speed: physically shuttling atoms takes time, so operations are slower than rival approaches. Quantinuum's Helios processor achieved 99.921% two-qubit gate fidelity across all 98 qubits — the highest reported for a commercial system — validated independently by Sandia National Laboratories under a DOE cooperative agreement.",
+   "area": "architectures",
+   "cluster": null,
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "Physical qubits (Helios)",
+     "value": "98",
+     "unit": "qubits",
+     "note": "barium-137 hyperfine qubits; all-to-all connectivity via rotatable ion storage ring"
+    },
+    {
+     "name": "Two-qubit gate fidelity",
+     "value": "99.921",
+     "unit": "%",
+     "note": "Average infidelity 7.9(2)×10⁻⁴ across all operational zones; Ransford et al. Nature 655 (2026)"
+    },
+    {
+     "name": "Single-qubit gate fidelity",
+     "value": "99.9975",
+     "unit": "%",
+     "note": "Average infidelity 2.5(1)×10⁻⁵; Ransford et al. Nature 655 (2026)"
+    },
+    {
+     "name": "SPAM fidelity",
+     "value": "99.967",
+     "unit": "%",
+     "note": "Average infidelity 3.3(5)×10⁻⁴; Ransford et al. Nature 655 (2026)"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "A 2:1 physical-to-logical overhead in a commercial system (demonstrated in separate iceberg-code work on the same hardware, Dasu et al. arXiv:2602.22211) is far below usual surface-code assumptions (~1000:1), though at small absolute qubit count. The hardware paper itself (Ransford et al.) confirms the underlying gate fidelities that make this possible.",
+   "evidence": {
+    "claim": "Ransford et al. (Quantinuum and Sandia National Laboratories, Nature 655, 81-86, June 2026) report Helios, a 98-qubit trapped-ion QCCD processor using 137Ba+ hyperfine qubits with all-to-all connectivity. Averaged over all operational zones, average infidelities are 2.5(1)×10⁻⁵ for single-qubit gates, 7.9(2)×10⁻⁴ for two-qubit gates, and 3.3(5)×10⁻⁴ for SPAM. Sandia National Laboratories evaluated and verified the system under a DOE CRADA. Separate preprint (Dasu et al., arXiv:2602.22211) shows 48 error-corrected logical qubits from the same hardware using iceberg codes at 2:1 overhead. Montanez-Barrera and Michielsen (Jülich Supercomputing Centre, arXiv:2604.26423, April 2026) independently benchmark Helios-1 using LR-QAOA on the JUPITER exascale supercomputer, confirming coherent performance to 93 qubits (12,834 two-qubit gates).",
+    "level": "E4",
+    "verified": "2026-08-17",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-026-10676-4",
+      "title": "A 98-qubit trapped-ion quantum computer with all-to-all connectivity",
+      "publisher": "Nature",
+      "date": "2026-06-17",
+      "identifier": "Nature 655, 81-86 (2026)",
+      "doi": "10.1038/s41586-026-10676-4",
+      "role": "primary",
+      "note": "Ransford et al.; Quantinuum and Sandia National Laboratories. Peer-reviewed. Sandia co-authored and independently verified fidelity figures under DOE CRADA (renewed May 2026). Infidelities confirmed: 2.5(1)×10⁻⁵ (1Q), 7.9(2)×10⁻⁴ (2Q), 3.3(5)×10⁻⁴ (SPAM). Epub June 17 2026."
+     },
+     {
+      "url": "https://arxiv.org/abs/2511.05465",
+      "title": "Helios: A 98-qubit trapped-ion quantum computer",
+      "publisher": "arXiv",
+      "date": "2025-11-07",
+      "identifier": "arXiv:2511.05465",
+      "doi": "10.48550/arXiv.2511.05465",
+      "role": "preprint",
+      "note": "Preprint version; SPAM figure in preprint (4.8(6)×10⁻⁴) differs slightly from published paper (3.3(5)×10⁻⁴). Published figures are authoritative."
+     },
+     {
+      "url": "https://arxiv.org/abs/2604.26423",
+      "title": "Large-Scale Quantum Circuit Simulation on an Exascale System for QPU Benchmarking",
+      "publisher": "arXiv",
+      "date": "2026-04-29",
+      "identifier": "arXiv:2604.26423",
+      "doi": "10.48550/arXiv.2604.26423",
+      "role": "corroborating",
+      "note": "Montanez-Barrera, Michielsen; Jülich Supercomputing Centre (JSC), Forschungszentrum Jülich, Germany. Preprint, not peer-reviewed. Independent external benchmark of Helios-1 using LR-QAOA on JUPITER exascale supercomputer (4,096 nodes, 16,384 GH200 superchips). Noiseless classical simulations to 48 qubits confirm noise-tolerant regime; experimental extension identifies coherent performance to 93 qubits (12,834 two-qubit gates), beyond which outputs become statistically noise-dominated."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-superconducting",
+     "relation": "competes-with"
+    },
+    {
+     "to": "arch-neutral-atom",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-realtime-decoding",
+     "relation": "depends-on"
+    },
+    {
+     "to": "enable-fabrication",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "cnsa-2-timeline",
+   "title": "CNSA 2.0 migration deadline",
+   "summary": "NSA's Commercial National Security Algorithm Suite 2.0 sets category-by-category deadlines for US National Security Systems to adopt quantum-resistant cryptography, with exclusive-use dates running from 2030 to 2033.",
+   "plain": "The NSA published CNSA 2.0 in September 2022 as the replacement algorithm suite for US national security systems. It names specific quantum-resistant algorithms — ML-KEM-1024 for key exchange, ML-DSA-87 for signatures — and sets firm dates by product category. Software signing and networking equipment must use only CNSA 2.0 algorithms by 2030. Web services, operating systems, and cloud infrastructure follow by 2033. New acquisitions must support CNSA 2.0 from January 2027. This is the most operationally specific quantum-migration mandate published by any government.",
+   "area": "migration",
+   "cluster": "standards",
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "new acquisitions must support CNSA 2.0",
+     "value": "2027-01-01",
+     "unit": null,
+     "note": "All new NSS acquisitions from this date must be CNSA 2.0 compliant."
+    },
+    {
+     "name": "exclusive use deadline for networking and software signing",
+     "value": "2030",
+     "unit": null,
+     "note": "Networking equipment and software/firmware signing must exclusively use CNSA 2.0 by end of 2030."
+    },
+    {
+     "name": "exclusive use deadline for web services and cloud",
+     "value": "2033",
+     "unit": null,
+     "note": "Operating systems, custom applications, and cloud services must reach exclusive use by 2033."
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "The NSA CNSA 2.0 advisory (September 2022, updated May 2025) mandates ML-KEM-1024 and ML-DSA-87 for National Security Systems with category-by-category exclusive-use deadlines: 2030 for networking equipment and software/firmware signing; 2033 for web, cloud, and custom applications. New NSS acquisitions must support CNSA 2.0 from January 1, 2027. Custom applications and legacy equipment must be updated or replaced by 2033.",
+    "level": "E4",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "title": "Commercial National Security Algorithm Suite 2.0",
+      "publisher": "National Security Agency",
+      "date": "2022-09-01",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": "Original v1.0 September 2022; URL is May 2025 update. Authoritative source for algorithm requirements and transition timeline. Confirmed accessible at media.defense.gov."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-fips-203",
+     "relation": "depends-on"
+    },
+    {
+     "to": "pqc-fips-204",
+     "relation": "depends-on"
+    },
+    {
+     "to": "mig-supply-chain",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "crqc",
+   "title": "Cryptographically relevant quantum computer",
+   "summary": "A quantum computer capable of running Shor's algorithm against RSA-2048 or equivalent elliptic curve targets at cryptographically relevant parameters — breaking deployed public-key cryptography within a practical timeframe.",
+   "plain": "A cryptographically relevant quantum computer (CRQC) is one powerful enough to break the encryption that secures the internet: RSA, elliptic curve cryptography, and Diffie-Hellman key exchange. No such machine exists today. The technical requirements — currently estimated at under one million noisy physical qubits for RSA-2048 — remain far beyond any existing device, but algorithmic improvements in 2025 and 2026 have sharply reduced that estimate. Expert surveys in 2025 put a 28–49% probability on a CRQC arriving within ten years.",
+   "area": "algorithms",
+   "cluster": "cryptanalysis",
+   "readiness": "emerging",
+   "metrics": [
+    {
+     "name": "Expert survey probability of CRQC within 10 years (2023 edition)",
+     "value": "17-31",
+     "unit": "percent",
+     "note": "GRI Quantum Threat Timeline 2023. Mosca, Piani, GRI. Lowest point in the longitudinal series; 2025b authors attribute the 2022–2023 dip to post-pandemic recalibration of expectations."
+    },
+    {
+     "name": "Expert survey probability of CRQC within 10 years (2024 edition)",
+     "value": "19-34",
+     "unit": "percent",
+     "note": "GRI Quantum Threat Timeline 2024. 32 expert respondents. Up from 17–31% in 2023. Sixth annual edition."
+    },
+    {
+     "name": "Expert survey probability of CRQC within 10 years (2025 edition)",
+     "value": "28-49",
+     "unit": "percent",
+     "note": "GRI Quantum Threat Timeline 2025b. 26 expert respondents. Highest 10-year estimate in the report''s seven-year history."
+    },
+    {
+     "name": "Expert survey probability of CRQC within 15 years (2025 edition)",
+     "value": "51-70",
+     "unit": "percent",
+     "note": "GRI Quantum Threat Timeline 2025b. 26 respondents. Reflects acceleration attributed to error correction advances and algorithmic qubit-count reductions."
+    },
+    {
+     "name": "Mosca 2015 personal estimate: probability RSA-2048 broken by 2031",
+     "value": "50",
+     "unit": "percent",
+     "note": "Michele Mosca, IACR ePrint 2015/1075. Origin of the X+Y>Z migration inequality. Personal estimate, not a survey; a named 2015 forecast now checkable against 2026 reality."
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "Scholten et al. (2024, IEEE Security & Privacy, IBM/NIST) review benefits and risks of quantum computers, concluding fault-tolerant algorithms pose the primary cryptographic threat. The GRI Quantum Threat Timeline series shows accelerating expert opinion: 17–31% CRQC within 10 years (2023 edition); 19–34% (2024 edition, 32 experts); 28–49% (2025b edition, 26 experts); 51–70% within 15 years (2025b). Mosca (IACR ePrint 2015/1075) estimated a 1/2 chance of breaking RSA-2048 by 2031 — the origin of the X+Y>Z inequality used in quantum migration planning. No CRQC has been demonstrated; the item records the threat threshold and the expert consensus on timing, now evidenced as a longitudinal trend rather than a point estimate.",
+    "level": "E3",
+    "verified": "2026-08-19",
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/2401.16317",
+      "title": "Assessing the Benefits and Risks of Quantum Computers",
+      "publisher": "IEEE Security & Privacy",
+      "date": "2024-07-17",
+      "identifier": "arXiv:2401.16317",
+      "doi": "10.48550/arXiv.2401.16317",
+      "role": "primary",
+      "note": "Scholten, Williams, Moody, Mosca, Hurley, Zeng, Troyer, Gambetta. Multi-institution (IBM, NIST, UWaterloo, Microsoft). Review paper; E3 per schema rules for reviews."
+     },
+     {
+      "url": "https://eprint.iacr.org/2015/1075",
+      "title": "Cybersecurity in an era with quantum computers: will we be ready?",
+      "publisher": "IACR Cryptology ePrint Archive",
+      "date": "2015-11-05",
+      "identifier": "IACR ePrint 2015/1075",
+      "doi": null,
+      "role": "corroborating",
+      "note": "Michele Mosca, University of Waterloo. Origin of the X+Y>Z migration inequality. States: 1/2 chance of breaking RSA-2048 by 2031. Personal estimate, not a survey. Preprint; CC BY."
+     },
+     {
+      "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2023/",
+      "title": "Quantum Threat Timeline Report 2023",
+      "publisher": "Global Risk Institute",
+      "date": "2023-12-01",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "GRI/evolutionQ annual survey. 17–31% CRQC within 10 years. Figures confirmed from evolutionQ (co-author) page, which reports the 2024 edition rose to 19–34% from 17–31% in 2023. Date approximate; exact month not verified."
+     },
+     {
+      "url": "https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/",
+      "title": "Quantum Threat Timeline Report 2024",
+      "publisher": "Global Risk Institute",
+      "date": "2024-12-01",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "GRI/evolutionQ annual survey. 32 expert respondents. 19–34% CRQC within 10 years, up from 17–31% in 2023. Sixth annual edition. URL confirmed via GRI publication page."
+     },
+     {
+      "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+      "title": "Quantum Threat Timeline Report 2025",
+      "publisher": "Global Risk Institute",
+      "date": "2026-04-22",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "26 expert respondents. 28–49% within 10 years, 51–70% within 15 years. Highest 10-year estimate in the report''s seven-year history. Not a technical experiment."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "algo-resource-estimation",
+     "relation": "depends-on"
+    },
+    {
+     "to": "algo-shor",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-logical-qubit-scaling",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "crypto-bill-of-materials",
+   "title": "Cryptographic bill of materials",
+   "summary": "A CBOM is a machine-readable inventory of all cryptographic assets in a software system. OWASP CycloneDX v1.6 (ECMA-424, April 2024) formalised the CBOM standard, developed by IBM Research. NIST NCCoE SP 1800-38B provides a government practice guide for cryptographic discovery.",
+   "plain": "Before an organisation can migrate to post-quantum cryptography, it must know what cryptography it currently uses. A cryptographic bill of materials (CBOM) is a structured, machine-readable list of every algorithm, key, certificate, and protocol in a system — extending the software bill of materials concept to cover cryptographic detail. IBM Research developed the concept; OWASP formalised it in April 2024 as part of the CycloneDX standard, now ratified as an Ecma International standard (ECMA-424). NIST's National Cybersecurity Center of Excellence published a companion practice guide (SP 1800-38B) explaining how discovery tools can generate such inventories. Without a CBOM, PQC migration is blind.",
+   "area": "migration",
+   "cluster": "crypto-discovery",
+   "readiness": "demonstrated",
+   "metrics": [],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "OWASP CycloneDX v1.6, published April 2024 and ratified as ECMA-424 by the Ecma General Assembly on 26 June 2024, formally introduced the Cryptographic Bill of Materials (CBOM) as a machine-readable standard for inventorying cryptographic assets, developed by IBM Research. The standard defines a cryptographic-asset component type covering algorithms, certificates, keys, and protocols. NIST NCCoE SP 1800-38B (Quantum Readiness: Cryptographic Discovery, December 2023) provides a government practice guide showing how discovery tools can produce cryptographic inventories to support PQC migration planning.",
+    "level": "E4",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://owasp.org/blog/2024/04/09/CycloneDX-v1.6-Released",
+      "title": "CycloneDX v1.6 Released — Cryptographic Bill of Materials and Attestations",
+      "publisher": "OWASP Foundation / Ecma International",
+      "date": "2024-04-09",
+      "identifier": "ECMA-424",
+      "doi": null,
+      "role": "standard",
+      "note": "Formal introduction of CBOM into OWASP CycloneDX. Developed by IBM Research. Ratified as Ecma International standard ECMA-424 on 26 June 2024 per ecma-international.org announcement."
+     },
+     {
+      "url": "https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1)",
+      "title": "NIST SP 1800-38B: Quantum Readiness: Cryptographic Discovery",
+      "publisher": "NIST NCCoE",
+      "date": "2023-12-19",
+      "identifier": "NIST SP 1800-38B (Preliminary Draft)",
+      "doi": null,
+      "role": "standard",
+      "note": "Government practice guide for cryptographic discovery tools to support PQC migration. Comment period closed February 2024."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "mig-discovery",
+     "relation": "enables"
+    },
+    {
+     "to": "mig-crypto-agility",
+     "relation": "enables"
+    },
+    {
+     "to": "mig-supply-chain",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "enable-compilers",
+   "title": "Fault-tolerant compilers",
+   "summary": "Software compilers that translate arbitrary quantum circuits into the physical gate sequences required by fault-tolerant quantum error correction architectures such as the surface code.",
+   "plain": "Running a useful algorithm on a fault-tolerant quantum computer requires translating the algorithm into thousands or millions of low-level physical operations specific to the error-correction scheme in use. Compilers do this translation automatically. Watkins et al. (2024) published the first compiler capable of handling very large surface code computations — compiling 80 million logical instructions for a 128-qubit quantum Fourier transform in seconds — fast enough for real-time operation.",
+   "area": "enabling",
+   "cluster": "software-stack",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Logical instructions compiled",
+     "value": "80000000",
+     "unit": "instructions",
+     "note": "128-qubit QFT compiled in seconds at streaming speed"
+    },
+    {
+     "name": "Target architecture",
+     "value": "surface code (lattice surgery)",
+     "unit": null,
+     "note": null
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Compilers are a necessary enabling technology for any fault-tolerant quantum computer. Better compilers reduce circuit overhead and thus the total qubit count required for a given computation, modestly accelerating the path to cryptographically relevant systems. The effect is indirect and cannot accelerate Q-Day on its own.",
+   "evidence": {
+    "claim": "Watkins et al. (2024) present the first high-performance compiler for very large scale quantum error correction, translating arbitrary quantum circuits to surface code lattice-surgery operations. The compiler compiled 80 million logical surface code instructions for a 128-qubit QFT in seconds, at speeds compatible with real-time device operation. The compiler is open-source.",
+    "level": "E4",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://quantum-journal.org/papers/q-2024-05-22-1354/",
+      "title": "A High Performance Compiler for Very Large Scale Surface Code Computations",
+      "publisher": "Quantum",
+      "date": "2024-05-22",
+      "identifier": "Quantum 8, 1354 (2024)",
+      "doi": "10.22331/q-2024-05-22-1354",
+      "role": "primary",
+      "note": "Peer-reviewed; Watkins, Nguyen, Watkins, Pearce, Lau, Paler; open-source at github.com/latticesurgery-com"
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-surface-code",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "depends-on"
+    },
+    {
+     "to": "algo-resource-estimation",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "enable-control-electronics",
+   "title": "Cryogenic control electronics",
+   "summary": "Integrated circuits operating at cryogenic temperatures (4 K or below) to control and read out qubits inside dilution refrigerators, reducing wiring complexity and latency compared to room-temperature electronics.",
+   "plain": "Superconducting qubits operate at temperatures near absolute zero inside dilution refrigerators. Controlling them traditionally requires thousands of cables running from room temperature down to the cold chip — a bottleneck that limits how many qubits can be controlled. Cryogenic CMOS chips that operate at the 4 K stage of the refrigerator can sit close to the qubits, drastically reducing this wiring problem. Underwood et al. (2024) demonstrated a 14 nm FinFET CMOS chip at 4 K that successfully drove a two-qubit gate on superconducting transmons.",
+   "area": "enabling",
+   "cluster": "hardware-stack",
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Controller temperature",
+     "value": "4",
+     "unit": "K",
+     "note": "Thermally anchored to 4 K stage of dilution refrigerator"
+    },
+    {
+     "name": "Power per qubit",
+     "value": "23",
+     "unit": "mW",
+     "note": "Under active control"
+    },
+    {
+     "name": "Single-qubit gate error",
+     "value": "8e-4",
+     "unit": null,
+     "note": "From randomized benchmarking"
+    },
+    {
+     "name": "Two-qubit gate error",
+     "value": "1.4e-2",
+     "unit": null,
+     "note": "Cross-resonance gate via cryo-CMOS control"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Cryogenic control electronics are a necessary enabling condition for scaling superconducting quantum computers beyond a few hundred qubits. Without them, the wiring bottleneck prevents scale-up. Progress here contributes to the overall trajectory toward a CRQC but cannot by itself advance Q-Day.",
+   "evidence": {
+    "claim": "Underwood et al. (2024) demonstrated a 14 nm FinFET cryo-CMOS ASIC thermally anchored at 4 K inside a dilution refrigerator, generating qubit control waveforms and driving a two-qubit cross-resonance gate between fixed-frequency transmon qubits. Single-qubit gate error was 8×10⁻⁴ and two-qubit gate error was 1.4×10⁻², measured by randomized benchmarking. Power dissipation was 23 mW per qubit under active control.",
+    "level": "E4",
+    "verified": "2026-08-16",
+    "sources": [
+     {
+      "url": "https://link.aps.org/doi/10.1103/PRXQuantum.5.010326",
+      "title": "Using Cryogenic CMOS Control Electronics to Enable a Two-Qubit Cross-Resonance Gate",
+      "publisher": "PRX Quantum",
+      "date": "2024-02-14",
+      "identifier": "PRX Quantum 5, 010326 (2024)",
+      "doi": "10.1103/PRXQuantum.5.010326",
+      "role": "primary",
+      "note": "Underwood et al.; IBM Research; preprint arXiv:2302.11538"
+     },
+     {
+      "url": "https://arxiv.org/abs/2505.08424",
+      "title": "CMOS-Compatible, Wafer-Scale Processed Superconducting Qubits Exceeding Energy Relaxation Times of 200us",
+      "publisher": "arXiv",
+      "date": "2025-05-13",
+      "identifier": "arXiv:2505.08424",
+      "doi": "10.48550/arXiv.2505.08424",
+      "role": "corroborating",
+      "note": "Mayer et al., Fraunhofer EMFT / TU Munich. 200mm CMOS-compatible fabrication; 99.7% JJ yield; T1 up to 100 µs median, individual devices approaching 200 µs. Corroborates the manufacturing feasibility context for cryo-integrated control. Preprint, not peer-reviewed."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-superconducting",
+     "relation": "enables"
+    },
+    {
+     "to": "enable-cryogenics",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "enable-cryogenics",
+   "title": "Dilution refrigeration at scale",
+   "summary": "Dilution refrigerators are the only practical technology for cooling superconducting and other solid-state qubit platforms to the ~10-20 mK temperatures required. Scaling from tens to thousands of qubits creates severe wiring, heat-load and cooling-power engineering challenges.",
+   "plain": "Superconducting quantum processors must operate at temperatures around 15 millikelvin — colder than outer space — achieved only with dilution refrigerators that exploit a quantum property of helium isotope mixtures. Every qubit needs at least one microwave control cable running from room-temperature electronics down through the refrigerator, and each cable leaks heat. A 2019 peer-reviewed engineering study from ETH Zurich showed how to wire and thermally optimise a dilution refrigerator for up to 50-150 qubits while staying within the cooling budget. Scaling to thousands of qubits requires new wiring technologies — superconducting flex cables and on-chip control electronics — that are the subject of active industrial and academic development.",
+   "area": "enabling",
+   "cluster": "hardware-infrastructure",
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "demonstrated operating temperature",
+     "value": "14",
+     "unit": "mK",
+     "note": "Bluefors XLD400 dilution refrigerator, Krinner et al. 2019"
+    },
+    {
+     "name": "qubit capacity demonstrated",
+     "value": "50",
+     "unit": "qubits",
+     "note": "demonstrated; ~150 estimated possible ignoring space constraints"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Cryogenic engineering is a hard constraint on superconducting qubit scaling. Progress here directly bounds how fast fault-tolerant machines can grow, so improvements accelerate the path to cryptographically relevant hardware. Scored +1 because the constraint is real but active industrial effort is clearly making progress.",
+   "evidence": {
+    "claim": "Krinner et al. (ETH Zurich, EPJ Quantum Technology 2019): a thermally optimised, extensible dilution refrigerator cabling scheme supports operation of ~50 qubits at 14 mK, with analysis showing up to ~150 qubits feasible before space constraints dominate. The passive and active heat loads of all cable types are measured and validated.",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://epjquantumtechnology.springeropen.com/articles/10.1140/epjqt/s40507-019-0072-0",
+      "title": "Engineering cryogenic setups for 100-qubit scale superconducting circuit systems",
+      "publisher": "EPJ Quantum Technology",
+      "date": "2019-05-28",
+      "identifier": "EPJ Quantum Technology 6, 2 (2019)",
+      "doi": "10.1140/epjqt/s40507-019-0072-0",
+      "role": "primary",
+      "note": "Open access. ETH Zurich / Wallraff group. Peer-reviewed engineering measurement. Confirmed via citation in enable-cryo-cmos-qubit-control and multiple arXiv papers. Standard cryogenic scaling reference for the board."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-superconducting",
+     "relation": "enables"
+    },
+    {
+     "to": "enable-control-electronics",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "enable-fabrication",
+   "title": "Qubit fabrication yield",
+   "summary": "Industrial-scale fabrication of superconducting qubits with high yield and uniformity, demonstrating that quantum processors can be manufactured using standard semiconductor foundry processes.",
+   "plain": "Making quantum computers at scale requires producing hundreds or thousands of identical, high-quality qubits on a single chip. Until recently, qubit fabrication relied on laboratory techniques poorly suited to mass production. Imec (2024) demonstrated superconducting transmon qubits made on 300 mm silicon wafers using standard CMOS foundry equipment — the same tools used for ordinary computer chips — achieving 98.25% yield and coherence times over 100 microseconds, performance comparable to research-grade devices. A 2025 preprint from Fraunhofer EMFT (Munich) demonstrated a complementary result on 200 mm wafers: 99.7% Josephson junction yield across over 10,000 junctions, with median T1 up to 100 µs and individual devices approaching 200 µs.",
+   "area": "enabling",
+   "cluster": "hardware-stack",
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Wafer diameter (imec)",
+     "value": "300",
+     "unit": "mm",
+     "note": null
+    },
+    {
+     "name": "Qubit yield (imec)",
+     "value": "98.25",
+     "unit": "%",
+     "note": "393 of 400 qubits functional across wafer"
+    },
+    {
+     "name": "Median relaxation time (imec)",
+     "value": "75",
+     "unit": "µs",
+     "note": "Time-averaged median across wafer"
+    },
+    {
+     "name": "Coherence time (imec)",
+     "value": ">100",
+     "unit": "µs",
+     "note": "Relaxation and coherence times exceeding 100 µs"
+    },
+    {
+     "name": "Wafer diameter (Fraunhofer EMFT)",
+     "value": "200",
+     "unit": "mm",
+     "note": null
+    },
+    {
+     "name": "Josephson junction yield (Fraunhofer EMFT)",
+     "value": "99.7",
+     "unit": "%",
+     "note": "Shorts and opens across >10,000 junctions; room-temperature waferprober measurement"
+    },
+    {
+     "name": "Median T1 (Fraunhofer EMFT)",
+     "value": "up to 100",
+     "unit": "µs",
+     "note": "Statistical median; individual devices approaching 200 µs in long-term measurements. Preprint arXiv:2505.08424."
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "High-yield industrial fabrication is a necessary precondition for scaling quantum computers to millions of qubits. Without it, production bottlenecks constrain the path to a CRQC. Two independent European results now demonstrate the feasibility of the manufacturing supply chain, but neither by itself advances Q-Day.",
+   "evidence": {
+    "claim": "Van Damme et al. (2024) at Imec demonstrated superconducting transmon qubits manufactured in a 300 mm CMOS pilot line using industrial methods (optical lithography and reactive-ion etching), achieving relaxation and coherence times exceeding 100 µs and a yield of 98.25% (393 of 400 qubits functional) across the wafer. Performance was comparable to laboratory-fabricated devices. Mayer et al. (Fraunhofer EMFT / TU Munich, arXiv:2505.08424, May 2025) separately demonstrated industry-grade CMOS-compatible fabrication on 200 mm wafers, achieving 99.7% Josephson junction yield (shorts and opens) across more than 10,000 junctions, 1.6% qubit frequency prediction accuracy, median T1 of up to 100 µs, and individual devices consistently approaching 200 µs in long-term cryogenic characterisation. The paper describes this as the best performance for superconducting qubits fabricated by industry-grade wafer-level subtractive processes. The Fraunhofer EMFT result is a preprint and has not been peer-reviewed.",
+    "level": "E4",
+    "verified": "2026-08-16",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-024-07941-9",
+      "title": "Advanced CMOS manufacturing of superconducting qubits on 300 mm wafers",
+      "publisher": "Nature",
+      "date": "2024-09-18",
+      "identifier": "Nature 634, 74-79 (2024)",
+      "doi": "10.1038/s41586-024-07941-9",
+      "role": "primary",
+      "note": "Van Damme et al.; Imec and KU Leuven, Belgium; open access via PMC. 300 mm CMOS foundry, 98.25% yield (393/400 qubits), >100 µs relaxation and coherence."
+     },
+     {
+      "url": "https://arxiv.org/abs/2505.08424",
+      "title": "CMOS-Compatible, Wafer-Scale Processed Superconducting Qubits Exceeding Energy Relaxation Times of 200us",
+      "publisher": "arXiv",
+      "date": "2025-05-13",
+      "identifier": "arXiv:2505.08424",
+      "doi": "10.48550/arXiv.2505.08424",
+      "role": "corroborating",
+      "note": "Mayer et al.; Fraunhofer EMFT Munich and Technical University of Munich. 200 mm wafer, CMOS-established subtractive processes. 99.7% JJ yield across >10,000 junctions; median T1 up to 100 µs; individual devices approaching 200 µs in long-term measurements. Preprint v3 updated 20 May 2025; not peer-reviewed as of 2026-08-16. Evidence ceiling E3 for this source; overall item remains E4 on the peer-reviewed imec Nature paper."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-superconducting",
+     "relation": "enables"
+    },
+    {
+     "to": "enable-cryogenics",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "harvest-now-decrypt-later",
+   "title": "Harvest-now, decrypt-later",
+   "summary": "Adversaries collect today's encrypted traffic for retroactive decryption once a cryptographically relevant quantum computer exists. Formally recognised in joint CISA/NSA/NIST guidance (August 2023).",
+   "plain": "Most internet traffic is protected by encryption that relies on hard maths problems — specifically factoring large numbers or solving discrete logarithms. A sufficiently powerful quantum computer could solve those problems efficiently using Shor's algorithm. Harvest-now, decrypt-later (HNDL) is the strategy of capturing encrypted traffic today and storing it until that quantum capability arrives. The data is already collected before anyone has the means to break it; defenders get no second chance. The US government — through a joint CISA, NSA and NIST factsheet published in August 2023 — formally named this threat model and urged critical-infrastructure operators to begin migration planning immediately.",
+   "area": "migration",
+   "cluster": "threat-model",
+   "readiness": "emerging",
+   "metrics": [
+    {
+     "name": "US federal migration deadline",
+     "value": "2035",
+     "unit": "year",
+     "note": "NSM-10 (2022) target for federal PQC migration, implicitly acknowledging CRQC plausibility before that date"
+    }
+   ],
+   "qdayImpact": 2,
+   "qdayReasoning": "HNDL makes Q-Day relevant earlier than its calendar date because data stolen today loses its confidentiality the moment a CRQC appears, regardless of when that happens. The formal acknowledgement by CISA/NSA/NIST that adversaries may already be conducting HNDL operations adds operational urgency to quantum-migration timelines. Impact scored +2 rather than +3 because no publicly confirmed live HNDL operation against a named target has been evidenced; the threat model is formally accepted but the actual collection rate is unknown.",
+   "evidence": {
+    "claim": "The joint CISA/NSA/NIST factsheet \"Quantum-Readiness: Migration to Post-Quantum Cryptography\" (August 2023) formally states that adversaries may be collecting encrypted data now with the goal of decrypting it once quantum technology matures — the factsheet names this a \"harvest now, decrypt later\" threat — and urges critical-infrastructure organisations to begin migration planning immediately. This constitutes formal recognition of the threat model by the principal US technical authorities for cybersecurity and cryptographic standards.",
+    "level": "E3",
+    "verified": "2026-08-09",
+    "sources": [
+     {
+      "url": "https://www.cisa.gov/sites/default/files/2023-08/Quantum%20Readiness_Final_CLEAR_508c%20(3).pdf",
+      "title": "Quantum-Readiness: Migration to Post-Quantum Cryptography",
+      "publisher": "CISA / NSA / NIST",
+      "date": "2023-08-21",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": "Joint advisory factsheet. Mirrors also at media.defense.gov. Formally names HNDL and urges immediate migration planning for critical infrastructure. Authoritative government guidance but not a formal standard (FIPS/ETSI); E3 ceiling applies."
+     },
+     {
+      "url": "https://media.defense.gov/2023/Aug/21/2003284212/-1/-1/0/CSI-QUANTUM-READINESS.PDF",
+      "title": "Quantum-Readiness: Migration to Post-Quantum Cryptography (DoD mirror)",
+      "publisher": "NSA",
+      "date": "2023-08-21",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "crqc",
+     "relation": "depends-on"
+    },
+    {
+     "to": "pqc-fips-203",
+     "relation": "enables"
+    },
+    {
+     "to": "algo-shor",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "hybrid-tls-mlkem",
+   "title": "Hybrid TLS key exchange (X25519 + ML-KEM)",
+   "summary": "Hybrid TLS 1.3 key exchange combining classical X25519 with post-quantum ML-KEM-768, specified in IETF draft-ietf-tls-ecdhe-mlkem. Deployed by default in Chrome, Edge, Firefox, and Cloudflare; over 50% of human web traffic quantum-secured by end-2025.",
+   "plain": "When your browser visits a website today, it negotiates a secret session key to encrypt the connection. The new hybrid approach does this twice: once with the proven classical method (X25519) and once with a new quantum-resistant method (ML-KEM). The session is secure as long as either one holds — a safety net in case quantum computers appear sooner than expected. Google Chrome, Microsoft Edge, Mozilla Firefox, and Cloudflare all switched this on by default in 2024-2025, meaning most users are already protected without knowing it. By end-2025, over half of human web traffic to Cloudflare was using this protection.",
+   "area": "migration",
+   "cluster": null,
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "Share of human HTTPS traffic using hybrid PQ key exchange at Cloudflare",
+     "value": "52",
+     "unit": "%",
+     "note": "Cloudflare Radar 2025 Year in Review (Dec 2025); 29% at start of 2025, 52% by early December 2025. Note: Cloudflare IPsec blog (April 2026) reports >two-thirds of human TLS traffic now uses hybrid ML-KEM — figure is now likely above 67%."
+    },
+    {
+     "name": "Client key_exchange size for X25519MLKEM768",
+     "value": "1216",
+     "unit": "bytes",
+     "note": "1184 bytes ML-KEM-768 encapsulation key + 32 bytes X25519 share"
+    }
+   ],
+   "qdayImpact": -1,
+   "qdayReasoning": "Widespread hybrid TLS deployment reduces the practical window of harvest-now-decrypt-later exposure for web traffic. With over 50% of human web traffic quantum-secured by end-2025, the value of current TLS interception for future quantum decryption is substantially reduced for data in transit through major CDNs. This does not eliminate the CRQC threat but reduces its harvest-now vector for a significant fraction of internet traffic.",
+   "evidence": {
+    "claim": "IETF draft-ietf-tls-ecdhe-mlkem (active standard-track, adopted by TLS WG) specifies X25519MLKEM768 as a hybrid key agreement for TLS 1.3, combining ML-KEM-768 with X25519 ECDH. Chrome, Edge, and Firefox deploy this by default. Cloudflare measured 29% of human HTTPS traffic using hybrid PQC at start of 2025, rising to 52% by early December 2025 (Cloudflare Radar 2025 Year in Review, confirmed via heise.de, infoq.com, Cloudflare press release). The IETF draft is not yet a finalised RFC; it remains an Internet-Draft as of the verification date.",
+    "level": "E3",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/",
+      "title": "Post-quantum hybrid ECDHE-MLKEM Key Agreement for TLSv1.3",
+      "publisher": "IETF",
+      "date": "2026-05-01",
+      "identifier": "draft-ietf-tls-ecdhe-mlkem-05",
+      "doi": null,
+      "role": "standard",
+      "note": "Active IETF TLS WG Internet-Draft. Not yet an RFC as of verification date. Defines X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024."
+     },
+     {
+      "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+      "title": "Cloudflare Radar 2025 Year in Review",
+      "publisher": "Cloudflare",
+      "date": "2025-12-15",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "Reports 52% of human HTTPS traffic post-quantum encrypted by early December 2025; 29% at year-start. Confirmed via heise.de, infoq.com, Cloudflare press release. Vendor self-reported measurement."
+     },
+     {
+      "url": "https://blog.cloudflare.com/post-quantum-ipsec/",
+      "title": "Post-quantum encryption for Cloudflare IPsec is generally available",
+      "publisher": "Cloudflare",
+      "date": "2026-04-30",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "April 2026 blog states \"more than two-thirds\" of human-generated TLS traffic to Cloudflare now uses hybrid ML-KEM — indicating the 52% end-2025 figure has since grown substantially. Vendor measurement."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-fips-203",
+     "relation": "depends-on"
+    },
+    {
+     "to": "harvest-now-decrypt-later",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "mig-crypto-agility",
+   "title": "Crypto-agility",
+   "summary": "Crypto-agility is the ability to update cryptographic algorithms without re-architecting the whole stack. NIST NCCoE SP 1800-38 frames it as core to PQC migration; NIST IR 8547 sets the deprecation timeline (RSA/ECC deprecated 2030, disallowed 2035) that makes agility urgent.",
+   "plain": "Crypto-agility means a system can swap one cryptographic algorithm for another without a full rebuild. It sounds simple but is hard in practice: algorithms are often hardcoded, tied to hardware, or assumed permanent by protocol designers. NIST has made agility a central theme of its PQC migration guidance. Its practice guide (SP 1800-38) and internal report IR 8547 set out why systems must be built to change, and by when. NIST IR 8547 establishes that RSA and elliptic-curve cryptography are deprecated for new systems from 2030 and disallowed entirely from 2035. Any system designed today without crypto-agility will face a forced rebuild, not a graceful upgrade, when that deadline arrives.",
+   "area": "migration",
+   "cluster": "crypto-discovery",
+   "readiness": "experimental",
+   "metrics": [],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "NIST NCCoE SP 1800-38A (April 2023, updated February 2025) frames crypto-agility as a foundational requirement for PQC migration, alongside cryptographic discovery and interoperability testing. NIST Internal Report 8547 (Initial Public Draft, November 2024) establishes that RSA and elliptic-curve cryptography are deprecated for new systems after 2030 and disallowed entirely after 2035, creating hard deadlines that force crypto-agile design on systems built today. Readiness is experimental: the concept is defined and mandated by NIST, but deployment of fully agile systems at enterprise scale is not yet standard practice.",
+    "level": "E3",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://www.nccoe.nist.gov/sites/default/files/2023-04/pqc-migration-nist-sp-1800-38a-preliminary-draft.pdf",
+      "title": "NIST SP 1800-38A: Migration to Post-Quantum Cryptography",
+      "publisher": "NIST NCCoE",
+      "date": "2023-04-24",
+      "identifier": "NIST SP 1800-38A (Preliminary Draft)",
+      "doi": null,
+      "role": "standard",
+      "note": "Establishes crypto-agility as a core workstream for PQC migration alongside cryptographic discovery and interoperability testing. Preliminary draft — not a finalised formal standard; E3 ceiling applies."
+     },
+     {
+      "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+      "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "publisher": "NIST",
+      "date": "2024-11-19",
+      "identifier": "NIST IR 8547 (Initial Public Draft)",
+      "doi": null,
+      "role": "standard",
+      "note": "Sets deprecation of RSA/ECC for new systems after 2030 and disallowance after 2035; makes crypto-agility an urgent design requirement. Initial public draft — not a finalised formal standard; E3 ceiling applies."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "crypto-bill-of-materials",
+     "relation": "depends-on"
+    },
+    {
+     "to": "mig-discovery",
+     "relation": "depends-on"
+    },
+    {
+     "to": "hybrid-tls-mlkem",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "mig-discovery",
+   "title": "Cryptographic discovery",
+   "summary": "Automated tools that scan enterprise infrastructure to locate every instance of quantum-vulnerable cryptography as a prerequisite for post-quantum migration planning.",
+   "plain": "Before an organisation can replace quantum-vulnerable encryption, it must find all of it. Cryptography is embedded across infrastructure in ways that are rarely centrally tracked: TLS endpoints, firmware signing keys, embedded device certificates, software libraries. Automated cryptographic discovery tools scan these environments and produce inventories. CISA published a federal strategy in September 2024 mandating that US civilian agencies deploy such tools; NIST SP 1800-38B documented the state of available tools tested with over 28 industry collaborators. The capability exists in prototype and pilot form; large-scale enterprise deployment is not yet routine.",
+   "area": "migration",
+   "cluster": "inventory",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "industry collaborators in NCCoE PQC discovery project",
+     "value": ">28",
+     "unit": null,
+     "note": "Reported in CISA strategy document September 2024."
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "CISA published a Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools in September 2024, mandating Federal Civilian Executive Branch agencies to deploy automated cryptographic discovery tools (ACDI). NIST SP 1800-38B (preliminary draft, December 2023) evaluated public-key application discovery tools in a lab with more than 28 industry collaborators and found that most required inventory data items cannot yet be collected automatically.",
+    "level": "E2",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.cisa.gov/sites/default/files/2024-09/Strategy-for-Migrating-to-Automated-PQC-Discovery-and-Inventory-Tools.pdf",
+      "title": "Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools",
+      "publisher": "CISA / NIST / NSA",
+      "date": "2024-09-01",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": "Sets phased mandate for FCEB agencies; references NCCoE SP 1800-38 and CDM integration. E2 ceiling: government strategy document, not a peer-reviewed study or formal standard."
+     },
+     {
+      "url": "https://www.nccoe.nist.gov/publications/practice-guide/migration-post-quantum-cryptography-nist-sp-1800-38-practice-guide",
+      "title": "NIST SP 1800-38B: Public Key Application Discovery Tools (Preliminary Draft)",
+      "publisher": "NIST NCCoE",
+      "date": "2023-12-19",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "Documents discovery tool demonstrations with 28+ industry collaborators; preliminary draft. E2 ceiling: preliminary draft practice guide.'"
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "crypto-bill-of-materials",
+     "relation": "depends-on"
+    },
+    {
+     "to": "mig-crypto-agility",
+     "relation": "enables"
+    },
+    {
+     "to": "mig-supply-chain",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "mig-hardware-roots",
+   "title": "PQC in hardware roots of trust",
+   "summary": "Post-quantum algorithms are being embedded in hardware security modules and trusted platform modules. STMicroelectronics shipped the first FIPS 140-3 certified TPM with a PQC-authenticated firmware update path in 2024.",
+   "plain": "Hardware roots of trust — chips like Trusted Platform Modules (TPMs) and Hardware Security Modules (HSMs) — are where computers anchor their most sensitive cryptographic operations. If a root of trust cannot run post-quantum algorithms, then even a perfectly migrated software stack sits on a quantum-vulnerable foundation. STMicroelectronics shipped the first TPM family with FIPS 140-3 certification in October 2024. The devices authenticate firmware updates using a post-quantum hash-based signature (LMS), and can receive ML-KEM and ML-DSA support via field firmware upgrades. However, as of mid-2025 no vendor has yet obtained FIPS 140-3 Level 3 validation with PQC algorithm support combined — those submissions are in process at NIST. There is a meaningful gap between shipping PQC-capable hardware and having it formally validated with PQC algorithms.",
+   "area": "migration",
+   "cluster": "hardware-security",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Certification level",
+     "value": "FIPS 140-3 Level 1",
+     "unit": null,
+     "note": "ST33KTPM2X family; first TPM to receive FIPS 140-3; PQC firmware update path via LMS SP800-208"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "STMicroelectronics announced FIPS 140-3 certification of the ST33KTPM2X TPM family in October 2024, the first TPMs to receive this certification. The devices use LMS (SP800-208, a post-quantum hash-based signature scheme) to authenticate firmware updates, and support field firmware upgrades adding ML-KEM and ML-DSA (FIPS 203/204). The NIST CMVP security policy confirms FIPS 140-3 Level 1 module status. As of mid-2025, no vendor has obtained FIPS 140-3 Level 3 with PQC algorithm support combined; those submissions remain in process.",
+    "level": "E2",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://newsroom.st.com/media-center/press-item.html/n4643.html",
+      "title": "STMicroelectronics delivers industry's first FIPS 140-3 certified TPMs",
+      "publisher": "STMicroelectronics",
+      "date": "2024-10-08",
+      "identifier": null,
+      "doi": null,
+      "role": "vendor",
+      "note": "Named vendor announcement; FIPS 140-3 certification confirmed by NIST CMVP. LMS (SP800-208) firmware signing and ML-KEM/ML-DSA upgrade path confirmed at ST product page (st.com/st33ktpm2x). First TPM family with FIPS 140-3 certification."
+     },
+     {
+      "url": "https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4702.pdf",
+      "title": "FIPS 140-3 Security Policy — ST33KTPM2XSPI / ST33KTPM2XI2C",
+      "publisher": "NIST CMVP",
+      "date": "2024-01-01",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": "Non-proprietary NIST CMVP security policy document confirming FIPS 140-3 Level 1 module status for ST33KTPM2XSPI/ST33KTPM2XI2C. Confirmed accessible at csrc.nist.gov."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "mig-crypto-agility",
+     "relation": "enables"
+    },
+    {
+     "to": "pqc-fips-203",
+     "relation": "depends-on"
+    },
+    {
+     "to": "pqc-fips-204",
+     "relation": "depends-on"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "mig-supply-chain",
+   "title": "Supplier PQC readiness",
+   "summary": "How prepared technology suppliers are to deliver post-quantum cryptography in their products. CISA, NSA, and NIST identify supply chain PQC readiness as a distinct risk category; no empirical survey of actual supplier readiness rates has been published.",
+   "plain": "Most organisations rely on technology suppliers for cryptographic components they do not write themselves — hardware vendors, software providers, cloud platforms, firmware makers. When those suppliers have not migrated to post-quantum cryptography, the buying organisation's migration stalls regardless of its own internal progress. CISA, NSA, and NIST published joint guidance in 2023 explicitly naming supply chain PQC readiness as a risk management requirement: organisations must assess their supply chain for quantum exposure, engage vendors directly, and understand vendor responsibilities. The NCSC confirmed in its March 2025 migration guidance that quantum readiness depends on supplier readiness. No published empirical study measures how many suppliers have actually prepared; the evidence base is authoritative guidance, not measured data — reflected in the E2 level.",
+   "area": "migration",
+   "cluster": "supply chain",
+   "readiness": "emerging",
+   "metrics": [],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "CISA, NSA, and NIST jointly published a quantum-readiness factsheet that names supply chain assessment, technology vendor engagement, and vendor responsibilities as explicit guidance sections. The NCSC March 2025 PQC migration timeline guidance states that an organisation's quantum readiness depends on its supply chain and supplier readiness. Neither document provides empirical measurement of current supplier readiness rates; both establish this as a formal risk management requirement.",
+    "level": "E2",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+      "title": "Quantum-Readiness: Migration to Post-Quantum Cryptography",
+      "publisher": "CISA / NSA / NIST",
+      "date": "2023-08-01",
+      "identifier": null,
+      "doi": null,
+      "role": "primary",
+      "note": "Joint national authority factsheet. Supply chain assessment, vendor engagement, and vendor responsibilities are named sections. Confirmed accessible via cisa.gov and media.defense.gov mirrors. Not a peer-reviewed experiment; E2 ceiling."
+     },
+     {
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "title": "Timelines for migration to post-quantum cryptography",
+      "publisher": "NCSC (UK)",
+      "date": "2025-03-01",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "NCSC March 2025. States organisational quantum readiness depends on supply chain and supplier readiness."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "mig-discovery",
+     "relation": "depends-on"
+    },
+    {
+     "to": "crypto-bill-of-materials",
+     "relation": "depends-on"
+    },
+    {
+     "to": "mig-crypto-agility",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "pqc-fips-203",
+   "title": "ML-KEM key encapsulation (FIPS 203)",
+   "summary": "Lattice-based key encapsulation derived from CRYSTALS-Kyber. The primary replacement for RSA and ECDH key exchange.",
+   "plain": "The new standard way for two computers to agree a secret key over an open connection. It replaces the maths behind almost every HTTPS connection today, which a large quantum computer would eventually be able to break. If you only migrate one thing, it is this.",
+   "area": "pqc",
+   "cluster": null,
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "Standard",
+     "value": "FIPS 203",
+     "unit": null,
+     "note": null
+    },
+    {
+     "name": "Published",
+     "value": "2024-08-13",
+     "unit": null,
+     "note": null
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": "A defence, not a capability. Changes exposure, not the date.",
+   "evidence": {
+    "claim": "NIST published FIPS 203 as a finalised standard on 13 August 2024, intended as the primary standard for general encryption.",
+    "level": "E4",
+    "verified": "2026-08-04",
+    "sources": [
+     {
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "publisher": "NIST",
+      "date": "2024-08-13",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-hqc",
+     "relation": "competes-with"
+    },
+    {
+     "to": "hybrid-tls-mlkem",
+     "relation": "enables"
+    },
+    {
+     "to": "cnsa-2-timeline",
+     "relation": "enables"
+    },
+    {
+     "to": "crqc",
+     "relation": "supersedes"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "pqc-fips-204",
+   "title": "ML-DSA digital signatures (FIPS 204)",
+   "summary": "Lattice-based signature scheme derived from CRYSTALS-Dilithium. The primary post-quantum replacement for ECDSA and RSA signatures.",
+   "plain": "The new standard way to prove a message or a piece of software really came from who it claims. Signatures are what make software updates, certificates and code signing trustworthy, so this has to change before quantum computers can forge them.",
+   "area": "pqc",
+   "cluster": null,
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "Standard",
+     "value": "FIPS 204",
+     "unit": null,
+     "note": null
+    },
+    {
+     "name": "Published",
+     "value": "2024-08-13",
+     "unit": null,
+     "note": null
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": "A defence, not a capability.",
+   "evidence": {
+    "claim": "NIST published FIPS 204 on 13 August 2024 as the primary standard for protecting digital signatures.",
+    "level": "E4",
+    "verified": "2026-08-04",
+    "sources": [
+     {
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "publisher": "NIST",
+      "date": "2024-08-13",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-fips-205",
+     "relation": "competes-with"
+    },
+    {
+     "to": "pqc-fips-206-falcon",
+     "relation": "competes-with"
+    },
+    {
+     "to": "mig-hardware-roots",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "pqc-fips-205",
+   "title": "SLH-DSA hash-based signatures (FIPS 205)",
+   "summary": "Stateless hash-based signatures from SPHINCS+. Conservative fallback resting only on hash properties, in case lattice assumptions fail.",
+   "plain": "A backup way of signing things. It is slower and produces much bigger signatures than the main choice, but its security rests only on ordinary hash functions — the best-understood building block in cryptography. If the newer lattice maths turns out to have a flaw, this one should still stand. Insurance, not the everyday option.",
+   "area": "pqc",
+   "cluster": null,
+   "readiness": "adopted",
+   "metrics": [
+    {
+     "name": "Standard",
+     "value": "FIPS 205",
+     "unit": null,
+     "note": null
+    },
+    {
+     "name": "Published",
+     "value": "2024-08-13",
+     "unit": null,
+     "note": null
+    },
+    {
+     "name": "Basis",
+     "value": "hash functions",
+     "unit": null,
+     "note": "no lattice assumption"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": "A defence, not a capability.",
+   "evidence": {
+    "claim": "NIST published FIPS 205 on 13 August 2024, based on a different mathematical approach to ML-DSA and intended as a backup method.",
+    "level": "E4",
+    "verified": "2026-08-04",
+    "sources": [
+     {
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "publisher": "NIST",
+      "date": "2024-08-13",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-fips-204",
+     "relation": "competes-with"
+    },
+    {
+     "to": "mig-hardware-roots",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "pqc-fips-206-falcon",
+   "title": "FN-DSA / Falcon signatures (FIPS 206)",
+   "summary": "NTRU lattice signatures with the smallest combined key and signature footprint. Selected but the standard is still in development.",
+   "plain": "A third signature scheme, chosen because its signatures are small. That matters where every byte counts — chip firmware, constrained devices, certificates sent millions of times a second. The standard has not been finished yet, so you cannot build against it today.",
+   "area": "pqc",
+   "cluster": null,
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Standard",
+     "value": "FIPS 206",
+     "unit": null,
+     "note": "in development"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "NIST submitted the FN-DSA (FIPS 206) draft standard for approval on August 28, 2025. Ray Perlner (NIST) presented FIPS 206 status at the Sixth PQC Standardization Conference (September 25, 2025), confirming the IPD was 'basically written, awaiting approval'; a March 2025 NIST news release had already stated the draft would be 'released shortly' alongside the HQC selection. FIPS 206 specifies FN-DSA based on the FALCON submission: an NTRU-lattice hash-then-sign scheme producing smaller signatures and public keys than ML-DSA, at the cost of floating-point arithmetic in signing. The NIST CSRC PQC project page describes FIPS 206 as 'in development' as of August 2026. Public review of approximately one year places the final standard in late 2026 or early 2027. No Federal Register notice for a final FIPS 206 has been published as of 2026-08-19.",
+    "level": "E3",
+    "verified": "2026-10-26",
+    "sources": [
+     {
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+      "title": "Post-Quantum Cryptography Standardization — NIST CSRC project page",
+      "publisher": "NIST",
+      "date": "2024-08-13",
+      "identifier": null,
+      "doi": null,
+      "role": "standard",
+      "note": "NIST CSRC project page. As of August 2026 describes FIPS 206 (FN-DSA/FALCON) as 'in development'. Confirms HQC selected for standardisation March 11, 2025 (NIST IR 8545). Date given is FIPS 203/204/205 publication date — the project page is continuously updated and carries no single publication date."
+     },
+     {
+      "url": "https://csrc.nist.gov/presentations/2025/fips-206-fn-dsa-falcon",
+      "title": "FIPS 206: FN-DSA (Falcon) — Sixth PQC Standardization Conference presentation",
+      "publisher": "NIST CSRC",
+      "date": "2025-09-25",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "Presentation by Ray Perlner (NIST) at the Sixth PQC Standardization Conference, September 24-26 2025, Gaithersburg MD. States IPD is 'basically written, awaiting approval'. Previews FN-DSA/FALCON review and planned changes from FALCON as submitted. Confirms floating-point arithmetic challenge for implementation."
+     },
+     {
+      "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+      "title": "NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption",
+      "publisher": "NIST",
+      "date": "2025-03-11",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "NIST news release for HQC selection (NIST IR 8545). States that 'a draft of the fourth standard, built around the FALCON algorithm, also concerns digital signatures and will be released shortly as FIPS 206.' Establishes that as of March 2025 the IPD was described as imminent."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-fips-204",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "pqc-hqc",
+   "title": "HQC code-based key encapsulation",
+   "summary": "A backup key encapsulation mechanism built on error-correcting codes rather than lattices, hedging against a break in lattice hardness.",
+   "plain": "A second, independent way to agree a secret key. It uses error-correcting codes rather than the lattice maths behind the main standard, so a breakthrough against lattices would not break this too. Deliberate insurance against putting all the eggs in one mathematical basket.",
+   "area": "pqc",
+   "cluster": null,
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Selected",
+     "value": "2025-03-11",
+     "unit": null,
+     "note": null
+    },
+    {
+     "name": "Basis",
+     "value": "error-correcting codes",
+     "unit": null,
+     "note": "independent of lattices"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "NIST selected HQC for standardisation on 11 March 2025, as reported in NIST IR 8545. HQC is a code-based KEM whose security rests on the quasi-cyclic moderate-density parity-check (QC-MDPC) decoding problem — a different mathematical foundation from ML-KEM's module-lattice problem. NIST selected it specifically as a portfolio hedge: if a structural attack against lattice-based key encapsulation is discovered, organisations need a code-based alternative unaffected by the same weakness. The NIST March 2025 news release states NIST 'plans to release a draft standard built around HQC for public comment in about a year' and will 'finalize the standard for release in 2027' following a 90-day comment period. HQC is not a general-use recommendation alongside ML-KEM; it is an explicit diversity hedge. HQC is not yet a published FIPS standard as of 2026-08-19.",
+    "level": "E4",
+    "verified": "2026-08-19",
+    "sources": [
+     {
+      "url": "https://csrc.nist.gov/pubs/ir/8545/final",
+      "title": "Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process",
+      "publisher": "NIST",
+      "date": "2025-03-11",
+      "identifier": "NIST IR 8545",
+      "doi": "10.6028/NIST.IR.8545",
+      "role": "standard",
+      "note": "Formally published NIST IR. Selects HQC; explains rationale (code-based, different hardness from ML-KEM lattices). States draft standard will be published for public comment in approximately 2026 with final in 2027."
+     },
+     {
+      "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+      "title": "NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption",
+      "publisher": "NIST",
+      "date": "2025-03-11",
+      "identifier": null,
+      "doi": null,
+      "role": "corroborating",
+      "note": "NIST news release. States NIST 'plans to release a draft standard built around HQC for public comment in about a year' and will 'finalize the standard for release in 2027' following a 90-day comment period. Primary authoritative timeline statement."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "pqc-fips-203",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-below-threshold-surface-code",
+   "title": "Below-threshold surface code memory",
+   "summary": "The first superconducting demonstration that adding qubits makes a logical qubit better rather than worse — independently replicated on neutral-atom hardware by a different institution.",
+   "plain": "Qubits are extremely error-prone, so you combine many physical ones into a single reliable \"logical\" one. For years, adding more physical qubits added more errors than it fixed. Google Willow was the first clear demonstration of the opposite on superconducting hardware: build it bigger and it gets better. Harvard and MIT then independently confirmed the same result on a completely different hardware platform — neutral atoms instead of superconducting circuits — showing the effect is real and not platform-specific. That crossing point is what makes a useful quantum computer conceivable at all.",
+   "area": "error-correction",
+   "cluster": null,
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Error suppression factor (Google Willow, superconducting)",
+     "value": "2.14",
+     "unit": null,
+     "note": "Lambda per two units of code distance, +/- 0.02; distance-7 surface code, 101 physical qubits"
+    },
+    {
+     "name": "Error suppression factor (Bluvstein et al., neutral atom)",
+     "value": "2.14",
+     "unit": "Lambda (times below threshold)",
+     "note": "+/- 0.13; four-round characterization circuit, 448 neutral atoms. Coincidence with Google figure: different code distances, error models, and qubit types — not a shared artefact."
+    },
+    {
+     "name": "Code distance",
+     "value": "7",
+     "unit": null,
+     "note": "101 physical qubits (Google Willow)"
+    },
+    {
+     "name": "Logical error per cycle",
+     "value": "0.143",
+     "unit": null,
+     "note": "per cent, +/- 0.003 (Google Willow)"
+    },
+    {
+     "name": "Beyond break-even",
+     "value": "2.4x",
+     "unit": null,
+     "note": "versus best physical qubit lifetime, +/- 0.3 (Google Willow)"
+    }
+   ],
+   "qdayImpact": 2,
+   "qdayReasoning": "Crossing the error-correction threshold on a scalable platform is a precondition for any cryptanalytic machine. Independent replication across two hardware modalities and three institutions removes the remaining uncertainty about whether this is a platform-specific artefact. Moves engineering feasibility forward, not the date directly.",
+   "evidence": {
+    "claim": "Below-threshold surface code memory has been demonstrated independently on two distinct hardware platforms by different institutions, meeting the E5 criterion. Google Quantum AI demonstrated two below-threshold surface code memories on the Willow superconducting processor (Nature 638, 920-926, 2025): the distance-7 code achieved logical error suppression factor Lambda=2.14+/-0.02 per two units of code distance, with 0.143% error per cycle, exceeding the best physical qubit lifetime by 2.4+/-0.3x. Bluvstein et al. (Harvard/MIT/Caltech/Maryland, Nature 649, 39-46, 2026) independently confirmed below-threshold surface code operation on a neutral-atom platform using reconfigurable arrays of up to 448 atoms, achieving Lambda=2.14(13)x below-threshold performance. The two Lambda values are numerically coincident but this is a coincidence across different code distances, error models, and qubit types — what is replicated is below-threshold operation itself, not the specific numerical factor. He et al. (PRL 135, 260601, 2025) provide a third independent below-threshold demonstration on superconducting hardware from a different institution (USTC/Jian-Wei Pan group, Zuchongzhi 3.2 processor, 97 qubits), achieving Lambda=1.40(6) using an all-microwave leakage suppression architecture on a distance-7 surface code. Three independent demonstrations across two hardware modalities from at least three separate institutions confirm that below-threshold QEC is a reproducible, platform-agnostic result.",
+    "level": "E5",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-024-08449-y",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "Nature",
+      "date": "2025-01-01",
+      "identifier": "Nature 638, 920-926 (2025)",
+      "doi": "10.1038/s41586-024-08449-y",
+      "role": "primary",
+      "note": "Google Quantum AI and Collaborators; Willow 105-qubit superconducting processor. Lambda=2.14+/-0.02, 0.143%+/-0.003% per cycle, 2.4+/-0.3x break-even confirmed."
+     },
+     {
+      "url": "https://arxiv.org/pdf/2408.13687",
+      "publisher": "arXiv",
+      "date": "2024-08-27",
+      "identifier": "arXiv:2408.13687",
+      "doi": null,
+      "role": "preprint",
+      "note": "Preprint version of the Nature paper."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09848-5",
+      "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+      "publisher": "Nature",
+      "date": "2026-01-01",
+      "identifier": "Nature 649, 39-46 (2026)",
+      "doi": "10.1038/s41586-025-09848-5",
+      "role": "corroborating",
+      "note": "Bluvstein, Geim, Li, Evered et al.; Harvard / MIT / Caltech / Maryland. Independently demonstrates Lambda=2.14(13)x below-threshold performance on neutral-atom platform using surface codes. Different institution, different hardware modality, different error model from Google Willow — the coincidence of Lambda values is not a shared artefact. Publisher correction Nature 650, E3 (2026) was a figure-label correction only; results unchanged."
+     },
+     {
+      "url": "https://link.aps.org/doi/10.1103/rqkg-dw31",
+      "title": "Experimental Quantum Error Correction below the Surface Code Threshold via All-Microwave Leakage Suppression",
+      "publisher": "Physical Review Letters",
+      "date": "2025-12-22",
+      "identifier": "Phys. Rev. Lett. 135, 260601 (2025)",
+      "doi": "10.1103/rqkg-dw31",
+      "role": "corroborating",
+      "note": "Tan He et al.; USTC / Jian-Wei Pan group (Zuchongzhi 3.2 processor, 97 qubits). Lambda=1.40(6); all-microwave leakage suppression architecture on distance-7 surface code. PRL Editors' Suggestion. Third independent below-threshold demonstration. Institution confirmed via phys.org news report."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-qldpc-bivariate-bicycle",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-magic-state-distillation",
+     "relation": "enables"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "arch-superconducting",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-logical-fidelity",
+     "relation": "evidence-for"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-colour-code",
+   "title": "Colour codes",
+   "summary": "A topological error-correcting code offering transversal Clifford gates and efficient logical operations, demonstrated at scale on superconducting hardware in 2025.",
+   "plain": "The surface code — the workhorse of today's quantum error correction — is reliable but has a problem: performing logical operations on it requires expensive magic-state distillation. Colour codes offer a shortcut: they allow transversal Clifford gates, meaning logical operations can be done directly across the encoded qubits with much lower overhead. Until 2025, colour codes had never been demonstrated with performance that improved as the code got bigger. The Google Quantum AI / ETH Zürich team changed that: they showed that scaling from code distance 3 to 5 suppresses logical errors by a factor of 1.56, injected magic states with over 99% fidelity, and teleported logical states between two colour-code qubits — all on a superconducting processor.",
+   "area": "error-correction",
+   "cluster": "codes",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Logical error suppression factor (d3 to d5)",
+     "value": "1.56",
+     "unit": "Λ",
+     "note": "Simulations indicate this is below the colour-code threshold"
+    },
+    {
+     "name": "Transversal Clifford gate error",
+     "value": "0.0027",
+     "unit": "per gate",
+     "note": "Substantially less than one idling error-correction cycle"
+    },
+    {
+     "name": "Magic state fidelity (post-selected)",
+     "value": ">99%",
+     "unit": "%",
+     "note": "Retaining approximately 75% of data"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "Lacroix et al. (Google Quantum AI, Nature 2025) demonstrate the colour code on a superconducting processor, showing logical error suppression scaling with code distance, transversal Clifford gates with 0.0027 added error per gate, magic state injection exceeding 99% fidelity, and lattice-surgery state teleportation between distance-3 colour codes.",
+    "level": "E4",
+    "verified": "2026-08-08",
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/2412.14256",
+      "title": "Scaling and logic in the color code on a superconducting quantum processor",
+      "publisher": "arXiv",
+      "date": "2024-12-18",
+      "identifier": "arXiv:2412.14256",
+      "doi": "10.48550/arXiv.2412.14256",
+      "role": "preprint",
+      "note": "Preprint version; published as Nature 645, 614 (2025)"
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09061-4",
+      "title": "Scaling and logic in the colour code on a superconducting quantum processor",
+      "publisher": "Nature",
+      "date": "2025-09-18",
+      "identifier": "Nature 645, 614–619 (2025)",
+      "doi": "10.1038/s41586-025-09061-4",
+      "role": "primary",
+      "note": "Google Quantum AI and ETH Zürich collaboration."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-surface-code",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-magic-state-distillation",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-error-correction-threshold",
+   "title": "Error correction threshold",
+   "summary": "Below-threshold QEC demonstrated on superconducting hardware (Google Willow, Nature Dec 2024) and independently confirmed by He et al. (PRL Dec 2025) and Bluvstein et al. on neutral-atom hardware (Nature Jan 2026). Three independent demonstrations across two modalities.",
+   "plain": "Quantum computers make errors constantly. Error correction fixes this by spreading one logical qubit across many physical ones — but it only helps if the physical error rate is already below a critical value called the threshold. Above it, adding more qubits makes things worse. In December 2024, Google's Willow chip was the first to clearly cross below this threshold on a superconducting processor, halving the logical error rate with each step up in code size. A second independent group (He et al.) confirmed below-threshold operation in December 2025 using a different leakage-suppression technique on superconducting hardware. A third group (Bluvstein et al., Harvard/MIT) confirmed it in January 2026 on a completely different hardware platform — neutral atoms held in optical tweezers instead of superconducting circuits. This is a foundational milestone: without it, scaling to fault-tolerant quantum computers is mathematically impossible.",
+   "area": "error-correction",
+   "cluster": "surface-code",
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Logical error suppression factor (Google Willow)",
+     "value": "2.14",
+     "unit": "Lambda per two steps of code distance",
+     "note": "Distance-7 surface code, 101 qubits, 0.143% error per correction cycle"
+    },
+    {
+     "name": "Logical vs physical qubit lifetime",
+     "value": "2.4",
+     "unit": "times",
+     "note": "Logical memory exceeds best physical qubit lifetime by factor 2.4 +/- 0.3"
+    }
+   ],
+   "qdayImpact": 2,
+   "qdayReasoning": "Below-threshold operation is a necessary prerequisite for scalable fault-tolerant quantum computation. Demonstrating it on multiple platforms removes a foundational uncertainty. It does not imply a CRQC is near — millions of physical qubits and many further engineering steps remain. But it moves Q-Day forecasts from speculative to physically grounded. Score 2: meaningfully tightens the credible lower bound on Q-Day timelines without resolving the vast gap between current demonstrated scale and what a CRQC requires.",
+   "evidence": {
+    "claim": "Google Quantum AI demonstrated two below-threshold surface code memories on the Willow superconducting processor (Nature 638, December 2024). A distance-7 code on 101 qubits achieved logical error suppression factor Lambda=2.14+/-0.02 per two steps of code distance, with 0.143% error per cycle, exceeding the best physical qubit lifetime by 2.4+/-0.3x. He et al. (USTC/Jian-Wei Pan group, Zuchongzhi 3.2 processor, 97 qubits) demonstrated below-threshold operation on a distance-7 surface code using all-microwave leakage suppression, achieving Lambda=1.40+/-0.06 (Physical Review Letters 135, 260601, December 2025). Bluvstein et al. (Harvard/MIT/Caltech/Maryland, Nature 649, 39-46, January 2026) independently confirmed below-threshold surface code operation on neutral-atom hardware — a different platform, different institution, and different error model — achieving Lambda=2.14(13)x below-threshold performance. Three independent demonstrations across two hardware modalities establish below-threshold QEC as a platform-agnostic result.",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-024-08449-y",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "Nature",
+      "date": "2024-12-09",
+      "identifier": "Nature 638, 920-926 (2025)",
+      "doi": "10.1038/s41586-024-08449-y",
+      "role": "primary",
+      "note": "Google Willow 105-qubit processor; distance-7 surface code on 101 qubits; real-time decoder; peer-reviewed."
+     },
+     {
+      "url": "https://arxiv.org/pdf/2408.13687",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "arXiv",
+      "date": "2024-08-27",
+      "identifier": "arXiv:2408.13687",
+      "doi": null,
+      "role": "preprint",
+      "note": "Preprint version of the Nature paper."
+     },
+     {
+      "url": "https://link.aps.org/doi/10.1103/rqkg-dw31",
+      "title": "Experimental Quantum Error Correction below the Surface Code Threshold via All-Microwave Leakage Suppression",
+      "publisher": "Physical Review Letters",
+      "date": "2025-12-22",
+      "identifier": "Phys. Rev. Lett. 135, 260601 (2025)",
+      "doi": "10.1103/rqkg-dw31",
+      "role": "corroborating",
+      "note": "Tan He et al.; USTC / Jian-Wei Pan group (Zuchongzhi 3.2 processor, 97 qubits used for d=7 surface code out of 107 total). Independent below-threshold demonstration using all-microwave leakage suppression on distance-7 surface code; Lambda=1.40+/-0.06. PRL Editors' Suggestion and cover article. Published 22 December 2025. 97-qubit figure confirmed from PRL cover caption this run."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09848-5",
+      "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+      "publisher": "Nature",
+      "date": "2026-01-01",
+      "identifier": "Nature 649, 39-46 (2026)",
+      "doi": "10.1038/s41586-025-09848-5",
+      "role": "corroborating",
+      "note": "Bluvstein, Geim, Li, Evered et al.; Harvard / MIT / Caltech / Maryland. Independently confirms Lambda=2.14(13)x below-threshold on neutral-atom platform — different institution, different modality, different error model from Google Willow. Establishes platform-agnostic replication. Publisher correction Nature 650, E3 (2026) was label-only; results unchanged."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "qec-logical-fidelity",
+     "relation": "enables"
+    },
+    {
+     "to": "crqc",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-ftqc-neutral-atom",
+   "title": "Complete FTQC architecture on neutral atoms: surface codes, gates, surgery, teleportation",
+   "summary": "Bluvstein et al. (Nature 649, 2026) assembled all key FTQC primitives on 448 rubidium atoms: surface code QEC, transversal gates, lattice surgery, and transversal teleportation for universality.",
+   "plain": "Fault-tolerant quantum computing requires several distinct ingredients to work together: a way to detect and correct errors continuously, logic operations that do not spread those errors, a method to connect logical qubits, and a trick to unlock operations that error-correction codes normally forbid. This experiment at Harvard used 448 neutral rubidium atoms in a reconfigurable optical array to demonstrate all of these on a single device. The experiment ran surface codes showing error suppression 2.14x below the fault-tolerance threshold, used transversal gates and lattice surgery to create and manipulate entangled logical qubits, and used teleportation through a three-dimensional code to achieve universality without compromising error protection. Earlier work demonstrated some of these pieces individually or on fewer atoms. This paper assembles the whole architecture and measures how each component works and how they interact. The device is not yet at a scale useful for real computations, but it is the clearest demonstration to date that all the required pieces can coexist and function together on a single platform.",
+   "area": "error-correction",
+   "cluster": "fault-tolerant architecture",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Below-threshold factor",
+     "value": "2.14",
+     "unit": "x below threshold",
+     "note": "Four-round surface code circuit; atom loss detection and ML decoding"
+    },
+    {
+     "name": "Physical qubits",
+     "value": "448",
+     "unit": "neutral atoms",
+     "note": "Reconfigurable rubidium-87 Rydberg tweezer array"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": "This result advances the state of FTQC architecture on neutral atoms but does not change the resources, engineering difficulty, or timeline needed to break RSA-2048 or deployed elliptic-curve cryptography. The experiment demonstrates that architectural components of a universal fault-tolerant computer can be assembled on a single neutral-atom device at 448 physical qubits. It does not demonstrate an operation that directly threatens cryptographic keys. The machine would need to scale by several orders of magnitude and sustain demonstrated error rates across far larger circuits before any cryptanalytic relevance arises. The 2.14x below-threshold factor is a characterisation result, not a computation. Q-Day impact is 0.",
+   "evidence": {
+    "claim": "Bluvstein et al. used reconfigurable arrays of up to 448 neutral atoms to implement the key elements of a universal fault-tolerant quantum processing architecture. The paper reports 2.14(13)x below-threshold performance in a four-round surface code characterisation circuit using atom loss detection and machine learning decoding. Logical entanglement was demonstrated via transversal gates and lattice surgery; universality was extended via transversal teleportation with three-dimensional [[15,1,3]] code blocks. The authors report orders-of-magnitude reductions in space and time overhead from three design choices: ML decoding for surface codes, teleportation-based universality, and targeted syndrome measurements. Published Nature 649, 39-46, 1 January 2026. A publisher correction (figure label only) appeared in Nature 650, E3 (2026).",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-025-09848-5",
+      "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+      "publisher": "Nature",
+      "date": "2026-01-01",
+      "identifier": "Nature 649, 39-46 (2026)",
+      "doi": "10.1038/s41586-025-09848-5",
+      "role": "primary",
+      "note": "Peer-reviewed. Epub 2025-11-10. Publisher correction (figure label only) in Nature 650, E3 (doi:10.1038/s41586-026-10108-3). PMC open-access (PMID 41214350). Confirmed via nature.com abstract and NIST publications page (tsapps.nist.gov). 448 atoms, 2.14(13)x below-threshold confirmed from nature.com."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-neutral-atom",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-magic-state-distillation",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-logical-fidelity",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "evidence-for"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-logical-fidelity",
+   "title": "Logical fidelity beyond physical",
+   "summary": "Demonstrated that a surface-code logical qubit can outlive the best physical qubit on the same chip, passing the break-even point — a necessary condition for fault-tolerant quantum computing.",
+   "plain": "Quantum error correction only helps if the logical qubit formed from many physical qubits lasts longer than any individual physical qubit would on its own — otherwise the overhead is self-defeating. In early 2025 Google demonstrated this with a 101-physical-qubit distance-7 surface code on its Willow processor: the logical qubit survived 2.4 times longer than the best physical qubit on the chip, with an error rate of 0.143% per error-correction cycle. Crucially, making the code larger (going from distance-5 to distance-7) reduced the error rate by a factor of 2.14, confirming the system is operating below the fault-tolerance threshold. This break-even milestone is a necessary step toward machines large enough to run Shor-class algorithms.",
+   "area": "error-correction",
+   "cluster": "logical-qubits",
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "logical lifetime vs best physical qubit",
+     "value": "2.4",
+     "unit": "x",
+     "note": "± 0.3, distance-7 surface code, 101 physical qubits, Willow processor"
+    },
+    {
+     "name": "logical error rate per cycle",
+     "value": "0.143",
+     "unit": "%",
+     "note": "± 0.003%, distance-7 code"
+    },
+    {
+     "name": "error suppression factor Lambda",
+     "value": "2.14",
+     "unit": "per 2 distance steps",
+     "note": "± 0.02; confirms below-threshold operation"
+    }
+   ],
+   "qdayImpact": 2,
+   "qdayReasoning": "Break-even logical fidelity is a required milestone on the path to fault-tolerant quantum computers capable of running Shor algorithm at cryptographic scale. Demonstrating it on a 101-qubit superconducting chip confirms that the physics works and shifts the remaining challenge to engineering scale. Scored +2 because it is a confirmed result at meaningful scale, but the jump from 101 physical qubits to the millions needed for RSA-2048 remains enormous.",
+   "evidence": {
+    "claim": "Google Quantum AI (Nature 638, 2025): 101-qubit distance-7 surface code on Willow processor achieves 0.143% logical error per cycle, suppresses errors by factor Λ=2.14 per two code-distance steps, and exceeds the best physical qubit lifetime by 2.4×, confirming below-threshold operation and the break-even milestone.",
+    "level": "E4",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-024-08449-y",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "Nature",
+      "date": "2025-02-01",
+      "identifier": "Nature 638, 920-926 (2025)",
+      "doi": "10.1038/s41586-024-08449-y",
+      "role": "primary",
+      "note": "Google Quantum AI and Collaborators; Willow superconducting processor. Λ=2.14±0.02, 0.143%±0.003% per cycle, 2.4±0.3× break-even all confirmed from arXiv preprint and multiple secondary citations."
+     },
+     {
+      "url": "https://arxiv.org/abs/2408.13687",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "arXiv",
+      "date": "2024-08-27",
+      "identifier": "arXiv:2408.13687",
+      "doi": null,
+      "role": "preprint",
+      "note": "Preprint version submitted August 2024"
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "crqc",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "algo-shor",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-logical-qubit-scaling",
+   "title": "Logical qubit scaling",
+   "summary": "Demonstrating that encoded quantum algorithms can outperform their unencoded counterparts across many logical qubits simultaneously, using high-rate QEC codes on real hardware.",
+   "plain": "Building one error-corrected logical qubit is hard. Building dozens and running a computation that performs better than the same computation run without error correction — \"beyond break-even\" — is much harder. In February 2026, Quantinuum demonstrated this across up to 94 error-detected or 48 error-corrected logical qubits on their 98-qubit Helios trapped-ion processor, using high-rate iceberg codes that encode many logical qubits from relatively few physical ones. The encoded algorithms outperformed their unencoded counterparts on benchmarks including GHZ state preparation and 3D XY-model spin dynamics — the first time a significant register of logical qubits has shown this property.",
+   "area": "error-correction",
+   "cluster": "codes",
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Logical qubits in demonstration (error-corrected)",
+     "value": "48",
+     "unit": "logical qubits",
+     "note": "Concatenated iceberg QEC codes; 98-qubit Helios processor"
+    },
+    {
+     "name": "Logical qubits in demonstration (error-detected)",
+     "value": "94",
+     "unit": "logical qubits",
+     "note": "Iceberg QED codes; separate experiments from the 48-qubit QEC experiments"
+    },
+    {
+     "name": "Physical qubits",
+     "value": "98",
+     "unit": "physical qubits",
+     "note": "Quantinuum Helios trapped-ion processor"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "Dasu et al. (Quantinuum, February 2026) demonstrate beyond-break-even performance on a 98-qubit trapped-ion processor using high-rate iceberg codes, with up to 94 error-detected logical qubits (iceberg QED codes) and up to 48 error-corrected logical qubits (concatenated iceberg QEC codes) in separate experiments. Encoded algorithms outperform unencoded counterparts on GHZ state preparation, cycle benchmarking, and 3D XY-model dynamics.",
+    "level": "E3",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/2602.22211",
+      "title": "Computing with many encoded logical qubits beyond break-even",
+      "publisher": "arXiv",
+      "date": "2026-02-25",
+      "identifier": "arXiv:2602.22211",
+      "doi": "10.48550/arXiv.2602.22211",
+      "role": "preprint",
+      "note": "Quantinuum Helios 98-qubit trapped-ion processor. Preprint; not yet peer-reviewed at time of verification. The 94 and 48 qubit results are in separate experiments using different code types."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "arch-trapped-ion",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-modular-architecture",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-modular-architecture",
+   "title": "Modular fault-tolerant architecture",
+   "summary": "Linking error-corrected modules rather than building one enormous chip.",
+   "plain": "Chips cannot grow indefinitely — yield, wiring and cooling all set limits. The alternative is many smaller error-corrected modules wired together, the way data centres scale by adding servers rather than one giant computer. Announced as a plan with dates, not yet a demonstrated result.",
+   "area": "error-correction",
+   "cluster": null,
+   "readiness": "emerging",
+   "metrics": [
+    {
+     "name": "Target",
+     "value": "200 logical qubits by 2029",
+     "unit": null,
+     "note": "stated roadmap, not a demonstrated result"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "IBM has published a modular architecture based on bivariate bicycle codes, with entanglement between modules via a universal adapter planned for demonstration on its innovation roadmap.",
+    "level": "E3",
+    "verified": "2026-08-04",
+    "sources": [
+     {
+      "url": "https://www.arxiv.org/abs/2506.03094",
+      "title": "Tour de gross: a modular quantum computer based on bivariate bicycle codes",
+      "publisher": "arXiv",
+      "date": "2025-06-03",
+      "identifier": "arXiv:2506.03094",
+      "doi": null,
+      "role": "preprint",
+      "note": null
+     },
+     {
+      "url": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+      "publisher": "IBM",
+      "date": null,
+      "identifier": null,
+      "doi": null,
+      "role": "vendor",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-qldpc-bivariate-bicycle",
+     "relation": "depends-on"
+    },
+    {
+     "to": "comms-quantum-repeater",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-logical-qubit-scaling",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-qldpc-bivariate-bicycle",
+   "title": "Bivariate bicycle qLDPC codes",
+   "summary": "A code family encoding twelve logical qubits in 288 physical qubits — roughly a tenfold overhead reduction against the surface code.",
+   "plain": "A cheaper way of building reliable qubits out of unreliable ones. The established method needs roughly a thousand physical qubits per useful one; this needs about a tenth of that. The catch is that the qubits must talk to more distant neighbours, which is harder to build. It is now the centre of IBM's plan.",
+   "area": "error-correction",
+   "cluster": null,
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Code parameters",
+     "value": "[[144,12,12]]",
+     "unit": null,
+     "note": "the \"gross\" code"
+    },
+    {
+     "name": "Logical qubits per block",
+     "value": "12",
+     "unit": null,
+     "note": null
+    },
+    {
+     "name": "Overhead reduction",
+     "value": "10x",
+     "unit": null,
+     "note": "versus surface code at comparable k and d"
+    }
+   ],
+   "qdayImpact": 2,
+   "qdayReasoning": "Roughly tenfold reduction in physical qubits per logical qubit cuts the machine size a cryptanalytic attack would need.",
+   "evidence": {
+    "claim": "IBM introduced a fault-tolerant quantum memory based on bivariate bicycle qLDPC codes; the gross code encodes 12 logical qubits into 144 data qubits plus 144 syndrome qubits, correcting as well as the surface code with about ten times fewer qubits.",
+    "level": "E4",
+    "verified": "2026-08-04",
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/s41586-024-07107-7",
+      "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+      "publisher": "Nature",
+      "date": "2024-03-27",
+      "identifier": "Nature 627, 778–782 (2024)",
+      "doi": null,
+      "role": "primary",
+      "note": null
+     },
+     {
+      "url": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+      "publisher": "IBM",
+      "date": null,
+      "identifier": null,
+      "doi": null,
+      "role": "vendor",
+      "note": null
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-realtime-decoding",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-modular-architecture",
+     "relation": "enables"
+    },
+    {
+     "to": "qec-surface-code",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-realtime-decoding",
+   "title": "Real-time syndrome decoding",
+   "summary": "Correcting errors faster than they accumulate.",
+   "plain": "Error correction works by constantly measuring hints about what went wrong and calculating the fix. If that calculation is slower than the errors arrive, you never catch up and the whole scheme fails. It is an ordinary classical computing problem that gates whether any of the quantum hardware can actually be used.",
+   "area": "error-correction",
+   "cluster": null,
+   "readiness": "experimental",
+   "metrics": [
+    {
+     "name": "Sparse Blossom throughput (distance-17 surface code, single CPU core)",
+     "value": "<1",
+     "unit": "µs per syndrome round",
+     "note": "Higgott and Gidney, Quantum 9, 1600 (2025). Mean 0.62 µs/round; 97.4% of shots decoded below 1 µs at 0.1% circuit-level noise. Matches 1 µs QEC cycle rate of superconducting hardware at d=17. Processes both X and Z bases."
+    },
+    {
+     "name": "Collision Clustering FPGA latency (881-qubit surface code)",
+     "value": "810",
+     "unit": "ns per shot",
+     "note": "Barber et al., Nature Electronics 8, 84-91 (2025). Xilinx Ultrascale+ XCVU3P FPGA; uses 4.5% of available logic LUTs and 10 KB memory. Decoding frequency above 1 MHz."
+    },
+    {
+     "name": "Collision Clustering ASIC latency (1057-qubit surface code)",
+     "value": "240",
+     "unit": "ns per shot",
+     "note": "Barber et al., Nature Electronics 8, 84-91 (2025). 12 nm FinFET ASIC process node; 0.06 mm² area, 8 mW power consumption. Designed for cryogenic integration."
+    },
+    {
+     "name": "Google Willow real-time decoder latency (distance-5)",
+     "value": "63",
+     "unit": "µs average",
+     "note": "Nature 638, 920-926 (2025). Averaged over one million cycles of a d=5 surface code below-threshold experiment. Sparse Blossom variant with parallelisation."
+    },
+    {
+     "name": "Requirement",
+     "value": "within one QEC cycle",
+     "unit": null,
+     "note": "slower decoding means corrections arrive too late"
+    }
+   ],
+   "qdayImpact": 1,
+   "qdayReasoning": "Decoding speed was a plausible hard blocker; evidence it is tractable removes a source of delay.",
+   "evidence": {
+    "claim": "Higgott and Gidney (Quantum 9, 1600, Jan 2025) demonstrate Sparse Blossom, a variant of the minimum-weight perfect matching decoder that processes syndrome data for both X and Z bases of a distance-17 surface code in mean 0.62 µs per round on a single CPU core at 0.1% circuit-level depolarising noise — 97.4% of shots decoded below the 1 µs syndrome generation rate of superconducting hardware. Barber et al. (Nature Electronics 8, 84-91, Jan 2025) demonstrate the Collision Clustering decoder on FPGA and ASIC: FPGA decodes an 881-qubit surface code in 810 ns (above 1 MHz) using 4.5% of available logic LUTs; a 12 nm FinFET ASIC decodes a 1,057-qubit surface code in 240 ns at 0.06 mm² and 8 mW — within cryogenic power budgets. The Google Willow below-threshold experiment (Nature 638, 920-926, 2025) confirmed real-time decoding in a functioning system at 63 µs average latency at distance-5 over one million cycles. IBM's Relay-BP preprint (arXiv:2506.01779) argues improved belief propagation is sufficient for real-time decoding of bivariate-bicycle qLDPC quantum memory. Together these results establish that real-time decoding is tractable for surface codes and high-rate qLDPC codes at scales up to ~1,000 physical qubits; scaling to millions of physical qubits required for a CRQC remains an open engineering challenge.",
+    "level": "E4",
+    "verified": "2026-08-19",
+    "sources": [
+     {
+      "url": "https://quantum-journal.org/papers/q-2025-01-20-1600/",
+      "title": "Sparse Blossom: correcting a million errors per core second with minimum-weight matching",
+      "publisher": "Quantum",
+      "date": "2025-01-20",
+      "identifier": "Quantum 9, 1600 (2025)",
+      "doi": "10.22331/q-2025-01-20-1600",
+      "role": "primary",
+      "note": "Higgott and Gidney (Google Quantum AI). Peer-reviewed. Mean 0.62 µs/round for d-17 surface code at 0.1% noise; 97.4% of shots decoded below 1 µs on a single CPU core. Open-source PyMatching v2."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41928-024-01319-5",
+      "title": "A real-time, scalable, fast and resource-efficient decoder for a quantum computer",
+      "publisher": "Nature Electronics",
+      "date": "2025-01-07",
+      "identifier": "Nat. Electron. 8, 84-91 (2025)",
+      "doi": "10.1038/s41928-024-01319-5",
+      "role": "corroborating",
+      "note": "Barber et al. (Quantinuum/Riverlane). Peer-reviewed. Collision Clustering decoder: FPGA decodes 881-qubit surface code in 810 ns (>1 MHz) at 4.5% LUT usage; ASIC decodes 1,057-qubit surface code in 240 ns at 0.06 mm² and 8 mW. Preprint arXiv:2309.05558."
+     },
+     {
+      "url": "https://www.nature.com/articles/s41586-024-08449-y",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "Nature",
+      "date": "2025-01-01",
+      "identifier": "Nature 638, 920-926 (2025)",
+      "doi": "10.1038/s41586-024-08449-y",
+      "role": "corroborating",
+      "note": "Google Willow. Real-time decoding at distance-5: 63 µs average latency across one million cycles. Confirms real-time operation in a functioning below-threshold experiment."
+     },
+     {
+      "url": "https://arxiv.org/abs/2506.01779",
+      "title": "Improved belief propagation is sufficient for real-time decoding of quantum memory",
+      "publisher": "arXiv",
+      "date": "2025-06-02",
+      "identifier": "arXiv:2506.01779",
+      "doi": null,
+      "role": "corroborating",
+      "note": "IBM Quantum (Müller, Alexander, Beverland et al.). Relay-BP decoder for bivariate-bicycle and surface codes. Preprint; not peer-reviewed. v2 revised 2025-08-22."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-qldpc-bivariate-bicycle",
+     "relation": "enables"
+    },
+    {
+     "to": "enable-control-electronics",
+     "relation": "depends-on"
+    },
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "enables"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  },
+  {
+   "id": "qec-surface-code",
+   "title": "Surface code",
+   "summary": "The dominant quantum error-correcting code: a 2D lattice of qubits with nearest-neighbour interactions only, error threshold ~1%, and ~1000:1 physical-to-logical qubit overhead. Defined in the Fowler et al. 2012 PRA blueprint; basis of almost every fault-tolerant result on this board.",
+   "plain": "The best-understood scheme for turning unreliable qubits into a reliable one. It only needs neighbouring qubits to talk to each other, which makes it easy to build, but it is greedy: roughly a thousand physical qubits for one useful one. The 2012 Fowler-Martinis paper is the canonical blueprint — 54 pages showing how to lay out the qubits, measure errors, and run a universal quantum computer. Every major below-threshold demonstration on this board (Google Willow, Quantinuum Helios, IBM gross code) builds on or competes with this foundation.",
+   "area": "error-correction",
+   "cluster": null,
+   "readiness": "demonstrated",
+   "metrics": [
+    {
+     "name": "Typical physical-to-logical overhead",
+     "value": "~1000",
+     "unit": "physical qubits per logical qubit",
+     "note": "At code distance sufficient to suppress errors to useful levels; exact figure depends on physical error rate"
+    },
+    {
+     "name": "Error threshold",
+     "value": "~1",
+     "unit": "%",
+     "note": "Fowler et al. 2012 estimate; physical gate error must be below this for the code to help"
+    }
+   ],
+   "qdayImpact": 0,
+   "qdayReasoning": null,
+   "evidence": {
+    "claim": "Fowler, Mariantoni, Martinis and Cleland (Physical Review A 86, 032324, 2012; arXiv:1208.0928) provide the field-defining blueprint for surface code quantum computing on a 2D nearest-neighbour qubit lattice. The paper estimates size and speed of a surface code quantum computer, derives the ~1% error threshold, and describes the full gate set including logical qubit movement, braid transformations, and T-gate magic state injection. It is the primary reference for surface code architecture and is cited as foundation by every major QEC result on this board.",
+    "level": "E1",
+    "verified": "2026-08-11",
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/1208.0928",
+      "title": "Surface codes: Towards practical large-scale quantum computation",
+      "publisher": "Physical Review A",
+      "date": "2012-08-04",
+      "identifier": "Phys. Rev. A 86, 032324 (2012); arXiv:1208.0928",
+      "doi": "10.1103/PhysRevA.86.032324",
+      "role": "primary",
+      "note": "Fowler, Mariantoni, Martinis, Cleland. University of Melbourne and UCSB. 54-page theoretical architecture blueprint; freely accessible on arXiv. The canonical surface code reference. Peer-reviewed but theoretical/analytical, not experimental — E1 correct per schema. Experimental demonstrations of the surface code are carried in qec-below-threshold-surface-code (E5) and qec-error-correction-threshold (E4)."
+     }
+    ]
+   },
+   "links": [
+    {
+     "to": "qec-qldpc-bivariate-bicycle",
+     "relation": "competes-with"
+    },
+    {
+     "to": "qec-below-threshold-surface-code",
+     "relation": "evidence-for"
+    },
+    {
+     "to": "qec-colour-code",
+     "relation": "competes-with"
+    }
+   ],
+   "review": "imported from the Quantum Observatory; its agents checked it against its sources; not yet checked here",
+   "from": {
+    "repo": "stuartokin/quantum-observatory",
+    "imported": "2026-12-03"
+   }
+  }
+ ]
+}

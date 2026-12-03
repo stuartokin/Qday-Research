@@ -1,24 +1,4 @@
 {
- "scenarios": {
-  "fast": {
-   "label": "Aggressive",
-   "year": 2036,
-   "date": "2036-01-01T00:00:00Z",
-   "text": "Aggressive sits at the front edge of the GRI 2025 expert window — a CRQC \"quite possible\" (28–49%) within ~10 years. A risk-management lower bound, not a claim that RSA/ECC fails in 2036."
-  },
-  "weighted": {
-   "label": "Source-weighted",
-   "year": 2038,
-   "date": "2038-01-01T00:00:00Z",
-   "text": "Source-weighted takes the middle of the 10–15 year GRI window and cross-checks the NCSC 2035 deadline. It matches the roadmap-vs-requirement crossover on the Trends chart."
-  },
-  "cautious": {
-   "label": "Cautious",
-   "year": 2041,
-   "date": "2041-01-01T00:00:00Z",
-   "text": "Cautious uses the far edge of the GRI window — a CRQC \"likely\" (51–70%) within ~15 years. It assumes scaling, error correction and long-depth reliable execution stay genuinely hard."
-  }
- },
  "targets": {
   "rsa": {
    "label": "RSA-2048",

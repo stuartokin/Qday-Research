@@ -1,0 +1,40 @@
+{
+ "_readme": "The Q-Day clock's history. positions[0] is the original (Q-Day Research v3.5); every later entry is added by the weekly run and never edited. The page counts down to the latest position. Each position: earliest / likely / latest (YYYY-MM), the labels and words shown for each, the AI opinions behind it, the signals that moved it, and its sources.",
+ "label": "AI opinion, not a forecast, not checked by a person",
+ "rules": {
+  "_readme": "Used by scripts/clock.mjs. A move of the most likely date larger than this needs both AIs to move the same way by more than it; otherwise the move is capped and the rest waits.",
+  "maxMonthsWithoutAgreement": 12
+ },
+ "positions": [
+  {
+   "date": "2026-07-16",
+   "kind": "original",
+   "by": "Q-Day Research v3.5",
+   "earliest": "2036-01",
+   "likely": "2038-01",
+   "latest": "2041-01",
+   "labels": {
+    "fast": "Aggressive",
+    "weighted": "Source-weighted",
+    "cautious": "Cautious"
+   },
+   "text": {
+    "fast": "Aggressive sits at the front edge of the GRI 2025 expert window — a CRQC \"quite possible\" (28–49%) within ~10 years. A risk-management lower bound, not a claim that RSA/ECC fails in 2036.",
+    "weighted": "Source-weighted takes the middle of the 10–15 year GRI window and cross-checks the NCSC 2035 deadline. It matches the roadmap-vs-requirement crossover on the Trends chart.",
+    "cautious": "Cautious uses the far edge of the GRI window — a CRQC \"likely\" (51–70%) within ~15 years. It assumes scaling, error correction and long-depth reliable execution stay genuinely hard."
+   },
+   "opinions": [],
+   "signals": [],
+   "sources": [
+    {
+     "title": "Global Risk Institute — Quantum Threat Timeline Report 2025",
+     "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+    },
+    {
+     "title": "NCSC — Timelines for migration to post-quantum cryptography",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "_readme": "Dated evidence events that bear on when Q-Day comes. Each: date, direction (closer / further / none / disputed), title, summary, source {url, title, publisher, date, quote}, about (evidence item ids), by (model or script), checked (date the quote was found in the source), label. Added by the weekly run; never edited (a correction is a new entry with 'corrects').",
+ "signals": []
+}

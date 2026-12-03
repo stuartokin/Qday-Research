@@ -20,7 +20,7 @@ const DEVICES = [
 const TABS = ['clocks', 'trends', 'stack', 'plan', 'threats', 'vendors', 'learn'];
 // What must have been drawn on each tab (element id → at least this many children)
 const DRAWN = {
-  clocks: { scenario: 2 }, trends: { chartCollapse: 5, chartOutlook: 5, changelog: 3 }, stack: { stack: 4 },
+  clocks: { scenario: 2, motion: 2 }, trends: { chartCollapse: 5, chartOutlook: 5, changelog: 3 }, stack: { stack: 4 },
   plan: { chartGantt: 5, regs: 3, nodes: 2, chartSizes: 3 }, threats: { chartVuln: 5, vulnList: 5, attackList: 5 },
   vendors: { chartVendors: 5, chartOrgs: 5 }, learn: {},
 };
@@ -43,7 +43,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip').forEach(x => x.remove());
+  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved').forEach(x => x.remove());
   return c.innerText.replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
 
@@ -66,7 +66,7 @@ const tabText = page => page.evaluate(() => {
       for (const t of TABS) {
         await page.evaluate(t => showView(t), t); await page.waitForTimeout(500);
         const counts = await page.evaluate(ids => Object.fromEntries(Object.keys(ids).map(id => [id, (document.getElementById(id) || { childElementCount: -1 }).childElementCount])), DRAWN[t]);
-        const short = Object.entries(DRAWN[t]).filter(([id, n]) => counts[id] < n);
+        const short = Object.entries(DRAWN[t]).filter(([id, n]) => counts[id] < n && !(p === '/' && counts[id] === -1));   // new parts exist only in /next/
         T(dev.name, p, `${t} draws`, short.length === 0, JSON.stringify(counts));
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         T(dev.name, p, `${t} not wider than the screen`, wide <= 1, `${wide}px`);
@@ -84,6 +84,29 @@ const tabText = page => page.evaluate(() => {
       T(dev.name, p, 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
+  }
+  // The clock after it has moved (made-up data): motion, labels, signals, Mosca notice, escaping.
+  if (PATHS.includes('/next/')) {
+    const ctx = await browser.newContext({ viewport: DEVICES[0].viewport });
+    const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('dialog', d => { errors.push('dialog opened: ' + d.message()); d.dismiss(); });
+    await page.route('**/data/clock.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'clock-moved.json') }));
+    await page.route('**/data/signals.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'signals-moved.json') }));
+    // a reader who last saw the original, with answers that flip when Q-Day moves earlier
+    await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
+    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function');
+    await page.evaluate(() => closeWelcome());
+    const m = await page.evaluate(() => { const b = document.getElementById('motion'); return { text: b.innerText, html: b.innerHTML, label: document.getElementById('qScenarioLabel').textContent, links: [...b.querySelectorAll('a')].map(a => a.getAttribute('href')) }; });
+    T('moved', '/next/', 'motion says how far and which way', /6 months earlier than the original/.test(m.text), m.text.slice(0, 160));
+    T('moved', '/next/', 'AI opinions shown with the label and both models', m.text.includes('AI opinion, not a forecast') && m.text.includes('test-model-a') && m.text.includes('test-model-b'));
+    T('moved', '/next/', 'clock counts to the latest position', m.label === 'Most likely', m.label);
+    T('moved', '/next/', 'why it moved lists the signal', m.text.includes('TEST signal'));
+    T('moved', '/next/', 'AI text cannot add markup or script links', !/<script|<img/i.test(m.html) && !m.links.some(h => /^javascript:/i.test(h)), JSON.stringify(m.links));
+    const mv = await page.evaluate(() => { const x = document.getElementById('mX'), y = document.getElementById('mY'); x.value = 7; y.value = 5; x.dispatchEvent(new Event('input')); const n = document.getElementById('moscaMoved'); return { hidden: n.hidden, text: n.textContent }; });
+    T('moved', '/next/', 'Mosca says the answer changed because Q-Day moved', !mv.hidden && mv.text.includes('Q-Day moved'), JSON.stringify(mv));
+    T('moved', '/next/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
+    await ctx.close();
   }
   if (PATHS.length === 2) for (const [k, v] of Object.entries(texts)) {
     const [a, b] = [v[PATHS[0]], v[PATHS[1]]];
