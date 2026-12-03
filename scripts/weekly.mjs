@@ -12,7 +12,8 @@ import crypto from 'node:crypto';
 import { fetchText, htmlToText, parseFeed, pageDate, titleOf, fingerprint } from './text.mjs';
 import { checkItem, excerpt, norm, DIRECTIONS, KINDS } from './verify.mjs';
 import { combine } from './clock.mjs';
-import { Meter, CapReached, makeAsk } from './ai.mjs';
+import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
+import { threatSearch } from './threat-search.mjs';
 import { entities, verdictPass, stackPass, stackDue } from './opinions.mjs';
 import { cached } from './sources-check.mjs';
 
@@ -35,7 +36,7 @@ export const SCHEMA = {
 export const loadPrompts = () => {
   const rules = fs.readFileSync(P('agents', 'RULES.md'), 'utf8');
   const p = n => fs.readFileSync(P('agents', 'prompts', n + '.md'), 'utf8').replace('{{RULES}}', rules);
-  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack') };
+  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack'), threats: p('threat-search') };
 };
 
 // How the AIs see a claim's source check (RULES.md rule 9)
@@ -236,6 +237,13 @@ async function main() {
   const spent = monthSpent(data.run.runs, month);
   const meter = new Meter(cfg, spent);
   const ask = makeAsk(cfg, meter);
+  // The weekly threat search: pages it finds join this week's reading and go through the same checks
+  const threatNotes = [];
+  if (cfg.threats && !process.env.QDAY_DOCS) try {
+    const found = await threatSearch({ search: makeSearch({ ...cfg, search: { ...cfg.search, ...cfg.threats } }, meter), prompt: loadPrompts().threats,
+      since, today: day, seen: data.watch.seen, have: docs.map(d => d.url), log: m => { threatNotes.push(m); console.log(m); } });
+    found.forEach(d => docs.push({ id: `d${docs.length + 1}`, ...d }));
+  } catch (e) { if (!(e instanceof CapReached)) throw e; threatNotes.push(`Threat search skipped: ${e.message}`); }
   let res, stopped = null;
   try {
     res = await runWeek({ docs, data, ask, prompts: loadPrompts(), today });
@@ -245,6 +253,7 @@ async function main() {
     res = { signals: [], held: [], retry: docs.map(d => d.url), position: null, notes: [`Stopped: ${e.message}. This week was skipped.`] };
   }
 
+  res.notes.unshift(...threatNotes);
   // Step 5: vendor and organisation verdicts, then the Stack view (after the reading, so they see this week's evidence)
   let verd = { added: [], held: [] }, stackRes = { entry: null, held: [] };
   if (!stopped) try {

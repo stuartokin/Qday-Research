@@ -1,0 +1,36 @@
+{
+ "_readme": "What the weekly check for new vulnerabilities reads (scripts/vulns-new.mjs, no AI, no cost). NVD: the official US vulnerability database's data service, asked for records changed in the last lookbackDays with one of these weaknesses (CWE), each mapped to a category of the Threats chart (data/cat-meta.json); only records scored at least minScore (CVSS) and published within keepDays are kept. KEV: CISA's catalogue of vulnerabilities known to be exploited; entries added in the last lookbackDays with one of these weaknesses, or whose description matches 'match', are kept whatever their score. Add or remove weaknesses freely. A KEV entry with none of the weaknesses takes its category from matchCat (first match), else 'proto'.",
+ "nvd": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+ "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+ "lookbackDays": 8,
+ "keepDays": 365,
+ "minScore": 7,
+ "maxItems": 150,
+ "cwes": {
+  "CWE-327": "proto",
+  "CWE-326": "proto",
+  "CWE-328": "proto",
+  "CWE-757": "proto",
+  "CWE-208": "proto",
+  "CWE-385": "proto",
+  "CWE-295": "pki",
+  "CWE-296": "pki",
+  "CWE-297": "pki",
+  "CWE-299": "pki",
+  "CWE-347": "pki",
+  "CWE-321": "pki",
+  "CWE-322": "pki",
+  "CWE-323": "pki",
+  "CWE-324": "pki",
+  "CWE-325": "pki",
+  "CWE-338": "proto",
+  "CWE-330": "proto",
+  "CWE-310": "proto",
+  "CWE-320": "pki"
+ },
+ "match": "\\b(RSA|ECDSA|ECDH|EdDSA|elliptic.curve|X\\.509|certificate (validation|verification)|private keys?|signature (verification|validation|bypass)|cryptograph\\w*|OpenSSL|BoringSSL|wolfSSL|GnuTLS|mbed ?TLS|LibreSSL|Kyber|ML-KEM|ML-DSA|Dilithium)\\b",
+ "matchCat": {
+  "pki": "certificate|signature|private key|X\\.509",
+  "lib": "OpenSSL|BoringSSL|wolfSSL|GnuTLS|mbed ?TLS|LibreSSL"
+ }
+}

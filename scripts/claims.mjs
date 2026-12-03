@@ -75,6 +75,10 @@ function* rules() {
   for (const [i, e] of R.entities.entries()) for (const f of ['products', 'progress']) for (const [j, x] of (e[f] || []).entries())
     yield { file: 'readiness.json', path: `entities[${i}].${f}[${j}]`, label: `${e.name}: ${f === 'products' ? 'products' : 'post-quantum progress'}`, kind: 'fact', text: x.text,
       sources: [{ url: x.url, title: x.title, quote: x.quote, quoteBy: e.by, quoteFound: x.checked }], origin: 'Readiness pass (AI-written)', remove: { drop: true } };
+  // New vulnerabilities from NVD and CISA KEV (scripts/vulns-new.mjs): the description is the official record's own words
+  const V = fs.existsSync(path.join(ROOT, 'data', 'vulns-new.json')) ? D('vulns-new.json') : { items: [] };
+  for (const [i, v] of V.items.entries()) yield { file: 'vulns-new.json', path: `items[${i}].desc`, label: `${v.cve}: what it is`, kind: 'fact', text: v.desc,
+    sources: [{ url: v.url, title: `${v.cve} (NVD)`, quote: v.quote, quoteBy: 'NVD record (no AI)', quoteFound: v.found }], origin: 'Weekly vulnerability check (no AI)', remove: { drop: true } };
   const m = D('model.json');
   for (const k of Object.keys(m.targets)) yield { file: 'model.json', path: `targets.${k}.src`, label: `Qubits needed: ${m.targets[k].label}`, kind: 'fact', text: m.targets[k].src, sources: [], remove: { blank: ['src'] } };
   for (const [i, n] of m.ncsc.entries()) yield { file: 'model.json', path: `ncsc[${i}].info`, label: `NCSC ${n.year}: ${n.title}`, kind: 'fact', text: n.info, sources: src(n.href, 'NCSC'), remove: { blank: ['info'] } };

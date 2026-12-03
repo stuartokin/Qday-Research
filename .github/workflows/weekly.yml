@@ -13,6 +13,9 @@ name: Weekly run
 # It refreshes up to ten vendors' and organisations' Readiness a week (scripts/readiness.mjs, Claude with web search,
 # capped at £1 a week): sentences from their own or official pages, each quote and figure checked by the script, and a
 # stage that needs OpenAI to agree.
+# Each week it also searches the web for the past week's threats to public-key cryptography (scripts/threat-search.mjs,
+# one Claude web search, about £0.10 to £0.30), whose pages go through the same reading and checks, and lists new
+# vulnerabilities in cryptography, certificates and keys from NVD and CISA KEV (scripts/vulns-new.mjs, no AI).
 # It also gives labelled AI opinions (scripts/opinions.mjs): vendor and organisation verdicts from their own or official
 # pages (a change needs both AIs), both AIs' Stack gauges, and a "what this means" line for cryptographic threats.
 # Cost: Claude and OpenAI, estimated and capped per month (capGBP in agents/models.json: £10, raised to £20 while building); the run stops itself before
@@ -111,6 +114,9 @@ jobs:
           (cd tests && npm install --no-audit --no-fund && npx playwright install --with-deps chromium)
       - name: Script tests (nothing runs if these fail)
         run: cd scripts && npm test
+      - name: New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV (no AI, no cost)
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'collect'
+        run: node scripts/vulns-new.mjs ${{ env.MODE == 'collect' && '--dry' || '' }}
       - name: Check every claim's sources (no AI)
         if: env.MODE != 'collect' && env.MODE != 'dry'
         run: node scripts/sources-check.mjs

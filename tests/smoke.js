@@ -108,6 +108,7 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/verdicts.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'verdicts-moved.json') }));
     await page.route('**/data/stack.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'stack-moved.json') }));
     await page.route('**/data/readiness.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'readiness-moved.json') }));
+    await page.route('**/data/vulns-new.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'vulns-new-moved.json') }));
     // a reader who last saw the original, with answers that flip when Q-Day moves earlier
     await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function');
@@ -136,6 +137,8 @@ const tabText = page => page.evaluate(() => {
     const th = await page.evaluate(() => { showView('threats'); const b = document.getElementById('threatFeed'); return { text: b.innerText, imgs: b.querySelectorAll('img').length, rpt: [...b.querySelectorAll('a.rpt')].map(a => a.href) }; });
     T('moved', '/next/', 'Threats timeline lists the threat with its AI line, labelled', /Attack on post-quantum algorithms/.test(th.text) && /TEST meaning/.test(th.text) && /AI opinion/.test(th.text), th.text.slice(0, 200));
     T('moved', '/next/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 1 && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
+    const nv = await page.evaluate(() => { const c = document.querySelector('#vulnList .vuln[data-k="CVE-2026-99999"]'); return { card: c ? c.textContent : null, html: c ? c.innerHTML : '', unscored: !!document.querySelector('#vulnList .vuln[data-k="CVE-2026-99998"]') }; });
+    T('moved', '/next/', 'new vulnerabilities from NVD/KEV listed, marked new, escaped; unscored ones left off', !!nv.card && /exploited \(CISA KEV\)/.test(nv.card) && !/<img|<script/i.test(nv.html) && !nv.unscored, JSON.stringify(nv).slice(0, 200));
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
     T('moved', '/next/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
     T('moved', '/next/', 'vendor verdict escaped', !!vv && vv.imgs === 0);

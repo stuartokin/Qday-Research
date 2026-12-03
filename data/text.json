@@ -311,6 +311,8 @@
   "readyReview": "New stage under review by the AIs:",
   "readyProducts": "Products in scope",
   "readyProgress": "Post-quantum progress",
-  "readyOrig": "Original text, 16 Jul 2026"
+  "readyOrig": "Original text, 16 Jul 2026",
+  "vulnNew": "New · official record (NVD)",
+  "vulnNewKev": "New · exploited (CISA KEV)"
  }
 }

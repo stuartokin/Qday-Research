@@ -65,5 +65,13 @@
   "weeklyBudgetGBP": 1,
   "shareOfBudget": 0.85,
   "_note": "The Readiness pass (scripts/readiness.mjs): Claude (the search model above) with web search writes each vendor's and organisation's products and PQC progress as single sentences from its own or official pages; the script checks every quote and figure; OpenAI must agree a new stage. perWeek entities a week in the weekly run (those done longest ago first, each at most every everyDays), up to weeklyBudgetGBP; mode 'readiness' runs more by hand. About £0.10 an entity (estimate, 3 Dec 2026)."
+ },
+ "threats": {
+  "maxUses": 5,
+  "maxTokens": 4000,
+  "worstInTok": 80000,
+  "maxPages": 8,
+  "shareOfBudget": 1,
+  "_note": "The weekly threat search (scripts/threat-search.mjs) in the weekly run: one Claude (the search model above) web search for the past week's threats to public-key cryptography; the pages it finds join the week's reading and go through the same checks. About £0.10 to £0.30 a week (estimate, 3 Dec 2026); counted in the weekly run's cost and capped by the month's cap."
  }
 }
