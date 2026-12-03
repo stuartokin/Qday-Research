@@ -152,6 +152,10 @@
   {
    "name": "vulnsNew",
    "file": "vulns-new.json"
+  },
+  {
+   "name": "takeaways",
+   "file": "takeaways.json"
   }
  ]
 }

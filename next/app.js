@@ -71,6 +71,13 @@ function readyBlock(kind,name,orig){const e=readyEntry(kind,name);if(!e)return''
     ${list('readyProducts',e.products)}${list('readyProgress',e.progress)}
     <small class="ailab">${escH(e.label||'')} Models: ${escH([e.by,e.second&&e.second.model].filter(Boolean).join(' and '))}.</small>${reportLink(name,(e.progress&&e.progress[0]||{}).url)}
     <details class="rorig"><summary>${escH(TX('readyOrig'))}</summary>${orig}</details></div>`;}
+// This week's takeaway at the top of each tab (data/takeaways.json, AI-written from checked sources, labelled)
+function buildTakeaways(){const T=window.takeaways&&takeaways.tabs;if(!T)return;
+  Object.entries(T).forEach(([tab,t])=>{const sec=$('view-'+tab);if(!sec||!t.sentences||!t.sentences.length)return;
+    let box=sec.querySelector('.aitk');if(!box){box=document.createElement('div');box.className='ai5 aitk';const at=sec.querySelector('.vdesc')||sec.querySelector('.vhead');if(at)at.after(box);else sec.prepend(box);}
+    const cite=c=>c.url?`<a href="${safeUrl(c.url)}" target="_blank" rel="noopener" title="${escH(c.title||c.id)}">↗</a>`:'';
+    box.innerHTML=`<div class="aitk-h">${escH(TX('tkHead'))} <time>${escH(fmt(t.date))}</time></div><p>${t.sentences.map(x=>`${escH(x.text)}<sup class="tkc">${(x.cites||[]).map(cite).join('')}</sup>`).join(' ')}</p>
+      <small class="ailab">${escH(t.label||'')} Models: ${escH([t.by,t.review&&t.review.model].filter(Boolean).join(' and '))}.</small> ${reportLink(TX('tkHead')+' ('+tab+')')}`;});}
 function verdictBlock(kind,name){const vd=window.verdicts&&verdicts.history&&verdicts.history[kind+':'+name];
   const head=`<div class="silbl">Weekly AI verdict</div>`;
   if(!vd||!vd.length)return `<div class="ai5 vblock">${head}<div class="sitext">${escH(TX('verdictNone'))}</div>${reportLink(name)}</div>`;
@@ -687,6 +694,9 @@ const PV={checked:()=>CHECKED,
   sourceList:()=>model.sources.map(s=>`<p><a href="${s.u}" target="_blank" rel="noopener">${s.t} \u2197</a><br><span style="color:var(--faint)">${s.d}</span></p>`).join('')};
 const fillT=h=>String(h).replace(/\{\{(\w+)\}\}/g,(m,k)=>PV[k]?PV[k]():m);
 const panes=Object.fromEntries(Object.keys(TEXT.panes).map(k=>[k,()=>fillT(TEXT.panes[k].html)]));
+// "How this works" (the weekly run, sources, AI-written parts) heads the methodology pane, with a link in the menu
+if(panes.methodology&&TX('howItWorks')){const m=panes.methodology,mn=panes.menu;panes.methodology=()=>`<div class="ai5 howit">${TX('howItWorks')}</div>`+m();
+  if(mn)panes.menu=()=>mn().replace('<div class="menu">',`<div class="menu"><a class="ai5" href="#" onclick="open_('methodology');return false;">${escH(TX('howItWorksLink'))} ↗</a>`);}
 function open_(k){$('paneBody').innerHTML=(panes[k]||panes.sources)();$('drawer').classList.add('open');document.body.style.overflow='hidden';}
 function close_(){$('drawer').classList.remove('open');document.body.style.overflow='';}
 function toggleHmenu(e){if(e){e.stopPropagation();}const m=$('hmenu'),b=$('menuBtn');const willOpen=m.hidden;m.hidden=!willOpen;b.setAttribute('aria-expanded',willOpen?'true':'false');}
@@ -881,7 +891,7 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
   svg.appendChild(el('text',{x:cx,y:cy+8,fill:mut,'font-family':'monospace','font-size':7.2,'text-anchor':'middle',style:'pointer-events:none'},'= go round again'));
 }
 
-mergeNewVulns();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
+mergeNewVulns();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
 applyTargetText();setScenario(scen);mosca();
 tick();setInterval(tick,1000);

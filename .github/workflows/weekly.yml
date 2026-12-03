@@ -16,6 +16,8 @@ name: Weekly run
 # Each week it also searches the web for the past week's threats to public-key cryptography (scripts/threat-search.mjs,
 # one Claude web search, about £0.10 to £0.30), whose pages go through the same reading and checks, and lists new
 # vulnerabilities in cryptography, certificates and keys from NVD and CISA KEV (scripts/vulns-new.mjs, no AI).
+# Last, Claude writes a short takeaway for each tab from checked sources only (scripts/takeaways.mjs; every figure
+# checked against the cited quotes, OpenAI reviews each for fairness; a tab that fails keeps last week's).
 # It also gives labelled AI opinions (scripts/opinions.mjs): vendor and organisation verdicts from their own or official
 # pages (a change needs both AIs), both AIs' Stack gauges, and a "what this means" line for cryptographic threats.
 # Cost: Claude and OpenAI, estimated and capped per month (capGBP in agents/models.json: £10, raised to £20 while building); the run stops itself before

@@ -14,6 +14,7 @@ import { checkItem, excerpt, norm, DIRECTIONS, KINDS } from './verify.mjs';
 import { combine } from './clock.mjs';
 import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
 import { threatSearch } from './threat-search.mjs';
+import { takeawayPass } from './takeaways.mjs';
 import { entities, verdictPass, stackPass, stackDue } from './opinions.mjs';
 import { cached } from './sources-check.mjs';
 
@@ -36,7 +37,7 @@ export const SCHEMA = {
 export const loadPrompts = () => {
   const rules = fs.readFileSync(P('agents', 'RULES.md'), 'utf8');
   const p = n => fs.readFileSync(P('agents', 'prompts', n + '.md'), 'utf8').replace('{{RULES}}', rules);
-  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack'), threats: p('threat-search') };
+  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack'), threats: p('threat-search'), takeaways: p('takeaways'), takeaways2: p('takeaways2') };
 };
 
 // How the AIs see a claim's source check (RULES.md rule 9)
@@ -265,6 +266,23 @@ async function main() {
   res.held.push(...verd.held);
   if (stackRes.held.length) res.notes.push(...stackRes.held.map(h => `Stack: ${h}`));
 
+  // This week's takeaways for each tab, from checked claims, this run's evidence and the AI views above
+  const takeaways = readJson('data/takeaways.json', { tabs: {} });
+  let tk = { written: [], held: [] };
+  if (!stopped) try {
+    const pos = res.position || data.clock.positions.at(-1);
+    const views = (stackRes.entry || data.stack.history.at(-1))?.models || [];
+    const extra = [
+      { kind: 'clock', id: 'clock', text: `This site's Q-Day estimate (${pos.date}): earliest ${pos.earliest}, most likely ${pos.likely}, latest ${pos.latest}; first estimate ${data.clock.positions[0].likely}.`,
+        quote: `earliest ${pos.earliest}, most likely ${pos.likely}, latest ${pos.latest}; first estimate ${data.clock.positions[0].likely}`, url: null, title: 'This site\'s clock', date: pos.date },
+      ...views.flatMap(m => m.components.map(c => ({ kind: 'stack', id: `stack:${m.provider}:${c.name}`, text: `${m.model}'s view of ${c.name}: ${c.gauge} out of 100. ${c.why}`, quote: `${c.name}: ${c.gauge} out of 100`, url: null, title: 'AI view (Stack)', date: day }))),
+      ...Object.entries(data.verdicts.history).map(([k, h]) => [k, h.filter(x => x.agreed).at(-1)]).filter(([, v]) => v)
+        .map(([k, v]) => ({ kind: 'verdict', id: `verdict:${k}`, text: `${k.split(':')[1]}: ${v.verdict} (${v.date}). ${v.summary}`, quote: v.source.quote, url: v.source.url, title: v.source.title, date: v.date })),
+    ];
+    tk = await takeawayPass({ slots: readJson('agents/takeaways.json').slots, claims: data.claims, signals: [...data.signals, ...res.signals], extra, store: takeaways, ask, prompts: loadPrompts(), today: day, log: m => res.notes.push(m) });
+  } catch (e) { if (!(e instanceof CapReached)) throw e; stopped = e.message; res.notes.push(`Stopped before the takeaways: ${e.message}`); }
+  res.held.push(...tk.held.map(h => ({ date: day, url: null, title: `Takeaway (${h.tab})${h.text ? ': ' + h.text : ''}`, quote: null, reason: h.reason, by: 'takeaways' })));
+
   const cost = +(meter.spentGBP - spent).toFixed(4);
   const run = { date: day, read: docs.length, signals: res.signals.length, held: res.held.length, verdicts: verd.added.length, stack: !!stackRes.entry, clockMoved: !!res.position && res.position.likely !== data.clock.positions.at(-1).likely,
     models: [...new Set(meter.calls.map(c => c.model))], costGBP: cost, monthGBP: +meter.spentGBP.toFixed(4), capGBP: cfg.capGBP,
@@ -282,6 +300,7 @@ async function main() {
   const ch = [
     ...res.signals.map(s => ({ date: day, kind: 'signal', ref: s.id, text: `New evidence (${s.direction}): ${s.title}` })),
     ...verd.added.map(v => ({ date: day, kind: 'verdict', ref: v.key, text: v.agreed ? `${v.name}: ${v.verdict} (AI opinion)` : `${v.name}: under review by the AIs` })),
+    ...(tk.written.length ? [{ date: day, kind: 'takeaways', ref: day, text: `This week's takeaways rewritten: ${tk.written.join(', ')}.` }] : []),
     ...(stackRes.entry ? [{ date: day, kind: 'stack', ref: day, text: 'Stack: both AIs gave their view of each part.' }] : []),
     ...(res.position ? [{ date: day, kind: 'clock', ref: day, text: res.position.likely === data.clock.positions.at(-2).likely ? `Clock reconsidered by both AIs; most likely date unchanged (${res.position.likely}).` : `Clock moved: most likely ${data.clock.positions.at(-2).likely} → ${res.position.likely}.` }] : []),
   ];
@@ -300,6 +319,7 @@ async function main() {
   write('data/verdicts.json', data.verdicts);
   if (stackRes.entry) { data.stack.history.push(stackRes.entry); }
   write('data/stack.json', data.stack);
+  write('data/takeaways.json', takeaways);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     `### Weekly run ${day}\n\nRead ${run.read}, new signals ${run.signals}, held ${run.held}, clock ${res.position ? `${res.position.earliest} / **${res.position.likely}** / ${res.position.latest}` : 'not reconsidered'}.\n\nCost this run £${cost.toFixed(2)}; this month £${run.monthGBP.toFixed(2)} of £${cfg.capGBP}.${run.warning ? ' **' + run.warning + '**' : ''}\n\n${res.notes.map(n => '- ' + n).join('\n')}\n`);
 }

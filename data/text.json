@@ -313,6 +313,9 @@
   "readyProgress": "Post-quantum progress",
   "readyOrig": "Original text, 16 Jul 2026",
   "vulnNew": "New · official record (NVD)",
-  "vulnNewKev": "New · exploited (CISA KEV)"
+  "vulnNewKev": "New · exploited (CISA KEV)",
+  "howItWorks": "<h2>How this works</h2><h3>Every week</h3><p>Each Monday the page updates itself. A script reads the week’s papers, news and official pages, and an AI web search looks for new threats to public-key cryptography. Claude picks out the evidence, each item with words copied from its source; a script checks every quote and figure against the source word for word; a second AI (OpenAI) gives its own view; both reconsider the clock. New vulnerabilities in cryptography, certificates and keys come from the official US vulnerability database (NVD) and CISA’s list of vulnerabilities known to be exploited, in their own words.</p><h3>Sources</h3><p>Every factual claim is checked against its source every week and marked ✓ confirmed or ≈ partly confirmed, with the quote and a link. A claim with no checked source is searched for on the web, official sources first; if none is found it is removed from the page and searched for again a month later. The Sources pane lists what was removed and why.</p><h3>AI-written parts</h3><p>The takeaway at the top of each tab, the Readiness entries, the vendor and organisation verdicts, the Stack views and the “what this means” lines on threats are written by AI from checked sources only, and labelled. A script checks their quotes and figures and a second AI reviews them, but no person has checked them: use “Report an error” if something is wrong.</p>",
+  "howItWorksLink": "How this works",
+  "tkHead": "This week"
  }
 }

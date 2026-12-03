@@ -1,0 +1,11 @@
+{
+ "_readme": "This week's takeaways (scripts/takeaways.mjs, in the weekly run): one short AI-written summary at the top of each tab. For each tab: topic (what the summary is about, given to the AI), claimFiles and paths (which checked claims it may draw on: data files, and the start of the claim's path inside them), signals (true for all of the week's evidence, or a pattern matched against each item's kind and threat), extra (other checked items: clock, stack, verdict). Add, remove or reword freely.",
+ "slots": [
+  { "tab": "clocks", "topic": "Where the Q-Day estimate stands, whether it moved this week and why, and what the deadlines mean", "claimFiles": ["model.json"], "paths": ["targets", "ncsc"], "signals": true, "extra": ["clock"] },
+  { "tab": "trends", "topic": "Qubits needed to break RSA and elliptic curves against qubits built, and what experts expect", "claimFiles": ["collapse.json", "outlook.json", "gri-curve.json"], "signals": "hardware|estimate|quantum-cryptanalysis" },
+  { "tab": "stack", "topic": "How far along each part of a cryptographically relevant quantum computer is", "claimFiles": ["model.json"], "paths": ["components"], "signals": "hardware|estimate", "extra": ["stack"] },
+  { "tab": "plan", "topic": "Migration deadlines and what organisations should be doing now", "claimFiles": ["model.json", "gantt.json", "deadlines.json"], "paths": ["regulations", "ncsc", "[", "deadlines"], "signals": "deadline|warning|hndl" },
+  { "tab": "threats", "topic": "Threats to public-key cryptography now: vulnerabilities, attacks and new research", "claimFiles": ["vulns.json", "attacks.json", "vulns-new.json"], "signals": "attack|quantum-cryptanalysis|pqc-attack|classical-break|hndl|warning" },
+  { "tab": "vendors", "topic": "How vendors and organisations are getting ready for post-quantum cryptography", "claimFiles": ["readiness.json", "vendors.json", "orgs.json"], "extra": ["verdict"] }
+ ]
+}

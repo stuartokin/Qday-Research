@@ -1,0 +1,7 @@
+{
+ "tabs": {
+  "trends": { "date": "2026-12-07", "by": "test-model-a", "review": { "model": "test-model-b", "reason": "fair" }, "label": "AI-written TEST label",
+    "sentences": [ { "text": "TEST takeaway sentence <img src=x onerror=alert(1)> with a-very-long-unbroken-word-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "cites": [ { "id": "x", "url": "https://www.ncsc.gov.uk/x", "title": "NCSC" } ] } ] },
+  "nosuchtab": { "date": "2026-12-07", "sentences": [ { "text": "ignored", "cites": [] } ] }
+ }
+}

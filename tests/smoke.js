@@ -109,6 +109,7 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/stack.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'stack-moved.json') }));
     await page.route('**/data/readiness.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'readiness-moved.json') }));
     await page.route('**/data/vulns-new.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'vulns-new-moved.json') }));
+    await page.route('**/data/takeaways.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'takeaways-moved.json') }));
     // a reader who last saw the original, with answers that flip when Q-Day moves earlier
     await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function');
@@ -137,6 +138,10 @@ const tabText = page => page.evaluate(() => {
     const th = await page.evaluate(() => { showView('threats'); const b = document.getElementById('threatFeed'); return { text: b.innerText, imgs: b.querySelectorAll('img').length, rpt: [...b.querySelectorAll('a.rpt')].map(a => a.href) }; });
     T('moved', '/next/', 'Threats timeline lists the threat with its AI line, labelled', /Attack on post-quantum algorithms/.test(th.text) && /TEST meaning/.test(th.text) && /AI opinion/.test(th.text), th.text.slice(0, 200));
     T('moved', '/next/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 1 && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
+    const tk = await page.evaluate(() => { showView('trends'); const b = document.querySelector('#view-trends .aitk'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, links: b.querySelectorAll('sup a').length, others: document.querySelectorAll('.aitk').length } : null; });
+    T('moved', '/next/', 'this week\'s takeaway at the top of the tab, cited, labelled with both models, escaped', !!tk && /TEST takeaway sentence/.test(tk.text) && /AI-written TEST label/.test(tk.text) && /test-model-b/.test(tk.text) && tk.links === 1 && tk.imgs === 0 && tk.others === 1, JSON.stringify(tk).slice(0, 200));
+    const how = await page.evaluate(() => { open_('menu'); const m = document.getElementById('paneBody').textContent; open_('methodology'); const t = document.getElementById('paneBody').textContent; close_(); return { menu: /How this works/.test(m), pane: /How this works/.test(t) && /Every week/.test(t) && /Methodology/.test(t) }; });
+    T('moved', '/next/', '"How this works" in the menu and at the top of the methodology pane', how.menu && how.pane, JSON.stringify(how));
     const nv = await page.evaluate(() => { const c = document.querySelector('#vulnList .vuln[data-k="CVE-2026-99999"]'); return { card: c ? c.textContent : null, html: c ? c.innerHTML : '', unscored: !!document.querySelector('#vulnList .vuln[data-k="CVE-2026-99998"]') }; });
     T('moved', '/next/', 'new vulnerabilities from NVD/KEV listed, marked new, escaped; unscored ones left off', !!nv.card && /exploited \(CISA KEV\)/.test(nv.card) && !/<img|<script/i.test(nv.html) && !nv.unscored, JSON.stringify(nv).slice(0, 200));
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
@@ -160,9 +165,9 @@ const tabText = page => page.evaluate(() => {
   if (PATHS.includes('/next/')) {
     const ctx = await browser.newContext({ viewport: DEVICES[1].viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
-    for (const [f, fx] of [['signals', 'signals-moved'], ['verdicts', 'verdicts-moved'], ['stack', 'stack-moved'], ['clock', 'clock-moved'], ['readiness', 'readiness-moved']]) await page.route(`**/data/${f}.json`, r => r.fulfill({ path: path.join(__dirname, 'fixtures', fx + '.json') }));
+    for (const [f, fx] of [['signals', 'signals-moved'], ['verdicts', 'verdicts-moved'], ['stack', 'stack-moved'], ['clock', 'clock-moved'], ['readiness', 'readiness-moved'], ['takeaways', 'takeaways-moved']]) await page.route(`**/data/${f}.json`, r => r.fulfill({ path: path.join(__dirname, 'fixtures', fx + '.json') }));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function'); await page.evaluate(() => closeWelcome());
-    for (const [t, act] of [['threats', ''], ['vendors', "showVendInfo('Cloudflare')"], ['stack', "document.querySelectorAll('#stack .comp').forEach(c => toggleCard(c))"]]) {
+    for (const [t, act] of [['trends', ''], ['threats', ''], ['vendors', "showVendInfo('Cloudflare')"], ['stack', "document.querySelectorAll('#stack .comp').forEach(c => toggleCard(c))"]]) {
       await page.evaluate(([t, act]) => { showView(t); if (act) eval(act); }, [t, act]); await page.waitForTimeout(300);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       T('phone', 'step5', `${t} AI parts not wider than the screen`, wide <= 1, `${wide}px`);

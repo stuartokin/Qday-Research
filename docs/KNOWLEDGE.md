@@ -117,10 +117,51 @@ points go). The weekly run leaves withdrawn evidence out of what the AIs see.
   is held (the last view is kept and noted). Shown in each Stack card under "AI view".
 - Vendor blogs added to the feeds (Cloudflare, AWS Security, Microsoft Security), each scoped to post-quantum words.
 
+## Sources on every tab, Readiness, threat search, new vulnerabilities, takeaways (3 Dec 2026)
+
+- **Source badges everywhere.** `next/withdraw.js` `tagClaims` runs before anything is removed and marks each
+  claim's place in the data with a hidden `_c` (on the object that holds the field, `_c[field]`, and on a list item
+  that is a claim as a whole, `_c['']`). `next/app.js` `chkOf` (full badge), `chkMini` (inline ✓/≈ + link), `chkTip`
+  (one line in chart tooltips) and `srcRow` (a row of checked sources under a chart) read it, so a badge stays on its
+  own item when removed items shift a list. Used on Plan (NCSC deadlines, regulation milestones, Gantt), sizes,
+  Trends charts, the Threats chart (ransomware volume), Learn (frameworks, cycle, constellation, recommendations).
+- **Source search, second pass.** `agents/prompts/source-search.md` now asks for pages stating part of a long claim
+  (marked partly). A claim for which no page at all was found is searched again at once whenever that prompt
+  changes (`sourceSearch.prompt` = a hash of the prompt; `needsSearch`).
+- **Readiness** (`scripts/readiness.mjs`, `data/readiness.json`): Claude (the search model) with web search writes
+  each vendor's and organisation's products and post-quantum progress as single sentences, each with a page and
+  words copied from it. Kept only if the page is the entity's own (`ownHost`) or official (`officialHosts`), the
+  quote is on the page word for word (the script reads it) and every figure in the sentence is in the quote
+  (`checkSentence`); the rest go to `held` with the reason. A stage on a fixed scale (in use / being tested / plan
+  published / no public plan / can't tell): a new one needs OpenAI to agree (`readiness2.md`), otherwise
+  `underReview` and the old stage stands. If nothing passes, the earlier entry stays. Ten a week in the full run
+  (`readiness.perWeek`), never done first then oldest, each at most every 28 days; mode `readiness` runs more by
+  hand. Each sentence is a claim (`readiness.json:entities[i].products[j]`), checked weekly like the rest. The page
+  shows it in the vendor and organisation panels, with the v3.5 text under "Original text".
+- **Threat search** (`scripts/threat-search.mjs`, inside `weekly.mjs` after collecting): one Claude web search for
+  the past week's threats to public-key cryptography (`prompts/threat-search.md`, official and papers first, up to
+  eight pages, dated inside the week, not seen before). The pages join the week's documents and go through the
+  same extraction, checks and second opinion; threat items appear in the Threats timeline.
+- **New vulnerabilities** (`scripts/vulns-new.mjs`, no AI, before the source check): NVD's data service, records
+  changed in the last 8 days with a weakness listed in `agents/vulns.json` (each mapped to a Threats category),
+  CVSS 7 or more; plus CISA KEV entries added in the same days about cryptography (looked up in NVD for the score).
+  `data/vulns-new.json`, kept a year; the page adds scored ones to the Threats chart and list, marked "New", in the
+  record's own words (escaped). Each description is a claim with the NVD record as source. Mode `collect` prints
+  what it would keep without writing.
+- **Takeaways** (`scripts/takeaways.mjs`, inside `weekly.mjs` after the opinions, `data/takeaways.json`): one
+  summary at the top of each tab, from the items that tab may use (`agents/takeaways.json`: checked claims from
+  given files and paths, the evidence, the clock, the Stack views, agreed verdicts). Each sentence cites item ids;
+  the script checks the ids exist and every figure is in a cited item's checked quote (`checkTab`); OpenAI reviews
+  each tab for fairness (`takeaways2.md`). A tab that fails keeps last week's. Shown as "This week" with ↗ links to
+  the cited sources, the label, both models and "Report an error".
+- **How this works**: `strings.howItWorks` in `data/text.json`, put at the top of the methodology pane and linked
+  from the menu by `app.js`.
+
 ## The weekly run (step 4, 3 Dec 2026)
 
 `.github/workflows/weekly.yml`, Mondays 05:17 UTC, or by hand (Actions → Weekly run → Run workflow; mode `full`,
-`dry` = everything but publish, `collect` = only list what would be read, no AI, no cost).
+`dry` = everything but publish, `collect` = only list what would be read, no AI, no cost; `sources`, `quotes`,
+`search`, `readiness` run one catch-up job with the budget given).
 
 1. **Switch job**: `automation.json` here and the master in stuartokin.github.io (scheduled runs stop if paused).
 2. **Collect** (`scripts/weekly.mjs` → `collect`, `scripts/text.mjs`): the feeds in `agents/sources.json` (arXiv,
