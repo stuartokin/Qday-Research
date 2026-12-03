@@ -12,6 +12,209 @@
     "claude-sonnet-5-5",
     "claude-opus-5-5"
    ],
+   "costGBP": 2.2941,
+   "monthGBP": null,
+   "capGBP": 2.5,
+   "notes": [
+    "Searched for sources for 60 claims (84 web searches); 144 still waiting; cost £2.29 (budget £2.5)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 37344,
+     "out": 934,
+     "searches": 6,
+     "costGBP": 0.1152
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 46259,
+     "out": 1015,
+     "searches": 6,
+     "costGBP": 0.1301
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 61951,
+     "out": 1778,
+     "searches": 6,
+     "costGBP": 0.1613
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 38168,
+     "out": 1251,
+     "searches": 4,
+     "costGBP": 0.1031
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 50305,
+     "out": 1480,
+     "searches": 6,
+     "costGBP": 0.1403
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 96870,
+     "out": 1312,
+     "searches": 6,
+     "costGBP": 0.2135
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 36527,
+     "out": 837,
+     "searches": 3,
+     "costGBP": 0.0891
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 42644,
+     "out": 1444,
+     "searches": 5,
+     "costGBP": 0.1198
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 46008,
+     "out": 1111,
+     "searches": 6,
+     "costGBP": 0.1305
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 40731,
+     "out": 1937,
+     "searches": 6,
+     "costGBP": 0.1287
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 49000,
+     "out": 1152,
+     "searches": 6,
+     "costGBP": 0.1356
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 58393,
+     "out": 1535,
+     "searches": 6,
+     "costGBP": 0.1537
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 45940,
+     "out": 1195,
+     "searches": 6,
+     "costGBP": 0.1311
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 37359,
+     "out": 1338,
+     "searches": 6,
+     "costGBP": 0.1185
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 57932,
+     "out": 1239,
+     "searches": 6,
+     "costGBP": 0.1506
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 7201,
+     "out": 218,
+     "costGBP": 0.0265
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 16005,
+     "out": 505,
+     "costGBP": 0.0593
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10591,
+     "out": 563,
+     "costGBP": 0.0429
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 14730,
+     "out": 626,
+     "costGBP": 0.0572
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13627,
+     "out": 969,
+     "costGBP": 0.0591
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 6312,
+     "out": 487,
+     "costGBP": 0.028
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "job": "source search",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+   ],
    "costGBP": 3.5215,
    "monthGBP": null,
    "capGBP": 4,

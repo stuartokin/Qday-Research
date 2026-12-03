@@ -15,16 +15,16 @@
   "assessment": "The site's own assessment (opinion)"
  },
  "counts": {
-  "confirmed": 24,
-  "partial": 190,
-  "quote-missing": 88,
+  "confirmed": 159,
+  "partial": 83,
+  "quote-missing": 62,
   "quote-not-found": 0,
-  "blocked": 27,
+  "blocked": 9,
   "not-text": 0,
   "link-broken": 2,
-  "unchecked": 15,
-  "no-source": 70,
-  "withdrawn": 0,
+  "unchecked": 0,
+  "no-source": 71,
+  "withdrawn": 31,
   "site": 0,
   "assessment": 60
  },
@@ -83,8 +83,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "20"
      ],
@@ -118,7 +118,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[0].crypto",
@@ -357,8 +357,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "3",
       "2"
@@ -394,7 +394,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[1].crypto",
@@ -453,8 +453,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "3",
       "140"
@@ -490,7 +490,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[1].why",
@@ -662,7 +662,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 2.",
      "foundFigures": [
       "16"
      ],
@@ -681,7 +681,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 2.",
      "foundFigures": [
       "16"
      ],
@@ -700,7 +700,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 2.",
      "foundFigures": [],
      "missingFigures": [
       "16",
@@ -717,7 +717,19 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.darkreading.com/cyber-risk/amazon-ibm-move-swiftly-on-post-quantum-cryptographic-algorithms-selected-by-nist",
+      "kind": "press",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[2].why",
@@ -794,8 +806,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "260801b57f35fd62",
@@ -823,7 +835,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[3].crypto",
@@ -848,8 +860,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "131",
       "2024",
@@ -890,7 +902,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[3].why",
@@ -957,8 +969,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "11",
       "2025"
@@ -995,7 +1007,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[4].crypto",
@@ -1155,8 +1167,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "b5873a4afc83e659",
@@ -1186,7 +1198,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[5].crypto",
@@ -1364,8 +1376,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "7d40b2a42678f651",
@@ -1393,7 +1405,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[6].crypto",
@@ -1434,8 +1446,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "3",
       "2024"
@@ -1453,7 +1465,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[6].why",
@@ -1549,8 +1561,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "b41ee840cdde16f2",
@@ -1565,7 +1577,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[7].crypto",
@@ -1749,9 +1761,10 @@
      "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
-     "searchedFingerprint": "e8c5f67a41cf3784"
+     "searchedFingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://www.encryptionconsulting.com/pqc-cert-with-quantum-safe-hsm/",
@@ -1775,7 +1788,12 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[8].crypto",
@@ -1801,8 +1819,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "5",
       "13.8.0",
@@ -1811,10 +1829,11 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://www.encryptionconsulting.com/pqc-cert-with-quantum-safe-hsm/",
@@ -1845,7 +1864,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[8].why",
@@ -1873,7 +1892,8 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784"
+     "fingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://www.encryptionconsulting.com/pqc-cert-with-quantum-safe-hsm/",
@@ -1930,8 +1950,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "aa93a142ffe7085e",
@@ -1946,7 +1966,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[9].crypto",
@@ -1997,8 +2017,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "8784",
       "9.18",
@@ -2021,7 +2041,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[9].why",
@@ -2091,8 +2111,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "25493ebce74d7105",
@@ -2111,7 +2131,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1bf3ef440a585448",
+     "fingerprint": "ac31c7a400794e48",
      "changed": "2026-12-03"
     }
    ],
@@ -2121,7 +2141,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[10].crypto",
@@ -2166,7 +2186,7 @@
      "missingFigures": [
       "2025"
      ],
-     "fingerprint": "1bf3ef440a585448",
+     "fingerprint": "ac31c7a400794e48",
      "changed": "2026-12-03"
     }
    ],
@@ -2176,7 +2196,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[10].why",
@@ -2219,7 +2244,7 @@
       "2022"
      ],
      "missingFigures": [],
-     "fingerprint": "1bf3ef440a585448",
+     "fingerprint": "ac31c7a400794e48",
      "changed": "2026-12-03"
     }
    ],
@@ -2260,7 +2285,12 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[11].crypto",
@@ -2282,8 +2312,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "8784"
      ],
@@ -2300,7 +2330,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[11].why",
@@ -2357,11 +2387,11 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "9b3cbc023c608cb6",
+     "fingerprint": "a08df5a84f37b727",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2374,7 +2404,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[12].crypto",
@@ -2397,14 +2427,14 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "7.4",
       "7.6"
      ],
      "missingFigures": [],
-     "fingerprint": "9b3cbc023c608cb6",
+     "fingerprint": "a08df5a84f37b727",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2417,7 +2447,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[12].why",
@@ -2445,7 +2475,7 @@
      "missingFigures": [
       "203"
      ],
-     "fingerprint": "9b3cbc023c608cb6",
+     "fingerprint": "a08df5a84f37b727",
      "changed": "2026-12-03"
     }
    ],
@@ -2492,9 +2522,29 @@
      "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0002110105/000162827926000511/filename1.htm",
+     "title": "Quantinuum Inc. - Form DRS/A - FY2026",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Quantinuum is a majority-owned subsidiary of Honeywell International Inc.",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "0efa9e3409aa6af5",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "0efa9e3409aa6af5"
     }
    ],
    "since": "2026-12-03",
@@ -2503,7 +2553,18 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/0002110105/000162827926000511/filename1.htm",
+      "kind": "official",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[13].crypto",
@@ -2525,8 +2586,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "360"
      ],
@@ -2549,9 +2610,10 @@
      "missingFigures": [
       "360"
      ],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "783455c4a906447d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2560,7 +2622,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[13].why",
@@ -2597,7 +2659,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2624,8 +2687,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1835da53d3fd1bdc",
@@ -2653,7 +2716,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[14].crypto",
@@ -2711,7 +2774,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[14].why",
@@ -2792,9 +2860,10 @@
      "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2803,7 +2872,12 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[15].crypto",
@@ -2848,9 +2922,10 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2859,7 +2934,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[15].why",
@@ -2902,7 +2982,8 @@
      "missingFigures": [
       "2035"
      ],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2946,7 +3027,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -2955,7 +3037,12 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[16].crypto",
@@ -2990,14 +3077,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -3006,7 +3094,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[16].why",
@@ -3049,7 +3137,8 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -3076,8 +3165,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "9fea8412981baeb8",
@@ -3107,7 +3196,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[17].crypto",
@@ -3501,8 +3590,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "10",
       "9"
@@ -3520,7 +3609,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[19].crypto",
@@ -3545,7 +3634,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 2 of 3.",
      "foundFigures": [
       "10",
       "10.1"
@@ -3577,7 +3666,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 2 of 3.",
      "foundFigures": [
       "10",
       "10.1"
@@ -3597,7 +3686,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 3 of 3.",
      "foundFigures": [
       "10",
       "10.1",
@@ -3607,6 +3696,30 @@
      "fingerprint": "1313edc605764c98",
      "searched": "2026-12-03",
      "searchedFingerprint": "1313edc605764c98"
+    },
+    {
+     "url": "https://access.redhat.com/security/pqc/rhel",
+     "title": "Red Hat Enterprise Linux - Post-Quantum Cryptography",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Starting with RHEL 10.1, the system-wide DEFAULT crypto policy automatically prefers and enforces quantum-resistant parameters using hybrid key exchange (for example, ML-KEM combined with classical curves) for standard TLS and SSH traffic.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "7a1520d015f8b40a",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 4.20.",
+     "foundFigures": [
+      "10",
+      "10.1"
+     ],
+     "missingFigures": [
+      "4.20"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "7a1520d015f8b40a",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -3615,7 +3728,22 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.redhat.com/en/blog/building-levee-why-red-hats-post-quantum-strategy-already-production",
+      "result": "already a source"
+     },
+     {
+      "url": "https://access.redhat.com/security/pqc/rhel",
+      "kind": "company",
+      "result": "quote-missing"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[19].why",
@@ -3719,8 +3847,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "b04111ff389984f1",
@@ -3735,7 +3863,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[20].crypto",
@@ -3755,8 +3883,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "24932a43278a482e",
@@ -3786,7 +3914,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[20].why",
@@ -3876,7 +4004,12 @@
      "prod"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[21].crypto",
@@ -3922,6 +4055,36 @@
      "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://thequantuminsider.com/2026/09/15/oracle-java-27-post-quantum-cryptography-support/",
+     "title": "Oracle Java 27 Adds Post-Quantum Hybrid Key Exchange for TLS 1.3",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "JEP 527 adds post-quantum hybrid key exchange, while JEP 538 adds PEM encoding support and JEP 536 adds in-process data redaction for Java Flight Recorder.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "23d3cc339b538780",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 24, 496, 497, 203, 204, 26.",
+     "foundFigures": [
+      "1.3",
+      "527",
+      "2"
+     ],
+     "missingFigures": [
+      "24",
+      "496",
+      "497",
+      "203",
+      "204",
+      "26"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "23d3cc339b538780",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -3930,7 +4093,22 @@
      "crypto"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://blogs.oracle.com/security/post-quantum-cryptography",
+      "result": "already a source"
+     },
+     {
+      "url": "https://thequantuminsider.com/2026/09/15/oracle-java-27-post-quantum-cryptography-support/",
+      "kind": "press",
+      "result": "quote-missing"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[21].why",
@@ -3995,8 +4173,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "4ea7277b23c4d4b2",
@@ -4015,9 +4193,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "fa2656aedfe21867",
+     "fingerprint": "d65c04a79fa7ff25",
      "searched": "2026-12-03",
-     "searchedFingerprint": "fa2656aedfe21867"
+     "searchedFingerprint": "fa2656aedfe21867",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4026,7 +4205,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[22].crypto",
@@ -4092,9 +4271,10 @@
       "384",
       "1024"
      ],
-     "fingerprint": "fa2656aedfe21867",
+     "fingerprint": "d65c04a79fa7ff25",
      "searched": "2026-12-03",
-     "searchedFingerprint": "fa2656aedfe21867"
+     "searchedFingerprint": "fa2656aedfe21867",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4149,7 +4329,8 @@
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "fa2656aedfe21867"
+     "fingerprint": "d65c04a79fa7ff25",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4194,6 +4375,27 @@
      "note": "the site answered 429",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/HashiCorp",
+     "title": "HashiCorp",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "IBM completed its acquisition of HashiCorp on 27 February 2025 in a transaction valued at US$6.4 billion.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "0416bd90269a650e",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2025"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "0416bd90269a650e"
     }
    ],
    "since": "2026-12-03",
@@ -4202,7 +4404,24 @@
      "prod"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.govconwire.com/articles/ibm-closes-hashicorp-acquisition",
+      "kind": "press",
+      "result": "blocked",
+      "note": "the site answered 403"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/HashiCorp",
+      "kind": "other",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[23].crypto",
@@ -4240,6 +4459,27 @@
      "note": "the site answered 429",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://github.com/hashicorp/vault/issues/27239",
+     "title": "Implement Post Quantum algorithms for PKI · Issue #27239 · hashicorp/vault",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Transit engine (Enterprise) ML-DSA + SLH-DSA experimental (since 1.19)",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "45e903aa75716b14",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [
+      "1.19"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "45e903aa75716b14",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4248,7 +4488,24 @@
      "crypto"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.hashicorp.com/en/blog/vault-enterprise-1-19-reduces-risk-encryption-updates-automated-root-rotation",
+      "kind": "company",
+      "result": "blocked",
+      "note": "the site answered 429"
+     },
+     {
+      "url": "https://github.com/hashicorp/vault/issues/27239",
+      "kind": "company",
+      "result": "quote-missing"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[23].why",
@@ -4324,8 +4581,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "4"
      ],
@@ -4342,7 +4599,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[24].crypto",
@@ -4488,9 +4745,10 @@
       "800"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4499,7 +4757,12 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[25].crypto",
@@ -4544,9 +4807,10 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4555,7 +4819,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[25].why",
@@ -4592,7 +4861,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4620,7 +4890,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "188e040a91376d1e",
@@ -4635,12 +4905,51 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.hitachienergy.com/products-and-solutions/substation-automation-protection-and-control/products/protection-and-control/relion-product-family",
+     "title": "Relion product family",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "A complete portfolio of protection, control, and automation IEDs that ensure reliability, availability, safety, and operational efficiency of power grid substations.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "d2ebc41d88599a07",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "d2ebc41d88599a07",
+     "quoteFound": "2026-12-03"
+    },
+    {
+     "url": "https://www.hitachienergy.com/us/en/products-and-solutions/transformers/power-transformers",
+     "title": "Power Transformers",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "including over twenty 800 kV UHVDC",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "5c806023573a0211",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "5c806023573a0211"
     }
    ],
    "since": "2026-12-03",
@@ -4649,7 +4958,23 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.hitachienergy.com/products-and-solutions/substation-automation-protection-and-control/products/protection-and-control/relion-product-family",
+      "kind": "company",
+      "result": "quote-missing"
+     },
+     {
+      "url": "https://www.hitachienergy.com/us/en/products-and-solutions/transformers/power-transformers",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[26].crypto",
@@ -4697,9 +5022,10 @@
       "62351"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4708,7 +5034,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[26].why",
@@ -4751,7 +5082,8 @@
      "missingFigures": [
       "2035"
      ],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4792,12 +5124,32 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.gevernova.com/gas-power/products/digital-and-controls/mark-vie-ecosystem/mark-vie-unit-control",
+     "title": "Mark VIe Turbine Unit Controls",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Mark VIe Turbine Unit Controls | GE Vernova Gas Power Products Gas turbines H-class 9HA 7HA 9F 7F 9E 7E 6F 6B LMS100 LM6000 LM2500 & LM2500XPRESS TM2500 Aeroderivative and heavy-duty gas turbines Power plant solutions",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "eab91764916ebf81",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "eab91764916ebf81"
     }
    ],
    "since": "2026-12-03",
@@ -4806,7 +5158,18 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.gevernova.com/gas-power/products/digital-and-controls/mark-vie-ecosystem/mark-vie-unit-control",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[27].crypto",
@@ -4845,16 +5208,17 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4863,7 +5227,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[27].why",
@@ -4900,7 +5264,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4942,8 +5307,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "d253d74e962c74ad",
@@ -4962,9 +5327,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "dbe0609122b423aa",
+     "fingerprint": "a190492f625010b7",
      "searched": "2026-12-03",
-     "searchedFingerprint": "dbe0609122b423aa"
+     "searchedFingerprint": "dbe0609122b423aa",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -4973,7 +5339,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[28].crypto",
@@ -5041,10 +5407,11 @@
      "missingFigures": [
       "7.1"
      ],
-     "fingerprint": "dbe0609122b423aa",
+     "fingerprint": "a190492f625010b7",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -5103,7 +5470,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "dbe0609122b423aa"
+     "fingerprint": "a190492f625010b7",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -5130,8 +5498,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "32fa9b2e906abd1e",
@@ -5161,7 +5529,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[29].crypto",
@@ -5181,8 +5549,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "32fa9b2e906abd1e",
@@ -5212,7 +5580,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[29].why",
@@ -5284,7 +5652,7 @@
      "missingFigures": [
       "8"
      ],
-     "fingerprint": "36d43128c4bb97e8",
+     "fingerprint": "afa2ff5b051babbc",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "36d43128c4bb97e8",
@@ -5337,8 +5705,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "82",
       "2",
@@ -5349,7 +5717,7 @@
       "25519"
      ],
      "missingFigures": [],
-     "fingerprint": "36d43128c4bb97e8",
+     "fingerprint": "afa2ff5b051babbc",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "36d43128c4bb97e8",
@@ -5374,7 +5742,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[30].why",
@@ -5398,7 +5766,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "36d43128c4bb97e8",
+     "fingerprint": "afa2ff5b051babbc",
      "changed": "2026-12-03"
     },
     {
@@ -5465,8 +5833,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "a8dfb6b10f131607",
@@ -5481,7 +5849,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[31].crypto",
@@ -5501,8 +5869,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "11a356270ebe155e",
@@ -5544,7 +5912,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[31].why",
@@ -5624,7 +5992,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "201f8f12fdfb6301",
+     "fingerprint": "019f6e24d3543e3d",
      "changed": "2026-12-03"
     },
     {
@@ -5635,12 +6003,51 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://ph.mitsubishielectric.com/en/products-solutions/factory-automation/",
+     "title": "Factory Automation Systems",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The integrated solution, e-F@ctory, is based on our consolidated know-how, which has been developed through our own experiences as a user of FA production.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "46eb5fabc044fbee",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "46eb5fabc044fbee"
+    },
+    {
+     "url": "https://sg.mitsubishielectric.com/fa/",
+     "title": "MITSUBISHI ELECTRIC Factory Automation Products: Programmable Automation Controllers",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "MELSEC iQ-R Series",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "b5045123a03451a5",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "b5045123a03451a5"
     }
    ],
    "since": "2026-12-03",
@@ -5649,7 +6056,23 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://ph.mitsubishielectric.com/en/products-solutions/factory-automation/",
+      "kind": "company",
+      "result": "partial"
+     },
+     {
+      "url": "https://sg.mitsubishielectric.com/fa/",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[32].crypto",
@@ -5672,14 +6095,14 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2006",
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "201f8f12fdfb6301",
+     "fingerprint": "019f6e24d3543e3d",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "201f8f12fdfb6301",
@@ -5700,9 +6123,10 @@
      "missingFigures": [
       "2006"
      ],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "783455c4a906447d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -5711,7 +6135,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[32].why",
@@ -5735,7 +6159,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "201f8f12fdfb6301",
+     "fingerprint": "019f6e24d3543e3d",
      "changed": "2026-12-03"
     },
     {
@@ -5749,7 +6173,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -5793,7 +6218,27 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://yokogawa.com/solutions/services/oprex/oprex-control/oprex-control-and-safety-system/centum-vp",
+     "title": "DCS (Distributed Control System) CENTUM VP, ICSS",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "CENTUM has a simple and common architecture consisting of human machine interfaces, field control stations, and a control network. It supports not only continuous and batch process control but also manufacturing operations management.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "9be8569370e912ac",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "9be8569370e912ac"
     }
    ],
    "since": "2026-12-03",
@@ -5802,7 +6247,18 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://yokogawa.com/solutions/services/oprex/oprex-control/oprex-control-and-safety-system/centum-vp",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[33].crypto",
@@ -5841,16 +6297,17 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -5859,7 +6316,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[33].why",
@@ -5896,7 +6353,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -5924,7 +6382,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "188e040a91376d1e",
@@ -5939,12 +6397,32 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.emerson.com/en/automation-systems",
+     "title": "Automation Systems",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "DeltaV Flexible, data-driven automation platform proven to optimize process control. Ovation Reliable purpose-built automation platform for the power and water industries.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "47453fed26a038cb",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "47453fed26a038cb"
     }
    ],
    "since": "2026-12-03",
@@ -5953,7 +6431,18 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.emerson.com/en/automation-systems",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[34].crypto",
@@ -5998,9 +6487,10 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -6009,7 +6499,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[34].why",
@@ -6052,7 +6547,8 @@
      "missingFigures": [
       "2035"
      ],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -6083,9 +6579,43 @@
      "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.bakerhughes.com/bently-nevada",
+     "title": "Bently Nevada",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Cordant™ Devices combines industry-leading Bently Nevada monitoring systems, sensors, diagnostic software, and expert services",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "113faa23b50f094e",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://www.bakerhughes.com/bently-nevada/monitoring-systems/machinery-protection/protection-and-sensing",
+     "title": "Machinery Protection & Sensing",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "fingerprint": "7528b378da89bb9b",
+     "status": "quote-missing",
+     "checked": "2026-12-03",
+     "note": "claude-sonnet-5-5's quote is not in the page word for word; looked for supporting words instead.",
+     "foundFigures": [],
+     "missingFigures": []
     }
    ],
    "since": "2026-12-03",
@@ -6094,7 +6624,23 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.bakerhughes.com/bently-nevada",
+      "kind": "company",
+      "result": "partial"
+     },
+     {
+      "url": "https://www.bakerhughes.com/bently-nevada/monitoring-systems/machinery-protection/protection-and-sensing",
+      "kind": "company",
+      "result": "quote-missing"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[35].crypto",
@@ -6118,9 +6664,10 @@
      "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -6129,7 +6676,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[35].why",
@@ -6153,7 +6705,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -6181,12 +6734,32 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.vestas.com/en/energy-solutions/plant-energy-solutions",
+     "title": "Plant & Energy Solutions",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Over the last decade, Vestas has accumulated millions of hours’ worth of experience with advanced turbine controls, and in gathering meteorological data from all climatic conditions around the globe.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "56e2c2bb19dc94bf",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "56e2c2bb19dc94bf"
     }
    ],
    "since": "2026-12-03",
@@ -6195,7 +6768,18 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.vestas.com/en/energy-solutions/plant-energy-solutions",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vendors.json:[36].crypto",
@@ -6223,9 +6807,10 @@
       "2023"
      ],
      "missingFigures": [],
-     "fingerprint": "783455c4a906447d",
+     "fingerprint": "c40e51cc3d08371d",
      "searched": "2026-12-03",
-     "searchedFingerprint": "783455c4a906447d"
+     "searchedFingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -6234,7 +6819,12 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[36].why",
@@ -6265,7 +6855,8 @@
      "missingFigures": [
       "30"
      ],
-     "fingerprint": "783455c4a906447d"
+     "fingerprint": "c40e51cc3d08371d",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -6307,7 +6898,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 1.",
      "foundFigures": [
       "5"
      ],
@@ -6323,7 +6914,12 @@
      "prod"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vendors.json:[37].crypto",
@@ -6357,8 +6953,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2025"
      ],
@@ -6375,7 +6971,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[37].why",
@@ -6440,8 +7036,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "5"
      ],
@@ -6475,7 +7071,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[38].crypto",
@@ -6497,8 +7093,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "3"
      ],
@@ -6532,7 +7128,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[38].why",
@@ -6617,8 +7213,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "54",
       "32"
@@ -6636,7 +7232,7 @@
      "prod"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[39].crypto",
@@ -6677,8 +7273,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026",
       "32"
@@ -6696,7 +7292,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[39].why",
@@ -6786,9 +7382,10 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
-     "searchedFingerprint": "e8c5f67a41cf3784"
+     "searchedFingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://thequantuminsider.com/2026/03/27/15-plus-global-banks-probing-the-wonderful-world-of-quantum-technologies/",
@@ -6814,7 +7411,18 @@
      "what"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.jpmorgan.com/technology/news/firm-establishes-quantum-secured-crypto-agile-network",
+      "kind": "company",
+      "result": "no supporting words found"
+     }
+    ]
+   }
   },
   {
    "id": "orgs.json:[0].why",
@@ -6850,7 +7458,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784"
+     "fingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://thequantuminsider.com/2026/03/27/15-plus-global-banks-probing-the-wonderful-world-of-quantum-technologies/",
@@ -6892,8 +7501,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2"
      ],
@@ -6910,8 +7519,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "quote-missing",
-     "note": "Figures found in the source: 0 of 1.",
+     "status": "blocked",
+     "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": [
       "2"
@@ -6927,7 +7536,7 @@
      "what"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "orgs.json:[1].why",
@@ -6960,8 +7569,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "quote-missing",
-     "note": null,
+     "status": "blocked",
+     "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "a67d73df4e9ee677"
@@ -7001,10 +7610,11 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://doi.org/10.3390/fintech5010016",
@@ -7049,7 +7659,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784"
+     "fingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://doi.org/10.3390/fintech5010016",
@@ -7090,16 +7701,17 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7108,7 +7720,7 @@
      "what"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "orgs.json:[3].why",
@@ -7132,7 +7744,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784"
+     "fingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7198,8 +7811,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "50",
       "2025"
@@ -7217,7 +7830,7 @@
      "what"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "orgs.json:[4].why",
@@ -7298,9 +7911,10 @@
      "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1ac41ed337684b43",
+     "fingerprint": "838766915009dec2",
      "searched": "2026-12-03",
-     "searchedFingerprint": "1ac41ed337684b43"
+     "searchedFingerprint": "838766915009dec2",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7309,7 +7923,12 @@
      "what"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "orgs.json:[5].why",
@@ -7333,7 +7952,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1ac41ed337684b43"
+     "fingerprint": "838766915009dec2",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7360,14 +7980,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1ac41ed337684b43",
+     "fingerprint": "838766915009dec2",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ac41ed337684b43",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7376,7 +7997,7 @@
      "what"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "orgs.json:[6].why",
@@ -7400,7 +8021,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1ac41ed337684b43"
+     "fingerprint": "838766915009dec2",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7435,9 +8057,10 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "1ac41ed337684b43",
+     "fingerprint": "838766915009dec2",
      "searched": "2026-12-03",
-     "searchedFingerprint": "1ac41ed337684b43"
+     "searchedFingerprint": "838766915009dec2",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7446,7 +8069,12 @@
      "what"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "orgs.json:[7].why",
@@ -7470,7 +8098,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1ac41ed337684b43"
+     "fingerprint": "838766915009dec2",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7501,7 +8130,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 2.",
      "foundFigures": [
       "2035"
      ],
@@ -7519,7 +8148,12 @@
      "what"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "orgs.json:[8].why",
@@ -7585,8 +8219,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "3797121356c6c77a",
@@ -7601,7 +8235,7 @@
      "what"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "orgs.json:[9].why",
@@ -7671,8 +8305,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "322e78b8afa030c8",
@@ -7687,7 +8321,7 @@
      "what"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "orgs.json:[10].why",
@@ -7865,10 +8499,11 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7913,7 +8548,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784"
+     "fingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7948,10 +8584,11 @@
       "8.0"
      ],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784",
+     "fingerprint": "00e059291e6f6245",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -7984,7 +8621,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e8c5f67a41cf3784"
+     "fingerprint": "00e059291e6f6245",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -8016,7 +8654,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 3 of 3.",
      "foundFigures": [
       "300",
       "2025",
@@ -8026,6 +8664,30 @@
      "fingerprint": "958c4f878de1a6e0",
      "searched": "2026-12-03",
      "searchedFingerprint": "958c4f878de1a6e0"
+    },
+    {
+     "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=259872",
+     "title": "LG Uplus Commercializes Quantum-resistant Cryptography-based Network Technologies",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "LG Uplus announced on Dec. 31 that its proposed post-quantum cryptography (PQC)-based SDN interface and its NTRU lattice-based digital signature scheme, known as SOLMAE, have been officially adopted as domestic standards by the Telecommunications Technology Association (TTA).",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "7d4e58157353a194",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 2025, 2026.",
+     "foundFigures": [
+      "300"
+     ],
+     "missingFigures": [
+      "2025",
+      "2026"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "7d4e58157353a194",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -8034,7 +8696,23 @@
      "what"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=259872",
+      "kind": "press",
+      "result": "quote-missing"
+     },
+     {
+      "url": "https://cm.asiae.co.kr/en/article/2025123008474547991",
+      "kind": "press",
+      "result": "no supporting words found"
+     }
+    ]
+   }
   },
   {
    "id": "orgs.json:[14].why",
@@ -8087,13 +8765,13 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2016"
      ],
      "missingFigures": [],
-     "fingerprint": "6296488697751036",
+     "fingerprint": "39c9598dc4e8a61f",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -8106,7 +8784,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[0].impact",
@@ -8141,7 +8819,7 @@
      "missingFigures": [
       "25"
      ],
-     "fingerprint": "6296488697751036",
+     "fingerprint": "39c9598dc4e8a61f",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -8174,8 +8852,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "e0d36b6685c45bfe",
@@ -8190,7 +8868,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[1].impact",
@@ -8213,7 +8891,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
      "missingFigures": [
       "18000"
@@ -8221,6 +8899,27 @@
      "fingerprint": "e0d36b6685c45bfe",
      "searched": "2026-12-03",
      "searchedFingerprint": "e0d36b6685c45bfe"
+    },
+    {
+     "url": "https://stevenfoerster.com/notes/solarwinds-teardown/",
+     "title": "The SolarWinds Supply Chain Attack",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Approximately 18,000 organizations deployed the compromised build, including the US Treasury, the Department of Homeland Security, the Department of Commerce, FireEye, and Microsoft.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "5d2cf24931d6d66f",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "18000"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "5d2cf24931d6d66f"
     }
    ],
    "since": "2026-12-03",
@@ -8229,7 +8928,18 @@
      "impact"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://stevenfoerster.com/notes/solarwinds-teardown/",
+      "kind": "other",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[2].method",
@@ -8252,8 +8962,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2023",
       "4966"
@@ -8271,7 +8981,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[2].impact",
@@ -8380,7 +9090,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 2.",
      "foundFigures": [],
      "missingFigures": [
       "20",
@@ -8389,6 +9099,28 @@
      "fingerprint": "80295fc9af0c92b5",
      "searched": "2026-12-03",
      "searchedFingerprint": "80295fc9af0c92b5"
+    },
+    {
+     "url": "https://www.tenable.com/blog/cve-2020-1472-advanced-persistent-threat-actors-use-zerologon-vulnerability-in-exploit-chain",
+     "title": "CVE-2020-1472: Advanced Persistent Threat Actors Use Zerologon Vulnerability In Exploit Chain with Unpatched Vulnerabilities",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Once the APT actors have gained an initial foothold into their target environments, they are elevating privileges using CVE-2020-1472, a critical elevation of privilege vulnerability in Microsoft’s Netlogon .",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "d9e64933f4a87826",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "20",
+      "04"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "d9e64933f4a87826"
     }
    ],
    "since": "2026-12-03",
@@ -8397,7 +9129,18 @@
      "impact"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.tenable.com/blog/cve-2020-1472-advanced-persistent-threat-actors-use-zerologon-vulnerability-in-exploit-chain",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[4].method",
@@ -8417,11 +9160,11 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1bf3ef440a585448",
+     "fingerprint": "ac31c7a400794e48",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -8434,7 +9177,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[4].impact",
@@ -8465,7 +9208,7 @@
      "missingFigures": [
       "71000"
      ],
-     "fingerprint": "1bf3ef440a585448",
+     "fingerprint": "ac31c7a400794e48",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -8498,8 +9241,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "6124509741b4dfdb",
@@ -8514,7 +9257,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[5].impact",
@@ -8574,8 +9317,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "efba9ad54014d747",
@@ -8590,7 +9333,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[6].impact",
@@ -8613,7 +9356,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 1.",
      "foundFigures": [
       "150"
      ],
@@ -8621,6 +9364,27 @@
      "fingerprint": "efba9ad54014d747",
      "searched": "2026-12-03",
      "searchedFingerprint": "efba9ad54014d747"
+    },
+    {
+     "url": "https://therecord.media/cisa-urges-senior-officials-to-lock-down-devices-salt-typhoon",
+     "title": "CISA urges senior government officials to lock down mobile devices amid ongoing Salt Typhoon breach",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Federal authorities have spent weeks scrambling to respond to revelations that Chinese government hackers burrowed deep inside U.S. telecommunications networks , allowing them to access the phone data, messages and even calls of about 150 senior officials. The 5-page advisory released on Wednesday by the Cybersecurity and Infrastructure Security Agency (CISA) provides troves of guidance for both Apple and Android users, urging all “highly targeted individuals” to rely on the “consistent use of end-to-end encryption.”",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "519d4dce9f5796d0",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [
+      "150"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "519d4dce9f5796d0",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -8629,7 +9393,18 @@
      "impact"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://therecord.media/cisa-urges-senior-officials-to-lock-down-devices-salt-typhoon",
+      "kind": "press",
+      "result": "quote-missing"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[7].method",
@@ -8698,7 +9473,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 2.",
      "foundFigures": [],
      "missingFigures": [
       "92",
@@ -8707,6 +9482,50 @@
      "fingerprint": "351c5d3d5892002f",
      "searched": "2026-12-03",
      "searchedFingerprint": "351c5d3d5892002f"
+    },
+    {
+     "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+     "title": "Investigation: WannaCry cyber attack and the NHS",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "estimated over 19,000 appointments would have been cancelled in total",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "018fb66c0885c209",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "92",
+      "19000"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "018fb66c0885c209"
+    },
+    {
+     "url": "https://www.infosecurity-magazine.com/news/nhs-trusts-fail-government/",
+     "title": "NHS Trusts Fail Government Cybersecurity Tests",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Around a third of trusts were disrupted due to the cyber-attack, with an estimated 19,000 appointments and operations cancelled. It’s calculated to have cost the NHS £92m, mainly in emergency IT support.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "4589a562832857f9",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "92",
+      "19000"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "4589a562832857f9"
     }
    ],
    "since": "2026-12-03",
@@ -8715,7 +9534,23 @@
      "impact"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+      "kind": "official",
+      "result": "partial"
+     },
+     {
+      "url": "https://www.infosecurity-magazine.com/news/nhs-trusts-fail-government/",
+      "kind": "press",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[8].method",
@@ -8736,12 +9571,31 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "e47cf662e169ee35",
      "searched": "2026-12-03",
      "searchedFingerprint": "e47cf662e169ee35"
+    },
+    {
+     "url": "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware",
+     "title": "Petya Ransomware",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Additionally, if the malware gains administrator rights, it encrypts the master boot record (MBR), making the infected Windows computers unusable.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "47140e42a7939662",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "47140e42a7939662"
     }
    ],
    "since": "2026-12-03",
@@ -8750,7 +9604,18 @@
      "method"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware",
+      "kind": "official",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[8].impact",
@@ -8813,12 +9678,31 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "0c4ec8d4080c62cc",
      "searched": "2026-12-03",
      "searchedFingerprint": "0c4ec8d4080c62cc"
+    },
+    {
+     "url": "https://www.thestack.technology/how-the-colonial-pipeline-hack-happened/",
+     "title": "Here's how the Colonial Pipeline hack happened...",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Now we know: the DarkTrace cybercrime affiliates who shut down the US's largest energy pipeline last month gained access to Colonial Pipeline's network via a neglected VPN account that had been set up with no multi-factor authentication (MFA). A single password leak, in short, was enough to halt operations on a pipeline that moves some 2.5 million barrels per day of gasoline, diesel, and jet fuel from Houston to New York.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "f74e6256cb5bb845",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "f74e6256cb5bb845"
     }
    ],
    "since": "2026-12-03",
@@ -8827,7 +9711,18 @@
      "method"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.thestack.technology/how-the-colonial-pipeline-hack-happened/",
+      "kind": "press",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[9].impact",
@@ -8850,7 +9745,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
      "missingFigures": [
       "4.4"
@@ -8858,6 +9753,48 @@
      "fingerprint": "0c4ec8d4080c62cc",
      "searched": "2026-12-03",
      "searchedFingerprint": "0c4ec8d4080c62cc"
+    },
+    {
+     "url": "https://www.bleepingcomputer.com/news/security/us-recovers-most-of-colonial-pipelines-44m-ransomware-payment/",
+     "title": "US recovers most of Colonial Pipeline's $4.4M ransomware payment",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The US Department of Justice has recovered the majority of the $4.4 million ransom payment paid by Colonial Pipeline to the DarkSide ransomware operation. On May 7th, Colonial Pipeline suffered a DarkSide ransomware attack that forced them to shut down their fuel pipeline operation. This shutdown led to temporary gas shortages on the east coast as people began to rush to stock up on gasoline.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "110c4302cba3af74",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "4.4"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "110c4302cba3af74"
+    },
+    {
+     "url": "https://www.techtarget.com/whatis/feature/Colonial-Pipeline-hack-explained-Everything-you-need-to-know",
+     "title": "Colonial Pipeline hack explained: Everything you need to know",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Fear of a gas shortage caused panic-buying and long lines at gas stations",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "79c4e1a7b4f56022",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "4.4"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "79c4e1a7b4f56022"
     }
    ],
    "since": "2026-12-03",
@@ -8866,7 +9803,23 @@
      "impact"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.bleepingcomputer.com/news/security/us-recovers-most-of-colonial-pipelines-44m-ransomware-payment/",
+      "kind": "press",
+      "result": "partial"
+     },
+     {
+      "url": "https://www.techtarget.com/whatis/feature/Colonial-Pipeline-hack-explained-Everything-you-need-to-know",
+      "kind": "press",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[10].method",
@@ -8889,7 +9842,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
      "missingFigures": [
       "6"
@@ -8897,6 +9850,27 @@
      "fingerprint": "dfb0f91bab19478e",
      "searched": "2026-12-03",
      "searchedFingerprint": "dfb0f91bab19478e"
+    },
+    {
+     "url": "https://www.security.org/identity-theft/breach/unitedhealthcare/",
+     "title": "UnitedHealthcare Data Breach: What Happened and What to Do",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Change Healthcare is the largest healthcare payment clearinghouse in the United States, processing approximately 15 billion transactions per year and touching one in every three patient records. 1 The attackers spent nine days moving through the network before deploying ransomware on February 21, 2024, the day the Change Healthcare data breach was detected.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "0cb5d938853f1814",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "6"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "0cb5d938853f1814"
     }
    ],
    "since": "2026-12-03",
@@ -8905,7 +9879,18 @@
      "method"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.security.org/identity-theft/breach/unitedhealthcare/",
+      "kind": "press",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[10].impact",
@@ -8968,17 +9953,20 @@
     {
      "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
      "title": "Incident summary (Fluid Attacks)",
-     "quote": null,
-     "quoteBy": null,
+     "quote": "In the attack, the cybercriminals exploited zero-day vulnerabilities in the Kaseya VSA on-premises software, which allowed them to bypass authentication and distribute ransomware to Kaseya's clients that encrypted the files on the affected systems.",
+     "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "70"
      ],
      "missingFigures": [],
-     "fingerprint": "92f4049f7f15209f"
+     "fingerprint": "92f4049f7f15209f",
+     "searched": "2026-12-03",
+     "searchedFingerprint": "92f4049f7f15209f",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -8987,7 +9975,12 @@
      "method"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[11].impact",
@@ -9007,12 +10000,12 @@
     {
      "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
      "title": "Incident summary (Fluid Attacks)",
-     "quote": null,
-     "quoteBy": null,
+     "quote": "The attack led to a widespread disruption of services, and it was estimated that about 1,500 organizations across different industries were affected by the ransomware.",
+     "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "Figures in the claim not found in the source: 60, 800.",
      "foundFigures": [
       "1500"
      ],
@@ -9020,7 +10013,10 @@
       "60",
       "800"
      ],
-     "fingerprint": "92f4049f7f15209f"
+     "fingerprint": "92f4049f7f15209f",
+     "searched": "2026-12-03",
+     "searchedFingerprint": "92f4049f7f15209f",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -9029,7 +10025,12 @@
      "impact"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[12].method",
@@ -9047,17 +10048,20 @@
     {
      "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
      "title": "Incident summary (Fluid Attacks)",
-     "quote": null,
-     "quoteBy": null,
+     "quote": "The attack infiltrated the company's network with credentials leaked from a previous attack ( 5 TB of data was extracted over three months). Then, REvil deployed ransomware that encrypted data and disrupted production at several of JBS meat processing facilities around the world.",
+     "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "92f4049f7f15209f"
+     "fingerprint": "92f4049f7f15209f",
+     "searched": "2026-12-03",
+     "searchedFingerprint": "92f4049f7f15209f",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -9066,7 +10070,12 @@
      "method"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[12].impact",
@@ -9084,17 +10093,20 @@
     {
      "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
      "title": "Incident summary (Fluid Attacks)",
-     "quote": null,
-     "quoteBy": null,
+     "quote": "As a result, the company had to shut down its operations and ultimately caved into the ransom, paying $11 million in ransom to obtain a decryption key.",
+     "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site showed a robot check or an empty page",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "11"
      ],
      "missingFigures": [],
-     "fingerprint": "92f4049f7f15209f"
+     "fingerprint": "92f4049f7f15209f",
+     "searched": "2026-12-03",
+     "searchedFingerprint": "92f4049f7f15209f",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -9103,7 +10115,12 @@
      "impact"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[13].method",
@@ -9126,8 +10143,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "27",
       "20"
@@ -9145,7 +10162,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[13].impact",
@@ -9165,8 +10182,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "97898106ff040484",
@@ -9181,7 +10198,7 @@
      "impact"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[14].method",
@@ -9209,6 +10226,29 @@
      "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+     "title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "According to open source information, beginning on May 27, 2023, CL0P Ransomware Gang, also known as TA505, began exploiting a previously unknown SQL injection vulnerability ( CVE-2023-34362 ) in Progress Software's managed file transfer (MFT) solution known as MOVEit Transfer.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "6d08102e9a05c8cf",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [
+      "2023",
+      "34362",
+      "0"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "6d08102e9a05c8cf",
+     "quoteFound": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -9217,7 +10257,18 @@
      "method"
     ]
    },
-   "status": "blocked"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "kind": "official",
+      "result": "quote-missing"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[14].impact",
@@ -9252,7 +10303,12 @@
      "impact"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[15].method",
@@ -9273,7 +10329,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "56e4c10d548b8c31",
@@ -9287,7 +10343,12 @@
      "method"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[15].impact",
@@ -9309,8 +10370,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "100"
      ],
@@ -9327,7 +10388,7 @@
      "impact"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[16].method",
@@ -9352,6 +10413,25 @@
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "56e4c10d548b8c31"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1590895/000119312523235015/d537840d8k.htm",
+     "title": "Caesars Entertainment, Inc. - Form 8-K",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "As a result of our investigation, on September 7, 2023, we determined that the unauthorized actor acquired a copy of, among other data, our loyalty program database, which includes driver’s license numbers and/or social security numbers for a significant number of members in the database.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "92eb3f347356309c",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "92eb3f347356309c"
     }
    ],
    "since": "2026-12-03",
@@ -9360,7 +10440,18 @@
      "method"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1590895/000119312523235015/d537840d8k.htm",
+      "kind": "official",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[16].impact",
@@ -9382,8 +10473,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "15"
      ],
@@ -9400,7 +10491,7 @@
      "impact"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[17].method",
@@ -9420,11 +10511,11 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "39db2459181e3e1c",
+     "fingerprint": "c500fe68e4dbbdad",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -9437,7 +10528,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[17].impact",
@@ -9460,14 +10551,14 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "27",
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "39db2459181e3e1c",
+     "fingerprint": "c500fe68e4dbbdad",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -9480,7 +10571,7 @@
      "impact"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[18].method",
@@ -9500,11 +10591,11 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "61ac9ab6a82bab79",
+     "fingerprint": "82ac926b31b83a28",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -9517,7 +10608,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[18].impact",
@@ -9547,7 +10638,7 @@
       "25",
       "1"
      ],
-     "fingerprint": "61ac9ab6a82bab79",
+     "fingerprint": "82ac926b31b83a28",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -9580,8 +10671,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "56e4c10d548b8c31",
@@ -9596,7 +10687,7 @@
      "method"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[19].impact",
@@ -9621,8 +10712,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "33",
       "400",
@@ -9642,7 +10733,7 @@
      "impact"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "attacks.json:[20].method",
@@ -9674,7 +10765,12 @@
      "method"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[20].impact",
@@ -9711,7 +10807,12 @@
      "impact"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[21].method",
@@ -9743,7 +10844,12 @@
      "method"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[21].impact",
@@ -9777,7 +10883,12 @@
      "impact"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[22].method",
@@ -9812,7 +10923,12 @@
      "method"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "attacks.json:[22].impact",
@@ -9850,7 +10966,19 @@
      "impact"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.computing.co.uk/news/2025/security/jlr-attack-most-expensive-in-uk-history",
+      "kind": "press",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ]
+   }
   },
   {
    "id": "attacks.json:[23].method",
@@ -10009,8 +11137,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026",
       "33"
@@ -10028,7 +11156,7 @@
      "impact"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[0].affects",
@@ -10090,8 +11218,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "64"
      ],
@@ -10108,7 +11236,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[1].affects",
@@ -10128,14 +11256,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1ec67c350ee68118",
+     "fingerprint": "ec1f4e86e392b5c3",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10144,7 +11273,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[1].desc",
@@ -10167,15 +11296,16 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Figures in the claim not found in the source: 750000.",
+     "note": "Read through NIST's official data service (the same record). Figures in the claim not found in the source: 750000.",
      "foundFigures": [],
      "missingFigures": [
       "750000"
      ],
-     "fingerprint": "1ec67c350ee68118",
+     "fingerprint": "ec1f4e86e392b5c3",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10244,8 +11374,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "2f0d5754c5898170",
@@ -10260,7 +11390,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[3].affects",
@@ -10283,7 +11413,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
      "missingFigures": [
       "8"
@@ -10299,7 +11429,12 @@
      "affects"
     ]
    },
-   "status": "quote-missing"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": []
+   }
   },
   {
    "id": "vulns.json:[3].desc",
@@ -10367,16 +11502,17 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "confirmed",
-     "note": null,
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [
       "4",
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "83b5d7fbd7602605",
+     "fingerprint": "d7924987f5d37972",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10407,16 +11543,17 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [
       "4"
      ],
      "missingFigures": [],
-     "fingerprint": "83b5d7fbd7602605",
+     "fingerprint": "d7924987f5d37972",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10425,7 +11562,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[5].affects",
@@ -10566,8 +11703,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1f9df90637d0d478",
@@ -10582,7 +11719,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[7].affects",
@@ -10638,8 +11775,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "bad9432292a30fc3",
@@ -10654,7 +11791,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[8].affects",
@@ -10675,12 +11812,32 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "144ea4066343db35",
+     "fingerprint": "addd7a71341ab545",
      "searched": "2026-12-03",
-     "searchedFingerprint": "144ea4066343db35"
+     "searchedFingerprint": "addd7a71341ab545",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.huntress.com/threat-library/vulnerabilities/cve-2023-50387",
+     "title": "CVE-2023-50387 Vulnerability: Analysis, Detection, Removal",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "CVE-2023-50387, known as KeyTrap, is a Denial-of-Service (DoS) vulnerability discovered within DNSSEC-validating DNS resolvers, including BIND, Unbound, and other recursive resolver implementations.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "b3ca4cc0dc4d651e",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "b3ca4cc0dc4d651e"
     }
    ],
    "since": "2026-12-03",
@@ -10689,7 +11846,18 @@
      "affects"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.huntress.com/threat-library/vulnerabilities/cve-2023-50387",
+      "kind": "company",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vulns.json:[8].desc",
@@ -10709,14 +11877,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "144ea4066343db35",
+     "fingerprint": "addd7a71341ab545",
      "searched": "2026-12-03",
      "searchedFingerprint": "144ea4066343db35",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10725,7 +11894,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[9].affects",
@@ -10745,14 +11914,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "aa5985a1bff0372b",
+     "fingerprint": "f783aa877c741a31",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10761,7 +11931,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[9].desc",
@@ -10781,14 +11951,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "aa5985a1bff0372b",
+     "fingerprint": "f783aa877c741a31",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -10797,7 +11968,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[10].affects",
@@ -10829,7 +12000,19 @@
      "affects"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.binarly.io/reports/pkfail",
+      "kind": "company",
+      "result": "blocked",
+      "note": "the site showed a robot check or an empty page"
+     }
+    ]
+   }
   },
   {
    "id": "vulns.json:[10].desc",
@@ -10861,7 +12044,19 @@
      "desc"
     ]
    },
-   "status": "blocked"
+   "status": "withdrawn",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://www.binarly.io/reports/pkfail",
+      "kind": "company",
+      "result": "blocked",
+      "note": "the site showed a robot check or an empty page"
+     }
+    ]
+   }
   },
   {
    "id": "vulns.json:[11].affects",
@@ -10883,8 +12078,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "3.0"
      ],
@@ -10901,7 +12096,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[11].desc",
@@ -10972,7 +12167,29 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "f2ccbbf0be85d459"
+     "fingerprint": "d39ed44fb9ad69f2",
+     "changed": "2026-12-03"
+    },
+    {
+     "url": "https://weakdh.org/",
+     "title": "Weak Diffie-Hellman and the Logjam Attack",
+     "sourceKind": "paper",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The Logjam attack allows a man-in-the-middle attacker to downgrade vulnerable TLS connections to 512-bit export-grade cryptography.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "00b2092862c740d4",
+     "quoteFound": "2026-12-03",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "512"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "00b2092862c740d4"
     }
    ],
    "since": "2026-12-03",
@@ -10981,7 +12198,18 @@
      "affects"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial",
+   "sourceSearch": {
+    "date": "2026-12-03",
+    "model": "claude-sonnet-5-5",
+    "tried": [
+     {
+      "url": "https://weakdh.org/",
+      "kind": "paper",
+      "result": "partial"
+     }
+    ]
+   }
   },
   {
    "id": "vulns.json:[12].desc",
@@ -11011,7 +12239,8 @@
       "1990",
       "512"
      ],
-     "fingerprint": "f2ccbbf0be85d459"
+     "fingerprint": "d39ed44fb9ad69f2",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -11045,8 +12274,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "6.2.0",
       "15",
@@ -11066,7 +12295,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[13].desc",
@@ -11086,8 +12315,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "5c5397c7ac2106dc",
@@ -11102,7 +12331,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[14].affects",
@@ -11125,8 +12354,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "33",
       "2"
@@ -11144,7 +12373,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[14].desc",
@@ -11166,8 +12395,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2"
      ],
@@ -11184,7 +12413,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[15].affects",
@@ -11208,8 +12437,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "5",
       "1",
@@ -11228,7 +12457,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[15].desc",
@@ -11251,8 +12480,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "19",
       "100"
@@ -11270,7 +12499,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[16].affects",
@@ -11300,7 +12529,8 @@
       "1990",
       "512"
      ],
-     "fingerprint": "852ca03964955015"
+     "fingerprint": "e03a5a1d58eb45c6",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -11337,7 +12567,8 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "852ca03964955015"
+     "fingerprint": "e03a5a1d58eb45c6",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -11368,8 +12599,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2"
      ],
@@ -11386,7 +12617,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[17].desc",
@@ -11409,8 +12640,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "3",
       "2"
@@ -11428,7 +12659,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[18].affects",
@@ -11451,8 +12682,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "15",
       "18"
@@ -11470,7 +12701,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[18].desc",
@@ -11570,8 +12801,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "ca556f729cc6e970",
@@ -11586,7 +12817,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[20].affects",
@@ -11738,8 +12969,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "5.9.1"
      ],
@@ -11756,7 +12987,7 @@
      "affects"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[22].desc",
@@ -11855,7 +13086,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
      "missingFigures": [
       "347"
@@ -11931,8 +13162,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2009",
       "2014",
@@ -11951,7 +13182,7 @@
      "desc"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vulns.json:[25].affects",
@@ -12092,8 +13323,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -12108,7 +13339,7 @@
      "info"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:ncsc[1].info",
@@ -12128,8 +13359,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -12144,7 +13375,7 @@
      "info"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:ncsc[2].info",
@@ -12164,8 +13395,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "adfded8bf4ced1d7",
@@ -12180,7 +13411,7 @@
      "info"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:components[0].detail",
@@ -12376,15 +13607,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "99.921",
       "99.9975",
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "2bccf484802e8f01",
+     "fingerprint": "a1770c97d5e5de2d",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "2bccf484802e8f01",
@@ -12398,7 +13629,7 @@
      "detail"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:components[4].detail",
@@ -12462,8 +13693,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2025",
       "20",
@@ -12485,7 +13716,7 @@
      "detail"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[0].milestones[0]",
@@ -12556,8 +13787,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2030",
       "31",
@@ -12577,7 +13808,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[0].milestones[2]",
@@ -12599,8 +13830,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026"
      ],
@@ -12615,7 +13846,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[1].milestones[0]",
@@ -12637,8 +13868,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2030"
      ],
@@ -12653,7 +13884,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[1].milestones[1]",
@@ -12713,8 +13944,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2027"
      ],
@@ -12729,7 +13960,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[2].milestones[0]",
@@ -12970,8 +14201,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2035"
      ],
@@ -12986,7 +14217,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[4].milestones[0]",
@@ -13008,8 +14239,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026"
      ],
@@ -13024,7 +14255,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "model.json:regulations[4].milestones[1]",
@@ -13267,7 +14498,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 0 of 2.",
      "foundFigures": [],
      "missingFigures": [
       "512",
@@ -13686,8 +14917,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026"
      ],
@@ -13702,7 +14933,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "gantt.json:[2].marks[1]",
@@ -13922,8 +15153,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2035",
       "8547"
@@ -13939,7 +15170,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "const-data.json:[0].d",
@@ -14060,8 +15291,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2025"
      ],
@@ -14078,7 +15309,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "const-data.json:[4].d",
@@ -14101,8 +15332,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2030",
       "2035"
@@ -14120,7 +15351,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "const-data.json:[5].d",
@@ -14144,8 +15375,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2028",
       "2031",
@@ -14164,7 +15395,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "const-data.json:[6].d",
@@ -14184,8 +15415,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "28b497d37fe396f3",
@@ -14200,7 +15431,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "const-data.json:[7].d",
@@ -14223,7 +15454,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 1.",
      "foundFigures": [
       "2035"
      ],
@@ -14262,8 +15493,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2030",
       "2031"
@@ -14281,7 +15512,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "const-data.json:[9].d",
@@ -14306,7 +15537,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 3.",
      "foundFigures": [
       "2026"
      ],
@@ -14421,8 +15652,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "28b497d37fe396f3",
@@ -14437,7 +15668,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "cycle-data.json:[3].d",
@@ -14459,8 +15690,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "8547"
      ],
@@ -14477,7 +15708,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "cycle-data.json:[4].d",
@@ -14530,8 +15761,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -14546,7 +15777,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "mg-fw.json:[0].d",
@@ -14566,8 +15797,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "cf501e61977de03a",
@@ -14582,7 +15813,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "mg-fw.json:[1].d",
@@ -14602,8 +15833,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "5b8ca583a7c1f73a",
@@ -14618,7 +15849,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "mg-fw.json:[2].d",
@@ -14638,8 +15869,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "a3fddcc2d24e96ae",
@@ -14654,7 +15885,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "mg-fw.json:[3].d",
@@ -14707,8 +15938,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "10b6e8e0811a6723",
@@ -14723,7 +15954,7 @@
      "d"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:inventory.t",
@@ -14758,8 +15989,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "70cdd89b01592fd1",
@@ -14786,7 +16017,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:criticality.t",
@@ -14808,8 +16039,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2031"
      ],
@@ -14843,7 +16074,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:keymgmt.t",
@@ -14864,7 +16095,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -14899,7 +16130,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -14961,8 +16192,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "8cabd95bf3563e76",
@@ -14977,7 +16208,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:data.t",
@@ -15141,8 +16372,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "70cdd89b01592fd1",
@@ -15172,7 +16403,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:techready.t",
@@ -15195,8 +16426,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2026",
       "27"
@@ -15214,7 +16445,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:governance.t",
@@ -15249,8 +16480,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -15265,7 +16496,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "rec-topics.json:evidence.t",
@@ -15285,8 +16516,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -15316,7 +16547,7 @@
      "t"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:required[0]",
@@ -16023,18 +17254,25 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 0 of 5.",
      "foundFigures": [],
-     "missingFigures": []
+     "missingFigures": [
+      "7",
+      "0.143",
+      "2.14",
+      "2.4",
+      "2024"
+     ],
+     "fingerprint": "8ec7caf9e2bde63e"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<td>Willow: below-threshold; d=7; 0.143%/cycle; Λ=2.14; 2.4× break-even.<br><a href=\"https://www.nature.com/articles/s41586-024-08449-y\" target=\"_blank\" rel=\"noopener\">Nature 2024 ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:panes.evidence[1]",
@@ -16056,18 +17294,22 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 2 of 2.",
+     "foundFigures": [
+      "99.9975",
+      "99.921"
+     ],
+     "missingFigures": [],
+     "fingerprint": "a1770c97d5e5de2d"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<td>Helios: 99.9975% single, 99.921% two-qubit; Nature + Sandia.<br><a href=\"https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html\" target=\"_blank\" rel=\"noopener\">Nature / Sandia ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:panes.evidence[2]",
@@ -16091,18 +17333,24 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 4 of 4.",
+     "foundFigures": [
+      "48",
+      "2025",
+      "94",
+      "2026"
+     ],
+     "missingFigures": [],
+     "fingerprint": "439a248344afb897"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<td>Quantinuum: 48 (Nov 2025), 94 (Mar 2026).<br><a href=\"https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world\" target=\"_blank\" rel=\"noopener\">Quantinuum ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:panes.evidence[3]",
@@ -16144,18 +17392,24 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 2 of 3.",
+     "foundFigures": [
+      "2026",
+      "256"
+     ],
+     "missingFigures": [
+      "500"
+     ],
+     "fingerprint": "124a433c785eb430"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<td>Google 2026: ECC-256 ~500k physical (~half of RSA).<br><a href=\"https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/\" target=\"_blank\" rel=\"noopener\">Physics World ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:panes.evidence[5]",
@@ -16179,18 +17433,24 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 4 of 4.",
+     "foundFigures": [
+      "10",
+      "2029",
+      "100",
+      "2033"
+     ],
+     "missingFigures": [],
+     "fingerprint": "5b2163d8c94cfded"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<td>IBM Starling ~10k (2029); Blue Jay ~100k (2033).<br><a href=\"https://www.ibm.com/quantum/blog/large-scale-ftqc\" target=\"_blank\" rel=\"noopener\">IBM roadmap ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:panes.evidence[6]",
@@ -16235,18 +17495,26 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 4 of 5.",
+     "foundFigures": [
+      "203",
+      "204",
+      "205",
+      "2024"
+     ],
+     "missingFigures": [
+      "2025"
+     ],
+     "fingerprint": "8cabd95bf3563e76"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<td>NIST FIPS 203/204/205 (Aug 2024); HQC (Mar 2025).<br><a href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:panes.hndl[0]",
@@ -16312,11 +17580,21 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 6 of 7.",
+     "foundFigures": [
+      "2015",
+      "1",
+      "2",
+      "2048",
+      "2031",
+      "1075"
+     ],
+     "missingFigures": [
+      "2016"
+     ],
+     "fingerprint": "e37dd40befd0e352"
     },
     {
      "url": "https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf",
@@ -16324,11 +17602,21 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 6 of 7.",
+     "foundFigures": [
+      "2015",
+      "1",
+      "2",
+      "2048",
+      "2031",
+      "2016"
+     ],
+     "missingFigures": [
+      "1075"
+     ],
+     "fingerprint": "e09f88119c13d191"
     },
     {
      "url": "https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf",
@@ -16336,18 +17624,28 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 3 of 7.",
+     "foundFigures": [
+      "2015",
+      "1",
+      "2"
+     ],
+     "missingFigures": [
+      "2048",
+      "2031",
+      "1075",
+      "2016"
+     ],
+     "fingerprint": "c9219a3067fe43b1"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "The inequality comes from Michele Mosca’s 2015 note (which also carries his famous estimate of a 1-in-2 chance of RSA-2048 breaking by 2031): <a class=\"srclink\" href=\"https://eprint.iacr.org/2015/1075\" target=\"_blank\" rel=\"noopener\">the paper (IACR ePrint 2015/1075) ↗</a> <a class=\"srclink\" href=\"https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf\" target=\"_blank\" rel=\"noopener\">Mosca’s SecTor 2016 talk (slides) ↗</a> <a class=\"srclink\" href=\"https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf\" target=\"_blank\" rel=\"noopener\">his NIST workshop deck ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-8[0]",
@@ -16392,18 +17690,25 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 3 of 4.",
+     "foundFigures": [
+      "2025",
+      "10",
+      "15"
+     ],
+     "missingFigures": [
+      "2039"
+     ],
+     "fingerprint": "839e2636e5707ca0"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "The 2025 survey is the most pessimistic in the report's seven-year history — a CRQC is now \"quite possible\" within 10 years and \"likely\" within 15. The cumulative curve passes even odds around 2039.<div style=\"margin-top:9px\"><a class=\"srclink\" href=\"https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/\" target=\"_blank\" rel=\"noopener\">GRI 2025 ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-17[0]",
@@ -16466,11 +17771,17 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 1 of 3.",
+     "foundFigures": [
+      "2035"
+     ],
+     "missingFigures": [
+      "2036",
+      "2041"
+     ],
+     "fingerprint": "89c1c6b497ce79a1"
     },
     {
      "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
@@ -16478,11 +17789,16 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 0 of 3.",
      "foundFigures": [],
-     "missingFigures": []
+     "missingFigures": [
+      "2035",
+      "2036",
+      "2041"
+     ],
+     "fingerprint": "6b276ddd45f134c3"
     },
     {
      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
@@ -16490,18 +17806,24 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 1 of 3.",
+     "foundFigures": [
+      "2035"
+     ],
+     "missingFigures": [
+      "2036",
+      "2041"
+     ],
+     "fingerprint": "8cabd95bf3563e76"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "The UK, US and EU all target completion by <b>2035</b> — which is essentially the leading edge of the expert Q-Day window (2036–2041). There is little or no slack: for long-lived data the harvest-now-decrypt-later deadline is already here.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://www.ncsc.gov.uk/guidance/pqc-migration-timelines\" target=\"_blank\" rel=\"noopener\">NCSC ↗</a><a class=\"srclink\" href=\"https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">EU roadmap ↗</a><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-21[0]",
@@ -16629,18 +17951,29 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 3 of 8.",
+     "foundFigures": [
+      "203",
+      "204",
+      "205"
+     ],
+     "missingFigures": [
+      "65",
+      "50",
+      "17",
+      "260",
+      "2048"
+     ],
+     "fingerprint": "8cabd95bf3563e76"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "Post-quantum keys and signatures are far larger — an ML-DSA-65 signature is ~50× an ECDSA one, and an SLH-DSA signature is ~17KB (≈260× RSA-2048). That inflates TLS handshakes, certificate chains and firmware images, and can break assumptions in older hardware, protocols and buffers — which is why interoperability testing and crypto-agility matter.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC (FIPS 203/204/205) ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.dThreats-28[0]",
@@ -16687,11 +18020,20 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 7 of 7.",
+     "foundFigures": [
+      "0",
+      "10",
+      "1",
+      "50",
+      "2025",
+      "4",
+      "2023"
+     ],
+     "missingFigures": [],
+     "fingerprint": "dcc58d0c9b5da178"
     },
     {
      "url": "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
@@ -16699,11 +18041,21 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 5 of 7.",
+     "foundFigures": [
+      "0",
+      "1",
+      "2025",
+      "4",
+      "2023"
+     ],
+     "missingFigures": [
+      "10",
+      "50"
+     ],
+     "fingerprint": "5d87c1fc15130d0e"
     },
     {
      "url": "https://www.corvusinsurance.com/blog/q4-ransomware-report",
@@ -16711,18 +18063,28 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 4 of 7.",
+     "foundFigures": [
+      "1",
+      "2025",
+      "4",
+      "2023"
+     ],
+     "missingFigures": [
+      "0",
+      "10",
+      "50"
+     ],
+     "fingerprint": "1d055f65b5a77b1f"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "CVSS are NVD base scores where available; PKfail is vendor-rated. Attack diamonds are placed and sized by an editorial impact rating (0–10) reflecting verified scale, not CVSS. A curated, verified selection — not exhaustive. The optional “Attack volume” layer shows annual ransomware victims claimed on extortion sites (1 dot ≈ 50 victims) — illustrative density only, plotted per year and not against the severity axis. Sources: <a class=\"srclink\" href=\"https://www.breachsense.com/ransomware-reports/annual-report-2025/\" target=\"_blank\" rel=\"noopener\">Breachsense annual report ↗</a> <a class=\"srclink\" href=\"https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/\" target=\"_blank\" rel=\"noopener\">Emsisoft 2025 ↗</a> <a class=\"srclink\" href=\"https://www.corvusinsurance.com/blog/q4-ransomware-report\" target=\"_blank\" rel=\"noopener\">Corvus Q4-2023 ↗</a>; earlier years are widely cited tallies not re-verified here; counts are claims and undercount reality."
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.div-31[0]",
@@ -16829,11 +18191,21 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 4 of 7.",
+     "foundFigures": [
+      "3",
+      "256",
+      "2026",
+      "26000"
+     ],
+     "missingFigures": [
+      "2",
+      "3072",
+      "500000"
+     ],
+     "fingerprint": "d7649a23fd5b9c25"
     },
     {
      "url": "https://postquantum.com/security-pqc/10000-qubits-shors/",
@@ -16841,18 +18213,28 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 6 of 7.",
+     "foundFigures": [
+      "2",
+      "3",
+      "256",
+      "2026",
+      "500000",
+      "26000"
+     ],
+     "missingFigures": [
+      "3072"
+     ],
+     "fingerprint": "1df7989834eca33f"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "<b>The maths:</b> points on y² = x³ + ax + b (over a finite field) form a group: a chord through two points, reflected, gives their “sum”. The private key is a number k; the public key is Q = kP. Recovering k from Q is the elliptic-curve discrete logarithm problem — 256-bit ECC gives security comparable to 3,072-bit RSA. <b>Shor’s discrete-log variant breaks this too</b>: Google’s 2026 estimates put 256-bit ECC within reach of ~500,000 physical superconducting qubits, and a March 2026 Oratomic/Caltech paper argues P-256 discrete logs could take days on ~26,000 neutral-atom qubits. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al., arXiv ↗</a> <a class=\"srclink\" href=\"https://postquantum.com/security-pqc/10000-qubits-shors/\" target=\"_blank\" rel=\"noopener\">analysis ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-39[0]",
@@ -16879,18 +18261,27 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 7 of 7.",
+     "foundFigures": [
+      "800",
+      "57",
+      "6",
+      "2025",
+      "203",
+      "204",
+      "205"
+     ],
+     "missingFigures": [],
+     "fingerprint": "3e133615f66b3da3"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "The neat twist: NIST’s key-management bible is being rewritten right now — the draft SP 800-57 Rev 6 (Dec 2025) folds the post-quantum algorithms of FIPS 203/204/205 into the same lifecycle rules. Good classical key management and PQC migration are becoming one discipline. <a class=\"srclink\" href=\"https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd\" target=\"_blank\" rel=\"noopener\">SP 800-57 Rev 6 draft ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-40[0]",
@@ -16936,11 +18327,21 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 5 of 7.",
+     "foundFigures": [
+      "2048",
+      "2026",
+      "256",
+      "10000",
+      "26000"
+     ],
+     "missingFigures": [
+      "2025",
+      "500"
+     ],
+     "fingerprint": "d7649a23fd5b9c25"
     },
     {
      "url": "https://arxiv.org/abs/2505.15917",
@@ -16948,18 +18349,28 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 2 of 7.",
+     "foundFigures": [
+      "2025",
+      "2048"
+     ],
+     "missingFigures": [
+      "2026",
+      "256",
+      "500",
+      "10000",
+      "26000"
+     ],
+     "fingerprint": "2e84712af3291c2a"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "Requirements keep falling: Gidney (2025) cut RSA-2048 to under a million noisy qubits; Google’s 2026 estimates put 256-bit ECC near ~500k; and the March 2026 Oratomic/Caltech paper argues ~10,000 reconfigurable neutral-atom qubits could suffice — with P-256 discrete logs in days at ~26,000. Track it live on the <b>Trends</b> tab. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al. ↗</a> <a class=\"srclink\" href=\"https://arxiv.org/abs/2505.15917\" target=\"_blank\" rel=\"noopener\">Gidney ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-42[0]",
@@ -17060,11 +18471,14 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
-     "missingFigures": []
+     "missingFigures": [
+      "2025"
+     ],
+     "fingerprint": "d616b26cd91a21c8"
     },
     {
      "url": "https://www.wolfssl.com/what-are-fips-203-204-and-205/",
@@ -17072,11 +18486,14 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
-     "missingFigures": []
+     "missingFigures": [
+      "2025"
+     ],
+     "fingerprint": "abef5c2ceb002bfa"
     },
     {
      "url": "https://quantumsecuritydefence.com/insights/nist-fips-standards/",
@@ -17084,11 +18501,14 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 1 of 1.",
+     "foundFigures": [
+      "2025"
+     ],
+     "missingFigures": [],
+     "fingerprint": "31a049edea225da3"
     },
     {
      "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
@@ -17096,18 +18516,21 @@
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": null,
-     "status": "unchecked",
-     "note": null,
-     "foundFigures": [],
-     "missingFigures": []
+     "checked": "2026-12-03",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 1 of 1.",
+     "foundFigures": [
+      "2025"
+     ],
+     "missingFigures": [],
+     "fingerprint": "d927521e2834118a"
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "cut": "A fourth standard (FN-DSA, from Falcon) is in draft, and NIST selected <b>HQC</b> (code-based) in March 2025 as a backup KEM on different maths — deliberate diversity in case lattices ever fall. Sources: <a class=\"srclink\" href=\"https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based\" target=\"_blank\" rel=\"noopener\">Federal Register (official issuance) ↗</a> <a class=\"srclink\" href=\"https://www.wolfssl.com/what-are-fips-203-204-and-205/\" target=\"_blank\" rel=\"noopener\">wolfSSL explainer ↗</a> <a class=\"srclink\" href=\"https://quantumsecuritydefence.com/insights/nist-fips-standards/\" target=\"_blank\" rel=\"noopener\">size &amp; parameter guide ↗</a> <a class=\"srclink\" href=\"https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption\" target=\"_blank\" rel=\"noopener\">NIST on HQC ↗</a>"
    },
-   "status": "unchecked"
+   "status": "quote-missing"
   },
   {
    "id": "text.json:html.p-47[0]",
@@ -17396,6 +18819,26 @@
    "status": "assessment"
   },
   {
+   "id": "text.json:strings.verdictNone",
+   "file": "text.json",
+   "path": "strings.verdictNone",
+   "label": "Page text: verdictNone",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Not judged by the weekly run yet. It judges a vendor or organisation when its own pages, or an official source, say something new about its post-quantum work. The score above is the original (Q-Day Research v3.5, July 2026).",
+   "textHash": "d26164220c3e",
+   "figures": [
+    "3.5",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "remove": {
+    "blank": true
+   },
+   "status": "no-source"
+  },
+  {
    "id": "deadlines.json:deadlines[0].what",
    "file": "deadlines.json",
    "path": "deadlines[0].what",
@@ -17417,8 +18860,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "203",
       "204",
@@ -17435,7 +18878,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[1].what",
@@ -17462,8 +18905,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "140",
       "2",
@@ -17483,7 +18926,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[2].what",
@@ -17608,8 +19051,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -17622,7 +19065,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[6].what",
@@ -17762,8 +19205,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "31.12.2030",
       "2030"
@@ -17779,7 +19222,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[10].what",
@@ -17804,7 +19247,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 3.",
      "foundFigures": [
       "8547"
      ],
@@ -17882,8 +19325,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -17896,7 +19339,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[13].what",
@@ -17951,8 +19394,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "31.12.2035",
       "2030"
@@ -17968,7 +19411,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[15].what",
@@ -17988,8 +19431,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "adfded8bf4ced1d7",
@@ -18002,7 +19445,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[16].what",
@@ -18026,7 +19469,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": "Figures found in the source: 1 of 2.",
      "foundFigures": [
       "8547"
      ],
@@ -18074,8 +19517,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "26",
       "15",
@@ -18100,7 +19543,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "deadlines.json:deadlines[18].what",
@@ -18121,7 +19564,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "70cdd89b01592fd1",
@@ -18646,7 +20089,7 @@
       "2607.13816",
       "835"
      ],
-     "fingerprint": "8d51fe91de48fac3",
+     "fingerprint": "90ce4e406e0e2c65",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "8d51fe91de48fac3"
@@ -18996,8 +20439,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "5",
       "1.65",
@@ -19014,7 +20457,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[5].evidence.claim",
@@ -19796,8 +21239,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2024",
       "80",
@@ -19814,7 +21257,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[14].evidence.claim",
@@ -19843,8 +21286,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "blocked",
+     "note": "the site answered 403",
      "foundFigures": [
       "2024",
       "14",
@@ -19891,7 +21334,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "quote-missing"
   },
   {
    "id": "evidence/items.json:items[15].evidence.claim",
@@ -20044,8 +21487,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2023"
      ],
@@ -20072,7 +21515,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[18].evidence.claim",
@@ -20271,8 +21714,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2024",
       "1800",
@@ -20303,7 +21746,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[21].evidence.claim",
@@ -20469,8 +21912,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "203",
       "13",
@@ -20487,7 +21930,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[24].evidence.claim",
@@ -20511,8 +21954,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "204",
       "13",
@@ -20529,7 +21972,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[25].evidence.claim",
@@ -20553,8 +21996,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "205",
       "13",
@@ -20571,7 +22014,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[26].evidence.claim",
@@ -20915,8 +22358,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "quote-missing",
-     "note": "Figures found in the source: 7 of 23.",
+     "status": "blocked",
+     "note": "the site answered 403",
      "foundFigures": [
       "5",
       "2025",
@@ -20978,8 +22421,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "2025",
       "0.0027",
@@ -21015,7 +22458,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[30].evidence.claim",
@@ -21133,8 +22576,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "quote-missing",
-     "note": "Figures found in the source: 5 of 21.",
+     "status": "blocked",
+     "note": "the site answered 403",
      "foundFigures": [
       "7",
       "1.40",
@@ -21310,8 +22753,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "638",
       "2025",
@@ -21332,7 +22775,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[33].evidence.claim",
@@ -21415,8 +22858,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "5b2163d8c94cfded",
@@ -21429,7 +22872,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "evidence/items.json:items[35].evidence.claim",
@@ -21724,8 +23167,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
       "86",
       "032324",
@@ -21745,7 +23188,7 @@
    "remove": {
     "drop": true
    },
-   "status": "partial"
+   "status": "confirmed"
   }
  ]
 }
