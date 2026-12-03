@@ -1,0 +1,50 @@
+// node --test scripts/  — the word-for-word check and the feed reader
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkItem, norm, numbersIn } from './verify.mjs';
+import { parseFeed, htmlToText } from './text.mjs';
+
+const doc = { id: 'd1', url: 'https://example.org/p', text: 'We estimate that RSA-2048 could be factored with fewer than 1 million noisy qubits in under a week. The authors’ earlier 2019 estimate was 20 million.' };
+const docs = new Map([['d1', doc]]);
+const good = { doc: 'd1', title: 'RSA-2048 in under a million qubits', summary: 'Down from 20 million in 2019.', direction: 'closer', kind: 'estimate',
+  quote: 'RSA-2048 could be factored with fewer than 1 million noisy qubits in under a week.', figures: ['1 million', '20 million', '2019'], why: 'w', about: [] };
+
+test('a faithful item passes', () => assert.deepEqual(checkItem(good, docs), { ok: true, reasons: [] }));
+
+test('a planted wrong figure is held', () => {
+  const c = checkItem({ ...good, summary: 'Down from 30 million in 2019.' }, docs);
+  assert.equal(c.ok, false);
+  assert.match(c.reasons.join(), /not in the source: 30/);
+});
+
+test('a quote that is not word for word is held', () => {
+  const c = checkItem({ ...good, quote: 'RSA-2048 could be broken with fewer than 1 million noisy qubits in under a week.' }, docs);
+  assert.match(c.reasons.join(), /quote not found/);
+});
+
+test('quote marks, dashes, spaces and case are evened out', () => {
+  assert.ok(checkItem({ ...good, quote: "the authors' EARLIER  2019 estimate was 20 million" }, docs).ok);
+  assert.equal(norm('a – b “c”'), 'a - b "c"');
+});
+
+test('a document the run did not fetch is held', () => assert.match(checkItem({ ...good, doc: 'd9' }, docs).reasons[0], /did not fetch/));
+
+test('bad direction or kind is held', () => {
+  assert.match(checkItem({ ...good, direction: 'sooner' }, docs).reasons.join(), /direction/);
+  assert.match(checkItem({ ...good, kind: 'rumour' }, docs).reasons.join(), /kind/);
+});
+
+test('numbers: thousands separators match; part of a bigger number does not', () => {
+  assert.deepEqual(numbersIn('2,048 and 1.5'), ['2048', '1.5']);
+  const d = new Map([['d1', { ...doc, text: 'It needs 2,048 logical qubits, about 12345 in all.' }]]);
+  assert.ok(checkItem({ ...good, quote: 'It needs 2,048 logical qubits, about 12345 in all.', title: '2048 logical qubits', summary: 's', figures: [] }, d).ok);
+  assert.equal(checkItem({ ...good, quote: 'It needs 2,048 logical qubits, about 12345 in all.', title: '234 in all', summary: 's', figures: [] }, d).ok, false);
+});
+
+test('feeds: RSS and Atom', () => {
+  const rss = '<rss><channel><item><title>A &amp; B</title><link>https://a.org/1</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate><description><![CDATA[<p>Shor</p>]]></description></item></channel></rss>';
+  assert.deepEqual(parseFeed(rss), [{ title: 'A & B', url: 'https://a.org/1', date: '2026-11-30', summary: 'Shor' }]);
+  const atom = '<feed><entry><title>T</title><link rel="alternate" href="https://b.org/2"/><published>2026-12-01T00:00:00Z</published><summary>S</summary></entry></feed>';
+  assert.deepEqual(parseFeed(atom), [{ title: 'T', url: 'https://b.org/2', date: '2026-12-01', summary: 'S' }]);
+  assert.equal(htmlToText('<p>a<script>x</script> b&nbsp;&#8217;c</p>'), 'a b ’c');
+});

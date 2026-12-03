@@ -1,0 +1,248 @@
+// The weekly run (plan §6). Started by .github/workflows/weekly.yml on Mondays, or by hand:
+//
+//   node scripts/weekly.mjs                 collect, ask the AIs, write data/
+//   node scripts/weekly.mjs --dry           the same, but write nothing (prints what it would do)
+//   node scripts/weekly.mjs --collect-only  fetch and list what would be read; no AI, writes nothing
+//   QDAY_DOCS=file.json node scripts/weekly.mjs   read documents from a file instead of the web (tests)
+//
+// Only files in data/ are written. History is appended, never edited.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fetchText, htmlToText, parseFeed, pageDate, titleOf, fingerprint } from './text.mjs';
+import { checkItem, excerpt, norm, DIRECTIONS, KINDS } from './verify.mjs';
+import { combine } from './clock.mjs';
+import { Meter, CapReached, makeAsk } from './ai.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const P = (...a) => path.join(ROOT, ...a);
+const readJson = (f, dflt) => (fs.existsSync(P(f)) ? JSON.parse(fs.readFileSync(P(f), 'utf8')) : dflt);
+const LABEL_SIGNAL = 'Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person';
+
+// ---- the fixed shapes the AIs must answer in --------------------------------------------------------------
+const str = { type: 'string' };
+const obj = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
+export const SCHEMA = {
+  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str } }) } }),
+  second: obj({ in_scope: { type: 'boolean' }, supported: { type: 'boolean' }, direction: { type: 'string', enum: DIRECTIONS }, reason: str }),
+  clock: obj({ earliest: str, likely: str, latest: str, why: obj({ earliest: str, likely: str, latest: str }), reasoning: str, signals: { type: 'array', items: str } }),
+};
+
+export const loadPrompts = () => {
+  const rules = fs.readFileSync(P('agents', 'RULES.md'), 'utf8');
+  const p = n => fs.readFileSync(P('agents', 'prompts', n + '.md'), 'utf8').replace('{{RULES}}', rules);
+  return { extract: p('extract'), second: p('second'), clock: p('clock') };
+};
+
+const sigId = (date, url, quote) => `sig-${String(date).replace(/-/g, '')}-${crypto.createHash('sha256').update(url + '|' + norm(quote)).digest('hex').slice(0, 8)}`;
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const docBlock = d => `<document id="${d.id}" url="${d.url}" date="${d.date}" from="${d.from}">\n${d.title}\n\n${d.text}\n</document>`;
+
+// ---- collect (no AI) ---------------------------------------------------------------------------------------
+export async function collect({ sources, watch, since, log = console.log }) {
+  const scope = new RegExp(sources.scope, 'i');
+  const seen = new Set(watch.seen || []);
+  const cands = [];
+  for (const f of sources.feeds) {
+    try {
+      const { body } = await fetchText(f.url);
+      const items = parseFeed(body);
+      const fresh = items.filter(i => (!i.date || i.date >= since) && scope.test(i.title + ' ' + i.summary) && !seen.has(i.url));
+      log(`feed  ${f.name}: ${items.length} items, ${fresh.length} new and in scope`);
+      cands.push(...fresh.map(i => ({ ...i, from: f.name })));
+    } catch (e) { log(`feed  ${f.name}: failed (${e.message})`); }
+  }
+  cands.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const docs = [];
+  const uniq = [...new Map(cands.map(c => [c.url, c])).values()].slice(0, sources.maxItems);
+  for (const c of uniq) {
+    try {
+      const { body } = await fetchText(c.url);
+      const text = htmlToText(body).slice(0, sources.maxCharsPerDoc);
+      const date = c.date || pageDate(body);
+      if (!date) { log(`skip  ${c.url}: no date`); continue; }
+      if (text.length < 300) { log(`skip  ${c.url}: too little text`); continue; }
+      docs.push({ url: c.url, title: c.title || titleOf(body), date, from: c.from, text });
+    } catch (e) { log(`skip  ${c.url}: ${e.message}`); }
+  }
+  // Official pages: fingerprint; a page seen before whose text changed is read this week
+  const pages = { ...(watch.pages || {}) };
+  for (const pg of sources.pages) {
+    try {
+      const { body } = await fetchText(pg.url);
+      const text = htmlToText(body);
+      const fp = fingerprint(text);
+      const before = pages[pg.url];
+      pages[pg.url] = { fingerprint: fp, checked: new Date().toISOString().slice(0, 10), changed: before && before.fingerprint !== fp ? new Date().toISOString().slice(0, 10) : before?.changed || null };
+      if (before && before.fingerprint !== fp) {
+        docs.push({ url: pg.url, title: pg.name, date: new Date().toISOString().slice(0, 10), from: 'official page (changed since last week)', text: text.slice(0, sources.maxCharsPerDoc) });
+        log(`page  ${pg.name}: changed`);
+      } else log(`page  ${pg.name}: ${before ? 'unchanged' : 'first fingerprint'}`);
+    } catch (e) { log(`page  ${pg.name}: failed (${e.message})`); }
+  }
+  return { docs: docs.map((d, i) => ({ id: `d${i + 1}`, ...d })), pages };
+}
+
+// ---- the week's work, given documents and an `ask` function (tests pass a fake one) ------------------------
+export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log = console.log }) {
+  const day = today.toISOString().slice(0, 10);
+  const byId = new Map(docs.map(d => [d.id, d]));
+  const topics = data.items.map(i => i.id);
+  const known = new Set(data.signals.map(s => s.id));
+  const accepted = [], held = [], retry = new Set(), notes = [];
+  const holdIt = (it, reason, by, transient = false) => {
+    const d = byId.get(it.doc);
+    held.push({ date: day, url: d?.url || null, title: it.title || null, quote: it.quote || null, reason, by });
+    if (transient && d) retry.add(d.url);
+  };
+
+  // 1. Extract (Claude), a few documents at a time
+  for (let i = 0; i < docs.length; i += 6) {
+    const batch = docs.slice(i, i + 6);
+    const r = await ask('claude', { job: 'extract', system: prompts.extract.replace('{{TOPICS}}', topics.join(', ')), user: batch.map(docBlock).join('\n\n'), schema: SCHEMA.extract });
+    if (r.error) { notes.push(`Extract: ${r.error}`); batch.forEach(d => retry.add(d.url)); continue; }
+    for (const it of r.json.items || []) {
+      // 2. Verify (script)
+      const c = checkItem(it, byId);
+      if (!c.ok) { holdIt(it, c.reasons.join('; '), r.model); continue; }
+      accepted.push({ it, by: r.model });
+    }
+  }
+
+  // 3. Second opinion (OpenAI) on every item that passed
+  const signals = [];
+  for (const { it, by } of accepted) {
+    const d = byId.get(it.doc);
+    const id = sigId(d.date, d.url, it.quote);
+    if (known.has(id) || signals.some(s => s.id === id)) continue;
+    const r = await ask('openai', { job: 'second', system: prompts.second,
+      user: `Item put forward:\nTitle: ${it.title}\nSummary: ${it.summary}\nDirection: ${it.direction}\nQuote: ${it.quote}\n\n<document url="${d.url}" date="${d.date}">\n${excerpt(d, it.quote)}\n</document>`, schema: SCHEMA.second });
+    if (r.error) { holdIt(it, `no second opinion (${r.error}); will try again`, by, true); continue; }
+    const o = r.json;
+    if (!o.in_scope) { holdIt(it, `second AI (${r.model}): not about Q-Day: ${o.reason}`, by); continue; }
+    if (!o.supported) { holdIt(it, `second AI (${r.model}): the source does not support it: ${o.reason}`, by); continue; }
+    const agree = o.direction === it.direction;
+    signals.push({
+      id, date: d.date, direction: agree ? it.direction : 'disputed', kind: it.kind,
+      title: it.title, summary: it.summary, why: it.why,
+      source: { url: d.url, title: d.title, publisher: d.from || host(d.url), date: d.date, quote: it.quote },
+      about: (it.about || []).filter(a => topics.includes(a)),
+      by, second: { model: r.model, direction: o.direction, reason: o.reason },
+      ...(agree ? {} : { disputed: `${by} says ${it.direction}; ${r.model} says ${o.direction}` }),
+      checked: day, label: LABEL_SIGNAL,
+    });
+  }
+
+  // 4. The clock: both AIs give an opinion when there is new evidence (or on the first run); combine() decides
+  let position = null;
+  const prev = data.clock.positions[data.clock.positions.length - 1];
+  if (signals.length || data.clock.positions.length === 1) {
+    const allSig = [...data.signals, ...signals];
+    const recent = allSig.filter(s => s.date >= new Date(today - 365 * 864e5).toISOString().slice(0, 10)).slice(-60);
+    const orig = data.clock.positions[0];
+    const ctx = [
+      `Today: ${day}.`,
+      `Original estimate (${orig.by}, ${orig.date}): earliest ${orig.earliest}, likely ${orig.likely}, latest ${orig.latest}.`,
+      `Present position (${prev.by}, ${prev.date}): earliest ${prev.earliest}, likely ${prev.likely}, latest ${prev.latest}.`,
+      data.forecast ? `The Quantum Observatory's last range (kept for reference): ${JSON.stringify(data.forecast.estimates)}` : '',
+      '', 'Evidence gathered so far (claim; evidence level E1 strongest to E4; first source date):',
+      ...data.items.filter(i => i.evidence && (i.qdayImpact || ['cryptanalysis', 'resource-estimation'].includes(i.cluster))).map(i =>
+        `- ${i.id}: ${i.title}. ${i.evidence.claim} (${i.evidence.level}; ${i.evidence.sources?.[0]?.date || 'undated'})`),
+      '', `Signals from the last year (${recent.length}):`,
+      ...recent.map(s => `- [${s.id}] ${s.date} ${s.direction}: ${s.title}. Quote: "${s.source.quote}" (${s.source.publisher})`),
+      '', `New this week: ${signals.length ? signals.map(s => s.id).join(', ') : 'none (first run: give your starting view)'}.`,
+    ].join('\n');
+    const ops = [];
+    for (const p of ['claude', 'openai']) {
+      const r = await ask(p, { job: 'clock', system: prompts.clock, user: ctx, schema: SCHEMA.clock });
+      if (r.error) notes.push(`Clock opinion: ${r.error}`); else ops.push({ ...r.json, model: r.model });
+    }
+    const { position: pos, note } = combine(prev, ops, { rules: data.clock.rules, signalIds: new Set(signals.map(s => s.id)), date: day, today });
+    if (pos) {
+      pos.sources = pos.signals.map(id => signals.find(s => s.id === id)).filter(Boolean).map(s => ({ url: s.source.url, title: s.source.title, date: s.source.date }));
+      position = pos;
+    } else notes.push(note);
+  } else notes.push('No new evidence passed the checks this week, so the clock was not reconsidered.');
+
+  return { signals, held, retry: [...retry], position, notes };
+}
+
+// ---- reading and writing data/ -----------------------------------------------------------------------------
+export function loadData() {
+  return {
+    clock: readJson('data/clock.json'), signals: readJson('data/signals.json').signals,
+    items: readJson('data/evidence/items.json').items, forecast: readJson('data/evidence/observatory-forecast.json', {}).forecast || null,
+    run: readJson('data/run.json', { _readme: 'The weekly run\'s log: what it read, what it found, what it cost. Written by scripts/weekly.mjs.', runs: [] }),
+    held: readJson('data/held.json', { _readme: 'Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.', held: [] }),
+    changes: readJson('data/changes.json', { _readme: "What's changed, newest first. Written by the weekly run.", changes: [] }),
+    watch: readJson('data/watch.json', { _readme: 'What the weekly run has already read (so it is not read twice) and fingerprints of official pages.', seen: [], pages: {} }),
+  };
+}
+
+function write(f, v) { fs.writeFileSync(P(f), JSON.stringify(v, null, 1) + '\n'); }
+
+async function main() {
+  const args = new Set(process.argv.slice(2));
+  const dry = args.has('--dry'), collectOnly = args.has('--collect-only');
+  const today = new Date();
+  const day = today.toISOString().slice(0, 10), month = day.slice(0, 7);
+  const cfg = readJson('agents/models.json'), sources = readJson('agents/sources.json');
+  const data = loadData();
+  const last = data.run.runs[0];
+  const since = new Date(Math.min(today - sources.lookbackDays * 864e5, last ? Date.parse(last.date) : Infinity)).toISOString().slice(0, 10);
+
+  const { docs, pages } = process.env.QDAY_DOCS
+    ? { docs: JSON.parse(fs.readFileSync(process.env.QDAY_DOCS, 'utf8')), pages: data.watch.pages }
+    : await collect({ sources, watch: data.watch, since });
+  console.log(`\n${docs.length} document(s) to read (since ${since}).`);
+  if (collectOnly) { docs.forEach(d => console.log(`  ${d.id} ${d.date} ${d.title} — ${d.url}`)); return; }
+
+  const spent = data.run.runs.filter(r => r.date.startsWith(month)).reduce((a, r) => a + (r.costGBP || 0), 0);
+  const meter = new Meter(cfg, spent);
+  const ask = makeAsk(cfg, meter);
+  let res, stopped = null;
+  try {
+    res = await runWeek({ docs, data, ask, prompts: loadPrompts(), today });
+  } catch (e) {
+    if (!(e instanceof CapReached)) throw e;
+    stopped = e.message;
+    res = { signals: [], held: [], retry: docs.map(d => d.url), position: null, notes: [`Stopped: ${e.message}. This week was skipped.`] };
+  }
+
+  const cost = +(meter.spentGBP - spent).toFixed(4);
+  const run = { date: day, read: docs.length, signals: res.signals.length, held: res.held.length, clockMoved: !!res.position && res.position.likely !== data.clock.positions.at(-1).likely,
+    models: [...new Set(meter.calls.map(c => c.model))], costGBP: cost, monthGBP: +meter.spentGBP.toFixed(4), capGBP: cfg.capGBP,
+    warning: meter.spentGBP > cfg.capGBP * cfg.warnAt ? `Over ${Math.round(cfg.warnAt * 100)}% of the monthly cap` : null, stopped, notes: res.notes, calls: meter.calls };
+  console.log(JSON.stringify({ ...run, calls: undefined }, null, 1));
+  res.held.forEach(h => console.log(`HELD  ${h.title} — ${h.reason}`));
+  res.signals.forEach(s => console.log(`NEW   ${s.date} ${s.direction} ${s.title}`));
+  if (res.position) console.log(`CLOCK ${res.position.earliest} / ${res.position.likely} / ${res.position.latest}${res.position.held ? ' (' + res.position.held + ')' : ''}`);
+  if (dry) { console.log('\n--dry: nothing written.'); return; }
+
+  // Append only
+  data.signals.push(...res.signals);
+  if (res.position) data.clock.positions.push(res.position);
+  data.held.held = [...res.held, ...data.held.held].slice(0, 300);
+  const ch = [
+    ...res.signals.map(s => ({ date: day, kind: 'signal', ref: s.id, text: `New evidence (${s.direction}): ${s.title}` })),
+    ...(res.position ? [{ date: day, kind: 'clock', ref: day, text: res.position.likely === data.clock.positions.at(-2).likely ? `Clock reconsidered by both AIs; most likely date unchanged (${res.position.likely}).` : `Clock moved: most likely ${data.clock.positions.at(-2).likely} → ${res.position.likely}.` }] : []),
+  ];
+  data.changes.changes = [...ch, ...data.changes.changes].slice(0, 500);
+  const retry = new Set(res.retry);
+  data.watch.seen = [...new Set([...docs.map(d => d.url).filter(u => !retry.has(u)), ...data.watch.seen])].slice(0, 2000);
+  data.watch.pages = pages;
+  data.run.runs = [run, ...data.run.runs].slice(0, 104);
+
+  write('data/signals.json', { _readme: readJson('data/signals.json')._readme, signals: data.signals });
+  write('data/clock.json', data.clock);
+  write('data/held.json', data.held);
+  write('data/changes.json', data.changes);
+  write('data/watch.json', data.watch);
+  write('data/run.json', data.run);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    `### Weekly run ${day}\n\nRead ${run.read}, new signals ${run.signals}, held ${run.held}, clock ${res.position ? `${res.position.earliest} / **${res.position.likely}** / ${res.position.latest}` : 'not reconsidered'}.\n\nCost this run £${cost.toFixed(2)}; this month £${run.monthGBP.toFixed(2)} of £${cfg.capGBP}.${run.warning ? ' **' + run.warning + '**' : ''}\n\n${res.notes.map(n => '- ' + n).join('\n')}\n`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}

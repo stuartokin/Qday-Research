@@ -15,14 +15,20 @@ Stuart's decisions are in its §1. Build in `next/` until switchover.
 - **Live (`/`)**: v3.5, one self-contained `index.html`. Leave it alone until switchover except for urgent fixes.
 - **Preview (`/next/`)**: `next/index.html` + `next/app.js`, data in `data/*.json` (loaded by name from
   `data/manifest.json`). All new work goes here. How it fits together: `docs/KNOWLEDGE.md`.
-- **Tests** (`tests/`, run before every push): `smoke.js` and `figures.js` ("no figures in code"; ratchet).
+- **Tests** (run before every push): `cd scripts && npm ci && npm test` (the weekly run, stand-in AIs), then in
+  `tests/`: `node --test *.test.mjs`, `figures.js` ("no figures in code"; ratchet) and `smoke.js`.
   Docs: `docs/KNOWLEDGE.md`, `docs/LESSONS.md`, `docs/ROADMAP.md`, `CHANGELOG.md`.
 - Keep facts sourced and dated; the hub promises every claim carries its source and date.
 - The page shows its own version ("Version 3.5"); bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
 
-## No automation
+## Automation: the weekly run
 
-Nothing in this repo runs on its own. If you add a scheduled or agent workflow, follow the automation rule below.
+`.github/workflows/weekly.yml` runs on Mondays (05:17 UTC): it reads papers, news and official pages, Claude finds
+evidence with quotes, `scripts/verify.mjs` checks every quote and figure word for word against the source, OpenAI gives
+a second opinion, both give a view of the clock, and the results are committed to `data/` (only `data/` may change).
+Cost is estimated and capped at £10 a month (`agents/models.json`). Switch off: `"paused": true` in `automation.json`
+here or the master in stuartokin.github.io. Models, prices, sources and prompts live in `agents/`, never in code.
+How it works: `docs/KNOWLEDGE.md`, "The weekly run".
 
 <!-- STANDARD:BEGIN v1 — the same block is in every one of Stuart's repos. Master copy:
      stuartokin/stuartokin.github.io docs/STANDARDS.md. Change it there, then everywhere. -->

@@ -1,0 +1,82 @@
+// node --test scripts/  — the whole week with stand-in AIs (no network, no cost)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { runWeek, loadData, loadPrompts, SCHEMA } from './weekly.mjs';
+import { Meter, CapReached } from './ai.mjs';
+
+const today = new Date('2026-12-07T05:00:00Z');
+const docs = [
+  { id: 'd1', url: 'https://example.org/paper', title: 'A paper', date: '2026-12-03', from: 'arXiv', text: 'We show RSA-2048 can be factored with fewer than 1 million noisy qubits in under a week, down from 20 million.' },
+  { id: 'd2', url: 'https://example.org/news', title: 'News', date: '2026-12-04', from: 'News', text: 'A vendor says it will build 10,000 logical qubits by 2030.' },
+];
+const R = 'Reasoning long enough to count as reasoning for this test case, naming the evidence.';
+const op = (e, l, t) => ({ earliest: e, likely: l, latest: t, why: { earliest: 'e', likely: 'l', latest: 't' }, reasoning: R, signals: [] });
+
+function fake({ second = 'closer', claudeClock = op('2035-06', '2037-06', '2040-06'), openaiClock = op('2035-09', '2037-08', '2040-09') } = {}) {
+  const calls = [];
+  const ask = async (p, req) => {
+    calls.push(`${p}:${req.job}`);
+    if (req.job === 'extract') return { model: 'claude-test', json: { items: [
+      { doc: 'd1', title: 'RSA-2048 under 1 million qubits', summary: 'Down from 20 million.', direction: 'closer', kind: 'estimate', quote: 'RSA-2048 can be factored with fewer than 1 million noisy qubits', figures: ['1 million'], why: 'w', about: ['crqc', 'not-a-topic'] },
+      { doc: 'd2', title: 'Vendor plans 50,000 logical qubits', summary: 'A plan.', direction: 'none', kind: 'hardware', quote: 'A vendor says it will build 10,000 logical qubits by 2030.', figures: ['50,000'], why: 'w', about: [] },
+      { doc: 'd7', title: 'Invented', summary: 's', direction: 'closer', kind: 'other', quote: 'nothing like this anywhere', figures: [], why: 'w', about: [] },
+    ] } };
+    if (req.job === 'second') return { model: 'openai-test', json: { in_scope: true, supported: true, direction: second, reason: 'r' } };
+    if (req.job === 'clock') return p === 'claude' ? { model: 'claude-test', json: claudeClock } : { model: 'openai-test', json: openaiClock };
+  };
+  return { ask, calls };
+}
+
+const data = () => { const d = loadData(); d.clock = JSON.parse(JSON.stringify(d.clock)); d.clock.positions = d.clock.positions.slice(0, 1); d.signals = []; return d; };
+
+test('verified items become signals; a wrong figure and an invented source are held', async () => {
+  const { ask, calls } = fake();
+  const r = await runWeek({ docs, data: data(), ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.equal(r.signals.length, 1);
+  const s = r.signals[0];
+  assert.equal(s.direction, 'closer');
+  assert.equal(s.date, '2026-12-03');                     // dated by the source, not today
+  assert.deepEqual(s.about, ['crqc']);                    // unknown topics dropped
+  assert.match(s.label, /not checked by a person/);
+  assert.equal(r.held.length, 2);
+  assert.ok(r.held.some(h => /50000/.test(h.reason)));
+  assert.ok(r.held.some(h => /did not fetch/.test(h.reason)));
+  assert.deepEqual(calls, ['claude:extract', 'openai:second', 'claude:clock', 'openai:clock']);
+  assert.equal(r.position.likely, '2037-07');
+  assert.equal(r.position.sources.length, 0);
+});
+
+test('when the AIs disagree on direction the signal says so', async () => {
+  const r = await runWeek({ docs, data: data(), ask: fake({ second: 'none' }).ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.equal(r.signals[0].direction, 'disputed');
+  assert.match(r.signals[0].disputed, /claude-test says closer; openai-test says none/);
+});
+
+test('a bad clock opinion leaves the clock where it is', async () => {
+  const r = await runWeek({ docs, data: data(), ask: fake({ openaiClock: op('2039-01', '2037-01', '2040-01') }).ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.equal(r.position, null);
+  assert.ok(r.notes.some(n => /not in order/.test(n)));
+});
+
+test('signals already published are not added twice', async () => {
+  const d = data();
+  const first = await runWeek({ docs, data: d, ask: fake().ask, prompts: loadPrompts(), today, log: () => {} });
+  d.signals.push(...first.signals);
+  const again = await runWeek({ docs, data: d, ask: fake().ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.equal(again.signals.length, 0);
+});
+
+test('the cost meter stops before the cap', () => {
+  const cfg = { claude: { usdPerMTok: { in: 4, out: 20 } }, openai: { model: 'm', usdPerMTok: { m: { in: 1, out: 8 } } }, usdToGbp: 0.8, capGBP: 10 };
+  const m = new Meter(cfg, 9.9);
+  assert.equal(m.wouldPass('claude', 'x', 3500, 16000), true);   // 16k out ≈ £0.26
+  assert.equal(new Meter(cfg, 1).wouldPass('claude', 'x', 3500, 16000), false);
+  m.add('openai', 'm', 'second', { in: 1e6, out: 0 });
+  assert.equal(+m.spentGBP.toFixed(2), 10.7);
+  assert.ok(CapReached);
+});
+
+test('answer shapes are strict (every object closed, every field required)', () => {
+  const walk = s => { if (s.type === 'object') { assert.equal(s.additionalProperties, false); assert.deepEqual(s.required, Object.keys(s.properties)); Object.values(s.properties).forEach(walk); } if (s.type === 'array') walk(s.items); };
+  Object.values(SCHEMA).forEach(walk);
+});

@@ -1,0 +1,13 @@
+{
+  "name": "qday-scripts",
+  "private": true,
+  "type": "module",
+  "description": "The weekly run (see docs/KNOWLEDGE.md, 'The weekly run').",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "weekly": "node weekly.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

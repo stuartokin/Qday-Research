@@ -1,0 +1,126 @@
+name: Weekly run
+
+# Reads the week's papers, news and official pages about Q-Day, asks Claude to find evidence (each item with a quote
+# from its source), checks every quote and figure word for word against the source (scripts/verify.mjs), asks OpenAI
+# for a second opinion, asks both for their view of the clock, and publishes the results in data/.
+# Mondays, early morning UTC. Plan: docs/PLAN-REBUILD.md §6. How it works: docs/KNOWLEDGE.md, "The weekly run".
+#
+# Cost: Claude and OpenAI, estimated and capped at £10 a month (agents/models.json); the run stops itself before
+#       passing the cap. Each run's cost is in data/run.json and the run's summary.
+# Can change: files in data/ only (checked before the commit).
+# Switch off: "paused": true in automation.json (this repo) or the master switch in stuartokin.github.io.
+#             Runs started by hand ("Run workflow") still go ahead.
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # every Monday 05:17 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost)'
+        type: choice
+        options: [full, dry, collect]
+        default: full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-run
+  cancel-in-progress: false
+
+jobs:
+  # ---- Kill switch -------------------------------------------------------
+  # Reads two small files before anything else runs:
+  #   master: stuartokin.github.io/automation.json  (turns off every app)
+  #   local:  automation.json at the top of this repo (turns off this app)
+  # If either says "paused": true, automatic runs (schedule, issues,
+  # comments, other workflows) stop here and change nothing. Runs started by
+  # hand ("Run workflow") and your own uploads always go ahead.
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        name: Check the kill switches
+        env:
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          flag() {
+            local v
+            v=$(curl -fsSL --retry 2 -H 'Cache-Control: no-cache' "$1?t=$(date +%s)" 2>/dev/null | jq -r '.paused' 2>/dev/null) || v=""
+            case "$v" in true|false) echo "$v" ;; null) echo false ;; *) echo unknown ;; esac
+          }
+          MASTER=$(flag "https://raw.githubusercontent.com/stuartokin/stuartokin.github.io/main/automation.json")
+          LOCAL=$(flag "https://raw.githubusercontent.com/$REPO/$SHA/automation.json")
+          echo "Master switch (stuartokin.github.io/automation.json): paused = $MASTER"
+          echo "This repo's switch (automation.json): paused = $LOCAL"
+          GO=true
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$EVENT" = "push" ]; then
+            if [ "$MASTER" = "true" ] || [ "$LOCAL" = "true" ]; then
+              echo "::notice title=Kill switch::A switch is set to paused, but this run was started by hand or by an upload, so it goes ahead."
+            fi
+          elif [ "$MASTER" = "true" ]; then
+            GO=false
+            echo "::notice title=Kill switch::Paused by master switch (stuartokin.github.io/automation.json). Nothing was changed."
+          elif [ "$LOCAL" = "true" ]; then
+            GO=false
+            echo "::notice title=Kill switch::Paused by this repo's switch (automation.json). Nothing was changed."
+          fi
+          if [ "$MASTER" = "unknown" ]; then
+            echo "::warning title=Kill switch::Could not read the master switch, so carrying on as normal."
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+          echo "Kill switch: master paused = $MASTER, this repo paused = $LOCAL, event = $EVENT, go = $GO" >> "$GITHUB_STEP_SUMMARY"
+
+  run:
+    needs: switch
+    if: needs.switch.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write   # commit data/ to main
+    env:
+      MODE: ${{ github.event.inputs.mode || 'full' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          (cd scripts && npm ci)
+          (cd tests && npm install --no-audit --no-fund && npx playwright install --with-deps chromium)
+      - name: Script tests (nothing runs if these fail)
+        run: cd scripts && npm test
+      - name: Read, ask the AIs, check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          case "$MODE" in
+            collect) node scripts/weekly.mjs --collect-only ;;
+            dry) node scripts/weekly.mjs --dry ;;
+            *) node scripts/weekly.mjs ;;
+          esac
+      - name: Only files in data/ changed
+        run: |
+          CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
+          if [ -n "$CHANGED" ]; then echo "::error::Unexpected files changed: $CHANGED"; exit 1; fi
+      - name: Page tests (nothing is published if these fail)
+        if: env.MODE == 'full'
+        run: cd tests && npm test
+      - name: Commit and publish
+        if: env.MODE == 'full'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
+          git config user.name "qday-weekly[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Weekly run $(date -u +%Y-%m-%d): $(node -e "const r=require('./data/run.json').runs[0];console.log(r.signals+' new signal(s), '+r.held+' held, clock '+(r.clockMoved?'moved':'not moved')+', £'+r.costGBP.toFixed(2))")"
+          git push origin HEAD:main

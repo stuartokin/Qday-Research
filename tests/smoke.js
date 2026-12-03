@@ -12,7 +12,10 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
 const ONLY = arg('only');
-const PATHS = ONLY ? [ONLY] : ['/', '/next/'];
+// '/next/' is compared with the live page using the ORIGINAL clock (so the comparison still proves that moving the
+// data out changed nothing); '/next/?live' is the same page on the real data the weekly run writes.
+const PATHS = ONLY ? [ONLY] : ['/', '/next/', '/next/?live'];
+const COMPARE = PATHS.includes('/') && PATHS.includes('/next/');
 const DEVICES = [
   { name: 'laptop', viewport: { width: 1440, height: 900 } },
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -59,6 +62,11 @@ const tabText = page => page.evaluate(() => {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       page.on('console', m => { if (m.type() === 'error' && !/favicon|\.mp4/.test(m.text())) errors.push(m.text()); });
+      if (COMPARE && p === '/next/') {
+        const clk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'clock.json'), 'utf8')); clk.positions = clk.positions.slice(0, 1);
+        await page.route('**/data/clock.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(clk) }));
+        await page.route('**/data/signals.json', r => r.fulfill({ contentType: 'application/json', body: '{"signals":[]}' }));
+      }
       await page.goto(base + p); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(600);
       await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
@@ -108,8 +116,8 @@ const tabText = page => page.evaluate(() => {
     T('moved', '/next/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
-  if (PATHS.length === 2) for (const [k, v] of Object.entries(texts)) {
-    const [a, b] = [v[PATHS[0]], v[PATHS[1]]];
+  if (COMPARE) for (const [k, v] of Object.entries(texts)) {
+    const [a, b] = [v['/'], v['/next/']];
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
     T(k.split(' ')[0], 'compare', `${k.split(' ')[1]} reads the same as the live page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`);
   }
