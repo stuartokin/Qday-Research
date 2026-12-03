@@ -17,7 +17,7 @@ function fake({ second = 'closer', claudeClock = op('2035-06', '2037-06', '2040-
   const ask = async (p, req) => {
     calls.push(`${p}:${req.job}`);
     if (req.job === 'extract') return { model: 'claude-test', json: { items: [
-      { doc: 'd1', title: 'RSA-2048 under 1 million qubits', summary: 'Down from 20 million.', direction: 'closer', kind: 'estimate', quote: 'RSA-2048 can be factored with fewer than 1 million noisy qubits', figures: ['1 million'], why: 'w', about: ['crqc', 'not-a-topic'] },
+      { doc: 'd1', title: 'RSA-2048 under 1 million qubits', summary: 'Down from 20 million.', direction: 'closer', kind: 'estimate', quote: 'RSA-2048 can be factored with fewer than 1 million noisy qubits', figures: ['1 million'], why: 'w', threat: 'quantum-cryptanalysis', meaning: 'Fewer qubits needed.', about: ['crqc', 'not-a-topic'] },
       { doc: 'd2', title: 'Vendor plans 50,000 logical qubits', summary: 'A plan.', direction: 'none', kind: 'hardware', quote: 'A vendor says it will build 10,000 logical qubits by 2030.', figures: ['50,000'], why: 'w', about: [] },
       { doc: 'd7', title: 'Invented', summary: 's', direction: 'closer', kind: 'other', quote: 'nothing like this anywhere', figures: [], why: 'w', about: [] },
     ] } };
@@ -85,4 +85,13 @@ test('the monthly spend adds up every job this month', async () => {
   const { monthSpent } = await import('./weekly.mjs');
   const runs = [{ date: '2026-12-07', costGBP: 0.4 }, { date: '2026-12-07', job: 'quote finder', costGBP: 0.5 }, { date: '2026-11-30', costGBP: 9 }];
   assert.equal(monthSpent(runs, '2026-12').toFixed(2), '0.90');
+});
+
+test('an item that is a cryptographic threat carries its kind and a labelled "what this means" line', async () => {
+  const { ask } = fake();
+  const r = await runWeek({ docs, data: data(), ask, prompts: loadPrompts(), today, log: () => {} });
+  const s = r.signals[0];
+  assert.equal(s.threat, 'quantum-cryptanalysis');
+  assert.equal(s.meaning, 'Fewer qubits needed.');
+  assert.match(s.meaningLabel, /AI opinion.*not checked by a person/);
 });

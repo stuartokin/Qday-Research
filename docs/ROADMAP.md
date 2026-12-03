@@ -15,18 +15,25 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   checked word for word), badges on the page, AIs see confirmed / unconfirmed; every figure out of the code
   (`data/text.json`; the figures baseline is empty).
 
+- 2026-12-03: **Source search and removal** — claims without a checked source are searched for on the web
+  (official first) and removed from the page if none is found (`scripts/source-search.mjs`, `next/withdraw.js`).
+  First catch-up run £4 (about half the backlog); the weekly £1 search carries on with the rest.
+- 2026-12-03: **Step 5** — threats timeline, vendor and organisation verdicts with history and "Report an error",
+  both AIs' Stack gauges (`scripts/opinions.mjs`). Live from the next Monday run; nothing shown until then.
+- 2026-12-03: fixed the weekly run's monthly-spend sum (a comment had swallowed it); every AI job now stops at the
+  monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
+
 ## Next
-- Watch the first scheduled Monday runs (`data/run.json`, the run summary): what is read, held, cost.
-- **Unconfirmed claims:** 88 with no supporting words in their own sources and 94 with no source at all (Trends
-  curves, GRI survey points, ransomware counts, methodology sentences). Next: an AI search for a source for each,
-  checked word for word by the script, or the claim is reworded or removed (Stuart to decide which).
+- Watch the first scheduled Monday runs (`data/run.json`, the run summary): what is read, held, verdicts, cost.
+- Check the removed claims (Sources pane, "Removed claims") once the catch-up has finished; if a whole chart goes,
+  decide whether it should stay on the page.
 - Fix the known slips: "37 vendors" in the change log (40 records); ML-DSA-65 3,300 vs 3,309 bytes.
 - The methodology pane still describes the original clock (Aggressive 2036 / Source-weighted 2038 / Cautious 2041);
   rewrite as "How this works" for the weekly clock.
 - **Step 3 rest:** Trends, Stack, Learn and the panes read figures from data; a "What's changed" list on the page
   (from `data/changes.json`); a "How this works" pane; a page notice when a week is skipped.
 - `watch.yml` (daily, no AI): fingerprint official pages between runs (the weekly run fingerprints them for now).
-- Steps 5–7 as in the plan.
+- Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
 - 2026-12-03 (Stuart): separate code from data and source and validate the data before step 5, so the AIs judge
@@ -37,4 +44,5 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- Nothing at present.
+- Whether to let the one-off catch-up search finish in one go (about £4 more this month, over the £10 cap), or let
+  the weekly £1 search work through it over the coming weeks (the default). Hand-started runs count toward the cap.

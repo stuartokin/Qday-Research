@@ -49,5 +49,11 @@
   "_note": "The source search (scripts/source-search.mjs): Claude with web search proposes pages; the scripts read them and check every quote word for word. Searches cost $10 per 1,000 (list price, 3 Dec 2026). A claim it has searched for and still has no checked source is removed from the page and searched again after retryDays.",
   "parallel": 3,
   "shareOfBudget": 0.8
+ },
+ "opinions": {
+  "maxVerdictsPerWeek": 12,
+  "stackEveryDays": 28,
+  "stackMaxStep": 10,
+  "_note": "Step 5 (scripts/opinions.mjs): at most this many vendor/organisation verdicts a week (those judged longest ago first); the Stack view runs when there is new evidence or every stackEveryDays; a Stack gauge may move at most stackMaxStep points in one go (a bigger move is held and noted)."
  }
 }

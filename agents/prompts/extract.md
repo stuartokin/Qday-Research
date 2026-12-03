@@ -18,3 +18,10 @@ For each item:
 - figures: every number used in the title or summary, exactly as written in the document (e.g. "1 million", "2030").
 - why: one sentence on why this bears on Q-Day.
 - about: ids from this list of evidence topics that the item is about (may be empty): {{TOPICS}}
+- threat: if the item is a cryptographic threat, which kind: quantum-cryptanalysis (a quantum attack or a lower
+  estimate of what one needs), pqc-attack (an attack on the new post-quantum algorithms), classical-break (a real
+  break of today's cryptography, certificates or keys that shows how slow migration is), hndl (evidence of data being
+  harvested now to decrypt later), warning (a government or standards body telling organisations to move faster).
+  Otherwise none.
+- meaning: if it is a threat, one plain sentence on what it means for Q-Day and for anyone planning their migration
+  (an opinion: say what it does not show as well). Otherwise empty.

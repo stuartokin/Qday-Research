@@ -301,6 +301,10 @@
   "orgFoot": "<div class=\"vfoot\">AI-scored from the linked public announcements and papers, Jul 2026 · public signal only — absence of announcement is not absence of activity · not independently verified</div>",
   "vendorFoot": "AI-scored from the linked public sources, Jul 2026 · not independently verified · not procurement advice · methodology under ⓘ",
   "axis1M": "1M",
-  "chartRemoved": "Not shown: the figures this needs have no checked source yet (see Sources)."
+  "chartRemoved": "Not shown: the figures this needs have no checked source yet (see Sources).",
+  "reportIssueUrl": "https://github.com/stuartokin/Qday-Research/issues/new",
+  "verdictNone": "Not judged by the weekly run yet. It judges a vendor or organisation when its own pages, or an official source, say something new about its post-quantum work. The score above is the original (Q-Day Research v3.5, July 2026).",
+  "threatFeedSub": "Found each week in papers, news and official pages: attacks on cryptography, harvest-now-decrypt-later evidence, real-world breaks and official warnings. Quotes checked against the source; \"what this means\" is AI opinion, not checked by a person.",
+  "threatFeedNone": "Nothing yet: the weekly run (Mondays) adds items here as it finds them."
  }
 }

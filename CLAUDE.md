@@ -28,6 +28,14 @@ Every factual claim in `data/` is listed in `data/claims.json` with its sources,
 `node scripts/claims.mjs` after changing data; `scripts/sources-check.mjs` (no AI) and `scripts/claims-backfill.mjs`
 (Claude, checked word for word) run every week. No figures in code: sentences with figures live in `data/text.json`
 (`tests/figures.js` fails otherwise). Sites that refuse automated readers stay "blocked"; never route round them.
+Claims with no checked source are searched for (`scripts/source-search.mjs`, official sources first) and, failing
+that, **withdrawn**: hidden by `next/withdraw.js`, listed under Sources, searched again after 28 days.
+
+## AI opinions (step 5)
+
+`scripts/opinions.mjs`, inside the weekly run: vendor and organisation verdicts (`data/verdicts.json`; own or
+official sources only; a change needs both AIs), Stack gauges (`data/stack.json`), and threats (signals with
+`threat` and `meaning`). Everything is labelled AI opinion, not checked by a person, with "Report an error".
 
 ## Automation: the weekly run
 

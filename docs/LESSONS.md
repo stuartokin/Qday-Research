@@ -33,3 +33,12 @@
 13. **Move text with a position-aware parser** (3 Dec 2026). Python's HTMLParser with positions moved 49 marked
     elements' inner text without touching the rest of the file; the comparison test proved the page read the same.
     A key map per line needs one key per string: two labels on one line shared a key and the axis read "1M" twice.
+14. **A comment can swallow code** (3 Dec 2026). An inline `// …` comment pasted mid-expression turned the monthly
+    spend into an array, so the cap check would have misbehaved. Every cost path now has a test (`monthSpent`).
+15. **Leaving spend out of the cap is the owner's decision** (3 Dec 2026). Exempting hand-started runs from the
+    £10 cap was refused as a change to Stuart's cost control; every run counts, and the catch-up is spread out.
+16. **Removing data breaks code that assumes it** (3 Dec 2026). Trends needed its last two roadmap points; the
+    Gantt chart labelled its last mark; the management map points at frameworks by position. A page test with every
+    unconfirmed claim removed found all three; lists that others point into are blanked, not shortened.
+17. **The bot pushes from an old checkout** (3 Dec 2026). A long run started before a code push could not push its
+    results; the workflow now pulls (rebase) before pushing, and records the cost even if tests fail.

@@ -1,0 +1,60 @@
+{
+ "_readme": "test",
+ "history": {
+  "vendor:Cloudflare": [
+   {
+    "date": "2026-11-02",
+    "verdict": "announced only",
+    "summary": "Plan.",
+    "source": {
+     "url": "https://blog.cloudflare.com/a",
+     "title": "A",
+     "date": "2026-11-02",
+     "quote": "We plan it."
+    },
+    "by": "test-model-a",
+    "agreed": true,
+    "label": "AI opinion, not checked by a person."
+   },
+   {
+    "date": "2026-12-07",
+    "verdict": "moved forward",
+    "summary": "TEST verdict summary <img src=x onerror=alert(1)>",
+    "source": {
+     "url": "https://blog.cloudflare.com/b",
+     "title": "B",
+     "date": "2026-12-07",
+     "quote": "TEST verdict quote"
+    },
+    "by": "test-model-a",
+    "second": {
+     "model": "test-model-b",
+     "verdict": "moved forward",
+     "reason": "r"
+    },
+    "agreed": true,
+    "label": "AI opinion, not checked by a person."
+   },
+   {
+    "date": "2026-12-14",
+    "verdict": "went backwards",
+    "summary": "s",
+    "source": {
+     "url": "https://blog.cloudflare.com/c",
+     "title": "C",
+     "date": "2026-12-14",
+     "quote": "q"
+    },
+    "by": "test-model-a",
+    "second": {
+     "model": "test-model-b",
+     "verdict": "no change",
+     "reason": "r"
+    },
+    "agreed": false,
+    "underReview": "TEST under review",
+    "label": "AI opinion, not checked by a person."
+   }
+  ]
+ }
+}

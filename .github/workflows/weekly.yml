@@ -10,6 +10,8 @@ name: Weekly run
 # each quote is checked word for word by the script), then searches the web for sources for claims that still have no
 # checked source (scripts/source-search.mjs, Claude with web search, capped at £1 a week; the script reads each page
 # and checks the words). Claims still without a checked source are removed from the page until one is found.
+# It also gives labelled AI opinions (scripts/opinions.mjs): vendor and organisation verdicts from their own or official
+# pages (a change needs both AIs), both AIs' Stack gauges, and a "what this means" line for cryptographic threats.
 # Cost: Claude and OpenAI, estimated and capped at £10 a month (agents/models.json); the run stops itself before
 #       passing the cap. Each run's cost is in data/run.json and the run's summary.
 # Can change: files in data/ only (checked before the commit).
@@ -150,7 +152,7 @@ jobs:
           else
             git commit -m "Source check $(date -u +%Y-%m-%d) ($MODE): $SUM"
           fi
-          git push origin HEAD:main
+          git pull --rebase -q origin main && git push origin HEAD:main   # code may have been pushed during the run
       - name: Record what a run that failed its tests cost (nothing else is published)
         if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search')
         run: |
@@ -160,4 +162,4 @@ jobs:
           if [ -z "$(git status --porcelain data/run.json)" ]; then exit 0; fi
           git config user.name "qday-weekly[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/run.json && git commit -m "Run log $(date -u +%Y-%m-%d): cost of a run whose results were not published" && git push origin HEAD:main
+          git add data/run.json && git commit -m "Run log $(date -u +%Y-%m-%d): cost of a run whose results were not published" && git pull --rebase -q origin main && git push origin HEAD:main

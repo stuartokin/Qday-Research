@@ -82,6 +82,41 @@ confirmed. A source searched once is not asked again unless its text changes. Fi
 **For the AIs:** the clock prompt marks each piece of evidence "source confirmed", "partly" or "UNCONFIRMED"
 (`sourceMark` in `weekly.mjs`); `agents/RULES.md` rule 9 says not to rest an opinion on unconfirmed evidence alone.
 
+**Source search and removal (3 Dec 2026, Stuart: "if we cannot gain a real verified source, preferably from official
+material, rather than press, then we need to remove it").** `scripts/source-search.mjs`: for factual claims with
+no checked source (no source, no supporting words, unreadable or broken sources), Claude (`search` in
+`agents/models.json`: Sonnet, web search, a few claims per call, three calls at a time) proposes up to three pages
+each, official first (government, regulator, standards body, NVD), then the original paper, then the company's own
+page, press last; never this site. The script reads each page itself; a quote is accepted only if it is in the page
+word for word (`assess`); pages without exact words go to the quote finder. Found pages are kept in
+`claims.json` (`foundBy`, `sourceKind`), not in the data files. A claim searched for and still without a confirmed
+or partly confirmed source is **withdrawn**: `next/withdraw.js` hides it before the page starts (blank the fields,
+drop the list item, or cut the words, as `remove` in the register says); the data files are unchanged and the
+Sources pane lists what was removed. Withdrawn claims are searched again after `retryDays` (28) and come back by
+themselves when a source is found. Page text that only describes the site (a heading, a help line, a disclaimer) can
+be marked "describes this site" by the search (only `text.json`, never data). Pieces under 40 characters (labels,
+buttons, dates) are not claims. Charts cope with removed points (Trends shows "Not shown: …" if its roadmap
+points go). The weekly run leaves withdrawn evidence out of what the AIs see.
+
+## AI opinions (step 5, 3 Dec 2026) — `scripts/opinions.mjs`, run inside the weekly run after the reading
+
+- **Threats:** the extract step tags an item as a cryptographic threat (`threat`: quantum-cryptanalysis, pqc-attack,
+  classical-break, hndl, warning) with a one-line `meaning` ("what this means for Q-Day", labelled AI opinion).
+  Such signals appear in the Threats tab's "Latest cryptographic threats" timeline (`drawThreatFeed`).
+- **Vendor and organisation verdicts** (`data/verdicts.json`, history per `vendor:<name>` / `org:<name>`): scale
+  moved forward / announced only / no change / went backwards / can't tell. Judged only from the entity's own site
+  (a host containing its name, from its evidence list) or an official site (`officialHosts` in
+  `agents/sources.json`): feed documents from those sites that name it, and its own pages whose text changed this
+  week (the source checker notices; read from its cache). At most `opinions.maxVerdictsPerWeek` (12), longest-ago
+  first. The quote must be in the source word for word. A move (forward, announced, backwards) different from the
+  last verdict needs OpenAI to agree; if not, the entry is "under review" and the last agreed verdict stands. Shown
+  in the vendor and organisation panels with history and "Report an error" (a prefilled public GitHub issue; the
+  address is `reportIssueUrl` in `data/text.json`). The v3.5 scores stay as the dated original.
+- **Stack** (`data/stack.json`): both AIs give each component a gauge 0–100 with reasons citing signal ids (checked
+  to exist), when there is new evidence or every 28 days. A gauge that moves more than `stackMaxStep` (10) in one go
+  is held (the last view is kept and noted). Shown in each Stack card under "AI view".
+- Vendor blogs added to the feeds (Cloudflare, AWS Security, Microsoft Security), each scoped to post-quantum words.
+
 ## The weekly run (step 4, 3 Dec 2026)
 
 `.github/workflows/weekly.yml`, Mondays 05:17 UTC, or by hand (Actions → Weekly run → Run workflow; mode `full`,

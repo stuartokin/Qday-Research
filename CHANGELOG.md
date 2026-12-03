@@ -2,6 +2,16 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5").
 
+## 2026-12-03 — rebuild: source search and removal; step 5 (live page unchanged, still 3.5)
+- Claims without a checked source are searched for on the web (official material first, press last); the script
+  checks every page itself; claims still without one are removed from the page (listed under Sources) and come back
+  if a source is found later.
+- Threats: a "Latest cryptographic threats" timeline from the weekly run, each with an AI "what this means" line.
+- Vendors and organisations: weekly AI verdict (moved forward / announced only / no change / went backwards /
+  can't tell) from their own or official pages, two AIs must agree on a change, history, "Report an error".
+- Stack: both AIs' gauge per component, with reasons and history.
+- Fixed: the weekly run's monthly spend sum; every AI job stops at the £10 monthly cap.
+
 ## 2026-12-03 — rebuild, step 2: claims and source checks (live page unchanged, still 3.5)
 - `data/claims.json`: every factual claim in the data in one shape, with sources, quotes, dates and status.
 - Source checker (no AI) and quote finder (AI, every quote checked word for word); first run: 24 confirmed,

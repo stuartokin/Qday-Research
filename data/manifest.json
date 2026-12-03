@@ -136,6 +136,14 @@
   {
    "name": "TEXT",
    "file": "text.json"
+  },
+  {
+   "name": "verdicts",
+   "file": "verdicts.json"
+  },
+  {
+   "name": "stackViews",
+   "file": "stack.json"
   }
  ]
 }

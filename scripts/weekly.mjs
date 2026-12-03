@@ -13,17 +13,21 @@ import { fetchText, htmlToText, parseFeed, pageDate, titleOf, fingerprint } from
 import { checkItem, excerpt, norm, DIRECTIONS, KINDS } from './verify.mjs';
 import { combine } from './clock.mjs';
 import { Meter, CapReached, makeAsk } from './ai.mjs';
+import { entities, verdictPass, stackPass, stackDue } from './opinions.mjs';
+import { cached } from './sources-check.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const P = (...a) => path.join(ROOT, ...a);
 const readJson = (f, dflt) => (fs.existsSync(P(f)) ? JSON.parse(fs.readFileSync(P(f), 'utf8')) : dflt);
+// Cryptographic threats (plan §5 Threats): an item may also be one of these; the page's Threats timeline lists them
+export const THREATS = ['none', 'quantum-cryptanalysis', 'pqc-attack', 'classical-break', 'hndl', 'warning'];
 const LABEL_SIGNAL = 'Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person';
 
 // ---- the fixed shapes the AIs must answer in --------------------------------------------------------------
 const str = { type: 'string' };
 const obj = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 export const SCHEMA = {
-  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str } }) } }),
+  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str }, threat: { type: 'string', enum: THREATS }, meaning: str }) } }),
   second: obj({ in_scope: { type: 'boolean' }, supported: { type: 'boolean' }, direction: { type: 'string', enum: DIRECTIONS }, reason: str }),
   clock: obj({ earliest: str, likely: str, latest: str, why: obj({ earliest: str, likely: str, latest: str }), reasoning: str, signals: { type: 'array', items: str } }),
 };
@@ -31,7 +35,7 @@ export const SCHEMA = {
 export const loadPrompts = () => {
   const rules = fs.readFileSync(P('agents', 'RULES.md'), 'utf8');
   const p = n => fs.readFileSync(P('agents', 'prompts', n + '.md'), 'utf8').replace('{{RULES}}', rules);
-  return { extract: p('extract'), second: p('second'), clock: p('clock') };
+  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack') };
 };
 
 // How the AIs see a claim's source check (RULES.md rule 9)
@@ -149,6 +153,7 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
       title: it.title, summary: it.summary, why: it.why,
       source: { url: d.url, title: d.title, publisher: d.from || host(d.url), date: d.date, quote: it.quote },
       about: (it.about || []).filter(a => topics.includes(a)),
+      ...(it.threat && it.threat !== 'none' ? { threat: it.threat, meaning: it.meaning || '', meaningLabel: `What this means for Q-Day: AI opinion (${by}), not checked by a person` } : {}),
       by, second: { model: r.model, direction: o.direction, reason: o.reason },
       ...(agree ? {} : { disputed: `${by} says ${it.direction}; ${r.model} says ${o.direction}` }),
       checked: day, label: LABEL_SIGNAL,
@@ -204,6 +209,9 @@ export function loadData() {
     changes: readJson('data/changes.json', { _readme: "What's changed, newest first. Written by the weekly run.", changes: [] }),
     claims: readJson('data/claims.json', { claims: [] }).claims,
     watch: readJson('data/watch.json', { _readme: 'What the weekly run has already read (so it is not read twice) and fingerprints of official pages.', seen: [], pages: {} }),
+    vendors: readJson('data/vendors.json', []), orgs: readJson('data/orgs.json', []), model: readJson('data/model.json'),
+    verdicts: readJson('data/verdicts.json', { _readme: 'Each vendor\'s and organisation\'s post-quantum verdicts from the weekly run, oldest first (scripts/opinions.mjs). AI opinion, not checked by a person; every quote checked word for word; a change needs two AIs to agree. The v3.5 scores in vendors.json and orgs.json are the dated original.', history: {} }),
+    stack: readJson('data/stack.json', { _readme: 'Both AIs\' view of each Stack component, oldest first (scripts/opinions.mjs). AI opinion, not checked by a person. model.json holds the original reading (v3.5, July 2026).', history: [] }),
   };
 }
 
@@ -237,8 +245,19 @@ async function main() {
     res = { signals: [], held: [], retry: docs.map(d => d.url), position: null, notes: [`Stopped: ${e.message}. This week was skipped.`] };
   }
 
+  // Step 5: vendor and organisation verdicts, then the Stack view (after the reading, so they see this week's evidence)
+  let verd = { added: [], held: [] }, stackRes = { entry: null, held: [] };
+  if (!stopped) try {
+    const o = cfg.opinions || {};
+    verd = await verdictPass({ ents: entities(data.vendors, data.orgs), docs, claims: data.claims, history: data.verdicts.history, ask, prompts: loadPrompts(), today: day, cfg: o, official: sources.officialHosts || [], read: cached, log: m => res.notes.push(m) });
+    if (stackDue(data.stack, res.signals.length, day, o.stackEveryDays))
+      stackRes = await stackPass({ model: data.model, stack: data.stack, signals: [...data.signals, ...res.signals], items: data.items, claims: data.claims, ask, prompts: loadPrompts(), today: day, cfg: o });
+  } catch (e) { if (!(e instanceof CapReached)) throw e; stopped = e.message; res.notes.push(`Stopped before finishing the opinions: ${e.message}`); }
+  res.held.push(...verd.held);
+  if (stackRes.held.length) res.notes.push(...stackRes.held.map(h => `Stack: ${h}`));
+
   const cost = +(meter.spentGBP - spent).toFixed(4);
-  const run = { date: day, read: docs.length, signals: res.signals.length, held: res.held.length, clockMoved: !!res.position && res.position.likely !== data.clock.positions.at(-1).likely,
+  const run = { date: day, read: docs.length, signals: res.signals.length, held: res.held.length, verdicts: verd.added.length, stack: !!stackRes.entry, clockMoved: !!res.position && res.position.likely !== data.clock.positions.at(-1).likely,
     models: [...new Set(meter.calls.map(c => c.model))], costGBP: cost, monthGBP: +meter.spentGBP.toFixed(4), capGBP: cfg.capGBP,
     warning: meter.spentGBP > cfg.capGBP * cfg.warnAt ? `Over ${Math.round(cfg.warnAt * 100)}% of the monthly cap` : null, stopped, notes: res.notes, calls: meter.calls };
   console.log(JSON.stringify({ ...run, calls: undefined }, null, 1));
@@ -253,6 +272,8 @@ async function main() {
   data.held.held = [...res.held, ...data.held.held].slice(0, 300);
   const ch = [
     ...res.signals.map(s => ({ date: day, kind: 'signal', ref: s.id, text: `New evidence (${s.direction}): ${s.title}` })),
+    ...verd.added.map(v => ({ date: day, kind: 'verdict', ref: v.key, text: v.agreed ? `${v.name}: ${v.verdict} (AI opinion)` : `${v.name}: under review by the AIs` })),
+    ...(stackRes.entry ? [{ date: day, kind: 'stack', ref: day, text: 'Stack: both AIs gave their view of each part.' }] : []),
     ...(res.position ? [{ date: day, kind: 'clock', ref: day, text: res.position.likely === data.clock.positions.at(-2).likely ? `Clock reconsidered by both AIs; most likely date unchanged (${res.position.likely}).` : `Clock moved: most likely ${data.clock.positions.at(-2).likely} → ${res.position.likely}.` }] : []),
   ];
   data.changes.changes = [...ch, ...data.changes.changes].slice(0, 500);
@@ -267,6 +288,9 @@ async function main() {
   write('data/changes.json', data.changes);
   write('data/watch.json', data.watch);
   write('data/run.json', data.run);
+  write('data/verdicts.json', data.verdicts);
+  if (stackRes.entry) { data.stack.history.push(stackRes.entry); }
+  write('data/stack.json', data.stack);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     `### Weekly run ${day}\n\nRead ${run.read}, new signals ${run.signals}, held ${run.held}, clock ${res.position ? `${res.position.earliest} / **${res.position.likely}** / ${res.position.latest}` : 'not reconsidered'}.\n\nCost this run £${cost.toFixed(2)}; this month £${run.monthGBP.toFixed(2)} of £${cfg.capGBP}.${run.warning ? ' **' + run.warning + '**' : ''}\n\n${res.notes.map(n => '- ' + n).join('\n')}\n`);
 }

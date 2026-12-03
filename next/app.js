@@ -36,6 +36,29 @@ function chkSummary(){if(!window.claims||!claims.counts)return'';const n=claims.
   const facts=Object.entries(n).filter(([k])=>k!=='assessment').reduce((a,[,v])=>a+v,0);
   const gone=claims.claims.filter(c=>c.status==='withdrawn');
   return `<div class="chksum"><h3>How the sources are checked</h3><p>Every factual claim in this page's data is listed with its source. Each week a script (no AI) reads every source and checks that the quoted words and the claim's figures are in it, word for word. Where a claim had no quote, an AI looks for supporting words in the source; the script checks those too, and nothing is shown as checked unless it passes. Where a claim had no source, or its sources did not support it, an AI searches the web for one (official material first, press last); the script reads each page it suggests and checks the words itself. A claim that still has no checked source is removed from the page, and searched for again later. Scores and ratings are the site's own assessment, shown as opinion.</p><p><b>${facts}</b> claims:</p><ul>${Object.entries(n).filter(([k,v])=>v&&k!=='assessment').map(([k,v])=>`<li>${escH(L[k]||k)}: <b>${v}</b></li>`).join('')}</ul>${gone.length?`<details><summary>Removed claims (${gone.length})</summary><ul>${gone.map(c=>`<li>${escH(c.label)}: <q>${escH(c.text)}</q> <small>searched ${fmt(c.sourceSearch.date)}</small></li>`).join('')}</ul></details>`:''}</div>`;}
+/* ---- Step 5: AI opinions (labelled), from data/verdicts.json, data/stack.json and threats among the signals ---- */
+const VCLS={'moved forward':'fwd','announced only':'ann','no change':'same','went backwards':'back',"can't tell":'unk'};
+const curVerdict=h=>[...(h||[])].reverse().find(x=>x.agreed)||null;
+// "Report an error": opens a public GitHub issue on this repo with the item named (address in data/text.json)
+function reportLink(what,url){const u=TX('reportIssueUrl');if(!u)return'';
+  const q=`?title=${encodeURIComponent('Error report: '+what)}&body=${encodeURIComponent(`What is wrong (and a source if you have one):\n\n\n---\nItem: ${what}\nPage: ${location.href}${url?'\nSource: '+url:''}`)}`;
+  return `<a class="rpt" href="${safeUrl(u+q)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Report an error ↗</a>`;}
+function verdictBlock(kind,name){const vd=window.verdicts&&verdicts.history&&verdicts.history[kind+':'+name];
+  const head=`<div class="silbl">Weekly AI verdict</div>`;
+  if(!vd||!vd.length)return `<div class="ai5 vblock">${head}<div class="sitext">${escH(TX('verdictNone'))}</div>${reportLink(name)}</div>`;
+  const cur=curVerdict(vd),last=vd[vd.length-1];
+  const row=x=>`<li><time>${fmt(x.date)}</time> <span class="vd vd-${VCLS[x.verdict]||'unk'}">${escH(x.verdict)}</span>${x.agreed?'':' <i>(under review)</i>'}</li>`;
+  return `<div class="ai5 vblock">${head}${cur?`<div class="vnow"><span class="vd vd-${VCLS[cur.verdict]||'unk'}">${escH(cur.verdict)}</span> <time>${fmt(cur.date)}</time></div><div class="sitext">${escH(cur.summary)}</div><div class="chk chk-ok"><q>${escH(cur.source.quote)}</q> <a href="${safeUrl(cur.source.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(cur.source.title||'source')} ↗</a></div>`:''}
+    ${last.agreed?'':`<div class="sitext"><i>Under review by the AIs:</i> ${escH(last.underReview||'')}</div>`}
+    <small class="ailab">${escH(last.label)} Models: ${escH([last.by,last.second&&last.second.model].filter(Boolean).join(' and '))}.</small>
+    ${vd.length>1?`<details><summary>History (${vd.length})</summary><ul class="vhist">${vd.slice().reverse().map(row).join('')}</ul></details>`:''}${reportLink(name,cur&&cur.source.url)}</div>`;}
+function stackView(name){const h=window.stackViews&&stackViews.history;if(!h||!h.length)return'';const last=h[h.length-1];
+  const views=last.models.map(m=>({m,c:m.components.find(x=>x.name===name)})).filter(x=>x.c);if(!views.length)return'';
+  const past=h.slice(-6).map(e=>`${fmt(e.date)}: ${e.models.map(m=>{const c=m.components.find(x=>x.name===name);return c?c.gauge:'–';}).join(' / ')}`).join(' · ');
+  return `<div class="ai5"><div class="lbl two">AI view, ${escH(fmt(last.date))}</div>${views.map(({m,c})=>`<div class="aig"><span class="aim">${escH(m.model)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,c.gauge))}%"></i></span><b>${c.gauge}</b></div><div class="detail">${escH(c.why)}${c.held?' <i>(this week\'s view was held back by the checks; last view shown)</i>':''}</div>`).join('')}<small class="ailab">${escH(last.label)}${h.length>1?' Earlier: '+escH(past):''}</small>${reportLink('Stack: '+name)}</div>`;}
+const THR={'quantum-cryptanalysis':'Quantum cryptanalysis','pqc-attack':'Attack on post-quantum algorithms','classical-break':'Real-world break','hndl':'Harvest now, decrypt later','warning':'Official warning'};
+function drawThreatFeed(){const box=$('threatFeed');if(!box)return;const t=(window.signals&&signals.signals||[]).filter(g=>g.threat).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  box.innerHTML=`<h3>Latest cryptographic threats</h3><p class="csub">${escH(TX('threatFeedSub'))}</p>`+(t.length?t.slice(0,20).map(g=>`<div class="tfi"><time>${fmt(g.date)}</time><span class="tk">${escH(THR[g.threat]||g.threat)}</span><div><b>${escH(g.title)}</b> ${escH(g.summary||'')}<div class="tmean"><b>What this means for Q-Day:</b> ${escH(g.meaning||'')} <small class="ailab">${escH(g.meaningLabel||'')}</small></div><a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a> ${reportLink(g.title,g.source&&g.source.url)}</div></div>`).join(''):`<p class="tnone">${escH(TX('threatFeedNone'))}</p>`);}
 function signalRow(g){return `<div class="sigrow"><span class="sigdir sig-${escH(g.direction)}">${escH(DIR[g.direction]||g.direction)}</span><time>${fmt(g.date)}</time><span><b>${escH(g.title)}</b> ${escH(g.summary||'')} <a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a><em class="siglab">${escH(g.label||'')}</em></span></div>`;}
 function buildMotion(){
   const box=$('motion');if(!box)return;
@@ -82,7 +105,7 @@ function showView(v,fromPop){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
   if(v==='trends'&&!charted){drawCollapse();drawOutlook();charted=true;}
-  if(v==='threats'&&!threatsCharted){drawVulnCluster();threatsCharted=true;}
+  if(v==='threats'&&!threatsCharted){drawThreatFeed();drawVulnCluster();threatsCharted=true;}
   if(v==='plan'&&!planCharted){drawSizes();drawGantt();planCharted=true;}
   if(v==='vendors'&&!vendCharted){drawVendors();drawOrgs();vendCharted=true;}
   if(v==='learn'&&!learnCharted){drawEcc();buildSizeBars();drawConst();drawCycle();drawMgmt();learnCharted=true;}
@@ -226,7 +249,7 @@ function applyAssess(){
 }
 
 function buildStack(){
-  $('stack').innerHTML=model.components.map(c=>`<div class="comp" role="button" tabindex="0" aria-expanded="false" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this)}"><div class="ctop"><b>${c.name}</b><span class="pct">${c.pct}%</span></div><div class="met">${c.metric}</div><div class="track"><i style="width:${c.pct}%"></i></div><div class="more-btn">Tap for how it works, plain terms &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="comp-more"><div class="lbl">Plain terms</div><div class="novice">${c.novice}</div><div class="lbl two">How it works <span class="badge ${c.conf}">${c.conf}</span></div><div class="detail">${c.detail}</div>${chk('model.json',`components[${model.components.indexOf(c)}].detail`)}<a class="srclink" href="${c.href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${c.srcLabel} ↗</a></div></div>`).join('');
+  $('stack').innerHTML=model.components.map(c=>`<div class="comp" role="button" tabindex="0" aria-expanded="false" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this)}"><div class="ctop"><b>${c.name}</b><span class="pct">${c.pct}%</span></div><div class="met">${c.metric}</div><div class="track"><i style="width:${c.pct}%"></i></div><div class="more-btn">Tap for how it works, plain terms &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="comp-more"><div class="lbl">Plain terms</div><div class="novice">${c.novice}</div><div class="lbl two">How it works <span class="badge ${c.conf}">${c.conf}</span></div><div class="detail">${c.detail}</div>${chk('model.json',`components[${model.components.indexOf(c)}].detail`)}<a class="srclink" href="${c.href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${c.srcLabel} ↗</a>${stackView(c.name)}</div></div>`).join('');
   const pcts=model.components.map(c=>c.pct),sum=pcts.reduce((a,b)=>a+b,0),score=Math.round(sum/pcts.length);
   $('score').textContent=score+'%';$('ring').style.setProperty('--p',score);
   $('scoreCalc').innerHTML='The simple, unweighted mean of the six readiness values below \u2014 ('+pcts.join(' + ')+') \u00f7 '+pcts.length+' \u2248 '+score+'%. It is a rough orientation aid, not a measurement: a low score on any single long-pole (logical qubits, physical scale, depth) gates the whole attack, so the true picture is closer to the weakest links than to the average.';
@@ -397,6 +420,7 @@ function showVendInfo(name){
   <div class="silbl">Products in scope</div><div class="sitext">${v.prod}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].prod`)}
   <div class="silbl">Cryptographic situation</div><div class="sitext">${v.crypto}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].crypto`)}
   <div class="silbl">Evidence \u00b7 confidence: ${v.conf}</div><div class="vevd">${evd}</div>
+  ${verdictBlock('vendor',v.n)}
   <div class="vfoot">${TX('vendorFoot')}</div>`;
   box.hidden=false;try{box.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
 }
@@ -773,6 +797,7 @@ function showOrgInfo(name){const o=orgs.find(x=>x.n===name);if(!o)return;const b
    +'<p style="margin:8px 0 6px">'+o.what+'</p>'+chk('orgs.json','['+orgs.indexOf(o)+'].what')
    +'<p style="margin:6px 0;color:var(--muted);font-size:11px;line-height:1.6"><b>Why this score:</b> '+o.why+'</p>'
    +'<div class="vevd">'+o.ev.map(e=>'<a class="srclink" href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+' \u2197</a>').join('')+'</div>'
+   +verdictBlock('org',o.n)
    +TX('orgFoot');
   box.hidden=false;window._coAt=Date.now();
   const iw=(typeof innerWidth==='number')?innerWidth:1200;

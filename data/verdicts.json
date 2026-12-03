@@ -1,0 +1,4 @@
+{
+ "_readme": "Each vendor's and organisation's post-quantum verdicts from the weekly run, oldest first (scripts/opinions.mjs). AI opinion, not checked by a person; every quote checked word for word; a change needs two AIs to agree. The v3.5 scores in vendors.json and orgs.json are the dated original.",
+ "history": {}
+}

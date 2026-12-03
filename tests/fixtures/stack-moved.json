@@ -1,0 +1,107 @@
+{
+ "_readme": "test",
+ "history": [
+  {
+   "date": "2026-12-07",
+   "models": [
+    {
+     "provider": "claude",
+     "model": "test-model-a",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 9,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 6,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Error correction",
+       "gauge": 23,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 35,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 7,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 16,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "model": "test-model-b-with-a-very-long-model-name-2026-12-01",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 10,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 7,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Error correction",
+       "gauge": 24,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 36,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 8,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 17,
+       "change": "up",
+       "why": "TEST stack why",
+       "signals": []
+      }
+     ]
+    }
+   ],
+   "label": "AI opinion, not checked by a person."
+  }
+ ]
+}
