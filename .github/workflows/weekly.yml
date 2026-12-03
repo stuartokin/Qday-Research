@@ -20,7 +20,7 @@ name: Weekly run
 # checked against the cited quotes, OpenAI reviews each for fairness; a tab that fails keeps last week's).
 # It also gives labelled AI opinions (scripts/opinions.mjs): vendor and organisation verdicts from their own or official
 # pages (a change needs both AIs), both AIs' Stack gauges, and a "what this means" line for cryptographic threats.
-# Cost: Claude and OpenAI, estimated and capped per month (capGBP in agents/models.json: £10, raised to £20 while building); the run stops itself before
+# Cost: Claude and OpenAI, estimated and capped per month (capGBP in agents/models.json: £10, raised to £35 while building); the run stops itself before
 #       passing the cap. Each run's cost is in data/run.json and the run's summary.
 # Can change: files in data/ only (checked before the commit).
 # Switch off: "paused": true in automation.json (this repo) or the master switch in stuartokin.github.io.

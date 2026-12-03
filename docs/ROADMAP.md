@@ -50,6 +50,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-03 (Stuart): raise the monthly cap to £35 and finish Readiness now; back to £10 at switchover.
+  Clocks proofs approved.
 - 2026-12-03 (Stuart): spend about £6 to finish the source search now; happy to go over budget while building.
   Monthly cap raised to £20 (`agents/models.json`); set it back to £10 at switchover.
 - 2026-12-03 (Stuart): separate code from data and source and validate the data before step 5, so the AIs judge
@@ -60,8 +62,4 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- **Clocks proofs** (sent 3 Dec 2026): go ahead, or changes.
-- **December budget**: £15.85 spent of the £20 cap (3 Dec 2026). Finishing Readiness for the other 50 vendors and
-  organisations now would cost about £10; within the cap it finishes over about ten weeks (five a week). The Monday
-  runs may also stop their catch-up jobs before the month ends (the main reading always runs first). Raise the
-  December cap, or let it run on as it is.
+- Nothing at present.
