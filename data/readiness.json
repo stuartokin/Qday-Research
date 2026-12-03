@@ -1,1 +1,329 @@
-{"entities":[]}
+{
+ "entities": [
+  {
+   "key": "vendor:Cloudflare",
+   "kind": "vendor",
+   "name": "Cloudflare",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Its edge-to-origin TLS connections, using Authenticated Origin Pulls and Custom Origin Trust Store, are in scope for post-quantum migration.",
+     "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/",
+     "title": "Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs",
+     "quote": "Cloudflare supports both post-quantum key agreement (X25519MLKEM768) and post-quantum signatures (ML-DSA via Authenticated Origin Pulls and Custom Origin Trust Store) on this connection.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Cloudflare says its Authenticated Origin Pulls and Custom Origin Trust Store now support ML-DSA signatures for connections to customer origins.",
+     "url": "https://blog.cloudflare.com/post-quantum-authentication-to-origins",
+     "title": "Post-quantum authentication to origins is now supported",
+     "quote": "our Authenticated Origin Pulls and Custom Origin Trust Store products now support post-quantum (PQ) authentication via Module-Lattice-Based Digital Signature Algorithm (ML-DSA) signatures",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Cloudflare reports that over two-thirds of browser traffic to its network is protected with post-quantum encryption.",
+     "url": "https://blog.cloudflare.com/post-quantum-eo-2026",
+     "title": "The White House's post-quantum executive order is an important milestone. It’s time to get to work",
+     "quote": "Today, over two-thirds of browser traffic to Cloudflare's network is protected with post-quantum encryption, and most of our products support post-quantum key agreement.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Cloudflare's own pages describe post-quantum key agreement across most products and ML-DSA signatures to origins as supported today, alongside a dated roadmap to 2029.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "\"Today, over two-thirds of browser traffic to Cloudflare's network is protected with post-quantum encryption, and most of our products support post-quantum key agreement.\" Also, for edge-to-origin, \"Cloudflare supports both post-quantum key agreement (X25519MLKEM768) and post-quantum signatures (ML-DSA via Authenticated Origin Pulls and Custom Origin Trust Store) on this connection.\""
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Cloudflare's own pages describe post-quantum key agreement across most products and ML-DSA signatures to origins as supported today, alongside a dated roadmap to 2029.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "\"Today, over two-thirds of browser traffic to Cloudflare's network is protected with post-quantum encryption, and most of our products support post-quantum key agreement.\" Also, for edge-to-origin, \"Cloudflare supports both post-quantum key agreement (X25519MLKEM768) and post-quantum signatures (ML-DSA via Authenticated Origin Pulls and Custom Origin Trust Store) on this connection.\""
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:AWS",
+   "kind": "vendor",
+   "name": "AWS",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "AWS KMS is a key service in scope: it offers ML-DSA signing keys and ML-KEM key encapsulation.",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/",
+     "title": "Migration to Post-Quantum Cryptography - Amazon Web Services",
+     "quote": "(KMS) supports ML-DSA key pair generation and signatures using standard AWS SDKs or the encryption SDK",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "AWS service endpoints support post-quantum TLS, and customers must update their own client components to versions that support ML-KEM.",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/",
+     "title": "Migration to Post-Quantum Cryptography - Amazon Web Services",
+     "quote": "You are responsible for updating your client-side components to versions that support ML-KEM.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "AWS reports minimal latency impact from its hybrid ML-KEM approach in production.",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/",
+     "title": "Migration to Post-Quantum Cryptography - Amazon Web Services",
+     "quote": "we've observed minimal latency impact in production environments.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "AWS's own page says it is delivering ML-KEM and ML-DSA, with KMS supporting ML-DSA signing and ML-KEM key encapsulation and hybrid PQ-TLS observed in production.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "The AWS page says “(KMS) supports ML-DSA key pair generation and signatures using standard AWS SDKs or the encryption SDK,” and also notes “we’ve observed minimal latency impact in production environments.” It adds “You are responsible for updating your client-side components to versions that support ML-KEM,” indicating deployed capabilities that customers must enable."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "AWS's own page says it is delivering ML-KEM and ML-DSA, with KMS supporting ML-DSA signing and ML-KEM key encapsulation and hybrid PQ-TLS observed in production.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "The AWS page says “(KMS) supports ML-DSA key pair generation and signatures using standard AWS SDKs or the encryption SDK,” and also notes “we’ve observed minimal latency impact in production environments.” It adds “You are responsible for updating your client-side components to versions that support ML-KEM,” indicating deployed capabilities that customers must enable."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:IBM",
+   "kind": "vendor",
+   "name": "IBM",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "IBM Cloud services such as Key Protect and Cloud Internet Services use TLS key agreement, which is in scope for migration.",
+     "url": "https://cloud.ibm.com/docs/cis?topic=cis-cis-pqc-overview&locale=en",
+     "title": "About post-quantum cryptography",
+     "quote": "In this model, a TLS session establishes keys using:",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "IBM Cloud Key Protect offers post-quantum and hybrid TLS modes, for Linux clients only at present.",
+     "url": "https://cloud.ibm.com/docs/key-protect?topic=key-protect-quantum-safe-cryptography-tls-introduction",
+     "title": "Post quantum cryptography in TLS",
+     "quote": "Key Protect supports two modes that protect your keys during a TLS connection: post-quantum Mode and Hybrid mode.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "IBM's own documentation shows ML-KEM and ML-DSA support on z17 Crypto Express 8S, Java runtimes, and hybrid post-quantum TLS in IBM Cloud services.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "IBM Cloud Key Protect documentation states: \"Key Protect supports two modes that protect your keys during a TLS connection: post-quantum Mode and Hybrid mode.\" The TLS context for these services is confirmed by: \"In this model, a TLS session establishes keys using:\""
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "IBM's own documentation shows ML-KEM and ML-DSA support on z17 Crypto Express 8S, Java runtimes, and hybrid post-quantum TLS in IBM Cloud services.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "IBM Cloud Key Protect documentation states: \"Key Protect supports two modes that protect your keys during a TLS connection: post-quantum Mode and Hybrid mode.\" The TLS context for these services is confirmed by: \"In this model, a TLS session establishes keys using:\""
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Google",
+   "kind": "vendor",
+   "name": "Google",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Microsoft",
+   "kind": "vendor",
+   "name": "Microsoft",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Windows Server 2025, Windows 11 and .NET 10 expose public-key cryptography through their cryptographic APIs, which now carry post-quantum algorithms.",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "title": "Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms",
+     "quote": "Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Microsoft made ML-KEM and ML-DSA available through CNG and the certificate and cryptographic messaging functions.",
+     "url": "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
+     "title": "Quantum-safe security: Progress towards next-generation cryptography",
+     "quote": "Most recently we’ve made ML-KEM (Module-Lattice Key Encapsulation Mechanism) and ML-DSA (Module-Lattice Digital Signature Algorithm) available",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "PQC algorithms became generally available in Windows Server 2025, Windows 11 (24H2, 25H2) and .NET 10.",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "title": "Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms",
+     "quote": "Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "ML-KEM and ML-DSA are generally available in Windows Server 2025, Windows 11 and .NET 10, with a published programme now aiming for 2029.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "\"Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10\" and \"Most recently we’ve made ML-KEM (Module-Lattice Key Encapsulation Mechanism) and ML-DSA (Module-Lattice Digital Signature Algorithm) available\", indicating PQC is shipping in current Microsoft products rather than only being tested."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "ML-KEM and ML-DSA are generally available in Windows Server 2025, Windows 11 and .NET 10, with a published programme now aiming for 2029.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "\"Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10\" and \"Most recently we’ve made ML-KEM (Module-Lattice Key Encapsulation Mechanism) and ML-DSA (Module-Lattice Digital Signature Algorithm) available\", indicating PQC is shipping in current Microsoft products rather than only being tested."
+   },
+   "underReview": null
+  }
+ ],
+ "held": [
+  {
+   "date": "2026-12-03",
+   "entity": "Cloudflare",
+   "text": "Cloudflare's SASE platform, Cloudflare One, uses public-key cryptography on its on-ramps and off-ramps, including TLS, MASQUE and IPsec.",
+   "url": "https://blog.cloudflare.com/post-quantum-eo-2026",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Cloudflare",
+   "text": "Cloudflare says Cloudflare One provides post-quantum encryption across all major on-ramps and off-ramps, including TLS, MASQUE and IPsec.",
+   "url": "https://blog.cloudflare.com/post-quantum-eo-2026",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Cloudflare",
+   "text": "Cloudflare published a roadmap: ML-DSA to origins in mid-2026, Merkle Tree Certificates for visitors in mid-2027, SASE in early 2028, and full security in 2029.",
+   "url": "https://blog.cloudflare.com/post-quantum-roadmap/",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "AWS",
+   "text": "AWS says it is delivering ML-KEM for confidentiality and ML-DSA for digital signatures.",
+   "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "AWS",
+   "text": "AWS KMS also supports key encapsulation using ML-KEM.",
+   "url": "https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "IBM",
+   "text": "IBM z17 mainframes use Crypto Express 8S hardware security modules, which carry public-key functions in scope for migration.",
+   "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248580.pdf",
+   "reason": "figures not in the quote: 17",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "IBM",
+   "text": "IBM Semeru Runtime documents ML-KEM support through several providers, and ML-DSA, for Java on IBM Z.",
+   "url": "https://www.ibm.com/docs/en/semeru-runtime-ce-z/25.0.0?topic=guide-post-quantum-cryptography",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "IBM",
+   "text": "The z17 supports ML-KEM and ML-DSA, and its Crypto Express 8S CCA interface supports ML-KEM.",
+   "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248580.pdf",
+   "reason": "figures not in the quote: 17, 8",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "IBM",
+   "text": "IBM Cloud Internet Services uses hybrid key agreement that pairs a classical algorithm with a post-quantum KEM.",
+   "url": "https://cloud.ibm.com/docs/cis?topic=cis-cis-pqc-overview&locale=en",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Google",
+   "text": "Google Cloud Key Management Service offers digital signatures, which rely on public-key cryptography and are in scope for post-quantum migration.",
+   "url": "https://docs.cloud.google.com/kms/docs/digital-signatures",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Google",
+   "text": "Cloud KMS supports the post-quantum signature algorithms ML-DSA-44, ML-DSA-65, ML-DSA-87 and SLH-DSA-SHA2-128s, in standalone form only.",
+   "url": "https://docs.cloud.google.com/kms/docs/digital-signatures",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Microsoft",
+   "text": "SymCrypt is the core cryptographic library behind Windows, Azure and Microsoft 365, so it is central to Microsoft's migration.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Microsoft",
+   "text": "On 30 June 2026 Microsoft said it is accelerating its Quantum Safe Program, with a goal of moving products and services to PQC by 2029.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/",
+   "reason": "figures not in the quote: 30, 2026",
+   "by": "claude-sonnet-5-5"
+  }
+ ]
+}

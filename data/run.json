@@ -3,6 +3,103 @@
  "runs": [
   {
    "date": "2026-12-03",
+   "job": "readiness",
+   "read": 0,
+   "signals": 0,
+   "held": 13,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "gpt-5"
+   ],
+   "costGBP": 0.7519,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Readiness: 4 done, 13 sentences held back, 51 waiting; cost £0.75 (budget £1.00)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 40298,
+     "out": 2164,
+     "searches": 4,
+     "costGBP": 0.1138
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1028,
+     "out": 939,
+     "costGBP": 0.0085
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 39115,
+     "out": 1786,
+     "searches": 1,
+     "costGBP": 0.0849
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 978,
+     "out": 1314,
+     "costGBP": 0.0115
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 68218,
+     "out": 2030,
+     "searches": 5,
+     "costGBP": 0.1654
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 902,
+     "out": 1243,
+     "costGBP": 0.0108
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 35719,
+     "out": 1363,
+     "searches": 5,
+     "costGBP": 0.1081
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 117013,
+     "out": 2499,
+     "searches": 4,
+     "costGBP": 0.2392
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1087,
+     "out": 1080,
+     "costGBP": 0.0097
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
    "job": "source search",
    "read": 0,
    "signals": 0,
