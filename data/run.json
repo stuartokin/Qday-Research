@@ -3,6 +3,329 @@
  "runs": [
   {
    "date": "2026-12-03",
+   "job": "quote finder",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "costGBP": 1.6921,
+   "monthGBP": null,
+   "capGBP": 3,
+   "notes": [
+    "Asked about 260 claims."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 14974,
+     "out": 1005,
+     "costGBP": 0.064
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13135,
+     "out": 964,
+     "costGBP": 0.0575
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 7609,
+     "out": 562,
+     "costGBP": 0.0333
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9635,
+     "out": 453,
+     "costGBP": 0.0381
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12943,
+     "out": 824,
+     "costGBP": 0.0546
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12827,
+     "out": 611,
+     "costGBP": 0.0508
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13894,
+     "out": 778,
+     "costGBP": 0.0569
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 11885,
+     "out": 720,
+     "costGBP": 0.0496
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 11533,
+     "out": 302,
+     "costGBP": 0.0417
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15573,
+     "out": 703,
+     "costGBP": 0.0611
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15676,
+     "out": 549,
+     "costGBP": 0.0589
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15321,
+     "out": 693,
+     "costGBP": 0.0601
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 11650,
+     "out": 732,
+     "costGBP": 0.049
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9637,
+     "out": 338,
+     "costGBP": 0.0362
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8288,
+     "out": 683,
+     "costGBP": 0.0374
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8527,
+     "out": 818,
+     "costGBP": 0.0404
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9070,
+     "out": 767,
+     "costGBP": 0.0413
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10281,
+     "out": 828,
+     "costGBP": 0.0461
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 7606,
+     "out": 686,
+     "costGBP": 0.0353
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9934,
+     "out": 501,
+     "costGBP": 0.0398
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13418,
+     "out": 774,
+     "costGBP": 0.0553
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 11116,
+     "out": 662,
+     "costGBP": 0.0462
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9655,
+     "out": 631,
+     "costGBP": 0.041
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10191,
+     "out": 772,
+     "costGBP": 0.045
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 2688,
+     "out": 242,
+     "costGBP": 0.0125
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 3263,
+     "out": 142,
+     "costGBP": 0.0127
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 5443,
+     "out": 220,
+     "costGBP": 0.0209
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 5855,
+     "out": 596,
+     "costGBP": 0.0283
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10080,
+     "out": 599,
+     "costGBP": 0.0418
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8708,
+     "out": 610,
+     "costGBP": 0.0376
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12357,
+     "out": 762,
+     "costGBP": 0.0517
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13269,
+     "out": 746,
+     "costGBP": 0.0544
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8853,
+     "out": 380,
+     "costGBP": 0.0344
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13628,
+     "out": 453,
+     "costGBP": 0.0509
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12182,
+     "out": 542,
+     "costGBP": 0.0477
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15960,
+     "out": 982,
+     "costGBP": 0.0668
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12436,
+     "out": 834,
+     "costGBP": 0.0531
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8721,
+     "out": 730,
+     "costGBP": 0.0396
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
    "read": 30,
    "signals": 2,
    "held": 1,
