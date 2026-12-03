@@ -64,9 +64,12 @@ export async function collect({ sources, watch, since, log = console.log }) {
       cands.push(...fresh.map(i => ({ ...i, from: f.name })));
     } catch (e) { log(`feed  ${f.name}: failed (${e.message})`); }
   }
-  cands.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  // Take from each feed in turn, newest first, so one busy feed cannot crowd out the rest
+  const queues = sources.feeds.map(f => cands.filter(c => c.from === f.name).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))));
+  const picked = new Map();
+  while (picked.size < sources.maxItems && queues.some(q => q.length)) for (const q of queues) { const c = q.shift(); if (c && !picked.has(c.url) && picked.size < sources.maxItems) picked.set(c.url, c); }
   const docs = [];
-  const uniq = [...new Map(cands.map(c => [c.url, c])).values()].slice(0, sources.maxItems);
+  const uniq = [...picked.values()];
   for (const c of uniq) {
     try {
       const { body } = await politeFetch(c.url, lastHit);

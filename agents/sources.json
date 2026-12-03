@@ -1,14 +1,14 @@
 {
- "_readme": "What the weekly run reads. feeds: RSS or Atom; items newer than the last run whose title or summary matches 'scope' (or the feed's own 'scope', for feeds where every item mentions quantum) are fetched and read. pages: official pages whose text is fingerprinted each week; a changed page is read for deadline or wording changes. Add or remove entries freely; a feed that fails is logged and skipped.",
+ "_readme": "What the weekly run reads. feeds: RSS or Atom; items newer than the last run whose title or summary matches 'scope' (or the feed's own 'scope', for feeds where every item mentions quantum) are fetched and read. pages: official pages whose text is fingerprinted each week; a changed page is read for deadline or wording changes. Add or remove entries freely; a feed that fails is logged and skipped. Items are taken from each feed in turn (newest first), so one busy feed cannot crowd out the rest.",
  "scope": "quantum|post-quantum|\\bPQC\\b|ML-KEM|ML-DSA|SLH-DSA|Kyber|Dilithium|Falcon|SPHINCS|\\bShor|RSA-?2048|lattice|elliptic.curve|ECDSA|ECDH|harvest.now|CNSA|cryptographically relevant|logical qubits?|error.correct|fault.tolerant|quantum.safe|quantum.resistant",
- "maxItems": 30,
+ "maxItems": 40,
  "maxCharsPerDoc": 12000,
  "lookbackDays": 8,
  "feeds": [
   {
    "name": "arXiv new: quant-ph and cs.CR",
    "url": "https://rss.arxiv.org/rss/quant-ph+cs.CR",
-   "scope": "\\bShor|RSA|elliptic.curve|discrete.log|factori[sz]|resource estimat|logical qubits?|below.threshold|fault.tolerant|magic.state|cryptograph|cryptanaly"
+   "scope": "\\bShor|\\bRSA\\b|elliptic.curve|discrete.log|factori[sz]|resource estimat|logical qubits?|below.threshold|fault.tolerant|magic.state|cryptograph|cryptanaly"
   },
   {
    "name": "IACR ePrint",
@@ -21,7 +21,7 @@
   {
    "name": "The Quantum Insider",
    "url": "https://thequantuminsider.com/feed/",
-   "scope": "post-quantum|\\bPQC\\b|ML-KEM|ML-DSA|SLH-DSA|Shor|RSA|elliptic.curve|ECC\\b|cryptograph|encrypt|harvest.now|Q-Day|CNSA|cryptographically relevant|logical qubits?|error.correct|fault.tolerant|quantum.safe|quantum.resistant|break"
+   "scope": "post-quantum|\\bPQC\\b|ML-KEM|ML-DSA|SLH-DSA|Shor|\\bRSA\\b|elliptic.curve|ECC\\b|cryptograph|encrypt|harvest.now|Q-Day|CNSA|cryptographically relevant|logical qubits?|error.correct|fault.tolerant|quantum.safe|quantum.resistant"
   },
   {
    "name": "Google Security Blog",

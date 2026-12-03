@@ -8,3 +8,17 @@
    data to a naive rule; exclude them.
 3. **"No figures in code" needs a ratchet while the work is in progress** (3 Dec 2026). Figures written into
    sentences can't all move in one step, so the test fails only on new ones and the baseline may only shrink.
+4. **A comparison test must hold the moving data still** (3 Dec 2026). The "/next/ reads like /" check would fail
+   the first time the clock moved. It now feeds /next/ the original clock for the comparison, and a separate pass
+   (`/next/?live`) tests the real data. Test fixtures must use the real original position, not a made-up one.
+5. **arXiv's query API refuses GitHub's servers (HTTP 429)** (3 Dec 2026), even with a wait and a retry. Its RSS
+   listing (`rss.arxiv.org/rss/quant-ph+cs.CR`) works; give it its own strict scope, because nearly every item says
+   "quantum".
+6. **Scope words need edges** (3 Dec 2026). `RSA` matched "univeRSAl"; `qubits` and `quantum` matched every funding
+   story on a quantum-news site. Use `\bRSA\b` and give busy feeds their own scope.
+7. **Take items from each feed in turn** (3 Dec 2026). Sorting everything by date and keeping 30 let 52 arXiv
+   papers from one day push out the NCSC and NSA news. Unread items are not marked seen, so they come in next run.
+8. **The first real run cost £0.35** (3 Dec 2026): five Claude reading passes (about £0.05 each), two OpenAI second
+   opinions, two clock opinions. One item was held (quote not word for word), which is the check working.
+9. **This session could not push git tags** (3 Dec 2026): the backup tag push was refused by the session's access
+   policy. The restore point is a commit named in the commit message (c967617 before the weekly run).

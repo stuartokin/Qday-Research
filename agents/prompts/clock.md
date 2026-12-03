@@ -11,5 +11,6 @@ a reason in the evidence. Small weekly changes are normal; none at all is fine.
 Answer with:
 - earliest, likely, latest: months as YYYY-MM (earliest <= likely <= latest; earliest not in the past).
 - why: one sentence each for earliest, likely and latest.
-- reasoning: three to six sentences explaining your view, naming the evidence you relied on.
+- reasoning: three to six sentences explaining your view, naming the evidence you relied on in plain words (readers
+  see this; do not write ids such as "algo-shor" or "sig-…" in it; put signal ids only in `signals`).
 - signals: ids of this week's signals that changed your view (may be empty).
