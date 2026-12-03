@@ -30,7 +30,7 @@ export function assess(claim, source, text, today) {
   let status, note = null;
   if (source.quote) {
     if (!t.includes(norm(source.quote))) { status = 'quote-not-found'; note = 'The stored quote is no longer in the source.'; }
-    else if (missing.length) { status = 'partial'; note = `Not in the source: ${missing.join(', ')}.`; }
+    else if (missing.length) { status = 'partial'; note = `Figures in the claim not found in the source: ${missing.join(', ')}.`; }
     else status = 'confirmed';
   } else {
     status = 'quote-missing';

@@ -1,3 +1,5 @@
+// Words that carry figures live in data/text.json (strings); TX(key) reads one
+const TX=k=>(TEXT.strings&&TEXT.strings[k])??'';
 let catOff={},threatsCharted=false;const atkOff={crypto:false,hndl:false,ransom:true};
 let volOff=true;
 const VOL_PER_DOT=50;
@@ -22,7 +24,7 @@ function fmtYM(s){const[y,m]=s.split('-');return new Date(Date.UTC(+y,+m-1,1)).t
 const DIR={closer:'Closer',further:'Further',none:'No change',disputed:'AIs disagree'};
 // Source checks (data/claims.json, scripts/sources-check.mjs): a badge per claim, the checked quote when there is one
 const CLAIMS=new Map(((window.claims&&claims.claims)||[]).map(c=>[c.id,c]));
-const CHK={confirmed:['✓','ok'],partial:['◐','part']};
+const CHK={confirmed:['✓','ok'],partial:['≈','part']};
 function chk(file,path){const c=CLAIMS.get(file+':'+path);if(!c||c.kind!=='fact')return'';
   const [ic,cl]=CHK[c.status]||['○','no'];const lab=(claims.labels&&claims.labels[c.status])||c.status;
   const s=c.sources.find(x=>x.status===c.status&&x.quote);
@@ -108,7 +110,7 @@ function tick(){
 }
 function setBuffer(){
   const gap=Math.round((qTarget-nTarget)/864e5),b=$('buffer');
-  if(gap>=0){b.className='buffer pos';$('bufVal').textContent='+'+(gap/365).toFixed(1)+' yr';$('bufNote').textContent='Q-Day after the 2035 deadline — if 2035 is met.';}
+  if(gap>=0){b.className='buffer pos';$('bufVal').textContent='+'+(gap/365).toFixed(1)+' yr';$('bufNote').textContent=TX('headroomIfMet');}
   else{b.className='buffer neg';$('bufVal').textContent=(gap/365).toFixed(1)+' yr';$('bufNote').textContent='Q-Day BEFORE migration completes.';}
 }
 
@@ -392,14 +394,14 @@ function showVendInfo(name){
   <div class="silbl">Products in scope</div><div class="sitext">${v.prod}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].prod`)}
   <div class="silbl">Cryptographic situation</div><div class="sitext">${v.crypto}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].crypto`)}
   <div class="silbl">Evidence \u00b7 confidence: ${v.conf}</div><div class="vevd">${evd}</div>
-  <div class="vfoot">AI-scored from the linked public sources, Jul 2026 \u00b7 not independently verified \u00b7 not procurement advice \u00b7 methodology under \u24D8</div>`;
+  <div class="vfoot">${TX('vendorFoot')}</div>`;
   box.hidden=false;try{box.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
 }
 function vendorCSV(){
   const esc=s=>'"'+String(s).replace(/"/g,'""')+'"';
   const head=['Vendor','Sector','Score','Tier','Confidence','PQC adoption /30','Guidance /20','Hygiene /20','Research /15','Ecosystem /15','Rationale','Products','Crypto situation','Evidence URLs'];
   const rows=vendors.map(v=>[v.n,vendSectors[v.sec].label,v.score,v.tier,v.conf,v.s[0],v.s[1],v.s[2],v.s[3],v.s[4],v.why,v.prod,v.crypto,v.ev.map(e=>e[1]).join(' ')].map(esc).join(','));
-  const csv='\uFEFF'+head.map(esc).join(',')+'\n'+rows.join('\n')+'\n"AI analysis, Jul 2026 - NOT independently verified. Not procurement advice."';
+  const csv='\uFEFF'+head.map(esc).join(',')+'\n'+rows.join('\n')+TX('csvCaveat');
   try{const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qday-vendor-crypto-analysis.csv';document.body.appendChild(a);a.click();a.remove();}catch(e){}
 }
 function drawGantt(){
@@ -501,7 +503,7 @@ function drawCollapse(){
   const svg=$('chartCollapse');svg.innerHTML='';
   const W=540,H=330,L=46,R=24,T=22,B=46,yBot=0,yTop=9,log=Math.log10;
   const floor=model.targets[tgt].floor;
-  const req=collapse.required.slice();if(tgt==='ecc')req.push({x:2026,y:5e5,ev:'Google 2026: ECC-256 ~500k physical (~1,200 logical)'});
+  const req=collapse.required.slice();if(tgt==='ecc')req.push({x:2026,y:5e5,ev:TX('eccFloorNote')});
   const rep=collapse.builtReported,road=collapse.builtRoadmap,vend=collapse.vendors;
   const xstar=crossover(floor),ystar=floor,yr=Math.round(xstar);
   const x0=2012,x1=Math.max(2044,Math.ceil(xstar)+3);
@@ -512,14 +514,14 @@ function drawCollapse(){
   svg.appendChild(el('rect',{x:px(2036),y:T,width:px(2041)-px(2036),height:H-T-B,fill:'rgba(255,158,61,.08)',stroke:'rgba(255,158,61,.25)','stroke-width':1}));
   svg.appendChild(el('text',{x:(px(2036)+px(2041))/2,y:T-7,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':9.5,'font-weight':600},'scenario window'));
   // gridlines
-  const lab={0:'1',3:'1K',6:'1M',9:'1B'};
+  const lab={0:'1',3:TX('axis1K'),6:TX('axis1M'),9:'1B'};
   for(let ex=yBot;ex<=yTop;ex++){const y=py(ex);svg.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'rgba(160,200,195,.09)','stroke-width':1}));if(lab[ex]!=null)svg.appendChild(el('text',{x:L-7,y:y+3.5,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':10},lab[ex]));}
   [2015,2020,2025,2030,2035,2040].filter(t=>t<=x1).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+19,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':10},t)));
   function poly(pts,color,dashed){let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+px(p.x)+' '+py(log(p.y))+' ';});const at={d,fill:'none',stroke:color,'stroke-width':2.3,'stroke-linejoin':'round','stroke-linecap':'round'};if(dashed)at['stroke-dasharray']='5 4';svg.appendChild(el('path',at));}
   // required descent + floor
   poly(req,cT,false);
   svg.appendChild(el('line',{x1:px(req[req.length-1].x),y1:py(log(floor)),x2:px(x1),y2:py(log(floor)),stroke:cT,'stroke-width':2,'stroke-dasharray':'5 4',opacity:.8}));
-  svg.appendChild(el('text',{x:px(x1)-2,y:py(log(floor))-6,'text-anchor':'end',fill:cT2,'font-family':'monospace','font-size':9.5},floor>=1e6?'~1M floor':'~500k floor'));
+  svg.appendChild(el('text',{x:px(x1)-2,y:py(log(floor))-6,'text-anchor':'end',fill:cT2,'font-family':'monospace','font-size':9.5},floor>=1e6?TX('floorRsa'):TX('floorEcc')));
   // built
   poly(rep,cD,false);
   poly(road.concat([{x:xstar,y:ystar}]),cD,true);
@@ -554,7 +556,7 @@ function drawOutlook(){
   let d='';griCurve.forEach((g,i)=>{d+=(i?'L':'M')+px(g.y)+' '+py(g.p)+' ';});
   svg.appendChild(el('path',{d,fill:'none',stroke:cD,'stroke-width':2.3,'stroke-linejoin':'round'}));
   svg.appendChild(el('line',{x1:L,y1:py(50),x2:W-R,y2:py(50),stroke:cD2,'stroke-width':1,'stroke-dasharray':'2 4',opacity:.5}));
-  griCurve.forEach(g=>{addPt(svg,px(g.y),py(g.p),3.2,cD2,'<b>'+g.p+'% by '+g.y+'</b><br>GRI 2024 survey: cumulative P(CRQC)');svg.appendChild(el('text',{x:px(g.y),y:py(g.p)-9,'text-anchor':'middle',fill:cD2,'font-family':'monospace','font-size':9},g.p+'%'));});
+  griCurve.forEach(g=>{addPt(svg,px(g.y),py(g.p),3.2,cD2,'<b>'+g.p+'% by '+g.y+TX('griTipHead'));svg.appendChild(el('text',{x:px(g.y),y:py(g.p)-9,'text-anchor':'middle',fill:cD2,'font-family':'monospace','font-size':9},g.p+'%'));});
 }
 
 /* ============================ TARGET TOGGLE ============================ */
@@ -564,8 +566,8 @@ function applyTargetText(yr){
   $('tgtName').textContent=model.targets[tgt].label;
   const y=yr||Math.round(crossover(model.targets[tgt].floor));
   $('tkText').innerHTML=tgt==='ecc'
-    ?('ECC-256 needs ~half the qubits of RSA-2048 (~500k physical, Google 2026), so built meets required around <b>~'+y+'</b> \u2014 about a year before RSA. ECC underpins most TLS, SSH and signatures, making it the nearer practical threat. Vendors project reaching this scale as early as 2028\u20132030.')
-    :('Holding the requirement at Gidney\u2019s ~1M floor and scaling IBM\u2019s roadmap (Starling ~10k in 2029, Blue Jay ~100k in 2033), the lines cross around <b>~'+y+'</b> \u2014 inside the 2036\u20132041 expert window. Vendors (PsiQuantum, IonQ, Google) project reaching ~1M as early as 2028\u20132030, so the range spans ~2028\u20132037.');
+    ?(TX('eccCrossA')+y+TX('eccCrossB'))
+    :(TX('rsaCrossA')+y+TX('rsaCrossB'));
 }
 function setTarget(t){tgt=t;if(charted)drawCollapse();else applyTargetText();syncURL();}
 
@@ -573,7 +575,7 @@ function setTarget(t){tgt=t;if(charted)drawCollapse();else applyTargetText();syn
 function shareCard(){
   try{
     const s=model.scenarios[scen],yr=Math.round(crossover(model.targets[tgt].floor)),gap=((qTarget-nTarget)/864e5/365).toFixed(1);
-    const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='1200' height='630' fill='#080c0e'/><rect x='0' y='0' width='1200' height='8' fill='#ff9e3d'/><text x='64' y='120' fill='#8fa1a3' font-family='monospace' font-size='26'>Q-DAY OBSERVATORY</text><text x='64' y='215' fill='#eef4f2' font-family='monospace' font-size='58' font-weight='700'>Est. Q-Day: ${fmt(s.date)}</text><text x='64' y='275' fill='#ffd08a' font-family='monospace' font-size='30'>${s.label} scenario</text><text x='64' y='380' fill='#46d4c4' font-family='monospace' font-size='40' font-weight='700'>Headroom vs 2035: ${gap>=0?'+':''}${gap} yr</text><text x='64' y='445' fill='#a6efe6' font-family='monospace' font-size='28'>Chart crossover (${model.targets[tgt].label}): ~${yr}</text><text x='64' y='555' fill='#5d6e70' font-family='monospace' font-size='22'>Built from verified public sources - estimates, not predictions - views are the author's own</text></svg>`;
+    const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='1200' height='630' fill='#080c0e'/><rect x='0' y='0' width='1200' height='8' fill='#ff9e3d'/><text x='64' y='120' fill='#8fa1a3' font-family='monospace' font-size='26'>Q-DAY OBSERVATORY</text><text x='64' y='215' fill='#eef4f2' font-family='monospace' font-size='58' font-weight='700'>Est. Q-Day: ${fmt(s.date)}</text><text x='64' y='275' fill='#ffd08a' font-family='monospace' font-size='30'>${s.label} scenario</text><text x='64' y='380' fill='#46d4c4' font-family='monospace' font-size='40' font-weight='700'>Headroom vs ${new Date(NCSC_DEADLINE).getUTCFullYear()}: ${gap>=0?'+':''}${gap} yr</text><text x='64' y='445' fill='#a6efe6' font-family='monospace' font-size='28'>Chart crossover (${model.targets[tgt].label}): ~${yr}</text><text x='64' y='555' fill='#5d6e70' font-family='monospace' font-size='22'>Built from verified public sources - estimates, not predictions - views are the author's own</text></svg>`;
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),img=new Image();
     img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qday-snapshot.png';a.click();URL.revokeObjectURL(url);});}catch(e){}};
     img.src=url;
@@ -613,39 +615,15 @@ function showDemo(){$('wvidBtn').hidden=true;$('wvidWrap').hidden=false;const v=
 function closeWelcome(){$('welcome').classList.remove('open');const v=$('wvid');if(v&&!v.paused){try{v.pause();}catch(e){}}}
 const vendOff={};
 vendors.forEach(v=>{v.score=v.s.reduce((a,b)=>a+b,0);v.tier=v.score>=75?'Leading':v.score>=50?'Advancing':v.score>=30?'Emerging':'Lagging';});
-const panes={
-  author:()=>`<h2>Feedback &amp; more from the author</h2><p>This observatory is a personal project \u2014 thoughts, corrections and challenge are all gratefully received.</p>
-<div class="wmore" style="margin-top:14px">
-  <a class="wcard" href="https://www.linkedin.com/in/stuart-okin-b37ab69" target="_blank" rel="noopener"><b>Feedback welcome \u2014 connect on LinkedIn</b><span>The best route for comments, corrections and conversation.</span></a>
-  <a class="wcard" href="https://www.linkedin.com/pulse/ai-finding-zero-day-bugs-fast-stuart-okin-khv1e/" target="_blank" rel="noopener"><b>AI is finding zero-day bugs \u2014 fast</b><span>How AI-assisted research is rewriting vulnerability discovery.</span></a>
-  <a class="wcard" href="https://www.linkedin.com/pulse/mapping-ai-governance-standards-stuart-okin-w8oqe/" target="_blank" rel="noopener"><b>Mapping AI governance &amp; standards</b><span>Making sense of the UK and international AI governance landscape.</span></a>
-  <a class="wcard" href="https://www.linkedin.com/pulse/ai-models-learn-basics-decide-ecosystem-you-need-understand-okin-od7he" target="_blank" rel="noopener"><b>AI models \u2014 learn the basics, decide your ecosystem</b><span>Understand how to secure AI, align with standards and regulation, and plan the business change.</span></a>
-</div><p style="margin-top:16px;color:var(--faint)">Written in a personal capacity; views are the author\u2019s own.</p>`,
-  applog:()=>`<h2>Change log</h2><p>How this observatory has evolved. Built iteratively with AI assistance; every data addition carries its source link in situ.</p>
-<div class="chglist">
-<p><b>16 Jul 2026</b> \u2014 Research sweep: IBM 2026 roadmap milestones and error-correction advances (Trends, Stack); US federal implementation wave incl. the FIPS 140-2 sunset (Plan); SimpleHelp corrected to CVE-2026-48558 / CVSS 10.0, attested-TLS relay flaw, U-Boot verified-boot flaws, wolfSSL PQC-path weaknesses, and JadePuffer \u2014 the first documented autonomous LLM-run ransomware intrusion (Threats); STMicroelectronics ST54M mobile PQC silicon (Readiness); nine glossary terms; this change log.</p>
-<p><b>5 Jul 2026</b> \u2014 Microsoft pulls its PQC deadline to 2029 and Cloudflare follows (Trends); SimpleHelp OIDC bypass added; LG Uplus joins end-user readiness; automation kit published alongside the app.</p>
-<p><b>4 Jul 2026</b> \u2014 Tour rebuilt with demo video, author links and responsive header/footer; Mosca &amp; questionnaire UI redesign with per-question weighting, rationale and resets; Learn tab becomes an eight-step accordion journey with sticky lesson headers.</p>
-<p><b>3 Jul 2026</b> \u2014 Learn tab added (RSA/ECC interactives, FIPS explainers, guidance constellation, practice cycle, key-management commonality); Executive Order 14412 lands in Plan; Mosca paper &amp; talks linked; end-user organisation readiness chart joins the renamed Readiness tab.</p>
-<p><b>2 Jul 2026</b> \u2014 Threats expands to layered attacks (crypto / HNDL / ransomware) with the annual-volume visual; FortiBleed, Salt Typhoon and seventeen major ransomware incidents added; 37-vendor capability chart; acronym glossary under this menu.</p>
-<p><b>Jun 2026</b> \u2014 Foundation: dual countdown clocks with scenario ranges, qubit trend intersection charts, capability stack, global deadline planner, cryptographic vulnerability landscape, Mosca self-assessment for three personas.</p>
-</div><p style="margin-top:14px;color:var(--faint)">Data last checked ${CHECKED}. For sourcing standards see Methodology.</p>`,
-  menu:()=>`<h2>Reference & sources</h2><p>Background, evidence, methodology and links — kept off the main screens to stay compact.</p><div class="menu"><a href="#" onclick="open_('methodology');return false;">Methodology & assumptions ↗</a><a href="#" onclick="open_('estimate');return false;">Estimate basis ↗</a><a href="#" onclick="open_('evidence');return false;">Verified evidence ↗</a><a href="#" onclick="open_('hndl');return false;">Why this matters now ↗</a><a href="#" onclick="open_('glossary');return false;">Glossary of acronyms ↗</a><a href="#" onclick="open_('applog');return false;">Change log ↗</a><a href="#" onclick="open_('sources');return false;">All sources ↗</a><a href="#" onclick="close_();window.print();return false;">Save as PDF / print ↗</a><a href="#" onclick="close_();showWelcome();return false;">Take the tour ↗</a></div><p style="margin-top:18px;color:var(--faint)">Planning anchors, not forecasts. No trackers or analytics. No policy position is expressed or implied. UK English · last checked ${CHECKED} · views are the author's own.</p>`,
-  glossary:()=>`<h2>Glossary</h2><p>Every acronym used in this app, in plain terms. UK English throughout.</p><div class="gloss">${glossaryTerms.map(t=>`<div class="gl"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>`,
-  vmeth:()=>`<h2>Vendor analysis — methodology</h2>
-  <p><b>What this is:</b> an AI-generated comparative analysis, produced July 2026 from the public sources linked on each vendor card. It has <b>not been independently verified</b>, is a point-in-time snapshot, and is not procurement advice or a regulatory view.</p>
-  <p><b>Scoring (0–100):</b> five weighted components. <b>PQC adoption (30)</b> — shipping FIPS 203/204/205 or hybrid PQC in generally available products scores highest; previews and roadmaps score partially; nothing found scores near zero. <b>Migration guidance (20)</b> — existence, currency and quality of public customer migration guidance aligned to NIST/NCSC deprecation timelines. <b>Deprecated-crypto hygiene (20)</b> — starts full and is marked down for continued reliance on deprecated algorithms/protocols in current lines, very long legacy tails, or documented cryptographic-control failures (e.g. signing-key incidents). <b>Research (15)</b> — co-authorship of the NIST standards, peer-reviewed papers, or substantial published research. <b>Ecosystem (15)</b> — open-source libraries, validated PQC hardware roots of trust, IETF/standards work and partner enablement.</p>
-  <p><b>Tiers:</b> Leading ≥75 · Advancing 50–74 · Emerging 30–49 · Lagging &lt;30.</p>
-  <p><b>Confidence:</b> High = scored mainly from vendor primary sources verified in this analysis; Medium = mix of primary and reputable secondary; Low = thin public evidence — several OT entries score low partly through <i>absence of evidence</i>, which is flagged on their cards.</p>
-  <p><b>Limitations:</b> vendor selection (${vendors.length} major IT/OT vendors) is illustrative, not exhaustive; sub-scores involve judgement; deprecated-algorithm findings reflect public reporting, not product audits; and vendors move quickly — treat every score as a hypothesis to check against the linked evidence.</p>
-  <div class="controls" style="margin-top:14px"><button class="disc" onclick="vendorCSV()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7"/><path d="M12 16V3M8 12l4 4 4-4"/></svg>Export analysis as CSV</button></div>
-  <p style="margin-top:14px;color:var(--faint)">CSV includes all scores, sub-scores, rationale and evidence URLs, with the unverified-AI-analysis caveat embedded.</p>`,
-  methodology:()=>`<h2>Methodology & assumptions</h2><h3>The clocks</h3><p>Q-Day scenarios are anchored to the GRI 2025 expert window (10–15 years): Aggressive 2036, Source-weighted 2038, Cautious 2041. The defence clock is the NCSC 2035 deadline. Headroom = Q-Day − 2035.</p><h3>The crossover chart</h3><p>Required qubits are held at the best published floor — Gidney 2025 (~1M for RSA-2048) and Google 2026 (~500k for ECC-256); no source projects lower, so holding flat is conservative. Built follows IBM's published roadmap (Starling ~10k / 2029; Blue Jay ~100k / 2033), extrapolated on its own 2029→2033 slope to the floor. Crossover ≈ 2037 (RSA) / ~2036 (ECC). The vendor range marks when PsiQuantum, Google, IonQ and IBM project reaching ~1M physical qubits (2028–2037); these are aspirational and historically slip.</p><h3>Readiness score</h3><p>Unweighted mean of six component percentages — an orientation aid, not a measurement.</p><h3>Mosca test</h3><p>X (data shelf-life) + Y (migration time) vs Z (years to the selected scenario's Q-Day). If X+Y &gt; Z you are already exposed. Illustrative.</p><h3>Limits</h3><p>Raw qubit counts are not a running attack; roadmaps slip; expert surveys carry wide uncertainty. Everything here is a planning aid, not a forecast, and the views are the author's own.</p>`,
-  estimate:()=>`<h2>How the Q-Day clock is set</h2><p class="warn">A planning estimate for a CRQC able to threaten RSA/ECC at scale — not a claim that a named machine breaks encryption on that exact date.</p><table><tr><th>Scenario</th><th>Date</th><th>Basis</th></tr>${Object.values(model.scenarios).map(s=>`<tr><td><b>${s.label}</b></td><td>${fmt(s.date)}</td><td>${s.text}</td></tr>`).join('')}</table>`,
-  evidence:()=>`<h2>Verified evidence</h2><p>Each datapoint links to its primary or peer-reviewed source.</p><table><tr><th>Area</th><th>Datapoint & source</th><th>Reading</th></tr><tr><td><b>Error correction</b></td><td>Willow: below-threshold; d=7; 0.143%/cycle; \u039b=2.14; 2.4\u00d7 break-even.<br><a href="https://www.nature.com/articles/s41586-024-08449-y" target="_blank" rel="noopener">Nature 2024 \u2197</a></td><td>Improves with code distance — not yet CRQC scale.</td></tr><tr><td><b>Gate fidelity</b></td><td>Helios: 99.9975% single, 99.921% two-qubit; Nature + Sandia.<br><a href="https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html" target="_blank" rel="noopener">Nature / Sandia \u2197</a></td><td>Best-in-class gates — one layer of the stack.</td></tr><tr><td><b>Logical qubits</b></td><td>Quantinuum: 48 (Nov 2025), 94 (Mar 2026).<br><a href="https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world" target="_blank" rel="noopener">Quantinuum \u2197</a></td><td>Far below the thousands cited for RSA-2048.</td></tr><tr><td><b>RSA estimate</b></td><td>Gidney 2025: <1M physical (was 20M in 2019).<br><a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">Gidney 2025 \u2197</a></td><td>~3 orders above today's hardware.</td></tr><tr><td><b>ECC estimate</b></td><td>Google 2026: ECC-256 ~500k physical (~half of RSA).<br><a href="https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/" target="_blank" rel="noopener">Physics World \u2197</a></td><td>The nearer target — underpins most TLS/SSH.</td></tr><tr><td><b>Roadmap</b></td><td>IBM Starling ~10k (2029); Blue Jay ~100k (2033).<br><a href="https://www.ibm.com/quantum/blog/large-scale-ftqc" target="_blank" rel="noopener">IBM roadmap \u2197</a></td><td>Scaling toward the ~1M requirement mid-2030s.</td></tr><tr><td><b>Standards</b></td><td>NIST FIPS 203/204/205 (Aug 2024); HQC (Mar 2025).<br><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST PQC \u2197</a></td><td>The algorithms to migrate to already exist.</td></tr></table>`,
-  hndl:()=>`<h2>Why the deadline is really now</h2><p class="warn">Harvest now, decrypt later (HNDL): an adversary records encrypted traffic today and waits. Once a CRQC exists, anything protected by RSA/ECC captured earlier can be decrypted retroactively.</p><h3>In practice</h3><p>For data with a long confidentiality lifetime — health records, legal and financial archives, state secrets, long-lived credentials and roots of trust — the meaningful deadline is when the data is first transmitted or stored. If it must stay secret for ten years, it needs quantum-safe protection now.</p><h3>ECC vs RSA</h3><p>ECC-256 underpins most TLS, SSH and modern signatures and needs fewer quantum resources than RSA-2048, so for many estates ECC is the nearer threat.</p>`,
-  sources:()=>`<h2>Sources</h2>${chkSummary()}<p>All free to access; primary or peer-reviewed where possible.</p>${model.sources.map(s=>`<p><a href="${s.u}" target="_blank" rel="noopener">${s.t} \u2197</a><br><span style="color:var(--faint)">${s.d}</span></p>`).join('')}`
-};
+// The drawer's sections live in data/text.json (no figures in code); {{name}} takes a live value
+const PV={checked:()=>CHECKED,
+  glossary:()=>glossaryTerms.map(t=>`<div class="gl"><b>${t[0]}</b><span>${t[1]}</span></div>`).join(''),
+  vendorCount:()=>vendors.length,
+  scenarioRows:()=>Object.values(model.scenarios).map(s=>`<tr><td><b>${s.label}</b></td><td>${fmt(s.date)}</td><td>${s.text}</td></tr>`).join(''),
+  sourceChecks:()=>chkSummary(),
+  sourceList:()=>model.sources.map(s=>`<p><a href="${s.u}" target="_blank" rel="noopener">${s.t} \u2197</a><br><span style="color:var(--faint)">${s.d}</span></p>`).join('')};
+const fillT=h=>String(h).replace(/\{\{(\w+)\}\}/g,(m,k)=>PV[k]?PV[k]():m);
+const panes=Object.fromEntries(Object.keys(TEXT.panes).map(k=>[k,()=>fillT(TEXT.panes[k].html)]));
 function open_(k){$('paneBody').innerHTML=(panes[k]||panes.sources)();$('drawer').classList.add('open');document.body.style.overflow='hidden';}
 function close_(){$('drawer').classList.remove('open');document.body.style.overflow='';}
 function toggleHmenu(e){if(e){e.stopPropagation();}const m=$('hmenu'),b=$('menuBtn');const willOpen=m.hidden;m.hidden=!willOpen;b.setAttribute('aria-expanded',willOpen?'true':'false');}
@@ -663,11 +641,11 @@ const _tab=readURL();paintTheme();
 /* ---- Learn tab ---- */
 let learnCharted=false,_rsaN=null,_eccPts=null,_eccK=1;
 function rsaSet(n){_rsaN=n;const o=$('rsaOut'),b=$('rsaBtn');b.hidden=false;b.disabled=false;
-  if(n===0)o.innerHTML='N = a 617-digit number (2,048 bits) \u2014 the real thing.';
+  if(n===0)o.innerHTML=TX('rsaRealN');
   else o.innerHTML='N = '+n.toLocaleString('en-GB')+'. Two secret primes multiply to make it \u2014 which two?';}
 function rsaFactor(){const o=$('rsaOut');if(_rsaN===null)return;
   if(_rsaN===15)o.innerHTML='<b>15 = 3 \u00d7 5</b> \u2014 instant. Small numbers give the game away, which is why real keys are enormous.';
-  else if(_rsaN===3233)o.innerHTML='<b>3,233 = 53 \u00d7 61</b> \u2014 a computer finds this in microseconds; you\u2019d take a while with paper. Every extra digit multiplies the effort.';
+  else if(_rsaN===3233)o.innerHTML=TX('rsaSmallN');
   else o.innerHTML='<b>Classical:</b> longer than the age of the universe (the open record is RSA-250, 829 bits, after months of supercomputing).<br><b>Quantum (Shor):</b> polynomial time \u2014 hours-to-days on a future fault-tolerant machine. <span style="opacity:.75">That asymmetry is the entire Q-Day problem.</span>';}
 function eccCurveY(x){const v=x*x*x-3*x+3;return v>=0?Math.sqrt(v):null;}
 function eccAdd(P,Q){const a=-3;let l;
@@ -700,11 +678,11 @@ function eccStep(){if(!_eccPts)drawEcc();
   $('eccOut').innerHTML='k = '+_eccK+' \u00b7 public point '+_eccK+'P \u2014 could you tell k just from where it landed?';}
 function eccReset(){_eccPts=null;_eccK=1;drawEcc();$('eccOut').textContent='k = 1 \u00b7 public point P';}
 function buildSizeBars(){const el2=$('sizeBars');if(!el2)return;
-  const rows=[['ECDSA P-256 signature',64,'#46d4c4'],['RSA-2048 signature',256,'#46d4c4'],['ML-KEM-768 public key',1184,'#ff9e3d'],['ML-DSA-65 signature',3309,'#ff9e3d'],['SLH-DSA-128s signature',7856,'#ff5a5f']];
+  const rows=[['ECDSA P-256 signature',64,'#46d4c4'],[TX('sizeRsaSig'),256,'#46d4c4'],['ML-KEM-768 public key',1184,'#ff9e3d'],['ML-DSA-65 signature',3309,'#ff9e3d'],['SLH-DSA-128s signature',7856,'#ff5a5f']];
   const max=Math.log10(7856);
   el2.innerHTML=rows.map(r=>{const w=Math.max(6,Math.log10(r[1])/max*100);
     return `<div class="sbrow"><span class="sblab">${r[0]}</span><span class="sbtrack"><i style="width:${w.toFixed(1)}%;background:${r[2]}"></i></span><span class="sbval">${r[1].toLocaleString('en-GB')} B</span></div>`;}).join('')
-    +'<div class="minifoot" style="text-align:left;margin-top:4px">Log scale. Same job, 10\u2013120\u00d7 the bytes \u2014 the practical heart of migration pain.</div>';}
+    +TX('sizesFoot');}
 let _mgSel=null;
 function drawMgmt(){const svg=$('mgmtSvg');if(!svg)return;svg.innerHTML='';
   const W=540,H=380,LX=118,RX=402,T=34,B=16;
@@ -790,7 +768,7 @@ function showOrgInfo(name){const o=orgs.find(x=>x.n===name);if(!o)return;const b
    +'<p style="margin:8px 0 6px">'+o.what+'</p>'+chk('orgs.json','['+orgs.indexOf(o)+'].what')
    +'<p style="margin:6px 0;color:var(--muted);font-size:11px;line-height:1.6"><b>Why this score:</b> '+o.why+'</p>'
    +'<div class="vevd">'+o.ev.map(e=>'<a class="srclink" href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+' \u2197</a>').join('')+'</div>'
-   +'<div class="vfoot">AI-scored from the linked public announcements and papers, Jul 2026 \u00b7 public signal only \u2014 absence of announcement is not absence of activity \u00b7 not independently verified</div>';
+   +TX('orgFoot');
   box.hidden=false;window._coAt=Date.now();
   const iw=(typeof innerWidth==='number')?innerWidth:1200;
   if(iw<980)box.scrollIntoView({behavior:'smooth',block:'nearest'});else placeCallout(box,$('chartOrgs'));}

@@ -2,7 +2,7 @@
  "_readme": "Every factual claim in data/ in one shape, with its sources and whether each was checked (see scripts/claims.mjs for the statuses). Checked by scripts/sources-check.mjs (no AI); supporting quotes found by scripts/claims-backfill.mjs (AI) and then checked word for word by the script.",
  "labels": {
   "confirmed": "Source checked: quote and figures found",
-  "partial": "Source checked: quote found, some figures not",
+  "partial": "Source checked: supports part of the claim",
   "quote-missing": "Source readable; supporting words not found yet",
   "quote-not-found": "Quote no longer in the source",
   "blocked": "Source refuses automated checks",
@@ -20,9 +20,9 @@
   "blocked": 27,
   "not-text": 0,
   "link-broken": 2,
-  "unchecked": 0,
-  "no-source": 36,
-  "assessment": 55
+  "unchecked": 16,
+  "no-source": 94,
+  "assessment": 60
  },
  "claims": [
   {
@@ -80,7 +80,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "20"
      ],
@@ -177,7 +177,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 25519, 768.",
+     "note": "Figures in the claim not found in the source: 25519, 768.",
      "foundFigures": [
       "1.3",
       "60"
@@ -341,7 +341,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "3",
       "2"
@@ -432,7 +432,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "3",
       "140"
@@ -590,7 +590,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 16, 17.",
+     "note": "Figures in the claim not found in the source: 16, 17.",
      "foundFigures": [],
      "missingFigures": [
       "16",
@@ -752,7 +752,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "260801b57f35fd62",
@@ -801,7 +801,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "131",
       "2024",
@@ -902,7 +902,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "11",
       "2025"
@@ -959,7 +959,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2024, 2033.",
+     "note": "Figures in the claim not found in the source: 2024, 2033.",
      "foundFigures": [
       "2025"
      ],
@@ -1087,7 +1087,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "b5873a4afc83e659",
@@ -1156,7 +1156,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 7.9, 140, 3.",
+     "note": "Figures in the claim not found in the source: 7.9, 140, 3.",
      "foundFigures": [],
      "missingFigures": [
       "7.9",
@@ -1283,7 +1283,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "7d40b2a42678f651",
@@ -1348,7 +1348,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "3",
       "2024"
@@ -1455,7 +1455,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "b41ee840cdde16f2",
@@ -1543,7 +1543,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 7, 11.2, 014.",
+     "note": "Figures in the claim not found in the source: 7, 11.2, 014.",
      "foundFigures": [
       "8784",
       "11.1",
@@ -1689,7 +1689,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5",
       "13.8.0",
@@ -1810,7 +1810,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "aa93a142ffe7085e",
@@ -1872,7 +1872,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "8784",
       "9.18",
@@ -1958,7 +1958,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "25493ebce74d7105",
@@ -2131,7 +2131,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "8784"
      ],
@@ -2198,7 +2198,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "9b3cbc023c608cb6",
@@ -2233,7 +2233,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "7.4",
       "7.6"
@@ -2348,7 +2348,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "360"
      ],
@@ -2439,7 +2439,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1835da53d3fd1bdc",
@@ -2774,7 +2774,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "783455c4a906447d",
@@ -2852,7 +2852,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "9fea8412981baeb8",
@@ -3074,7 +3074,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2023.",
+     "note": "Figures in the claim not found in the source: 2023.",
      "foundFigures": [
       "2025"
      ],
@@ -3251,7 +3251,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "10",
       "9"
@@ -3456,7 +3456,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "b04111ff389984f1",
@@ -3487,7 +3487,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "24932a43278a482e",
@@ -3706,7 +3706,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "4ea7277b23c4d4b2",
@@ -3760,7 +3760,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 17.5.1, 25519.",
+     "note": "Figures in the claim not found in the source: 17.5.1, 25519.",
      "foundFigures": [
       "768",
       "256",
@@ -4009,7 +4009,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "4"
      ],
@@ -4059,7 +4059,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 8.6, 2025, 140, 3.",
+     "note": "Figures in the claim not found in the source: 8.6, 2025, 140, 3.",
      "foundFigures": [],
      "missingFigures": [
       "8.6",
@@ -4486,7 +4486,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "62443"
      ],
@@ -4575,7 +4575,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "d253d74e962c74ad",
@@ -4661,7 +4661,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 7.1.",
+     "note": "Figures in the claim not found in the source: 7.1.",
      "foundFigures": [
       "9.4"
      ],
@@ -4750,7 +4750,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "32fa9b2e906abd1e",
@@ -4796,7 +4796,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "32fa9b2e906abd1e",
@@ -4885,7 +4885,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 8.",
+     "note": "Figures in the claim not found in the source: 8.",
      "foundFigures": [],
      "missingFigures": [
       "8"
@@ -4939,7 +4939,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "82",
       "2",
@@ -5059,7 +5059,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "a8dfb6b10f131607",
@@ -5090,7 +5090,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "11a356270ebe155e",
@@ -5248,7 +5248,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2006",
       "1"
@@ -5404,7 +5404,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "62443"
      ],
@@ -5868,7 +5868,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2025"
      ],
@@ -5943,7 +5943,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5"
      ],
@@ -5995,7 +5995,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "3"
      ],
@@ -6107,7 +6107,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "54",
       "32"
@@ -6162,7 +6162,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026",
       "32"
@@ -6361,7 +6361,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2"
      ],
@@ -6543,7 +6543,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026"
      ],
@@ -6643,7 +6643,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "50",
       "2025"
@@ -6789,7 +6789,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1ac41ed337684b43",
@@ -6990,7 +6990,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "3797121356c6c77a",
@@ -7068,7 +7068,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "322e78b8afa030c8",
@@ -7130,7 +7130,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 15.",
+     "note": "Figures in the claim not found in the source: 15.",
      "foundFigures": [
       "30"
      ],
@@ -7444,7 +7444,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2016"
      ],
@@ -7483,7 +7483,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 25.",
+     "note": "Figures in the claim not found in the source: 25.",
      "foundFigures": [
       "22",
       "500",
@@ -7521,7 +7521,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "e0d36b6685c45bfe",
@@ -7589,7 +7589,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2023",
       "4966"
@@ -7625,7 +7625,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 35879455.",
+     "note": "Figures in the claim not found in the source: 35879455.",
      "foundFigures": [],
      "missingFigures": [
       "35879455"
@@ -7662,7 +7662,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 8.",
+     "note": "Figures in the claim not found in the source: 8.",
      "foundFigures": [
       "2020",
       "1472"
@@ -7734,7 +7734,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1bf3ef440a585448",
@@ -7769,7 +7769,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 71000.",
+     "note": "Figures in the claim not found in the source: 71000.",
      "foundFigures": [
       "1"
      ],
@@ -7805,7 +7805,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "6124509741b4dfdb",
@@ -7838,7 +7838,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 300000.",
+     "note": "Figures in the claim not found in the source: 300000.",
      "foundFigures": [],
      "missingFigures": [
       "300000"
@@ -7871,7 +7871,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "efba9ad54014d747",
@@ -7940,7 +7940,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 300000.",
+     "note": "Figures in the claim not found in the source: 300000.",
      "foundFigures": [
       "1",
       "150"
@@ -8045,7 +8045,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 45000, 4000.",
+     "note": "Figures in the claim not found in the source: 45000, 4000.",
      "foundFigures": [],
      "missingFigures": [
       "45000",
@@ -8181,7 +8181,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 9.",
+     "note": "Figures in the claim not found in the source: 9.",
      "foundFigures": [
       "22",
       "1.5"
@@ -8353,7 +8353,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "27",
       "20"
@@ -8387,7 +8387,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "97898106ff040484",
@@ -8511,7 +8511,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "100"
      ],
@@ -8574,7 +8574,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "15"
      ],
@@ -8607,7 +8607,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "39db2459181e3e1c",
@@ -8642,7 +8642,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "27",
       "2024"
@@ -8677,7 +8677,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "61ac9ab6a82bab79",
@@ -8712,7 +8712,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 25, 1.",
+     "note": "Figures in the claim not found in the source: 25, 1.",
      "foundFigures": [],
      "missingFigures": [
       "25",
@@ -8747,7 +8747,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "56e4c10d548b8c31",
@@ -8783,7 +8783,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "33",
       "400",
@@ -9004,7 +9004,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 256, 45, 1.16, 320000.",
+     "note": "Figures in the claim not found in the source: 256, 45, 1.16, 320000.",
      "foundFigures": [
       "2",
       "194"
@@ -9046,7 +9046,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 18.",
+     "note": "Figures in the claim not found in the source: 18.",
      "foundFigures": [
       "2026"
      ],
@@ -9121,7 +9121,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026",
       "33"
@@ -9192,7 +9192,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "64"
      ],
@@ -9225,7 +9225,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1ec67c350ee68118",
@@ -9258,7 +9258,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 750000.",
+     "note": "Figures in the claim not found in the source: 750000.",
      "foundFigures": [],
      "missingFigures": [
       "750000"
@@ -9326,7 +9326,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "2f0d5754c5898170",
@@ -9395,7 +9395,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 8, 1, 256.",
+     "note": "Figures in the claim not found in the source: 8, 1, 256.",
      "foundFigures": [],
      "missingFigures": [
       "8",
@@ -9469,7 +9469,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "4"
      ],
@@ -9506,7 +9506,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 509.",
+     "note": "Figures in the claim not found in the source: 509.",
      "foundFigures": [
       "3.0.0",
       "3.0.6"
@@ -9544,7 +9544,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 509.",
+     "note": "Figures in the claim not found in the source: 509.",
      "foundFigures": [],
      "missingFigures": [
       "509"
@@ -9608,7 +9608,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "1f9df90637d0d478",
@@ -9670,7 +9670,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "bad9432292a30fc3",
@@ -9731,7 +9731,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "144ea4066343db35",
@@ -9762,7 +9762,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "aa5985a1bff0372b",
@@ -9793,7 +9793,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "aa5985a1bff0372b",
@@ -9880,7 +9880,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "3.0"
      ],
@@ -9916,7 +9916,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 256.",
+     "note": "Figures in the claim not found in the source: 256.",
      "foundFigures": [
       "3.0"
      ],
@@ -10022,7 +10022,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "6.2.0",
       "15",
@@ -10058,7 +10058,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "5c5397c7ac2106dc",
@@ -10092,7 +10092,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "33",
       "2"
@@ -10128,7 +10128,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2"
      ],
@@ -10165,7 +10165,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5",
       "1",
@@ -10203,7 +10203,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "19",
       "100"
@@ -10305,7 +10305,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2"
      ],
@@ -10341,7 +10341,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "3",
       "2"
@@ -10378,7 +10378,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "15",
       "18"
@@ -10414,7 +10414,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 0,0.",
+     "note": "Figures in the claim not found in the source: 0,0.",
      "foundFigures": [],
      "missingFigures": [
       "0,0"
@@ -10482,7 +10482,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "ca556f729cc6e970",
@@ -10625,7 +10625,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5.9.1"
      ],
@@ -10661,7 +10661,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 1.3.",
+     "note": "Figures in the claim not found in the source: 1.3.",
      "foundFigures": [
       "2026"
      ],
@@ -10793,7 +10793,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2009",
       "2014",
@@ -10929,7 +10929,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -10960,7 +10960,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -10991,7 +10991,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "adfded8bf4ced1d7",
@@ -11033,7 +11033,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 1000, 2048, 10000.",
+     "note": "Figures in the claim not found in the source: 1000, 2048, 10000.",
      "foundFigures": [
       "94",
       "2026",
@@ -11085,7 +11085,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 1200, 10000, 100000, 2048.",
+     "note": "Figures in the claim not found in the source: 1200, 10000, 100000, 2048.",
      "foundFigures": [
       "1100",
       "2029",
@@ -11180,7 +11180,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "99.921",
       "99.9975",
@@ -11254,7 +11254,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2025",
       "20",
@@ -11339,7 +11339,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2030",
       "31",
@@ -11379,7 +11379,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026"
      ],
@@ -11414,7 +11414,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2030"
      ],
@@ -11484,7 +11484,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2027"
      ],
@@ -11720,7 +11720,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2035"
      ],
@@ -11755,7 +11755,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026"
      ],
@@ -12127,7 +12127,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 1.",
+     "note": "Figures in the claim not found in the source: 1.",
      "foundFigures": [
       "2028"
      ],
@@ -12376,7 +12376,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026"
      ],
@@ -12443,7 +12443,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2035.",
+     "note": "Figures in the claim not found in the source: 2035.",
      "foundFigures": [],
      "missingFigures": [
       "2035"
@@ -12511,7 +12511,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 13.",
+     "note": "Figures in the claim not found in the source: 13.",
      "foundFigures": [
       "2024"
      ],
@@ -12551,7 +12551,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2030, 2048, 256.",
+     "note": "Figures in the claim not found in the source: 2030, 2048, 256.",
      "foundFigures": [
       "8547"
      ],
@@ -12591,7 +12591,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2035",
       "8547"
@@ -12711,7 +12711,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2025"
      ],
@@ -12747,7 +12747,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2030",
       "2035"
@@ -12785,7 +12785,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2028",
       "2031",
@@ -12820,7 +12820,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "28b497d37fe396f3",
@@ -12888,7 +12888,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2030",
       "2031"
@@ -12964,7 +12964,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2028.",
+     "note": "Figures in the claim not found in the source: 2028.",
      "foundFigures": [
       "14412"
      ],
@@ -13027,7 +13027,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "28b497d37fe396f3",
@@ -13060,7 +13060,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "8547"
      ],
@@ -13121,7 +13121,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -13152,7 +13152,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "cf501e61977de03a",
@@ -13183,7 +13183,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "5b8ca583a7c1f73a",
@@ -13214,7 +13214,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "a3fddcc2d24e96ae",
@@ -13273,7 +13273,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "10b6e8e0811a6723",
@@ -13319,7 +13319,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "70cdd89b01592fd1",
@@ -13364,7 +13364,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2031"
      ],
@@ -13502,7 +13502,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "8cabd95bf3563e76",
@@ -13538,7 +13538,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 5, 25.",
+     "note": "Figures in the claim not found in the source: 5, 25.",
      "foundFigures": [
       "10",
       "2035"
@@ -13603,7 +13603,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2048, 256, 2030.",
+     "note": "Figures in the claim not found in the source: 2048, 256, 2030.",
      "foundFigures": [
       "203",
       "204",
@@ -13667,7 +13667,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "70cdd89b01592fd1",
@@ -13716,7 +13716,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026",
       "27"
@@ -13765,7 +13765,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -13796,7 +13796,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -14341,6 +14341,1735 @@
    "status": "no-source"
   },
   {
+   "id": "text.json:panes.vmeth[0]",
+   "file": "text.json",
+   "path": "panes.vmeth[0]",
+   "label": "Reference: vmeth",
+   "kind": "assessment",
+   "origin": "Q-Day Research v3.5",
+   "text": "What this is: an AI-generated comparative analysis, produced July 2026 from the public sources linked on each vendor card. It has not been independently verified , is a point-in-time snapshot, and is not procurement advice or a regulatory view.",
+   "textHash": "d82becef48e7",
+   "figures": [
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "assessment"
+  },
+  {
+   "id": "text.json:panes.methodology[0]",
+   "file": "text.json",
+   "path": "panes.methodology[0]",
+   "label": "Reference: methodology",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Q-Day scenarios are anchored to the GRI 2025 expert window (10–15 years): Aggressive 2036, Source-weighted 2038, Cautious 2041. The defence clock is the NCSC 2035 deadline. Headroom = Q-Day − 2035.",
+   "textHash": "78880180035e",
+   "figures": [
+    "2025",
+    "10",
+    "15",
+    "2036",
+    "2038",
+    "2041",
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:panes.methodology[1]",
+   "file": "text.json",
+   "path": "panes.methodology[1]",
+   "label": "Reference: methodology",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Required qubits are held at the best published floor — Gidney 2025 (~1M for RSA-2048) and Google 2026 (~500k for ECC-256); no source projects lower, so holding flat is conservative. Built follows IBM's published roadmap (Starling ~10k / 2029; Blue Jay ~100k / 2033), extrapolated on its own 2029→2033 slope to the floor. Crossover ≈ 2037 (RSA) / ~2036 (ECC). The vendor range marks when PsiQuantum, Google, IonQ and IBM project reaching ~1M physical qubits (2028–2037); these are aspirational and historically slip.",
+   "textHash": "b80335336018",
+   "figures": [
+    "2025",
+    "1",
+    "2048",
+    "2026",
+    "500",
+    "256",
+    "10",
+    "2029",
+    "100",
+    "2033",
+    "2037",
+    "2036",
+    "2028"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:panes.evidence[0]",
+   "file": "text.json",
+   "path": "panes.evidence[0]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Willow: below-threshold; d=7; 0.143%/cycle; Λ=2.14; 2.4× break-even. Nature 2024 ↗",
+   "textHash": "1428f46f6cbd",
+   "figures": [
+    "7",
+    "0.143",
+    "2.14",
+    "2.4",
+    "2024"
+   ],
+   "sources": [
+    {
+     "url": "https://www.nature.com/articles/s41586-024-08449-y",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.evidence[1]",
+   "file": "text.json",
+   "path": "panes.evidence[1]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Helios: 99.9975% single, 99.921% two-qubit; Nature + Sandia. Nature / Sandia ↗",
+   "textHash": "11d7a722d199",
+   "figures": [
+    "99.9975",
+    "99.921"
+   ],
+   "sources": [
+    {
+     "url": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.evidence[2]",
+   "file": "text.json",
+   "path": "panes.evidence[2]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Quantinuum: 48 (Nov 2025), 94 (Mar 2026). Quantinuum ↗",
+   "textHash": "de4f406afefe",
+   "figures": [
+    "48",
+    "2025",
+    "94",
+    "2026"
+   ],
+   "sources": [
+    {
+     "url": "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.evidence[3]",
+   "file": "text.json",
+   "path": "panes.evidence[3]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Far below the thousands cited for RSA-2048.",
+   "textHash": "6e375a0f12cc",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:panes.evidence[4]",
+   "file": "text.json",
+   "path": "panes.evidence[4]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Gidney 2025: Gidney 2025 ↗",
+   "textHash": "0292c50462e0",
+   "figures": [
+    "2025"
+   ],
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2505.15917",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.evidence[5]",
+   "file": "text.json",
+   "path": "panes.evidence[5]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "~3 orders above today's hardware.",
+   "textHash": "dd1fb3adfc4e",
+   "figures": [
+    "3"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:panes.evidence[6]",
+   "file": "text.json",
+   "path": "panes.evidence[6]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Google 2026: ECC-256 ~500k physical (~half of RSA). Physics World ↗",
+   "textHash": "d69e536838e6",
+   "figures": [
+    "2026",
+    "256",
+    "500"
+   ],
+   "sources": [
+    {
+     "url": "https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.evidence[7]",
+   "file": "text.json",
+   "path": "panes.evidence[7]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "IBM Starling ~10k (2029); Blue Jay ~100k (2033). IBM roadmap ↗",
+   "textHash": "d215ec9b9173",
+   "figures": [
+    "10",
+    "2029",
+    "100",
+    "2033"
+   ],
+   "sources": [
+    {
+     "url": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.evidence[8]",
+   "file": "text.json",
+   "path": "panes.evidence[8]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Scaling toward the ~1M requirement mid-2030s.",
+   "textHash": "161706285010",
+   "figures": [
+    "1",
+    "2030"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:panes.evidence[9]",
+   "file": "text.json",
+   "path": "panes.evidence[9]",
+   "label": "Reference: evidence",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "NIST FIPS 203/204/205 (Aug 2024); HQC (Mar 2025). NIST PQC ↗",
+   "textHash": "31414870f532",
+   "figures": [
+    "203",
+    "204",
+    "205",
+    "2024",
+    "2025"
+   ],
+   "sources": [
+    {
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:panes.hndl[0]",
+   "file": "text.json",
+   "path": "panes.hndl[0]",
+   "label": "Reference: hndl",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "ECC-256 underpins most TLS, SSH and modern signatures and needs fewer quantum resources than RSA-2048, so for many estates ECC is the nearer threat.",
+   "textHash": "f8cbb4ca875b",
+   "figures": [
+    "256",
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-1[0]",
+   "file": "text.json",
+   "path": "html.p-1[0]",
+   "label": "Page text: Capability vs the 2035 deadline — the gap is your ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Capability vs the 2035 deadline — the gap is your headroom. Estimates, not predictions.",
+   "textHash": "d46178cafc8c",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.b-2[0]",
+   "file": "text.json",
+   "path": "html.b-2[0]",
+   "label": "Page text: NCSC's 2035 deadline",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "NCSC's 2035 deadline",
+   "textHash": "11ec070c792d",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.div-3[0]",
+   "file": "text.json",
+   "path": "html.div-3[0]",
+   "label": "Page text: Defence · NCSC 2035",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Defence · NCSC 2035",
+   "textHash": "68caa8f74a0c",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.ncscDate-4[0]",
+   "file": "text.json",
+   "path": "html.ncscDate-4[0]",
+   "label": "Page text: 31 Dec 2035",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "31 Dec 2035",
+   "textHash": "627a88ebec35",
+   "figures": [
+    "31",
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.a-5[0]",
+   "file": "text.json",
+   "path": "html.a-5[0]",
+   "label": "Page text: GRI Quantum Threat Timeline 2025 ↗",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "GRI Quantum Threat Timeline 2025 ↗",
+   "textHash": "e4b2de7e018f",
+   "figures": [
+    "2025"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.a-6[0]",
+   "file": "text.json",
+   "path": "html.a-6[0]",
+   "label": "Page text: NCSC 2035 deadline ↗",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "NCSC 2035 deadline ↗",
+   "textHash": "07acda367e74",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-7[0]",
+   "file": "text.json",
+   "path": "html.p-7[0]",
+   "label": "Page text: The inequality comes from Michele Mosca’s 2015 not",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The inequality comes from Michele Mosca’s 2015 note (which also carries his famous estimate of a 1-in-2 chance of RSA-2048 breaking by 2031): the paper (IACR ePrint 2015/1075) ↗ Mosca’s SecTor 2016 talk (slides) ↗ his NIST workshop deck ↗",
+   "textHash": "0248d5771d54",
+   "figures": [
+    "2015",
+    "1",
+    "2",
+    "2048",
+    "2031",
+    "1075",
+    "2016"
+   ],
+   "sources": [
+    {
+     "url": "https://eprint.iacr.org/2015/1075",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.p-8[0]",
+   "file": "text.json",
+   "path": "html.p-8[0]",
+   "label": "Page text: Being exposed on this test is common, and the resp",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Being exposed on this test is common, and the response is the same one every major authority now gives: start now. Prioritise long-lived data (harvest-now-decrypt-later makes its deadline effectively today), build a cryptographic inventory, choose crypto-agile solutions, and migrate to the NIST standards (ML-KEM / ML-DSA / SLH-DSA) against the NCSC 2028 / 2031 / 2035 milestones.",
+   "textHash": "34d734150271",
+   "figures": [
+    "2028",
+    "2031",
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.span-9[0]",
+   "file": "text.json",
+   "path": "html.span-9[0]",
+   "label": "Page text: 30 Jun 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "30 Jun 2026",
+   "textHash": "0efb34ef2e3c",
+   "figures": [
+    "30",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.tgtName-10[0]",
+   "file": "text.json",
+   "path": "html.tgtName-10[0]",
+   "label": "Page text: RSA-2048",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "RSA-2048",
+   "textHash": "0d2b46350369",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.segRsa-11[0]",
+   "file": "text.json",
+   "path": "html.segRsa-11[0]",
+   "label": "Page text: RSA-2048",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "RSA-2048",
+   "textHash": "0d2b46350369",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.a-12[0]",
+   "file": "text.json",
+   "path": "html.a-12[0]",
+   "label": "Page text: Gidney 2025 (RSA) ↗",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Gidney 2025 (RSA) ↗",
+   "textHash": "f316eedef24a",
+   "figures": [
+    "2025"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.a-13[0]",
+   "file": "text.json",
+   "path": "html.a-13[0]",
+   "label": "Page text: Google 2026 (ECC) ↗",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Google 2026 (ECC) ↗",
+   "textHash": "3548ac626316",
+   "figures": [
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.span-14[0]",
+   "file": "text.json",
+   "path": "html.span-14[0]",
+   "label": "Page text: Cumulative P (2024 survey)",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Cumulative P (2024 survey)",
+   "textHash": "fdd7a385ffa7",
+   "figures": [
+    "2024"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.t2-15[0]",
+   "file": "text.json",
+   "path": "html.t2-15[0]",
+   "label": "Page text: The 2025 survey is the most pessimistic in the rep",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The 2025 survey is the most pessimistic in the report's seven-year history — a CRQC is now \"quite possible\" within 10 years and \"likely\" within 15. The cumulative curve passes even odds around 2039. GRI 2025 ↗",
+   "textHash": "5e18c0f6c264",
+   "figures": [
+    "2025",
+    "10",
+    "15",
+    "2039"
+   ],
+   "sources": [
+    {
+     "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.span-16[0]",
+   "file": "text.json",
+   "path": "html.span-16[0]",
+   "label": "Page text: 30 Jun 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "30 Jun 2026",
+   "textHash": "0efb34ef2e3c",
+   "figures": [
+    "30",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-17[0]",
+   "file": "text.json",
+   "path": "html.p-17[0]",
+   "label": "Page text: Hardware quality is advancing fast; raw scale and ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Hardware quality is advancing fast; raw scale and sustained fault-tolerant execution remain the long poles. ECC-256 is the nearer target — fewer resources than RSA-2048.",
+   "textHash": "0c96a218ef82",
+   "figures": [
+    "256",
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.span-18[0]",
+   "file": "text.json",
+   "path": "html.span-18[0]",
+   "label": "Page text: 30 Jun 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "30 Jun 2026",
+   "textHash": "0efb34ef2e3c",
+   "figures": [
+    "30",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-19[0]",
+   "file": "text.json",
+   "path": "html.p-19[0]",
+   "label": "Page text: Regulator milestones (2024–2035) against the exper",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Regulator milestones (2024–2035) against the expert Q-Day window · tap a milestone",
+   "textHash": "ad6a0c1ac53e",
+   "figures": [
+    "2024",
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.tGantt-20[0]",
+   "file": "text.json",
+   "path": "html.tGantt-20[0]",
+   "label": "Page text: The UK, US and EU all target completion by 2035 — ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The UK, US and EU all target completion by 2035 — which is essentially the leading edge of the expert Q-Day window (2036–2041). There is little or no slack: for long-lived data the harvest-now-decrypt-later deadline is already here. NCSC ↗ EU roadmap ↗ NIST ↗",
+   "textHash": "7ed5bfba7bb7",
+   "figures": [
+    "2035",
+    "2036",
+    "2041"
+   ],
+   "sources": [
+    {
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.p-21[0]",
+   "file": "text.json",
+   "path": "html.p-21[0]",
+   "label": "Page text: Dates compiled from public government publications",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Dates compiled from public government publications (2025–26). EU / Australia rows link out via Methodology & sources.",
+   "textHash": "b0b9fb701a07",
+   "figures": [
+    "2025",
+    "26"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.hndlBox-22[0]",
+   "file": "text.json",
+   "path": "html.hndlBox-22[0]",
+   "label": "Page text: HNDL: data captured today can be stored and decryp",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "HNDL: data captured today can be stored and decrypted once a CRQC exists. For anything that must stay secret beyond Q-Day, the effective deadline is already here — not 2035.",
+   "textHash": "6f82338dbb27",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-23[0]",
+   "file": "text.json",
+   "path": "html.p-23[0]",
+   "label": "Page text: NIST's finalised post-quantum standards · publishe",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "NIST's finalised post-quantum standards · published 13 Aug 2024",
+   "textHash": "97634ad7e0f3",
+   "figures": [
+    "13",
+    "2024"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-24[0]",
+   "file": "text.json",
+   "path": "html.p-24[0]",
+   "label": "Page text: A backup KEM, HQC, was selected in March 2025 (fin",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "A backup KEM, HQC, was selected in March 2025 (final ~2027); FIPS 206 (FN-DSA / Falcon) is in draft. In plain terms: ML-KEM and ML-DSA are the defaults; the others are fallbacks if one maths family is ever broken.",
+   "textHash": "ae70cc08d633",
+   "figures": [
+    "2025",
+    "2027",
+    "206"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-25[0]",
+   "file": "text.json",
+   "path": "html.p-25[0]",
+   "label": "Page text: Why size matters: these bytes travel in every TLS ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Why size matters: these bytes travel in every TLS handshake, certificate chain and signed firmware image. An ML-DSA-65 signature is ~50× an ECDSA one, so handshakes that fitted in a single network packet now span several — slowing connections, breaking fixed-size buffers in older hardware and protocols, and straining constrained OT devices and low-bandwidth links. The size gap, not the maths, is where most migration pain lives — which is why interoperability testing and crypto-agility sit at the heart of every national migration plan.",
+   "textHash": "c4f7a5b26fb8",
+   "figures": [
+    "65",
+    "50"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.tSize-26[0]",
+   "file": "text.json",
+   "path": "html.tSize-26[0]",
+   "label": "Page text: Post-quantum keys and signatures are far larger — ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Post-quantum keys and signatures are far larger — an ML-DSA-65 signature is ~50× an ECDSA one, and an SLH-DSA signature is ~17KB (≈260× RSA-2048). That inflates TLS handshakes, certificate chains and firmware images, and can break assumptions in older hardware, protocols and buffers — which is why interoperability testing and crypto-agility matter. NIST PQC (FIPS 203/204/205) ↗",
+   "textHash": "eae99a4b932d",
+   "figures": [
+    "65",
+    "50",
+    "17",
+    "260",
+    "2048",
+    "203",
+    "204",
+    "205"
+   ],
+   "sources": [
+    {
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.span-27[0]",
+   "file": "text.json",
+   "path": "html.span-27[0]",
+   "label": "Page text: 30 Jun 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "30 Jun 2026",
+   "textHash": "0efb34ef2e3c",
+   "figures": [
+    "30",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.dThreats-28[0]",
+   "file": "text.json",
+   "path": "html.dThreats-28[0]",
+   "label": "Page text: Critical vulnerabilities in cryptography, certific",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Critical vulnerabilities in cryptography, certificates, PKI and associated components/OS from the last decade, clustered by type, and real, attributed attacks (2020–2023) that pivoted on cryptographic or certificate trust. Every item links to a primary source. Tap points and cards for detail; use the legend to filter.",
+   "textHash": "c53cdbe3228f",
+   "figures": [
+    "2020",
+    "2023"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-29[0]",
+   "file": "text.json",
+   "path": "html.p-29[0]",
+   "label": "Page text: CVSS are NVD base scores where available; PKfail i",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "CVSS are NVD base scores where available; PKfail is vendor-rated. Attack diamonds are placed and sized by an editorial impact rating (0–10) reflecting verified scale, not CVSS. A curated, verified selection — not exhaustive. The optional “Attack volume” layer shows annual ransomware victims claimed on extortion sites (1 dot ≈ 50 victims) — illustrative density only, plotted per year and not against the severity axis. Sources: Breachsense annual report ↗ Emsisoft 2025 ↗ Corvus Q4-2023 ↗ ; earlier years are widely cited tallies not re-verified here; counts are claims and undercount reality.",
+   "textHash": "50acbdad397f",
+   "figures": [
+    "0",
+    "10",
+    "1",
+    "50",
+    "2025",
+    "4",
+    "2023"
+   ],
+   "sources": [
+    {
+     "url": "https://www.breachsense.com/ransomware-reports/annual-report-2025/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://www.corvusinsurance.com/blog/q4-ransomware-report",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.span-30[0]",
+   "file": "text.json",
+   "path": "html.span-30[0]",
+   "label": "Page text: 30 Jun 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "30 Jun 2026",
+   "textHash": "0efb34ef2e3c",
+   "figures": [
+    "30",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.div-31[0]",
+   "file": "text.json",
+   "path": "html.div-31[0]",
+   "label": "Page text: ⚠ AI analysis, Jul 2026 — scores are one model’s s",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "⚠ AI analysis, Jul 2026 — scores are one model’s structured reading of public sources and have not been independently verified . Evidence links are provided so you can check every claim. Tap ⓘ for methodology & CSV export.",
+   "textHash": "3ec0d72c3436",
+   "figures": [
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.span-32[0]",
+   "file": "text.json",
+   "path": "html.span-32[0]",
+   "label": "Page text: 30 Jun 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "30 Jun 2026",
+   "textHash": "0efb34ef2e3c",
+   "figures": [
+    "30",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-33[0]",
+   "file": "text.json",
+   "path": "html.p-33[0]",
+   "label": "Page text: Smart meters, substation gateways and SCADA links ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Smart meters, substation gateways and SCADA links authenticate with device certificates — on hardware that lives 15–30 years. The shelf-life problem in physical form.",
+   "textHash": "cbdd09be45cf",
+   "figures": [
+    "15",
+    "30"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-34[0]",
+   "file": "text.json",
+   "path": "html.p-34[0]",
+   "label": "Page text: In plain English: pick two large secret prime numb",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "In plain English: pick two large secret prime numbers and multiply them. Anyone can see the result; nobody can feasibly split it back into the two primes. Multiplying is seconds; un-multiplying a 2,048-bit number would take classical computers longer than the age of the universe. Your secret is the ingredients — the world only ever sees the cake.",
+   "textHash": "ae92afb7c8fb",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.button-35[0]",
+   "file": "text.json",
+   "path": "html.button-35[0]",
+   "label": "Page text: N = 3,233",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "N = 3,233",
+   "textHash": "5796c2a11bc3",
+   "figures": [
+    "3233"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.button-36[0]",
+   "file": "text.json",
+   "path": "html.button-36[0]",
+   "label": "Page text: N = RSA-2048",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "N = RSA-2048",
+   "textHash": "31559ccc5944",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-37[0]",
+   "file": "text.json",
+   "path": "html.p-37[0]",
+   "label": "Page text: The maths: the public key is N = p×q (plus an expo",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The maths: the public key is N = p×q (plus an exponent e); the private key d satisfies e·d ≡ 1 mod φ(N). Encryption is c = m e mod N; only knowing p and q lets you compute d and reverse it. Security = the difficulty of factoring N. The largest number ever factored by open classical effort is RSA-250 (829 bits, months of supercomputer time) — RSA-2048 is astronomically beyond that. Shor’s algorithm factors N in polynomial time , collapsing the entire construction once a large fault-tolerant quantum computer exists.",
+   "textHash": "189e200f0c04",
+   "figures": [
+    "1",
+    "250",
+    "829",
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-38[0]",
+   "file": "text.json",
+   "path": "html.p-38[0]",
+   "label": "Page text: The maths: points on y² = x³ + ax + b (over a fini",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The maths: points on y² = x³ + ax + b (over a finite field) form a group: a chord through two points, reflected, gives their “sum”. The private key is a number k; the public key is Q = kP. Recovering k from Q is the elliptic-curve discrete logarithm problem — 256-bit ECC gives security comparable to 3,072-bit RSA. Shor’s discrete-log variant breaks this too : Google’s 2026 estimates put 256-bit ECC within reach of ~500,000 physical superconducting qubits, and a March 2026 Oratomic/Caltech paper argues P-256 discrete logs could take days on ~26,000 neutral-atom qubits. Cain et al., arXiv ↗ analysis ↗",
+   "textHash": "9c1c1a8b194a",
+   "figures": [
+    "2",
+    "3",
+    "256",
+    "3072",
+    "2026",
+    "500000",
+    "26000"
+   ],
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2603.28627v1",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://postquantum.com/security-pqc/10000-qubits-shors/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.p-39[0]",
+   "file": "text.json",
+   "path": "html.p-39[0]",
+   "label": "Page text: The neat twist: NIST’s key-management bible is bei",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The neat twist: NIST’s key-management bible is being rewritten right now — the draft SP 800-57 Rev 6 (Dec 2025) folds the post-quantum algorithms of FIPS 203/204/205 into the same lifecycle rules. Good classical key management and PQC migration are becoming one discipline. SP 800-57 Rev 6 draft ↗",
+   "textHash": "8c023ef5c0b0",
+   "figures": [
+    "800",
+    "57",
+    "6",
+    "2025",
+    "203",
+    "204",
+    "205"
+   ],
+   "sources": [
+    {
+     "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.p-40[0]",
+   "file": "text.json",
+   "path": "html.p-40[0]",
+   "label": "Page text: Both locks share one weakness: they’re only hard c",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Both locks share one weakness: they’re only hard classically . In 1994 Peter Shor showed a quantum computer runs both trapdoors backwards — factoring and curve-unwinding — in polynomial time. No key length saves them; only different mathematics does.",
+   "textHash": "d428b61cc00c",
+   "figures": [
+    "1994"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-41[0]",
+   "file": "text.json",
+   "path": "html.p-41[0]",
+   "label": "Page text: Requirements keep falling: Gidney (2025) cut RSA-2",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Requirements keep falling: Gidney (2025) cut RSA-2048 to under a million noisy qubits; Google’s 2026 estimates put 256-bit ECC near ~500k; and the March 2026 Oratomic/Caltech paper argues ~10,000 reconfigurable neutral-atom qubits could suffice — with P-256 discrete logs in days at ~26,000. Track it live on the Trends tab. Cain et al. ↗ Gidney ↗",
+   "textHash": "add876fa5895",
+   "figures": [
+    "2025",
+    "2048",
+    "2026",
+    "256",
+    "500",
+    "10000",
+    "26000"
+   ],
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2603.28627v1",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://arxiv.org/abs/2505.15917",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.p-42[0]",
+   "file": "text.json",
+   "path": "html.p-42[0]",
+   "label": "Page text: In plain English: in August 2024, after an eight-y",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "In plain English: in August 2024, after an eight-year global competition, NIST published the replacement locks. Instead of factoring or curve-bouncing, they hide secrets inside noisy high-dimensional lattices (imagine finding one specific point in a 500-dimensional haystack) or inside chains of hash functions. No known quantum shortcut exists for either.",
+   "textHash": "73e299d445c6",
+   "figures": [
+    "2024",
+    "500"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-43[0]",
+   "file": "text.json",
+   "path": "html.p-43[0]",
+   "label": "Page text: The workhorse (from CRYSTALS-Kyber). Replaces RSA ",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The workhorse (from CRYSTALS-Kyber). Replaces RSA and elliptic-curve key exchange — already shipping in hybrid TLS at Cloudflare, AWS, Apple and Signal. Public keys 800–1,568 bytes.",
+   "textHash": "609c0a5d284c",
+   "figures": [
+    "800",
+    "1568"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-44[0]",
+   "file": "text.json",
+   "path": "html.p-44[0]",
+   "label": "Page text: The default signature (from CRYSTALS-Dilithium). R",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The default signature (from CRYSTALS-Dilithium). Replaces ECDSA/RSA signatures for certificates and code signing. Signatures 2,420–4,595 bytes.",
+   "textHash": "f315c6555656",
+   "figures": [
+    "2420",
+    "4595"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-45[0]",
+   "file": "text.json",
+   "path": "html.p-45[0]",
+   "label": "Page text: The conservative fallback (from SPHINCS+): securit",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "The conservative fallback (from SPHINCS+): security rests only on hash functions — older, battle-tested assumptions — at the price of 7.8–49.9 KB signatures. For firmware and long-lived roots of trust.",
+   "textHash": "0ab4bf61e2b0",
+   "figures": [
+    "7.8",
+    "49.9"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.p-46[0]",
+   "file": "text.json",
+   "path": "html.p-46[0]",
+   "label": "Page text: A fourth standard (FN-DSA, from Falcon) is in draf",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "A fourth standard (FN-DSA, from Falcon) is in draft, and NIST selected HQC (code-based) in March 2025 as a backup KEM on different maths — deliberate diversity in case lattices ever fall. Sources: Federal Register (official issuance) ↗ wolfSSL explainer ↗ size & parameter guide ↗ NIST on HQC ↗",
+   "textHash": "b48843dc5f77",
+   "figures": [
+    "2025"
+   ],
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://www.wolfssl.com/what-are-fips-203-204-and-205/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://quantumsecuritydefence.com/insights/nist-fips-standards/",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    },
+    {
+     "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+     "title": null,
+     "quote": null,
+     "quoteBy": null,
+     "date": null,
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": []
+    }
+   ],
+   "since": "2026-12-03",
+   "status": "unchecked"
+  },
+  {
+   "id": "text.json:html.p-47[0]",
+   "file": "text.json",
+   "path": "html.p-47[0]",
+   "label": "Page text: Toy demonstrations for intuition — real deployment",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Toy demonstrations for intuition — real deployments use 2048+ bit moduli, standardised curves over finite fields, and the exact FIPS parameter sets. Classical/quantum time comparisons are illustrative orders of magnitude, not benchmarks.",
+   "textHash": "adc28436627e",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.li-48[0]",
+   "file": "text.json",
+   "path": "html.li-48[0]",
+   "label": "Page text: Clocks — live countdowns: estimated Q-Day vs the N",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Clocks — live countdowns: estimated Q-Day vs the NCSC 2035 deadline. Switch scenarios to move Q-Day, then run the Mosca exposure test — with optional readiness questionnaires (Executive, Technical or Auditor) that suggest your X and Y, and a copy-as-text result to share.",
+   "textHash": "a2b7fb08a3f5",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:html.span-49[0]",
+   "file": "text.json",
+   "path": "html.span-49[0]",
+   "label": "Page text: 16 Jul 2026",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "16 Jul 2026",
+   "textHash": "58efd6afc3c6",
+   "figures": [
+    "16",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.headroomIfMet",
+   "file": "text.json",
+   "path": "strings.headroomIfMet",
+   "label": "Page text: headroomIfMet",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Q-Day after the 2035 deadline — if 2035 is met.",
+   "textHash": "c59bec392ec3",
+   "figures": [
+    "2035"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.csvCaveat",
+   "file": "text.json",
+   "path": "strings.csvCaveat",
+   "label": "Page text: csvCaveat",
+   "kind": "assessment",
+   "origin": "Q-Day Research v3.5",
+   "text": "\"AI analysis, Jul 2026 - NOT independently verified. Not procurement advice.\"",
+   "textHash": "70254700db3c",
+   "figures": [
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "assessment"
+  },
+  {
+   "id": "text.json:strings.eccFloorNote",
+   "file": "text.json",
+   "path": "strings.eccFloorNote",
+   "label": "Page text: eccFloorNote",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Google 2026: ECC-256 ~500k physical (~1,200 logical)",
+   "textHash": "25ba9c187eaa",
+   "figures": [
+    "2026",
+    "256",
+    "500",
+    "1200"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.floorRsa",
+   "file": "text.json",
+   "path": "strings.floorRsa",
+   "label": "Page text: floorRsa",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "~1M floor",
+   "textHash": "93803e6e8af6",
+   "figures": [
+    "1"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.floorEcc",
+   "file": "text.json",
+   "path": "strings.floorEcc",
+   "label": "Page text: floorEcc",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "~500k floor",
+   "textHash": "ab8502d1394a",
+   "figures": [
+    "500"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.griTipHead",
+   "file": "text.json",
+   "path": "strings.griTipHead",
+   "label": "Page text: griTipHead",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "GRI 2024 survey: cumulative P(CRQC)",
+   "textHash": "033a5a59928d",
+   "figures": [
+    "2024"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.eccCrossA",
+   "file": "text.json",
+   "path": "strings.eccCrossA",
+   "label": "Page text: eccCrossA",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "ECC-256 needs ~half the qubits of RSA-2048 (~500k physical, Google 2026), so built meets required around ~",
+   "textHash": "f1aca1ab3f4b",
+   "figures": [
+    "256",
+    "2048",
+    "500",
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.eccCrossB",
+   "file": "text.json",
+   "path": "strings.eccCrossB",
+   "label": "Page text: eccCrossB",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "— about a year before RSA. ECC underpins most TLS, SSH and signatures, making it the nearer practical threat. Vendors project reaching this scale as early as 2028–2030.",
+   "textHash": "e84a563fe898",
+   "figures": [
+    "2028",
+    "2030"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.rsaCrossA",
+   "file": "text.json",
+   "path": "strings.rsaCrossA",
+   "label": "Page text: rsaCrossA",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Holding the requirement at Gidney’s ~1M floor and scaling IBM’s roadmap (Starling ~10k in 2029, Blue Jay ~100k in 2033), the lines cross around ~",
+   "textHash": "dc30b05fa510",
+   "figures": [
+    "1",
+    "10",
+    "2029",
+    "100",
+    "2033"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.rsaCrossB",
+   "file": "text.json",
+   "path": "strings.rsaCrossB",
+   "label": "Page text: rsaCrossB",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "— inside the 2036–2041 expert window. Vendors (PsiQuantum, IonQ, Google) project reaching ~1M as early as 2028–2030, so the range spans ~2028–2037.",
+   "textHash": "20a415a6b149",
+   "figures": [
+    "2036",
+    "2041",
+    "1",
+    "2028",
+    "2030",
+    "2037"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.rsaRealN",
+   "file": "text.json",
+   "path": "strings.rsaRealN",
+   "label": "Page text: rsaRealN",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "N = a 617-digit number (2,048 bits) — the real thing.",
+   "textHash": "f50217451d16",
+   "figures": [
+    "617",
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.rsaSmallN",
+   "file": "text.json",
+   "path": "strings.rsaSmallN",
+   "label": "Page text: rsaSmallN",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "3,233 = 53 × 61 — a computer finds this in microseconds; you’d take a while with paper. Every extra digit multiplies the effort.",
+   "textHash": "cc307e935d7f",
+   "figures": [
+    "3233",
+    "53",
+    "61"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.sizeRsaSig",
+   "file": "text.json",
+   "path": "strings.sizeRsaSig",
+   "label": "Page text: sizeRsaSig",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "RSA-2048 signature",
+   "textHash": "e6fa81e5e551",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.sizesFoot",
+   "file": "text.json",
+   "path": "strings.sizesFoot",
+   "label": "Page text: sizesFoot",
+   "kind": "assessment",
+   "origin": "Q-Day Research v3.5",
+   "text": "Log scale. Same job, 10–120× the bytes — the practical heart of migration pain.",
+   "textHash": "82c09cf356e3",
+   "figures": [
+    "10",
+    "120"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "assessment"
+  },
+  {
+   "id": "text.json:strings.orgFoot",
+   "file": "text.json",
+   "path": "strings.orgFoot",
+   "label": "Page text: orgFoot",
+   "kind": "assessment",
+   "origin": "Q-Day Research v3.5",
+   "text": "AI-scored from the linked public announcements and papers, Jul 2026 · public signal only — absence of announcement is not absence of activity · not independently verified",
+   "textHash": "686db8ef7832",
+   "figures": [
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "assessment"
+  },
+  {
+   "id": "text.json:strings.vendorFoot",
+   "file": "text.json",
+   "path": "strings.vendorFoot",
+   "label": "Page text: vendorFoot",
+   "kind": "assessment",
+   "origin": "Q-Day Research v3.5",
+   "text": "AI-scored from the linked public sources, Jul 2026 · not independently verified · not procurement advice · methodology under ⓘ",
+   "textHash": "e0f356402a96",
+   "figures": [
+    "2026"
+   ],
+   "sources": [],
+   "since": "2026-12-03",
+   "status": "assessment"
+  },
+  {
    "id": "deadlines.json:deadlines[0].what",
    "file": "deadlines.json",
    "path": "deadlines[0].what",
@@ -14363,7 +16092,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "203",
       "204",
@@ -14405,7 +16134,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "140",
       "2",
@@ -14539,7 +16268,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -14681,7 +16410,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "31.12.2030",
       "2030"
@@ -14792,7 +16521,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "89c1c6b497ce79a1",
@@ -14855,7 +16584,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "31.12.2035",
       "2030"
@@ -14889,7 +16618,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "adfded8bf4ced1d7",
@@ -14969,7 +16698,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "26",
       "15",
@@ -15183,7 +16912,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2, 2026, 280, 256, 1193, 2124, 2001.09580, 2020, 2607.13816, 835, 2603.28846, 1200, 500000, 2602.11457, 100000.",
+     "note": "Figures in the claim not found in the source: 2, 2026, 280, 256, 1193, 2124, 2001.09580, 2020, 2607.13816, 835, 2603.28846, 1200, 500000, 2602.11457, 100000.",
      "foundFigures": [
       "2505.15917",
       "2025",
@@ -15746,7 +17475,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2012, 35, 2410.14397, 2512.15330, 1905.09749, 5, 433, 8, 256, 2001.09580, 2020, 2124, 2026, 280, 1193, 2607.13816, 835.",
+     "note": "Figures in the claim not found in the source: 2012, 35, 2410.14397, 2512.15330, 1905.09749, 5, 433, 8, 256, 2001.09580, 2020, 2124, 2026, 280, 1193, 2607.13816, 835.",
      "foundFigures": [
       "21",
       "10",
@@ -15873,7 +17602,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5",
       "1.65",
@@ -16217,7 +17946,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 655, 81, 2026, 3.3, 2602.22211, 48, 2604.26423, 93, 12834.",
+     "note": "Figures in the claim not found in the source: 655, 81, 2026, 3.3, 2602.22211, 48, 2604.26423, 93, 12834.",
      "foundFigures": [
       "86",
       "98",
@@ -16402,7 +18131,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2024, 17, 31, 10, 2023, 19, 34, 32, 28, 49, 2025, 26, 51, 70, 15.",
+     "note": "Figures in the claim not found in the source: 2024, 17, 31, 10, 2023, 19, 34, 32, 28, 49, 2025, 26, 51, 70, 15.",
      "foundFigures": [
       "2015",
       "1075",
@@ -16578,7 +18307,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 424, 26, 1800, 38, 2023.",
+     "note": "Figures in the claim not found in the source: 424, 26, 1800, 38, 2023.",
      "foundFigures": [
       "1.6",
       "2024"
@@ -16646,7 +18375,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2024",
       "80",
@@ -16690,7 +18419,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2024",
       "14",
@@ -16834,7 +18563,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2024, 300, 98.25, 393, 400.",
+     "note": "Figures in the claim not found in the source: 2024, 300, 98.25, 393, 400.",
      "foundFigures": [
       "100",
       "2505.08424",
@@ -16882,7 +18611,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2023"
      ],
@@ -16934,7 +18663,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 29, 52.",
+     "note": "Figures in the claim not found in the source: 29, 52.",
      "foundFigures": [
       "25519",
       "768",
@@ -17053,7 +18782,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 1800, 38, 2023, 2030, 2035.",
+     "note": "Figures in the claim not found in the source: 1800, 38, 2023, 2030, 2035.",
      "foundFigures": [
       "2025",
       "8547",
@@ -17100,7 +18829,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2024",
       "1800",
@@ -17161,7 +18890,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 800, 208, 203, 204, 2025.",
+     "note": "Figures in the claim not found in the source: 800, 208, 203, 204, 2025.",
      "foundFigures": [
       "140",
       "3",
@@ -17235,7 +18964,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2025.",
+     "note": "Figures in the claim not found in the source: 2025.",
      "foundFigures": [],
      "missingFigures": [
       "2025"
@@ -17289,7 +19018,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "203",
       "13",
@@ -17328,7 +19057,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "204",
       "13",
@@ -17367,7 +19096,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "205",
       "13",
@@ -17411,7 +19140,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 28, 25, 2027, 08, 19.",
+     "note": "Figures in the claim not found in the source: 28, 25, 2027, 08, 19.",
      "foundFigures": [
       "206",
       "2025",
@@ -17536,7 +19265,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 2026, 08, 19.",
+     "note": "Figures in the claim not found in the source: 2026, 08, 19.",
      "foundFigures": [
       "11",
       "2025",
@@ -17640,7 +19369,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 638, 920, 926, 2025, 2.14, 0.02, 2.4, 649, 2026, 448, 135, 260601, 3.2, 97, 1.40.",
+     "note": "Figures in the claim not found in the source: 638, 920, 926, 2025, 2.14, 0.02, 2.4, 649, 2026, 448, 135, 260601, 3.2, 97, 1.40.",
      "foundFigures": [
       "5",
       "7",
@@ -17780,7 +19509,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2025",
       "0.0027",
@@ -17893,7 +19622,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 638, 2.14, 0.02, 2.4, 3.2, 97, 1.40, 135, 260601, 2025, 649, 2026.",
+     "note": "Figures in the claim not found in the source: 638, 2.14, 0.02, 2.4, 3.2, 97, 1.40, 135, 260601, 2025, 649, 2026.",
      "foundFigures": [
       "2024",
       "7",
@@ -18103,7 +19832,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "638",
       "2025",
@@ -18148,7 +19877,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 3.",
+     "note": "Figures in the claim not found in the source: 3.",
      "foundFigures": [
       "2026",
       "98",
@@ -18202,7 +19931,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "5b2163d8c94cfded",
@@ -18436,7 +20165,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "Not in the source: 9, 1600, 17, 0.62, 0.1, 97.4, 84, 91, 881, 810, 4.5, 1057, 240, 0.06, 638, 920, 926, 63, 1000.",
+     "note": "Figures in the claim not found in the source: 9, 1600, 17, 0.62, 0.1, 97.4, 84, 91, 881, 810, 4.5, 1057, 240, 0.06, 638, 920, 926, 63, 1000.",
      "foundFigures": [
       "2025",
       "1",
@@ -18502,7 +20231,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "partial",
-     "note": "claude-opus-5-5: the source supports the claim only in part.",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "86",
       "032324",

@@ -10,7 +10,8 @@
 //   source: { url, title, quote, quoteBy, date, checked, status, note, foundFigures[], missingFigures[] }
 //   status (claim and source):
 //     confirmed      the quote is in the source word for word and every figure in the claim is in the source
-//     partial        the quote is in the source but some figures in the claim are not
+//     partial        the quote is in the source but supports only part of the claim (some of its figures are not in
+//                    the source, or the AI judged the quote covers only part of it; the note says which)
 //     quote-missing  the source can be read but no supporting quote has been found yet
 //     quote-not-found the stored quote is no longer in the source
 //     blocked        the site refuses automated checks (not the same as a broken link)
@@ -27,13 +28,16 @@ import { numbersIn } from './verify.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const D = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 export const hash = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 12);
+// Same figure pattern as tests/figures.js
+const FIGURE = /\b(?:19|20)\d{2}\b|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s?%|[~≈]\s?\d|\b\d+(?:\.\d+)?\s?(?:k|K|M|bn|million|billion|qubits?|bytes?|KB|years?|yrs?|days?|months?)\b|\b\d+(?:\.\d+)?×/;
+const plain = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\{\{\w+\}\}/g, '…').replace(/\s+/g, ' ').trim();
 const src = (url, title) => (url && /^https?:\/\//.test(url) ? [{ url, title: title || null }] : []);
 const evList = ev => (ev || []).filter(e => Array.isArray(e) && /^https?:/.test(e[1])).map(e => ({ url: e[1], title: e[0] }));
 
 // Status order, best first: a claim takes the best status among its sources
 export const ORDER = ['confirmed', 'partial', 'quote-missing', 'quote-not-found', 'blocked', 'not-text', 'link-broken', 'unchecked', 'no-source', 'assessment'];
 export const LABEL = {
-  confirmed: 'Source checked: quote and figures found', partial: 'Source checked: quote found, some figures not',
+  confirmed: 'Source checked: quote and figures found', partial: 'Source checked: supports part of the claim',
   'quote-missing': 'Source readable; supporting words not found yet', 'quote-not-found': 'Quote no longer in the source',
   blocked: 'Source refuses automated checks', 'link-broken': 'Source link broken', 'not-text': 'Source cannot be read automatically',
   unchecked: 'Not checked yet', 'no-source': 'No source given', assessment: "The site's own assessment (opinion)",
@@ -77,6 +81,15 @@ function* rules() {
   for (const [i, p] of D('outlook.json').entries()) yield { file: 'outlook.json', path: `[${i}]`, label: `GRI survey ${p.yr}`, kind: 'fact', text: `${p.yr}: ${p.lo}%–${p.hi}%`, sources: [] };
   for (const [i, p] of D('gri-curve.json').entries()) yield { file: 'gri-curve.json', path: `[${i}]`, label: `GRI curve ${p.y}`, kind: 'fact', text: `By ${p.y}: ${p.p}%`, sources: [] };
   for (const [y, n] of Object.entries(D('ransom-volume.json'))) yield { file: 'ransom-volume.json', path: y, label: `Ransomware victims ${y}`, kind: 'fact', text: `${y}: ${n}`, sources: [] };
+  // Sentences with figures moved out of the page code (data/text.json): each paragraph, row or item with a figure
+  const T = D('text.json');
+  const pieces = h => String(h).split(/<\/(?:p|tr|li|h\d|div|td)>/i).map(x => ({ text: plain(x), links: [...x.matchAll(/href="(https?:[^"]+)"/g)].map(m => m[1]) })).filter(x => FIGURE.test(x.text));
+  for (const [k, p] of Object.entries(T.panes || {})) if (!['author', 'applog', 'menu', 'glossary'].includes(k))
+    for (const [j, x] of pieces(p.html).entries()) yield { file: 'text.json', path: `panes.${k}[${j}]`, label: `Reference: ${k}`, kind: k === 'vmeth' ? 'assessment' : 'fact', text: x.text, sources: x.links.map(u => ({ url: u, title: null })) };
+  for (const [k, p] of Object.entries(T.html || {})) for (const [j, x] of pieces(p.html).entries())
+    yield { file: 'text.json', path: `html.${k}[${j}]`, label: `Page text: ${x.text.slice(0, 50)}`, kind: 'fact', text: x.text, sources: x.links.map(u => ({ url: u, title: null })) };
+  for (const [k, v] of Object.entries(T.strings || {})) if (FIGURE.test(plain(v)) && !/^axis/.test(k))
+    yield { file: 'text.json', path: `strings.${k}`, label: `Page text: ${k}`, kind: /Foot$|Caveat$/.test(k) ? 'assessment' : 'fact', text: plain(v), sources: [] };
   for (const [i, d] of D('deadlines.json').deadlines.entries()) yield { file: 'deadlines.json', path: `deadlines[${i}].what`, label: d.title, kind: 'fact', text: d.what, sources: src(d.source?.url, d.source?.title), origin: 'Quantum Observatory' };
   for (const [i, it] of D('evidence/items.json').items.entries()) if (it.evidence?.claim)
     yield { file: 'evidence/items.json', path: `items[${i}].evidence.claim`, label: it.title, kind: 'fact', text: it.evidence.claim, sources: (it.evidence.sources || []).flatMap(s => src(s.url, s.title)), origin: 'Quantum Observatory' };

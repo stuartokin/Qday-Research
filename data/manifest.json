@@ -132,6 +132,10 @@
   {
    "name": "claims",
    "file": "claims.json"
+  },
+  {
+   "name": "TEXT",
+   "file": "text.json"
   }
  ]
 }

@@ -32,9 +32,9 @@ function fromJs(file) {
   const K = ts.SyntaxKind;
   (function walk(n) {
     if ([K.StringLiteral, K.NoSubstitutionTemplateLiteral, K.TemplateHead, K.TemplateMiddle, K.TemplateTail].includes(n.kind)) {
-      // skip SVG geometry, colours, CSS and ids
+      // skip SVG geometry, colours, CSS, ids and bare addresses (the SVG namespace is not data)
       const t = n.text;
-      if (!/^[\s\dMmLlHhVvCcSsQqTtAaZz.,\-]+$/.test(t) && !/viewBox|stroke-width|<path|<circle|<svg/.test(t)) found.push(...snippets(t, 'app.js'));
+      if (!/^[\s\dMmLlHhVvCcSsQqTtAaZz.,\-]+$/.test(t) && !/viewBox|stroke-width|<path|<circle|<svg/.test(t) && !/^https?:\/\/\S+$/.test(t)) found.push(...snippets(t, 'app.js'));
     }
     ts.forEachChild(n, walk);
   })(sf);

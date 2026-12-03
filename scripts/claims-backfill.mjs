@@ -51,7 +51,7 @@ export async function backfill({ claims, ask, prompt, today, max = 400, read = c
       // The script, not the AI, decides: the quote must be in the whole source word for word
       if (!norm(x_text(hit)).includes(norm(a.quote))) { hit.s.note = `${r.model} offered words that are not in the source word for word; not used.`; b.c.status = claimStatus(b.c); continue; }
       const checked = assess(b.c, { ...hit.s, quote: a.quote, quoteBy: r.model, quoteFound: today }, x_text(hit), today);
-      if (a.supports === 'partly' && checked.status === 'confirmed') { checked.status = 'partial'; checked.note = `${r.model}: the source supports the claim only in part.`; }
+      if (a.supports === 'partly' && checked.status === 'confirmed') { checked.status = 'partial'; checked.note = `${r.model} judged that this quote supports only part of the claim.`; }
       b.c.sources[hit.j] = { ...b.c.sources[hit.j], ...checked };
       b.c.status = claimStatus(b.c);
       if (b.c.status === 'confirmed') found++;

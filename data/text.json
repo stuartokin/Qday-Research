@@ -1,0 +1,305 @@
+{
+ "_readme": "Words on the page that carry figures, kept out of the code (Stuart, 3 Dec 2026: no figures in code). html: sentences in the page markup (an element marked data-t=\"key\" is filled from here before the page starts); panes: the reference drawer's sections; {{name}} is filled by the page with a live value (checked date, vendor count, scenario rows, source checks, source list, glossary). sources: the links each passage cites; its claims are in data/claims.json.",
+ "panes": {
+  "author": {
+   "html": "<h2>Feedback &amp; more from the author</h2><p>This observatory is a personal project — thoughts, corrections and challenge are all gratefully received.</p>\n<div class=\"wmore\" style=\"margin-top:14px\">\n  <a class=\"wcard\" href=\"https://www.linkedin.com/in/stuart-okin-b37ab69\" target=\"_blank\" rel=\"noopener\"><b>Feedback welcome — connect on LinkedIn</b><span>The best route for comments, corrections and conversation.</span></a>\n  <a class=\"wcard\" href=\"https://www.linkedin.com/pulse/ai-finding-zero-day-bugs-fast-stuart-okin-khv1e/\" target=\"_blank\" rel=\"noopener\"><b>AI is finding zero-day bugs — fast</b><span>How AI-assisted research is rewriting vulnerability discovery.</span></a>\n  <a class=\"wcard\" href=\"https://www.linkedin.com/pulse/mapping-ai-governance-standards-stuart-okin-w8oqe/\" target=\"_blank\" rel=\"noopener\"><b>Mapping AI governance &amp; standards</b><span>Making sense of the UK and international AI governance landscape.</span></a>\n  <a class=\"wcard\" href=\"https://www.linkedin.com/pulse/ai-models-learn-basics-decide-ecosystem-you-need-understand-okin-od7he\" target=\"_blank\" rel=\"noopener\"><b>AI models — learn the basics, decide your ecosystem</b><span>Understand how to secure AI, align with standards and regulation, and plan the business change.</span></a>\n</div><p style=\"margin-top:16px;color:var(--faint)\">Written in a personal capacity; views are the author’s own.</p>",
+   "sources": [
+    "https://www.linkedin.com/in/stuart-okin-b37ab69",
+    "https://www.linkedin.com/pulse/ai-finding-zero-day-bugs-fast-stuart-okin-khv1e/",
+    "https://www.linkedin.com/pulse/mapping-ai-governance-standards-stuart-okin-w8oqe/",
+    "https://www.linkedin.com/pulse/ai-models-learn-basics-decide-ecosystem-you-need-understand-okin-od7he"
+   ]
+  },
+  "applog": {
+   "html": "<h2>Change log</h2><p>How this observatory has evolved. Built iteratively with AI assistance; every data addition carries its source link in situ.</p>\n<div class=\"chglist\">\n<p><b>16 Jul 2026</b> — Research sweep: IBM 2026 roadmap milestones and error-correction advances (Trends, Stack); US federal implementation wave incl. the FIPS 140-2 sunset (Plan); SimpleHelp corrected to CVE-2026-48558 / CVSS 10.0, attested-TLS relay flaw, U-Boot verified-boot flaws, wolfSSL PQC-path weaknesses, and JadePuffer — the first documented autonomous LLM-run ransomware intrusion (Threats); STMicroelectronics ST54M mobile PQC silicon (Readiness); nine glossary terms; this change log.</p>\n<p><b>5 Jul 2026</b> — Microsoft pulls its PQC deadline to 2029 and Cloudflare follows (Trends); SimpleHelp OIDC bypass added; LG Uplus joins end-user readiness; automation kit published alongside the app.</p>\n<p><b>4 Jul 2026</b> — Tour rebuilt with demo video, author links and responsive header/footer; Mosca &amp; questionnaire UI redesign with per-question weighting, rationale and resets; Learn tab becomes an eight-step accordion journey with sticky lesson headers.</p>\n<p><b>3 Jul 2026</b> — Learn tab added (RSA/ECC interactives, FIPS explainers, guidance constellation, practice cycle, key-management commonality); Executive Order 14412 lands in Plan; Mosca paper &amp; talks linked; end-user organisation readiness chart joins the renamed Readiness tab.</p>\n<p><b>2 Jul 2026</b> — Threats expands to layered attacks (crypto / HNDL / ransomware) with the annual-volume visual; FortiBleed, Salt Typhoon and seventeen major ransomware incidents added; 37-vendor capability chart; acronym glossary under this menu.</p>\n<p><b>Jun 2026</b> — Foundation: dual countdown clocks with scenario ranges, qubit trend intersection charts, capability stack, global deadline planner, cryptographic vulnerability landscape, Mosca self-assessment for three personas.</p>\n</div><p style=\"margin-top:14px;color:var(--faint)\">Data last checked {{checked}}. For sourcing standards see Methodology.</p>",
+   "sources": []
+  },
+  "menu": {
+   "html": "<h2>Reference & sources</h2><p>Background, evidence, methodology and links — kept off the main screens to stay compact.</p><div class=\"menu\"><a href=\"#\" onclick=\"open_('methodology');return false;\">Methodology & assumptions ↗</a><a href=\"#\" onclick=\"open_('estimate');return false;\">Estimate basis ↗</a><a href=\"#\" onclick=\"open_('evidence');return false;\">Verified evidence ↗</a><a href=\"#\" onclick=\"open_('hndl');return false;\">Why this matters now ↗</a><a href=\"#\" onclick=\"open_('glossary');return false;\">Glossary of acronyms ↗</a><a href=\"#\" onclick=\"open_('applog');return false;\">Change log ↗</a><a href=\"#\" onclick=\"open_('sources');return false;\">All sources ↗</a><a href=\"#\" onclick=\"close_();window.print();return false;\">Save as PDF / print ↗</a><a href=\"#\" onclick=\"close_();showWelcome();return false;\">Take the tour ↗</a></div><p style=\"margin-top:18px;color:var(--faint)\">Planning anchors, not forecasts. No trackers or analytics. No policy position is expressed or implied. UK English · last checked {{checked}} · views are the author's own.</p>",
+   "sources": []
+  },
+  "glossary": {
+   "html": "<h2>Glossary</h2><p>Every acronym used in this app, in plain terms. UK English throughout.</p><div class=\"gloss\">{{glossary}}</div>",
+   "sources": []
+  },
+  "vmeth": {
+   "html": "<h2>Vendor analysis — methodology</h2>\n  <p><b>What this is:</b> an AI-generated comparative analysis, produced July 2026 from the public sources linked on each vendor card. It has <b>not been independently verified</b>, is a point-in-time snapshot, and is not procurement advice or a regulatory view.</p>\n  <p><b>Scoring (0–100):</b> five weighted components. <b>PQC adoption (30)</b> — shipping FIPS 203/204/205 or hybrid PQC in generally available products scores highest; previews and roadmaps score partially; nothing found scores near zero. <b>Migration guidance (20)</b> — existence, currency and quality of public customer migration guidance aligned to NIST/NCSC deprecation timelines. <b>Deprecated-crypto hygiene (20)</b> — starts full and is marked down for continued reliance on deprecated algorithms/protocols in current lines, very long legacy tails, or documented cryptographic-control failures (e.g. signing-key incidents). <b>Research (15)</b> — co-authorship of the NIST standards, peer-reviewed papers, or substantial published research. <b>Ecosystem (15)</b> — open-source libraries, validated PQC hardware roots of trust, IETF/standards work and partner enablement.</p>\n  <p><b>Tiers:</b> Leading ≥75 · Advancing 50–74 · Emerging 30–49 · Lagging &lt;30.</p>\n  <p><b>Confidence:</b> High = scored mainly from vendor primary sources verified in this analysis; Medium = mix of primary and reputable secondary; Low = thin public evidence — several OT entries score low partly through <i>absence of evidence</i>, which is flagged on their cards.</p>\n  <p><b>Limitations:</b> vendor selection ({{vendorCount}} major IT/OT vendors) is illustrative, not exhaustive; sub-scores involve judgement; deprecated-algorithm findings reflect public reporting, not product audits; and vendors move quickly — treat every score as a hypothesis to check against the linked evidence.</p>\n  <div class=\"controls\" style=\"margin-top:14px\"><button class=\"disc\" onclick=\"vendorCSV()\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7\"/><path d=\"M12 16V3M8 12l4 4 4-4\"/></svg>Export analysis as CSV</button></div>\n  <p style=\"margin-top:14px;color:var(--faint)\">CSV includes all scores, sub-scores, rationale and evidence URLs, with the unverified-AI-analysis caveat embedded.</p>",
+   "sources": []
+  },
+  "methodology": {
+   "html": "<h2>Methodology & assumptions</h2><h3>The clocks</h3><p>Q-Day scenarios are anchored to the GRI 2025 expert window (10–15 years): Aggressive 2036, Source-weighted 2038, Cautious 2041. The defence clock is the NCSC 2035 deadline. Headroom = Q-Day − 2035.</p><h3>The crossover chart</h3><p>Required qubits are held at the best published floor — Gidney 2025 (~1M for RSA-2048) and Google 2026 (~500k for ECC-256); no source projects lower, so holding flat is conservative. Built follows IBM's published roadmap (Starling ~10k / 2029; Blue Jay ~100k / 2033), extrapolated on its own 2029→2033 slope to the floor. Crossover ≈ 2037 (RSA) / ~2036 (ECC). The vendor range marks when PsiQuantum, Google, IonQ and IBM project reaching ~1M physical qubits (2028–2037); these are aspirational and historically slip.</p><h3>Readiness score</h3><p>Unweighted mean of six component percentages — an orientation aid, not a measurement.</p><h3>Mosca test</h3><p>X (data shelf-life) + Y (migration time) vs Z (years to the selected scenario's Q-Day). If X+Y &gt; Z you are already exposed. Illustrative.</p><h3>Limits</h3><p>Raw qubit counts are not a running attack; roadmaps slip; expert surveys carry wide uncertainty. Everything here is a planning aid, not a forecast, and the views are the author's own.</p>",
+   "sources": []
+  },
+  "estimate": {
+   "html": "<h2>How the Q-Day clock is set</h2><p class=\"warn\">A planning estimate for a CRQC able to threaten RSA/ECC at scale — not a claim that a named machine breaks encryption on that exact date.</p><table><tr><th>Scenario</th><th>Date</th><th>Basis</th></tr>{{scenarioRows}}</table>",
+   "sources": []
+  },
+  "evidence": {
+   "html": "<h2>Verified evidence</h2><p>Each datapoint links to its primary or peer-reviewed source.</p><table><tr><th>Area</th><th>Datapoint & source</th><th>Reading</th></tr><tr><td><b>Error correction</b></td><td>Willow: below-threshold; d=7; 0.143%/cycle; Λ=2.14; 2.4× break-even.<br><a href=\"https://www.nature.com/articles/s41586-024-08449-y\" target=\"_blank\" rel=\"noopener\">Nature 2024 ↗</a></td><td>Improves with code distance — not yet CRQC scale.</td></tr><tr><td><b>Gate fidelity</b></td><td>Helios: 99.9975% single, 99.921% two-qubit; Nature + Sandia.<br><a href=\"https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html\" target=\"_blank\" rel=\"noopener\">Nature / Sandia ↗</a></td><td>Best-in-class gates — one layer of the stack.</td></tr><tr><td><b>Logical qubits</b></td><td>Quantinuum: 48 (Nov 2025), 94 (Mar 2026).<br><a href=\"https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world\" target=\"_blank\" rel=\"noopener\">Quantinuum ↗</a></td><td>Far below the thousands cited for RSA-2048.</td></tr><tr><td><b>RSA estimate</b></td><td>Gidney 2025: <1M physical (was 20M in 2019).<br><a href=\"https://arxiv.org/abs/2505.15917\" target=\"_blank\" rel=\"noopener\">Gidney 2025 ↗</a></td><td>~3 orders above today's hardware.</td></tr><tr><td><b>ECC estimate</b></td><td>Google 2026: ECC-256 ~500k physical (~half of RSA).<br><a href=\"https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/\" target=\"_blank\" rel=\"noopener\">Physics World ↗</a></td><td>The nearer target — underpins most TLS/SSH.</td></tr><tr><td><b>Roadmap</b></td><td>IBM Starling ~10k (2029); Blue Jay ~100k (2033).<br><a href=\"https://www.ibm.com/quantum/blog/large-scale-ftqc\" target=\"_blank\" rel=\"noopener\">IBM roadmap ↗</a></td><td>Scaling toward the ~1M requirement mid-2030s.</td></tr><tr><td><b>Standards</b></td><td>NIST FIPS 203/204/205 (Aug 2024); HQC (Mar 2025).<br><a href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC ↗</a></td><td>The algorithms to migrate to already exist.</td></tr></table>",
+   "sources": [
+    "https://www.nature.com/articles/s41586-024-08449-y",
+    "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+    "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
+    "https://arxiv.org/abs/2505.15917",
+    "https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/",
+    "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+    "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   ]
+  },
+  "hndl": {
+   "html": "<h2>Why the deadline is really now</h2><p class=\"warn\">Harvest now, decrypt later (HNDL): an adversary records encrypted traffic today and waits. Once a CRQC exists, anything protected by RSA/ECC captured earlier can be decrypted retroactively.</p><h3>In practice</h3><p>For data with a long confidentiality lifetime — health records, legal and financial archives, state secrets, long-lived credentials and roots of trust — the meaningful deadline is when the data is first transmitted or stored. If it must stay secret for ten years, it needs quantum-safe protection now.</p><h3>ECC vs RSA</h3><p>ECC-256 underpins most TLS, SSH and modern signatures and needs fewer quantum resources than RSA-2048, so for many estates ECC is the nearer threat.</p>",
+   "sources": []
+  },
+  "sources": {
+   "html": "<h2>Sources</h2>{{sourceChecks}}<p>All free to access; primary or peer-reviewed where possible.</p>{{sourceList}}",
+   "sources": []
+  }
+ },
+ "html": {
+  "p-1": {
+   "html": "Capability vs the 2035 deadline — the gap is your headroom. <b>Estimates, not predictions.</b>",
+   "sources": []
+  },
+  "b-2": {
+   "html": "NCSC's 2035 deadline",
+   "sources": []
+  },
+  "div-3": {
+   "html": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z\"/></svg> Defence · NCSC 2035",
+   "sources": []
+  },
+  "ncscDate-4": {
+   "html": "31 Dec 2035",
+   "sources": []
+  },
+  "a-5": {
+   "html": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1\"/><path d=\"M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1\"/></svg>GRI Quantum Threat Timeline 2025 ↗",
+   "sources": []
+  },
+  "a-6": {
+   "html": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1\"/><path d=\"M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1\"/></svg>NCSC 2035 deadline ↗",
+   "sources": []
+  },
+  "p-7": {
+   "html": "The inequality comes from Michele Mosca’s 2015 note (which also carries his famous estimate of a 1-in-2 chance of RSA-2048 breaking by 2031): <a class=\"srclink\" href=\"https://eprint.iacr.org/2015/1075\" target=\"_blank\" rel=\"noopener\">the paper (IACR ePrint 2015/1075) ↗</a> <a class=\"srclink\" href=\"https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf\" target=\"_blank\" rel=\"noopener\">Mosca’s SecTor 2016 talk (slides) ↗</a> <a class=\"srclink\" href=\"https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf\" target=\"_blank\" rel=\"noopener\">his NIST workshop deck ↗</a>",
+   "sources": [
+    "https://archives.sector.ca/presentations16/Mosca%20SecTor2016.pdf",
+    "https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session8-mosca-michele.pdf",
+    "https://eprint.iacr.org/2015/1075"
+   ]
+  },
+  "p-8": {
+   "html": "Being exposed on this test is common, and the response is the same one every major authority now gives: start now. Prioritise long-lived data (harvest-now-decrypt-later makes its deadline effectively today), build a cryptographic inventory, choose crypto-agile solutions, and migrate to the NIST standards (ML-KEM / ML-DSA / SLH-DSA) against the NCSC 2028 / 2031 / 2035 milestones.",
+   "sources": []
+  },
+  "span-9": {
+   "html": "30 Jun 2026",
+   "sources": []
+  },
+  "tgtName-10": {
+   "html": "RSA-2048",
+   "sources": []
+  },
+  "segRsa-11": {
+   "html": "RSA-2048",
+   "sources": []
+  },
+  "a-12": {
+   "html": "Gidney 2025 (RSA) ↗",
+   "sources": []
+  },
+  "a-13": {
+   "html": "Google 2026 (ECC) ↗",
+   "sources": []
+  },
+  "span-14": {
+   "html": "<i class=\"swatch\" style=\"background:var(--defence)\"></i> Cumulative P (2024 survey)",
+   "sources": []
+  },
+  "t2-15": {
+   "html": "The 2025 survey is the most pessimistic in the report's seven-year history — a CRQC is now \"quite possible\" within 10 years and \"likely\" within 15. The cumulative curve passes even odds around 2039.<div style=\"margin-top:9px\"><a class=\"srclink\" href=\"https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/\" target=\"_blank\" rel=\"noopener\">GRI 2025 ↗</a></div>",
+   "sources": [
+    "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+   ]
+  },
+  "span-16": {
+   "html": "30 Jun 2026",
+   "sources": []
+  },
+  "p-17": {
+   "html": "Hardware quality is advancing fast; raw scale and sustained fault-tolerant execution remain the long poles. ECC-256 is the nearer target — fewer resources than RSA-2048.",
+   "sources": []
+  },
+  "span-18": {
+   "html": "30 Jun 2026",
+   "sources": []
+  },
+  "p-19": {
+   "html": "Regulator milestones (2024–2035) against the expert Q-Day window · tap a milestone",
+   "sources": []
+  },
+  "tGantt-20": {
+   "html": "The UK, US and EU all target completion by <b>2035</b> — which is essentially the leading edge of the expert Q-Day window (2036–2041). There is little or no slack: for long-lived data the harvest-now-decrypt-later deadline is already here.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://www.ncsc.gov.uk/guidance/pqc-migration-timelines\" target=\"_blank\" rel=\"noopener\">NCSC ↗</a><a class=\"srclink\" href=\"https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">EU roadmap ↗</a><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST ↗</a></div>",
+   "sources": [
+    "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ]
+  },
+  "p-21": {
+   "html": "Dates compiled from public government publications (2025–26). EU / Australia rows link out via Methodology &amp; sources.",
+   "sources": []
+  },
+  "hndlBox-22": {
+   "html": "<b>HNDL:</b> data captured today can be stored and decrypted once a CRQC exists. For anything that must stay secret beyond Q-Day, the effective deadline is already here — not 2035.",
+   "sources": []
+  },
+  "p-23": {
+   "html": "NIST's finalised post-quantum standards · published 13 Aug 2024",
+   "sources": []
+  },
+  "p-24": {
+   "html": "A backup KEM, HQC, was selected in March 2025 (final ~2027); FIPS 206 (FN-DSA / Falcon) is in draft. In plain terms: ML-KEM and ML-DSA are the defaults; the others are fallbacks if one maths family is ever broken.",
+   "sources": []
+  },
+  "p-25": {
+   "html": "<b>Why size matters:</b> these bytes travel in every TLS handshake, certificate chain and signed firmware image. An ML-DSA-65 signature is ~50× an ECDSA one, so handshakes that fitted in a single network packet now span several — slowing connections, breaking fixed-size buffers in older hardware and protocols, and straining constrained OT devices and low-bandwidth links. The size gap, not the maths, is where most migration pain lives — which is why interoperability testing and crypto-agility sit at the heart of every national migration plan.",
+   "sources": []
+  },
+  "tSize-26": {
+   "html": "Post-quantum keys and signatures are far larger — an ML-DSA-65 signature is ~50× an ECDSA one, and an SLH-DSA signature is ~17KB (≈260× RSA-2048). That inflates TLS handshakes, certificate chains and firmware images, and can break assumptions in older hardware, protocols and buffers — which is why interoperability testing and crypto-agility matter.<div style=\"margin-top:9px;display:flex;gap:14px;flex-wrap:wrap\"><a class=\"srclink\" href=\"https://csrc.nist.gov/projects/post-quantum-cryptography\" target=\"_blank\" rel=\"noopener\">NIST PQC (FIPS 203/204/205) ↗</a></div>",
+   "sources": [
+    "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   ]
+  },
+  "span-27": {
+   "html": "30 Jun 2026",
+   "sources": []
+  },
+  "dThreats-28": {
+   "html": "Critical vulnerabilities in cryptography, certificates, PKI and associated components/OS from the last decade, clustered by type, and real, attributed attacks (2020–2023) that pivoted on cryptographic or certificate trust. Every item links to a primary source. Tap points and cards for detail; use the legend to filter.",
+   "sources": []
+  },
+  "p-29": {
+   "html": "CVSS are NVD base scores where available; PKfail is vendor-rated. Attack diamonds are placed and sized by an editorial impact rating (0–10) reflecting verified scale, not CVSS. A curated, verified selection — not exhaustive. The optional “Attack volume” layer shows annual ransomware victims claimed on extortion sites (1 dot ≈ 50 victims) — illustrative density only, plotted per year and not against the severity axis. Sources: <a class=\"srclink\" href=\"https://www.breachsense.com/ransomware-reports/annual-report-2025/\" target=\"_blank\" rel=\"noopener\">Breachsense annual report ↗</a> <a class=\"srclink\" href=\"https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/\" target=\"_blank\" rel=\"noopener\">Emsisoft 2025 ↗</a> <a class=\"srclink\" href=\"https://www.corvusinsurance.com/blog/q4-ransomware-report\" target=\"_blank\" rel=\"noopener\">Corvus Q4-2023 ↗</a>; earlier years are widely cited tallies not re-verified here; counts are claims and undercount reality.",
+   "sources": [
+    "https://www.breachsense.com/ransomware-reports/annual-report-2025/",
+    "https://www.corvusinsurance.com/blog/q4-ransomware-report",
+    "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/"
+   ]
+  },
+  "span-30": {
+   "html": "30 Jun 2026",
+   "sources": []
+  },
+  "div-31": {
+   "html": "⚠ AI analysis, Jul 2026 — scores are one model’s structured reading of public sources and have <b>not been independently verified</b>. Evidence links are provided so you can check every claim. Tap ⓘ for methodology &amp; CSV export.",
+   "sources": []
+  },
+  "span-32": {
+   "html": "30 Jun 2026",
+   "sources": []
+  },
+  "p-33": {
+   "html": "Smart meters, substation gateways and SCADA links authenticate with device certificates — on hardware that lives 15–30 years. The shelf-life problem in physical form.",
+   "sources": []
+  },
+  "p-34": {
+   "html": "<b>In plain English:</b> pick two large secret prime numbers and multiply them. Anyone can see the result; nobody can feasibly split it back into the two primes. Multiplying is seconds; un-multiplying a 2,048-bit number would take classical computers longer than the age of the universe. Your secret is the ingredients — the world only ever sees the cake.",
+   "sources": []
+  },
+  "button-35": {
+   "html": "N = 3,233",
+   "sources": []
+  },
+  "button-36": {
+   "html": "N = RSA-2048",
+   "sources": []
+  },
+  "p-37": {
+   "html": "<b>The maths:</b> the public key is N = p×q (plus an exponent e); the private key d satisfies e·d ≡ 1 mod φ(N). Encryption is c = m<sup>e</sup> mod N; only knowing p and q lets you compute d and reverse it. Security = the difficulty of factoring N. The largest number ever factored by open classical effort is RSA-250 (829 bits, months of supercomputer time) — RSA-2048 is astronomically beyond that. <b>Shor’s algorithm factors N in polynomial time</b>, collapsing the entire construction once a large fault-tolerant quantum computer exists.",
+   "sources": []
+  },
+  "p-38": {
+   "html": "<b>The maths:</b> points on y² = x³ + ax + b (over a finite field) form a group: a chord through two points, reflected, gives their “sum”. The private key is a number k; the public key is Q = kP. Recovering k from Q is the elliptic-curve discrete logarithm problem — 256-bit ECC gives security comparable to 3,072-bit RSA. <b>Shor’s discrete-log variant breaks this too</b>: Google’s 2026 estimates put 256-bit ECC within reach of ~500,000 physical superconducting qubits, and a March 2026 Oratomic/Caltech paper argues P-256 discrete logs could take days on ~26,000 neutral-atom qubits. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al., arXiv ↗</a> <a class=\"srclink\" href=\"https://postquantum.com/security-pqc/10000-qubits-shors/\" target=\"_blank\" rel=\"noopener\">analysis ↗</a>",
+   "sources": [
+    "https://arxiv.org/abs/2603.28627v1",
+    "https://postquantum.com/security-pqc/10000-qubits-shors/"
+   ]
+  },
+  "p-39": {
+   "html": "The neat twist: NIST’s key-management bible is being rewritten right now — the draft SP 800-57 Rev 6 (Dec 2025) folds the post-quantum algorithms of FIPS 203/204/205 into the same lifecycle rules. Good classical key management and PQC migration are becoming one discipline. <a class=\"srclink\" href=\"https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd\" target=\"_blank\" rel=\"noopener\">SP 800-57 Rev 6 draft ↗</a>",
+   "sources": [
+    "https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd"
+   ]
+  },
+  "p-40": {
+   "html": "Both locks share one weakness: they’re only hard <i>classically</i>. In 1994 Peter Shor showed a quantum computer runs both trapdoors backwards — factoring and curve-unwinding — in polynomial time. No key length saves them; only different mathematics does.",
+   "sources": []
+  },
+  "p-41": {
+   "html": "Requirements keep falling: Gidney (2025) cut RSA-2048 to under a million noisy qubits; Google’s 2026 estimates put 256-bit ECC near ~500k; and the March 2026 Oratomic/Caltech paper argues ~10,000 reconfigurable neutral-atom qubits could suffice — with P-256 discrete logs in days at ~26,000. Track it live on the <b>Trends</b> tab. <a class=\"srclink\" href=\"https://arxiv.org/abs/2603.28627v1\" target=\"_blank\" rel=\"noopener\">Cain et al. ↗</a> <a class=\"srclink\" href=\"https://arxiv.org/abs/2505.15917\" target=\"_blank\" rel=\"noopener\">Gidney ↗</a>",
+   "sources": [
+    "https://arxiv.org/abs/2505.15917",
+    "https://arxiv.org/abs/2603.28627v1"
+   ]
+  },
+  "p-42": {
+   "html": "<b>In plain English:</b> in August 2024, after an eight-year global competition, NIST published the replacement locks. Instead of factoring or curve-bouncing, they hide secrets inside noisy high-dimensional lattices (imagine finding one specific point in a 500-dimensional haystack) or inside chains of hash functions. No known quantum shortcut exists for either.",
+   "sources": []
+  },
+  "p-43": {
+   "html": "The workhorse (from CRYSTALS-Kyber). Replaces RSA and elliptic-curve key exchange — already shipping in hybrid TLS at Cloudflare, AWS, Apple and Signal. Public keys 800–1,568 bytes.",
+   "sources": []
+  },
+  "p-44": {
+   "html": "The default signature (from CRYSTALS-Dilithium). Replaces ECDSA/RSA signatures for certificates and code signing. Signatures 2,420–4,595 bytes.",
+   "sources": []
+  },
+  "p-45": {
+   "html": "The conservative fallback (from SPHINCS+): security rests only on hash functions — older, battle-tested assumptions — at the price of 7.8–49.9 KB signatures. For firmware and long-lived roots of trust.",
+   "sources": []
+  },
+  "p-46": {
+   "html": "A fourth standard (FN-DSA, from Falcon) is in draft, and NIST selected <b>HQC</b> (code-based) in March 2025 as a backup KEM on different maths — deliberate diversity in case lattices ever fall. Sources: <a class=\"srclink\" href=\"https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based\" target=\"_blank\" rel=\"noopener\">Federal Register (official issuance) ↗</a> <a class=\"srclink\" href=\"https://www.wolfssl.com/what-are-fips-203-204-and-205/\" target=\"_blank\" rel=\"noopener\">wolfSSL explainer ↗</a> <a class=\"srclink\" href=\"https://quantumsecuritydefence.com/insights/nist-fips-standards/\" target=\"_blank\" rel=\"noopener\">size &amp; parameter guide ↗</a> <a class=\"srclink\" href=\"https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption\" target=\"_blank\" rel=\"noopener\">NIST on HQC ↗</a>",
+   "sources": [
+    "https://quantumsecuritydefence.com/insights/nist-fips-standards/",
+    "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+    "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+    "https://www.wolfssl.com/what-are-fips-203-204-and-205/"
+   ]
+  },
+  "p-47": {
+   "html": "Toy demonstrations for intuition — real deployments use 2048+ bit moduli, standardised curves over finite fields, and the exact FIPS parameter sets. Classical/quantum time comparisons are illustrative orders of magnitude, not benchmarks.",
+   "sources": []
+  },
+  "li-48": {
+   "html": "<b>Clocks</b> — live countdowns: estimated Q-Day vs the NCSC 2035 deadline. Switch scenarios to move Q-Day, then run the <b>Mosca exposure test</b> — with optional readiness questionnaires (Executive, Technical or Auditor) that suggest your X and Y, and a copy-as-text result to share.",
+   "sources": []
+  },
+  "span-49": {
+   "html": "16 Jul 2026",
+   "sources": []
+  }
+ },
+ "strings": {
+  "headroomIfMet": "Q-Day after the 2035 deadline — if 2035 is met.",
+  "csvCaveat": "\n\"AI analysis, Jul 2026 - NOT independently verified. Not procurement advice.\"",
+  "eccFloorNote": "Google 2026: ECC-256 ~500k physical (~1,200 logical)",
+  "axis1K": "1K",
+  "floorRsa": "~1M floor",
+  "floorEcc": "~500k floor",
+  "griTipHead": "</b><br>GRI 2024 survey: cumulative P(CRQC)",
+  "eccCrossA": "ECC-256 needs ~half the qubits of RSA-2048 (~500k physical, Google 2026), so built meets required around <b>~",
+  "eccCrossB": "</b> — about a year before RSA. ECC underpins most TLS, SSH and signatures, making it the nearer practical threat. Vendors project reaching this scale as early as 2028–2030.",
+  "rsaCrossA": "Holding the requirement at Gidney’s ~1M floor and scaling IBM’s roadmap (Starling ~10k in 2029, Blue Jay ~100k in 2033), the lines cross around <b>~",
+  "rsaCrossB": "</b> — inside the 2036–2041 expert window. Vendors (PsiQuantum, IonQ, Google) project reaching ~1M as early as 2028–2030, so the range spans ~2028–2037.",
+  "rsaRealN": "N = a 617-digit number (2,048 bits) — the real thing.",
+  "rsaSmallN": "<b>3,233 = 53 × 61</b> — a computer finds this in microseconds; you’d take a while with paper. Every extra digit multiplies the effort.",
+  "sizeRsaSig": "RSA-2048 signature",
+  "sizesFoot": "<div class=\"minifoot\" style=\"text-align:left;margin-top:4px\">Log scale. Same job, 10–120× the bytes — the practical heart of migration pain.</div>",
+  "orgFoot": "<div class=\"vfoot\">AI-scored from the linked public announcements and papers, Jul 2026 · public signal only — absence of announcement is not absence of activity · not independently verified</div>",
+  "vendorFoot": "AI-scored from the linked public sources, Jul 2026 · not independently verified · not procurement advice · methodology under ⓘ",
+  "axis1M": "1M"
+ }
+}

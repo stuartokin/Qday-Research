@@ -29,8 +29,10 @@ switchover) and `data-ver` is added to `app.js?v=` so phones fetch a fresh copy.
 `levels.json`, `rec-topics.json`; `glossary-terms.json`; Learn's `mg-fw`, `mg-pr`, `const-data`, `cycle-data` …).
 Step 2 reshapes these into the plan's files (§4), each record with source, quote and dates.
 
-**Not yet in data:** the drawer panes (`panes` in `app.js`: HTML templates with figures written in) and
-sentences in the markup. `tests/figures-baseline.json` lists every figure still in code; it may only shrink.
+**No figures in code (done 3 Dec 2026).** Sentences that carry figures live in `data/text.json`: `panes` (the
+reference drawer; `{{name}}` is filled with a live value by `PV` in `app.js`), `html` (an element in the markup
+marked `data-t="key"` is filled from here by the loader before `app.js` starts) and `strings` (read with
+`TX('key')` in `app.js`). `tests/figures.js` now fails on any figure written into the code; the baseline is empty.
 
 How `data/` was made: a one-off script parsed v3.5's script with the TypeScript parser, took every top-level
 `const` whose value was a plain literal (not UI state, icons or settings: `NS`, `sunI`, `moonI`, `linkIcon`,
@@ -53,6 +55,32 @@ opinion (format, order, earliest in the past, latest over 60 years, no reasoning
 `data/signals.json`: dated evidence (closer / further / none / disputed) with source, quote, both AIs' views and a
 label. `data/evidence/` and `data/deadlines.json`: the Quantum Observatory's Q-Day evidence (38 items, 70 news,
 19 deadlines), imported once by `scripts/import-observatory.mjs` (3 Dec 2026), labelled as imported.
+
+## Claims and source checks (step 2, 3 Dec 2026)
+
+**`data/claims.json`** lists every factual claim in `data/` in one shape (501 at first): `id` (file + path into the
+data file, e.g. `vendors.json:[0].crypto`), `label`, `kind` (fact, or assessment = the site's own score or
+judgement, shown as opinion), `origin`, `text`, `figures`, `sources[]` (url, title, quote, who found the quote,
+date checked, status, note) and the claim's `status` (its best source's). Statuses and their wording: top of
+`scripts/claims.mjs`. The page's own data files keep their shapes; `scripts/claims.mjs` has one rule per file saying
+which field is the claim and which is its source, and rebuilds the register keeping checks for unchanged words
+(changed words go back to "unchecked").
+
+**`scripts/sources-check.mjs`** (no AI, every week and in hand-run mode `sources`): reads every source once (pages,
+PDFs through `pdfjs-dist`, NIST vulnerability records through NIST's official data service), checks each stored
+quote is still there word for word and which of the claim's figures appear. Sites that refuse automated readers are
+marked "blocked", not "broken"; we do not get round a refusal (no archive copies; decided 3 Dec 2026).
+
+**`scripts/claims-backfill.mjs`** (Claude, capped; every week up to £1, by hand mode `quotes` with a budget): for
+claims without a quote it picks the likeliest passages from each source (word and figure overlap, no AI), asks
+Claude for exact supporting words, and `assess` checks them word for word. Claude saying "partly" is never shown as
+confirmed. A source searched once is not asked again unless its text changes. First run (3 Dec): 260 claims, £1.69:
+24 confirmed, 190 partly, 88 no supporting words found.
+
+**On the page:** vendor, organisation, attack, vulnerability and stack details show a badge per claim (`chk()` in
+`app.js`) with the checked quote; the Sources pane explains the checks with counts (`chkSummary()`).
+**For the AIs:** the clock prompt marks each piece of evidence "source confirmed", "partly" or "UNCONFIRMED"
+(`sourceMark` in `weekly.mjs`); `agents/RULES.md` rule 9 says not to rest an opinion on unconfirmed evidence alone.
 
 ## The weekly run (step 4, 3 Dec 2026)
 

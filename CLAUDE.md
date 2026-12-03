@@ -21,6 +21,14 @@ Stuart's decisions are in its §1. Build in `next/` until switchover.
 - Keep facts sourced and dated; the hub promises every claim carries its source and date.
 - The page shows its own version ("Version 3.5"); bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
 
+## Claims and sources
+
+Every factual claim in `data/` is listed in `data/claims.json` with its sources, checked quote, date and status
+(confirmed, partly, no quote, blocked, broken, no source, or assessment = our own judgement). Rebuild it with
+`node scripts/claims.mjs` after changing data; `scripts/sources-check.mjs` (no AI) and `scripts/claims-backfill.mjs`
+(Claude, checked word for word) run every week. No figures in code: sentences with figures live in `data/text.json`
+(`tests/figures.js` fails otherwise). Sites that refuse automated readers stay "blocked"; never route round them.
+
 ## Automation: the weekly run
 
 `.github/workflows/weekly.yml` runs on Mondays (05:17 UTC): it reads papers, news and official pages, Claude finds

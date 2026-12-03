@@ -22,3 +22,14 @@
    opinions, two clock opinions. One item was held (quote not word for word), which is the check working.
 9. **This session could not push git tags** (3 Dec 2026): the backup tag push was refused by the session's access
    policy. The restore point is a commit named in the commit message (c967617 before the weekly run).
+10. **Don't get round a site's refusal** (3 Dec 2026). Reading the Internet Archive's copy of a page whose site
+    refuses automated readers was refused as a workaround. Those claims are labelled "source refuses automated
+    checks". Official data services meant for automated readers (NIST's vulnerability API) are fine.
+11. **"Partly" is the honest answer for long summary claims** (3 Dec 2026). Vendor summaries combine several facts
+    from several sources, so one quote rarely supports all of it; 136 of 190 partial results were the AI saying so.
+    The label says "supports part of the claim", not "figures missing", unless figures really are missing.
+12. **The bot and you both write data/** (3 Dec 2026). A hand-started run committed `data/claims.json` while it was
+    being changed here: take the bot's copy, rebuild with `node scripts/claims.mjs` (it keeps checks), then commit.
+13. **Move text with a position-aware parser** (3 Dec 2026). Python's HTMLParser with positions moved 49 marked
+    elements' inner text without touching the rest of the file; the comparison test proved the page read the same.
+    A key map per line needs one key per string: two labels on one line shared a key and the axis read "1M" twice.

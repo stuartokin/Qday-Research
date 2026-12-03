@@ -2,6 +2,15 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5").
 
+## 2026-12-03 — rebuild, step 2: claims and source checks (live page unchanged, still 3.5)
+- `data/claims.json`: every factual claim in the data in one shape, with sources, quotes, dates and status.
+- Source checker (no AI) and quote finder (AI, every quote checked word for word); first run: 24 confirmed,
+  190 partly, 88 not found, 27 sites refuse automated checks, 2 broken links, 94 claims with no source.
+- Badges with the checked quote on vendor, organisation, attack, vulnerability and stack details; the Sources pane
+  explains the checks. The weekly AIs see evidence marked confirmed or unconfirmed.
+- No figures left in the page code: sentences with figures moved to `data/text.json`.
+- Fixed: NIST CMVP link (moved).
+
 ## 2026-12-03 — rebuild, step 4: the weekly run (live page unchanged, still 3.5)
 - `.github/workflows/weekly.yml` (Mondays 05:17 UTC, kill switch, `automation.json`): reads feeds and official
   pages, Claude extracts evidence with quotes, a script checks quotes and figures word for word, OpenAI gives a
