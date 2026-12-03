@@ -15,8 +15,8 @@
   "assessment": "The site's own assessment (opinion)"
  },
  "counts": {
-  "confirmed": 57,
-  "partial": 252,
+  "confirmed": 63,
+  "partial": 264,
   "quote-missing": 8,
   "quote-not-found": 0,
   "blocked": 2,
@@ -24,7 +24,7 @@
   "link-broken": 0,
   "unchecked": 0,
   "no-source": 0,
-  "withdrawn": 89,
+  "withdrawn": 71,
   "site": 9,
   "assessment": 60
  },
@@ -830,7 +830,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "changed": "2026-12-03"
     }
    ],
@@ -897,7 +897,7 @@
       "25519",
       "768"
      ],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "changed": "2026-12-03"
@@ -946,7 +946,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "changed": "2026-12-03"
     }
    ],
@@ -1774,7 +1774,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "00e059291e6f6245",
      "changed": "2026-12-03"
@@ -1849,7 +1849,7 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -1913,7 +1913,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "changed": "2026-12-03"
     },
     {
@@ -2155,7 +2155,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "3087d590b1fd315f",
+     "fingerprint": "82191025e4accbf0",
      "changed": "2026-12-03"
     }
    ],
@@ -2210,8 +2210,52 @@
      "missingFigures": [
       "2025"
      ],
-     "fingerprint": "3087d590b1fd315f",
+     "fingerprint": "82191025e4accbf0",
      "changed": "2026-12-03"
+    },
+    {
+     "url": "https://github.com/open-quantum-safe/liboqs/releases",
+     "title": "Releases · open-quantum-safe/liboqs · GitHub",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "NVIDIA: Adding cuPQC as a backend for ML-KEM",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "3be8234ad4e60d80",
+     "quoteFound": "2026-12-03",
+     "supports": "partly",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2025"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "3be8234ad4e60d80"
+    },
+    {
+     "url": "https://blogs.nvidia.com/blog/cupqc-quantum-cryptography/",
+     "title": "Make It So: Software Speeds Journey to Post-Quantum Cryptography",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "NVIDIA cuPQC brings accelerated computing to developers working on cryptography for the age of quantum computing. The cuPQC library harnesses the parallelism of GPUs for their most demanding security algorithms.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "5b68b9bb11a90518",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 2025.",
+     "foundFigures": [],
+     "missingFigures": [
+      "2025"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "5b68b9bb11a90518",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -2223,9 +2267,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://github.com/open-quantum-safe/liboqs/releases",
+      "kind": "official",
+      "result": "partial"
+     },
+     {
+      "url": "https://blogs.nvidia.com/blog/cupqc-quantum-cryptography/",
+      "kind": "company",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "vendors.json:[10].why",
@@ -2268,7 +2324,7 @@
       "2022"
      ],
      "missingFigures": [],
-     "fingerprint": "3087d590b1fd315f",
+     "fingerprint": "82191025e4accbf0",
      "changed": "2026-12-03"
     }
    ],
@@ -2312,7 +2368,15 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.flatironnetworks.com/products/hpe/juniper",
+      "kind": "other",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -2416,7 +2480,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "704d55862b992dd8",
+     "fingerprint": "a08df5a84f37b727",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2460,7 +2524,7 @@
       "7.6"
      ],
      "missingFigures": [],
-     "fingerprint": "704d55862b992dd8",
+     "fingerprint": "a08df5a84f37b727",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2502,7 +2566,7 @@
      "missingFigures": [
       "203"
      ],
-     "fingerprint": "704d55862b992dd8",
+     "fingerprint": "a08df5a84f37b727",
      "changed": "2026-12-03"
     }
    ],
@@ -2786,7 +2850,7 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "Figures found in the source: 1 of 2.",
+     "note": "claude-opus-5-5 found no words in this source that support the claim (2026-12-03).",
      "foundFigures": [
       "2025"
      ],
@@ -2807,7 +2871,15 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.arcweb.com/blog/new-siemens-platform-brings-zero-trust-security-in",
+      "kind": "press",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -2904,7 +2976,7 @@
      "quote": "End-to-end, open IoT software that connects building systems into one ecosystem",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "8b79f8ea7f358490",
+     "fingerprint": "16756b6a6c188cd4",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -2923,7 +2995,7 @@
      "quote": "EcoStruxure Control Expert (formerly Unity Pro) is a unique software platform to increase design productivity and performance of your Modicon M340, M580 and M580 Safety, Momentum, Premium, Quantum applications.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "4efa3a872404353d",
+     "fingerprint": "73adcddc030c0f64",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -3018,7 +3090,15 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://blog.se.com/digital-transformation/2026/05/20/iec-62443-2-4-certification-securing-indu",
+      "kind": "company",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -4982,7 +5062,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -5199,7 +5280,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -5492,7 +5574,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2b0fddf75603c316",
+     "fingerprint": "8297b43fecf9d23a",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
      "changed": "2026-12-03"
@@ -5564,15 +5646,14 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "Figures in the claim not found in the source: 7.1.",
+     "status": "confirmed",
+     "note": null,
      "foundFigures": [
-      "9.4"
-     ],
-     "missingFigures": [
+      "9.4",
       "7.1"
      ],
-     "fingerprint": "2b0fddf75603c316",
+     "missingFigures": [],
+     "fingerprint": "8297b43fecf9d23a",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
      "quoteFound": "2026-12-03",
@@ -5585,7 +5666,7 @@
      "crypto"
     ]
    },
-   "status": "partial"
+   "status": "confirmed"
   },
   {
    "id": "vendors.json:[28].why",
@@ -5635,7 +5716,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2b0fddf75603c316",
+     "fingerprint": "8297b43fecf9d23a",
      "changed": "2026-12-03"
     }
    ],
@@ -6162,7 +6243,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b3fd6ac90c4733f5",
+     "fingerprint": "3405e8a8a07b0861",
      "changed": "2026-12-03"
     },
     {
@@ -6274,7 +6355,7 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "b3fd6ac90c4733f5",
+     "fingerprint": "3405e8a8a07b0861",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "201f8f12fdfb6301",
@@ -6332,7 +6413,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b3fd6ac90c4733f5",
+     "fingerprint": "3405e8a8a07b0861",
      "changed": "2026-12-03"
     },
     {
@@ -6678,7 +6759,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -6856,7 +6938,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -7000,7 +7083,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -7085,6 +7169,28 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "2aedfaba1337948c",
      "changed": "2026-12-03"
+    },
+    {
+     "url": "https://umbrex.com/resources/company-profiles/nokia/",
+     "title": "Nokia Strategy and Business Model",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Key products or services Mobile radio access networks, IP routing, optical transport, fiber and broadband access, 5G core and cloud software, private wireless networks, network services, and technology licensing",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "553e6520f89cff67",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [
+      "5"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "553e6520f89cff67",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -7096,9 +7202,22 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.nokia.com/optical-networks/optical-anyhaul/",
+      "kind": "company",
+      "result": "blocked",
+      "note": "the site answered 403"
+     },
+     {
+      "url": "https://umbrex.com/resources/company-profiles/nokia/",
+      "kind": "other",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "vendors.json:[37].crypto",
@@ -7571,7 +7690,7 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "00e059291e6f6245",
      "changed": "2026-12-03"
@@ -7647,7 +7766,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "changed": "2026-12-03"
     },
     {
@@ -7800,7 +7919,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -7849,7 +7968,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "changed": "2026-12-03"
     },
     {
@@ -7897,7 +8016,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -7935,7 +8054,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "changed": "2026-12-03"
     }
    ],
@@ -8365,6 +8484,30 @@
      "fingerprint": "8cabd95bf3563e76",
      "searched": "2026-12-03",
      "searchedFingerprint": "8cabd95bf3563e76"
+    },
+    {
+     "url": "https://postquantum.com/security-pqc/nsa-cnsa-2-0-faq-v2-1-update/",
+     "title": "NSA Updates CNSA 2.0 After NIST Finalizes PQC Standards",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "January 1, 2027: the procurement gate. All new acquisitions for NSS must support CNSA 2.0 algorithms, unless an exception is explicitly noted.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "4868e453cb11ca93",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 2035.",
+     "foundFigures": [
+      "2.0"
+     ],
+     "missingFigures": [
+      "2035"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "4868e453cb11ca93",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -8376,9 +8519,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://postquantum.com/security-pqc/nsa-cnsa-2-0-faq-v2-1-update/",
+      "kind": "press",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "orgs.json:[8].why",
@@ -8728,7 +8878,7 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -8777,7 +8927,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "changed": "2026-12-03"
     }
    ],
@@ -8813,7 +8963,7 @@
       "8.0"
      ],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -8850,7 +9000,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "00e059291e6f6245",
+     "fingerprint": "44986eed2c2e002b",
      "changed": "2026-12-03"
     }
    ],
@@ -9000,7 +9150,7 @@
       "2016"
      ],
      "missingFigures": [],
-     "fingerprint": "46bb5f2e1ab3bf8c",
+     "fingerprint": "de198f1d1a7c0f98",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9049,7 +9199,7 @@
      "missingFigures": [
       "25"
      ],
-     "fingerprint": "46bb5f2e1ab3bf8c",
+     "fingerprint": "de198f1d1a7c0f98",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9398,7 +9548,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "3087d590b1fd315f",
+     "fingerprint": "82191025e4accbf0",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -9443,7 +9593,7 @@
      "missingFigures": [
       "71000"
      ],
-     "fingerprint": "3087d590b1fd315f",
+     "fingerprint": "82191025e4accbf0",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -10006,7 +10156,7 @@
      "quote": "The US Department of Justice has recovered the majority of the $4.4 million ransom payment paid by Colonial Pipeline to the DarkSide ransomware operation. On May 7th, Colonial Pipeline suffered a DarkSide ransomware attack that forced them to shut down their fuel pipeline operation. This shutdown led to temporary gas shortages on the east coast as people began to rush to stock up on gasoline.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "58480420482aafa8",
+     "fingerprint": "8853e0e67a7bb5b6",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -10029,7 +10179,7 @@
      "quote": "Fear of a gas shortage caused panic-buying and long lines at gas stations",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "5cfbd8c51e3b0af9",
+     "fingerprint": "7b5a72b251dc03e4",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
@@ -10549,6 +10699,30 @@
      "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://www.theregister.com/2024/05/08/georgia_state_education_moveit/",
+     "title": "Georgia education agency's MOVEit data theft impacted 800K",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The current number of organizations that fell victim stands at 2,771, and the total number of affected individuals is just shy of 95 million. Major organizations such as the BBC and British Airways fell victim to Cl0p's attacks despite the large majority of data breaches targeting North America.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "56e14c42876adbcb",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 2500.",
+     "foundFigures": [
+      "95"
+     ],
+     "missingFigures": [
+      "2500"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "56e14c42876adbcb",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -10560,9 +10734,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.theregister.com/2024/05/08/georgia_state_education_moveit/",
+      "kind": "press",
+      "result": "quote-missing"
+     },
+     {
+      "url": "https://alectech.ca/case-studies/the-moveit-breach-how-a-single-software-vulnerability-compromised-2500-organizations-and-90-million-people/",
+      "kind": "other",
+      "result": "no supporting words found"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[15].method",
@@ -10586,10 +10772,30 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "6a5b960240be2d73",
+     "fingerprint": "9934de04b1894702",
      "searched": "2026-12-03",
-     "searchedFingerprint": "6a5b960240be2d73",
+     "searchedFingerprint": "9934de04b1894702",
      "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.thestack.technology/mgm-ransomware-attack-social-engineering-linkedin-call/",
+     "title": "MGM Resorts ransomware attack: Social engineering blamed",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "All ALPHV ransomware group did to compromise MGM Resorts was hop on LinkedIn, find an employee, then call the Help Desk.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "f3aa024051b1fed1",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "f3aa024051b1fed1",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -10601,9 +10807,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.thestack.technology/mgm-ransomware-attack-social-engineering-linkedin-call/",
+      "kind": "press",
+      "result": "quote-missing"
+     },
+     {
+      "url": "https://techearl.com/mgm-scattered-spider-breach",
+      "kind": "other",
+      "result": "no supporting words found"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[15].impact",
@@ -10631,7 +10849,7 @@
       "100"
      ],
      "missingFigures": [],
-     "fingerprint": "6a5b960240be2d73",
+     "fingerprint": "9934de04b1894702",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10669,7 +10887,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "6a5b960240be2d73",
+     "fingerprint": "9934de04b1894702",
      "changed": "2026-12-03"
     },
     {
@@ -10738,7 +10956,7 @@
       "15"
      ],
      "missingFigures": [],
-     "fingerprint": "6a5b960240be2d73",
+     "fingerprint": "9934de04b1894702",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10776,7 +10994,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "163cd6dfe46d859a",
+     "fingerprint": "05741e6f905af04d",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -10820,7 +11038,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "163cd6dfe46d859a",
+     "fingerprint": "05741e6f905af04d",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -10858,7 +11076,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "42ed81e000957cf0",
+     "fingerprint": "271b0e2fb89f8cbc",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -10902,7 +11120,7 @@
       "25",
       "1"
      ],
-     "fingerprint": "42ed81e000957cf0",
+     "fingerprint": "271b0e2fb89f8cbc",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -10939,7 +11157,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "6a5b960240be2d73",
+     "fingerprint": "9934de04b1894702",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10987,7 +11205,7 @@
       "50"
      ],
      "missingFigures": [],
-     "fingerprint": "6a5b960240be2d73",
+     "fingerprint": "9934de04b1894702",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -11025,6 +11243,26 @@
      "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://www.cm-alliance.com/marks-spencer-cyber-attack-timeline",
+     "title": "Marks & Spencer Cyber Attack Timeline",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "On 22 April 2025, Marks & Spencer disclosed a cyber attack that disrupted contactless payments and Click and Collect, and it then paused all online orders for more than four weeks.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "783631afb565ae3e",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "783631afb565ae3e",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -11036,9 +11274,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.trusona.com/blog/ms-scatteredspider-attack",
+      "kind": "other",
+      "result": "no supporting words found"
+     },
+     {
+      "url": "https://www.cm-alliance.com/marks-spencer-cyber-attack-timeline",
+      "kind": "other",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "attacks.json:[20].impact",
@@ -11150,7 +11400,7 @@
      "quote": "The cyberattack occurred in April , forcing Co-op to shut down several IT systems to prevent the threat actors from further spreading to devices and ultimately deploying the DragonForce ransomware encryptor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "9325255ba4a3f725",
+     "fingerprint": "51ce0da9ebe235a8",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -11287,8 +11537,8 @@
      "fingerprint": "35f4085f44a9a880",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "status": "partial",
-     "note": "Figures in the claim not found in the source: 1.",
+     "status": "link-broken",
+     "note": "could not connect (The operation was aborted due to timeout)",
      "checked": "2026-12-03",
      "foundFigures": [
       "2025"
@@ -11308,7 +11558,7 @@
      "quote": "Screenshots of what looked like the company’s internal systems were even posted on",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "3168bc3df25aabd6",
+     "fingerprint": "378684327b149aaa",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -11686,7 +11936,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "627801672430db05",
+     "fingerprint": "5416546dd5ffc02f",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -11728,7 +11978,7 @@
      "missingFigures": [
       "750000"
      ],
-     "fingerprint": "627801672430db05",
+     "fingerprint": "5416546dd5ffc02f",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -11997,7 +12247,7 @@
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "6082b06f61a898f4",
+     "fingerprint": "2dca5a2bca0c1388",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12038,7 +12288,7 @@
       "4"
      ],
      "missingFigures": [],
-     "fingerprint": "6082b06f61a898f4",
+     "fingerprint": "2dca5a2bca0c1388",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12307,7 +12557,7 @@
      "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "adcf7b9a804318f2",
+     "fingerprint": "5e74b897e6ebb279",
      "searched": "2026-12-03",
      "searchedFingerprint": "addd7a71341ab545",
      "changed": "2026-12-03"
@@ -12374,7 +12624,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "adcf7b9a804318f2",
+     "fingerprint": "5e74b897e6ebb279",
      "searched": "2026-12-03",
      "searchedFingerprint": "144ea4066343db35",
      "quoteFound": "2026-12-03",
@@ -12412,7 +12662,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "03b5b86fdd0c49bb",
+     "fingerprint": "8b35a38876f5df0d",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12450,7 +12700,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "03b5b86fdd0c49bb",
+     "fingerprint": "8b35a38876f5df0d",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12664,7 +12914,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "acb7b3875e353843",
+     "fingerprint": "de4e78265dd817b4",
      "changed": "2026-12-03"
     },
     {
@@ -12737,7 +12987,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "acb7b3875e353843",
+     "fingerprint": "de4e78265dd817b4",
      "changed": "2026-12-03"
     },
     {
@@ -13098,7 +13348,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "8fdc893378687b35",
+     "fingerprint": "6075d55c5cc14206",
      "changed": "2026-12-03"
     },
     {
@@ -13171,8 +13421,30 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "8fdc893378687b35",
+     "fingerprint": "6075d55c5cc14206",
      "changed": "2026-12-03"
+    },
+    {
+     "url": "https://www.geotrust.com/resources/what-is-the-freak-vulnerability-how-to-prevent-ssl-freak-attacks/",
+     "title": "What Is the FREAK Vulnerability? How to Prevent SSL FREAK Attacks",
+     "sourceKind": "company",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "In this downgrade attack , threat actors exploit a vulnerability that forces SSL/TLS connections to use weak cipher suites and 40- or 56-bit cryptographic keys.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "d0aef2372f6119ee",
+     "quoteFound": "2026-12-03",
+     "supports": "partly",
+     "status": "partial",
+     "note": "Figures in the claim not found in the source: 512.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [
+      "512"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "d0aef2372f6119ee"
     }
    ],
    "since": "2026-12-03",
@@ -13184,9 +13456,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.redhat.com/en/blog/factoring-rsa-export-keys-freak-cve-2015-0204",
+      "kind": "company",
+      "result": "no supporting words found"
+     },
+     {
+      "url": "https://www.geotrust.com/resources/what-is-the-freak-vulnerability-how-to-prevent-ssl-freak-attacks/",
+      "kind": "company",
+      "result": "partial"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "vulns.json:[17].affects",
@@ -13517,6 +13801,26 @@
      "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
+    },
+    {
+     "url": "https://openssl-library.org/news/vulnerabilities/",
+     "title": "Vulnerabilities",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "Impact summary: A stack buffer overflow may lead to a crash, causing Denial of Service, or potentially remote code execution.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "3bf17f0437b6c1fb",
+     "quoteFound": "2026-12-03",
+     "supports": "partly",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "3bf17f0437b6c1fb"
     }
    ],
    "since": "2026-12-03",
@@ -13528,9 +13832,22 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://openssl-library.org/news/vulnerabilities/",
+      "kind": "official",
+      "result": "partial"
+     },
+     {
+      "url": "https://aisle.com/blog/openssl-stack-overflow-cve-2025-15467-deep-dive",
+      "kind": "company",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "vulns.json:[21].affects",
@@ -13567,7 +13884,15 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://feedly.com/cve/CVE-2025-15469",
+      "kind": "other",
+      "result": "blocked",
+      "note": "the site answered 403"
+     }
+    ],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -13792,6 +14117,28 @@
      "fingerprint": "0ac4bd07eff96be4",
      "searched": "2026-12-03",
      "searchedFingerprint": "0ac4bd07eff96be4"
+    },
+    {
+     "url": "https://www.helpnetsecurity.com/2026/06/16/simplehelp-rmm-cve-2026-48558/",
+     "title": "SimpleHelp RMM flaw could give attackers full access to managed endpoints (CVE-2026-48558)",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "“Even when the SimpleHelp server is configured to enforce MFA for technicians, this issue allows the attacker to bypass this mechanism because on first login, technicians can self-register their own MFA method,” Horizon3.ai researchers noted.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "670fb7f04608b7f9",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "Figures in the claim not found in the source: 347.",
+     "foundFigures": [],
+     "missingFigures": [
+      "347"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "670fb7f04608b7f9",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -13803,9 +14150,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.helpnetsecurity.com/2026/06/16/simplehelp-rmm-cve-2026-48558/",
+      "kind": "press",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "vulns.json:[24].affects",
@@ -13985,7 +14339,7 @@
      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "Figures in the claim not found in the source: 1000.",
@@ -14049,7 +14403,7 @@
      "quote": "And ECC requires roughly half the physical qubits of RSA-2048 on comparable surface code assumptions (500,000 vs. 1 million).",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "475427f89d1f5e9c",
+     "fingerprint": "109c6a7f480563c4",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -14064,7 +14418,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "475427f89d1f5e9c",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -14409,7 +14764,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "44865c91794e6e5e",
+     "fingerprint": "aa74274d59c1bad0",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "2bccf484802e8f01",
@@ -14527,7 +14882,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
@@ -14946,7 +15301,7 @@
      "quote": "Starting January 1, 2027, all new acquisitions for National Security Systems must support CNSA 2.0 algorithms unless an exception is explicitly noted in the acquisition documentation.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "1dfdb4e9f2eccf16",
+     "fingerprint": "1334b4edd6ba8913",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -14955,7 +15310,8 @@
      "foundFigures": [
       "2027"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -15850,7 +16206,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -16315,6 +16672,26 @@
       "2030"
      ],
      "fingerprint": "6b276ddd45f134c3"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography",
+     "title": "Post-Quantum Cryptography",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "the protection of high-risk use cases should be transitioned to PQC as soon as possible, no later than by the end of 2030",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "cc85ebb103a4d678",
+     "quoteFound": "2026-12-03",
+     "supports": "yes",
+     "status": "confirmed",
+     "note": null,
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2030"
+     ],
+     "missingFigures": []
     }
    ],
    "since": "2026-12-03",
@@ -16324,9 +16701,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography",
+      "kind": "official",
+      "result": "confirmed"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "gantt.json:[2].marks[2]",
@@ -16378,7 +16762,50 @@
    "figures": [
     "2026"
    ],
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://cybercorp.com.au/latestinsights/10",
+     "title": "Post-quantum cryptography: what ASD's 2026, 2028 and 2030 milestones mean for your organisation",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "By the end of 2026: organisations should have a refined plan for their transition to post-quantum cryptography",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "be1fe40b4afb1daf",
+     "quoteFound": "2026-12-03",
+     "supports": "yes",
+     "status": "confirmed",
+     "note": null,
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2026"
+     ],
+     "missingFigures": []
+    },
+    {
+     "url": "https://www.themissinglink.com.au/news/australia-2026-post-quantum-cryptography-milestone",
+     "title": "Australia's 2026 PQC milestone: why planning starts now",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The Australian Signals Directorate (ASD) has set out a staged transition towards post-quantum cryptography (PQC), with the first milestone landing at the end of 2026. By then, ASD recommends organisations have a refined PQC transition plan.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "079e9da26ea51a38",
+     "quoteFound": "2026-12-03",
+     "supports": "yes",
+     "status": "confirmed",
+     "note": null,
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2026"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "079e9da26ea51a38"
+    }
+   ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
@@ -16386,9 +16813,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://cybercorp.com.au/latestinsights/10",
+      "kind": "other",
+      "result": "confirmed"
+     },
+     {
+      "url": "https://www.themissinglink.com.au/news/australia-2026-post-quantum-cryptography-milestone",
+      "kind": "other",
+      "result": "partial"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "gantt.json:[3].marks[1]",
@@ -16402,7 +16841,52 @@
    "figures": [
     "2030"
    ],
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://www.govtechreview.com.au/content/gov-security/news/acsc-says-to-stay-ahead-of-the-quantum-threat-1479326493",
+     "title": "ACSC says to stay ahead of the quantum threat",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The ISM recommends ceasing the use of traditional asymmetric cryptography by the end of 2030",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "c243d6ea4089239d",
+     "quoteFound": "2026-12-03",
+     "supports": "partly",
+     "status": "partial",
+     "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2030"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "c243d6ea4089239d"
+    },
+    {
+     "url": "https://www.themissinglink.com.au/news/australia-2026-post-quantum-cryptography-milestone",
+     "title": "Australia's 2026 PQC milestone: why planning starts now",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The ISM also states that DH, ECDH, ECDSA and RSA will not be approved beyond 2030.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "079e9da26ea51a38",
+     "quoteFound": "2026-12-03",
+     "supports": "yes",
+     "status": "confirmed",
+     "note": null,
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2030"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "079e9da26ea51a38"
+    }
+   ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
@@ -16410,9 +16894,21 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.govtechreview.com.au/content/gov-security/news/acsc-says-to-stay-ahead-of-the-quantum-threat-1479326493",
+      "kind": "press",
+      "result": "partial"
+     },
+     {
+      "url": "https://www.themissinglink.com.au/news/australia-2026-post-quantum-cryptography-milestone",
+      "kind": "other",
+      "result": "partial"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "gantt.json:[4].marks[0]",
@@ -16607,6 +17103,26 @@
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "d616b26cd91a21c8"
+    },
+    {
+     "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+     "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "FIPS 204 , intended as the primary standard for protecting digital signatures. The standard uses the CRYSTALS-Dilithium algorithm, which has been renamed ML-DSA, short for Module-Lattice-Based Digital Signature Algorithm.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "a1493fa42900795e",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "a1493fa42900795e",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -16618,9 +17134,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "kind": "official",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "const-data.json:[2].d",
@@ -16645,6 +17168,26 @@
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "d616b26cd91a21c8"
+    },
+    {
+     "url": "https://csrc.nist.gov/pubs/fips/205/final",
+     "title": "Federal Information Processing Standard (FIPS) 205, Stateless Hash-Based Digital Signature Standard",
+     "sourceKind": "official",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "SLH-DSA is based on SPHINCS + , which was selected for standardization as part of the NIST Post-Quantum Cryptography Standardization process.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "ac8443f2a863ad4f",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "ac8443f2a863ad4f",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -16656,9 +17199,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "kind": "official",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "const-data.json:[3].d",
@@ -16855,6 +17405,28 @@
      "fingerprint": "8cabd95bf3563e76",
      "searched": "2026-12-03",
      "searchedFingerprint": "8cabd95bf3563e76"
+    },
+    {
+     "url": "https://postquantum.com/quantum-policy/nsa-cnsa-2-0-pqc/",
+     "title": "NSA Unveils CNSA 2.0 Post-Quantum Algorithm Suite",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "2035 Ultimate Goal: NSA intends that all U.S. national security systems will be fully quantum-resistant by 2035, a date aligned with the White House’s NSM-10 directive for government-wide quantum security readiness.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "b2a2518a2ee82dee",
+     "status": "partial",
+     "checked": "2026-12-03",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "foundFigures": [
+      "2035"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "b2a2518a2ee82dee",
+     "quoteFound": "2026-12-03",
+     "supports": "partly"
     }
    ],
    "since": "2026-12-03",
@@ -16866,9 +17438,22 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+      "kind": "official",
+      "result": "blocked",
+      "note": "the site answered 403"
+     },
+     {
+      "url": "https://postquantum.com/quantum-policy/nsa-cnsa-2-0-pqc/",
+      "kind": "press",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "const-data.json:[8].d",
@@ -17098,7 +17683,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -17214,7 +17800,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -17621,7 +18208,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -18088,7 +18676,31 @@
     "2012",
     "1"
    ],
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/1208.0928",
+     "title": "Surface codes: Towards practical large-scale quantum computation",
+     "sourceKind": "paper",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The computational qubits, which are separate from those used to generate the | A L 〉 states, therefore comprise less than 6% of the quantum computer footprint, so in total we see that with the assumed error rate, the full quantum computer needs about a billion physical qubits, operating for about one day.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "b9a6c28899827c00",
+     "status": "confirmed",
+     "checked": "2026-12-03",
+     "note": null,
+     "foundFigures": [
+      "2012",
+      "1"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "b9a6c28899827c00",
+     "quoteFound": "2026-12-03",
+     "supports": "yes"
+    }
+   ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
@@ -18096,9 +18708,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://arxiv.org/pdf/1208.0928",
+      "kind": "paper",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:required[1]",
@@ -18123,7 +18742,7 @@
      "quote": "Title: How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits Authors: Craig Gidney , Martin Ekerå",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "4f1226c167047339",
+     "fingerprint": "3847dffb9e1f5907",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -18226,7 +18845,31 @@
     "2016",
     "5"
    ],
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/IBM_Q_Experience",
+     "title": "IBM Quantum Platform",
+     "sourceKind": "other",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The service was launched in May 2016 as the IBM Quantum Experience [ 3 ] with a five-qubit quantum processor and matching simulator connected in a star shaped pattern.",
+     "quoteBy": "claude-opus-5-5",
+     "date": null,
+     "fingerprint": "f3b97f36af6c9cd3",
+     "status": "confirmed",
+     "checked": "2026-12-03",
+     "note": null,
+     "foundFigures": [
+      "2016",
+      "5"
+     ],
+     "missingFigures": [],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "f3b97f36af6c9cd3",
+     "quoteFound": "2026-12-03",
+     "supports": "yes"
+    }
+   ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
@@ -18234,9 +18877,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://en.wikipedia.org/wiki/IBM_Q_Experience",
+      "kind": "other",
+      "result": "quote-missing"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "collapse.json:builtReported[1]",
@@ -18348,7 +18998,7 @@
      "quote": "At the Summit, the company showcased the 'IBM Osprey' - its new 433-quantum bit (qubit) processor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "3220f41d0d5c3427",
+     "fingerprint": "52e82768b4f04507",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -18449,7 +19099,32 @@
     "2026",
     "1200"
    ],
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://postquantum.com/quantum-computing-companies/atom-computing/",
+     "title": "Atom Computing",
+     "sourceKind": "press",
+     "foundBy": "claude-sonnet-5-5",
+     "found": "2026-12-03",
+     "quote": "The company made headlines in late 2023 by announcing a 1,225-site optical atom array populated with",
+     "quoteBy": "claude-sonnet-5-5",
+     "date": null,
+     "fingerprint": "4d6a2e310590dda4",
+     "quoteFound": "2026-12-03",
+     "supports": "partly",
+     "status": "partial",
+     "note": "Figures in the claim not found in the source: 1200.",
+     "checked": "2026-12-03",
+     "foundFigures": [
+      "2026"
+     ],
+     "missingFigures": [
+      "1200"
+     ],
+     "searched": "2026-12-03",
+     "searchedFingerprint": "4d6a2e310590dda4"
+    }
+   ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
@@ -18457,9 +19132,16 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [
+     {
+      "url": "https://postquantum.com/quantum-computing-companies/atom-computing/",
+      "kind": "press",
+      "result": "partial"
+     }
+    ],
+    "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "collapse.json:builtRoadmap[0]",
@@ -18481,7 +19163,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -18509,7 +19192,7 @@
      "quote": "Starling is expected to have ~200 logical qubits (encoded via quantum error correction ) comprising on the order of 10,000 physical qubits, and be capable of running quantum circuits with 100 million gates.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "05815954c46deba3",
+     "fingerprint": "2927952f212b60b5",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -18522,7 +19205,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "05815954c46deba3",
      "quoteFound": "2026-12-03",
-     "supports": "yes"
+     "supports": "yes",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -18566,7 +19250,7 @@
      "quote": "Eventually, IBM envisions building a “quantum-centric supercomputer” called Blue Jay by 2033, scaling up to 2,000 logical qubits (likely ~100,000 physical qubits or more) and able to execute billion-gate quantum programs.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "05815954c46deba3",
+     "fingerprint": "2927952f212b60b5",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -18579,7 +19263,8 @@
      ],
      "missingFigures": [],
      "searched": "2026-12-03",
-     "searchedFingerprint": "05815954c46deba3"
+     "searchedFingerprint": "05815954c46deba3",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -18620,7 +19305,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -18645,7 +19331,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -18728,7 +19415,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -18754,7 +19442,8 @@
    "sourceSearch": {
     "date": "2026-12-03",
     "model": "claude-sonnet-5-5",
-    "tried": []
+    "tried": [],
+    "prompt": "94e034be95"
    },
    "status": "withdrawn"
   },
@@ -18864,7 +19553,7 @@
      "quote": "The Global Risk Institute’s 2024 survey of 47 quantum experts indicates a 14% probability of cryptographically relevant quantum computers by 2029, 34% by 2034, 55% by 2039",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c2cec362738fe0eb",
+     "fingerprint": "7f26c3772541ffed",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -18874,7 +19563,8 @@
       "2029",
       "14"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -18917,7 +19607,7 @@
      "quote": "The Global Risk Institute’s 2024 survey of 47 quantum experts indicates a 14% probability of cryptographically relevant quantum computers by 2029, 34% by 2034, 55% by 2039",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c2cec362738fe0eb",
+     "fingerprint": "7f26c3772541ffed",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -18927,7 +19617,8 @@
       "2034",
       "34"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -18970,7 +19661,7 @@
      "quote": "The Global Risk Institute’s 2024 survey of 47 quantum experts indicates a 14% probability of cryptographically relevant quantum computers by 2029, 34% by 2034, 55% by 2039",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c2cec362738fe0eb",
+     "fingerprint": "7f26c3772541ffed",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -18980,7 +19671,8 @@
       "2039",
       "55"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -19023,7 +19715,7 @@
      "quote": "The Global Risk Institute’s 2024 survey of 47 quantum experts indicates a 14% probability of cryptographically relevant quantum computers by 2029, 34% by 2034, 55% by 2039, and 79% by 2044 [ 15 ] .",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "c2cec362738fe0eb",
+     "fingerprint": "7f26c3772541ffed",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -19035,7 +19727,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "c2cec362738fe0eb",
      "quoteFound": "2026-12-03",
-     "supports": "yes"
+     "supports": "yes",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -19376,7 +20069,7 @@
      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "Figures in the claim not found in the source: 2026, 500, 256, 2029, 2033, 2037, 2036, 2028.",
@@ -19502,7 +20195,7 @@
       "99.921"
      ],
      "missingFigures": [],
-     "fingerprint": "44865c91794e6e5e",
+     "fingerprint": "aa74274d59c1bad0",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "c9165084f074fb9a",
@@ -20970,7 +21663,7 @@
       "10000",
       "26000"
      ],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "changed": "2026-12-03"
@@ -21392,7 +22085,7 @@
      "quote": "On physical qubits, ECC-256 requires roughly half what RSA-2048 demands on comparable surface code assumptions: ~500,000 versus ~1 million.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "76a2cd779a458713",
+     "fingerprint": "c3ce19bfb46c64c9",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -21406,7 +22099,8 @@
      ],
      "missingFigures": [],
      "searched": "2026-12-03",
-     "searchedFingerprint": "76a2cd779a458713"
+     "searchedFingerprint": "76a2cd779a458713",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -21888,7 +22582,7 @@
      "quote": "Starting January 1, 2027, all new acquisitions for National Security Systems must support CNSA 2.0 algorithms",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "1dfdb4e9f2eccf16",
+     "fingerprint": "1334b4edd6ba8913",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -21897,7 +22591,8 @@
      "foundFigures": [
       "2.0"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -22734,7 +23429,7 @@
       "2602.11457",
       "100000"
      ],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
@@ -22814,9 +23509,10 @@
       "500000",
       "100000"
      ],
-     "fingerprint": "e213e0dc8658290e",
+     "fingerprint": "1a98c4050059b9cc",
      "searched": "2026-12-03",
-     "searchedFingerprint": "e213e0dc8658290e"
+     "searchedFingerprint": "e213e0dc8658290e",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://arxiv.org/abs/2603.28846",
@@ -23057,7 +23753,7 @@
       "2607.13816",
       "835"
      ],
-     "fingerprint": "90ce4e406e0e2c65",
+     "fingerprint": "8d51fe91de48fac3",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "8d51fe91de48fac3"
@@ -23304,7 +24000,7 @@
       "2607.13816",
       "835"
      ],
-     "fingerprint": "42b3a424f18f31a0",
+     "fingerprint": "2e84712af3291c2a",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
@@ -23416,11 +24112,12 @@
       "1.75"
      ],
      "missingFigures": [],
-     "fingerprint": "67c7a3b4ec215724",
+     "fingerprint": "89f3b7abcd3763a6",
      "searched": "2026-12-03",
      "searchedFingerprint": "67c7a3b4ec215724",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -24332,15 +25029,15 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "Figures found in the source: 4 of 4.",
-     "foundFigures": [
+     "note": "Figures found in the source: 0 of 4.",
+     "foundFigures": [],
+     "missingFigures": [
       "2019",
       "50",
       "14",
       "150"
      ],
-     "missingFigures": [],
-     "fingerprint": "3f1d5a8e4b860f6c",
+     "fingerprint": "8ec7caf9e2bde63e",
      "changed": "2026-12-03"
     }
    ],
@@ -25792,10 +26489,11 @@
      "missingFigures": [
       "3"
      ],
-     "fingerprint": "cd5538b9150a44e5",
+     "fingerprint": "d8b12cdc1ff0825f",
      "searched": "2026-12-03",
      "searchedFingerprint": "cd5538b9150a44e5",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -25826,7 +26524,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "4f1d228e5eb9484e",
+     "fingerprint": "2309f491f5c41c0d",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "4f1d228e5eb9484e"
@@ -26111,10 +26809,11 @@
       "63",
       "1000"
      ],
-     "fingerprint": "aac3926444cb94ba",
+     "fingerprint": "d921696bb969b84f",
      "searched": "2026-12-03",
      "searchedFingerprint": "aac3926444cb94ba",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -26159,11 +26858,12 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "b3bfddb96f4a9310",
+     "fingerprint": "2bdacacf16d96934",
      "searched": "2026-12-03",
      "searchedFingerprint": "b3bfddb96f4a9310",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
