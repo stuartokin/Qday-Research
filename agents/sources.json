@@ -6,12 +6,9 @@
  "lookbackDays": 8,
  "feeds": [
   {
-   "name": "arXiv quant-ph and cs.CR (Shor, factoring, resource estimates)",
-   "url": "https://export.arxiv.org/api/query?search_query=(cat:quant-ph+OR+cat:cs.CR)+AND+(abs:Shor+OR+abs:%22RSA-2048%22+OR+abs:%22elliptic+curve+discrete%22+OR+abs:%22resource+estimate%22)&sortBy=submittedDate&sortOrder=descending&max_results=25"
-  },
-  {
-   "name": "arXiv: logical qubits and error correction below threshold",
-   "url": "https://export.arxiv.org/api/query?search_query=cat:quant-ph+AND+(abs:%22logical+qubit%22+OR+abs:%22below+threshold%22)&sortBy=submittedDate&sortOrder=descending&max_results=25"
+   "name": "arXiv new: quant-ph and cs.CR",
+   "url": "https://rss.arxiv.org/rss/quant-ph+cs.CR",
+   "scope": "\\bShor|RSA|elliptic.curve|discrete.log|factori[sz]|resource estimat|logical qubits?|below.threshold|fault.tolerant|magic.state|cryptograph|cryptanaly"
   },
   {
    "name": "IACR ePrint",
@@ -20,10 +17,6 @@
   {
    "name": "NCSC news",
    "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml"
-  },
-  {
-   "name": "NIST cybersecurity news",
-   "url": "https://www.nist.gov/news-events/cybersecurity/rss.xml"
   },
   {
    "name": "The Quantum Insider",
