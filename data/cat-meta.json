@@ -1,0 +1,22 @@
+{
+ "proto": {
+  "label": "Crypto / protocol flaw",
+  "color": "#ff9e3d"
+ },
+ "pki": {
+  "label": "Certificate, key & signing",
+  "color": "#46d4c4"
+ },
+ "lib": {
+  "label": "Library memory-safety",
+  "color": "#b08cff"
+ },
+ "session": {
+  "label": "Session / credential theft",
+  "color": "#ff6ea6"
+ },
+ "os": {
+  "label": "OS / component RCE",
+  "color": "#5ac8ff"
+ }
+}

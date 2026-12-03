@@ -1,0 +1,90 @@
+{
+ "required": [
+  {
+   "x": 2012,
+   "y": 1000000000,
+   "ev": "Early surface-code estimates ~1 billion"
+  },
+  {
+   "x": 2019,
+   "y": 20000000,
+   "ev": "Gidney+Ekerå: 20 million"
+  },
+  {
+   "x": 2025,
+   "y": 1000000,
+   "ev": "Gidney 2025: <1 million (RSA-2048)"
+  }
+ ],
+ "builtReported": [
+  {
+   "x": 2016,
+   "y": 5,
+   "ev": "IBM 5-qubit cloud"
+  },
+  {
+   "x": 2019,
+   "y": 53,
+   "ev": "Google Sycamore, 53"
+  },
+  {
+   "x": 2021,
+   "y": 127,
+   "ev": "IBM Eagle, 127"
+  },
+  {
+   "x": 2022,
+   "y": 433,
+   "ev": "IBM Osprey, 433"
+  },
+  {
+   "x": 2023,
+   "y": 1121,
+   "ev": "IBM Condor, 1,121"
+  },
+  {
+   "x": 2026,
+   "y": 1200,
+   "ev": "Largest today, ~1,200"
+  }
+ ],
+ "builtRoadmap": [
+  {
+   "x": 2026,
+   "y": 1200,
+   "ev": "Today"
+  },
+  {
+   "x": 2029,
+   "y": 10000,
+   "ev": "IBM Starling: ~10k physical / 200 logical"
+  },
+  {
+   "x": 2033,
+   "y": 100000,
+   "ev": "IBM Blue Jay: ~100k physical / 2,000 logical"
+  }
+ ],
+ "vendors": [
+  {
+   "name": "PsiQuantum",
+   "y": 2028,
+   "ev": "PsiQuantum: 1M+ photonic qubits (aspirational)"
+  },
+  {
+   "name": "Google",
+   "y": 2030,
+   "ev": "Google: ~1M physical, ~end of decade"
+  },
+  {
+   "name": "IonQ",
+   "y": 2030,
+   "ev": "IonQ: 2M physical / 40–80k logical by 2030"
+  },
+  {
+   "name": "IBM",
+   "y": 2037,
+   "ev": "IBM: ~1M extrapolated from Blue Jay trajectory"
+  }
+ ]
+}

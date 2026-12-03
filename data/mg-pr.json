@@ -1,0 +1,58 @@
+[
+ {
+  "n": "Key rotation & cryptoperiods",
+  "f": [
+   0,
+   1,
+   3
+  ]
+ },
+ {
+  "n": "HSMs & validated modules",
+  "f": [
+   0,
+   2,
+   3
+  ]
+ },
+ {
+  "n": "Full key lifecycle & destruction",
+  "f": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "n": "Separation of duties / dual control",
+  "f": [
+   1,
+   2
+  ]
+ },
+ {
+  "n": "Inventory, policy & CBOM",
+  "f": [
+   1,
+   3,
+   4
+  ]
+ },
+ {
+  "n": "Approved algorithms & deprecation",
+  "f": [
+   0,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "n": "Audit & accountability",
+  "f": [
+   0,
+   1,
+   4
+  ]
+ }
+]

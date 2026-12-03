@@ -1,0 +1,248 @@
+[
+ {
+  "n": "JPMorgan Chase",
+  "sec": "fin",
+  "score": 82,
+  "conf": "High",
+  "what": "Deployed the Quantum-secured Crypto-Agile Network (Q-CAN) using QKD; member of NIST’s NCCoE Migration-to-PQC consortium alongside the vendors building the standards; ranked #1 on the Quantum Innovation Index; publishing quantum research.",
+  "why": "The most complete public signal of any end-user organisation: production-grade experimentation, standards-body participation, and papers — not just statements.",
+  "ev": [
+   [
+    "NCCoE PQC migration consortium (member list)",
+    "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc"
+   ],
+   [
+    "Q-CAN & payments-sector analysis",
+    "https://postquantum.com/post-quantum/payments-quantum-pqc/"
+   ],
+   [
+    "Global banks quantum programmes",
+    "https://thequantuminsider.com/2026/03/27/15-plus-global-banks-probing-the-wonderful-world-of-quantum-technologies/"
+   ]
+  ]
+ },
+ {
+  "n": "HSBC",
+  "sec": "fin",
+  "score": 76,
+  "conf": "High",
+  "what": "Ranked #2 on the Quantum Innovation Index; piloted PQC-protected VPN tunnels securing tokenised-gold transactions; integrated QKD into FX trading trials; quantum team advises institutional clients.",
+  "why": "Concrete pilots on real financial products (tokenised gold, FX) rather than lab-only work; strong public leadership voice on migration urgency.",
+  "ev": [
+   [
+    "HSBC quantum lead at Point Zero Forum 2026",
+    "https://www.disruptionbanking.com/2026/06/24/can-banks-capture-quantum-value-today-hsbcs-philip-intallura-at-point-zero-forum-2026/"
+   ],
+   [
+    "WEF on HSBC tokenised-gold PQC pilot",
+    "https://www.weforum.org/stories/2026/01/quantum-divide-two-tier-global-financial-system/"
+   ]
+  ]
+ },
+ {
+  "n": "Financial sector bodies (G7 · Europol · FS-ISAC)",
+  "sec": "fin",
+  "score": 64,
+  "conf": "High",
+  "what": "The G7 Cyber Expert Group published a six-phase migration framework; Europol’s Quantum Safe Financial Forum issued a prioritisation framework (Jan 2026); FS-ISAC runs a PQC working group for the payment card industry.",
+  "why": "Cross-border coordination scaffolding — the piece that makes synchronised migration of an interconnected sector possible — now exists in finance before any other sector.",
+  "ev": [
+   [
+    "Payments & the race to quantum safety",
+    "https://postquantum.com/post-quantum/payments-quantum-pqc/"
+   ],
+   [
+    "Global roadmaps for PQ finance (peer-reviewed)",
+    "https://doi.org/10.3390/fintech5010016"
+   ]
+  ]
+ },
+ {
+  "n": "CLS & CHIPS (settlement)",
+  "sec": "fin",
+  "score": 15,
+  "conf": "Medium",
+  "what": "The critical US settlement infrastructures — Continuous Linked Settlement and CHIPS — have announced no quantum-readiness initiatives as of early 2026.",
+  "why": "Flagged in sector analysis as the coordination gap in global payments: everything the ready banks protect still crosses infrastructure with no public programme. Scored on public absence; internal work may exist.",
+  "ev": [
+   [
+    "Payments-sector gap analysis",
+    "https://postquantum.com/post-quantum/payments-quantum-pqc/"
+   ]
+  ]
+ },
+ {
+  "n": "Vodafone",
+  "sec": "tel",
+  "score": 74,
+  "conf": "High",
+  "what": "Co-founded the GSMA Post-Quantum Telco Network Taskforce (now 50+ companies); proved a quantum-safe VPN on adapted standard smartphones with SandboxAQ; 2025 PoC applying PQC to Vodafone Secure Net with IBM.",
+  "why": "The most active operator publicly: standards leadership plus repeated hands-on trials measuring real performance impact of NIST algorithms on live-style services.",
+  "ev": [
+   [
+    "GSMA PQ Telco Taskforce (Vodafone announcement)",
+    "https://www.vodafone.com/news/technology/post-quantum-telco-network-taskforce"
+   ],
+   [
+    "Quantum-safe smartphone VPN trial",
+    "https://www.vodafone.com/news/technology/vodafone-tests-quantum-safe-business-network-upgraded-smartphones"
+   ],
+   [
+    "Vodafone–IBM Secure Net PQC PoC",
+    "https://thequantuminsider.com/2025/03/03/vodafone-and-ibm-partner-to-implement-post-quantum-security-in-mobile-networks/"
+   ]
+  ]
+ },
+ {
+  "n": "SK Telecom",
+  "sec": "tel",
+  "score": 62,
+  "conf": "Medium",
+  "what": "Rolled out a QKD-based secure VPN service for enterprise customers — quantum-secured links as a commercial product, with ID Quantique quantum RNG in handsets.",
+  "why": "One of the few operators past pilots into commercial quantum-secured services, though centred on QKD rather than PQC migration of the estate.",
+  "ev": [
+   [
+    "Telecom quantum use-cases survey",
+    "https://postquantum.com/quantum-computing/use-cases-telecom/"
+   ]
+  ]
+ },
+ {
+  "n": "BT",
+  "sec": "tel",
+  "score": 60,
+  "conf": "Medium",
+  "what": "Ran the first commercial trial of a quantum-secured metro network (London, with Toshiba), carrying encrypted production traffic over QKD-protected links; supports HSBC’s quantum trials.",
+  "why": "Real infrastructure carrying real traffic; the UK’s flagship operator experiment, again QKD-led with PQC estate migration less visible publicly.",
+  "ev": [
+   [
+    "Telecom quantum use-cases survey",
+    "https://postquantum.com/quantum-computing/use-cases-telecom/"
+   ]
+  ]
+ },
+ {
+  "n": "Telefónica",
+  "sec": "tel",
+  "score": 52,
+  "conf": "Medium",
+  "what": "Launched a dedicated Quantum Technology Centre of Excellence (2025) coordinating R&D across quantum communications, computing and security.",
+  "why": "Organisational commitment established; fewer published concrete migration trials than its peers so far.",
+  "ev": [
+   [
+    "Telecom quantum use-cases survey",
+    "https://postquantum.com/quantum-computing/use-cases-telecom/"
+   ]
+  ]
+ },
+ {
+  "n": "US national security systems (CNSA 2.0)",
+  "sec": "def",
+  "score": 72,
+  "conf": "High",
+  "what": "The NSA’s CNSA 2.0 suite mandates exclusively quantum-resistant algorithms across national security systems by 2035, with software/firmware signing transitioning first.",
+  "why": "The strongest mandate-driven readiness on Earth — not announcements but requirements, with hard interim deadlines that pull the entire defence supply chain along.",
+  "ev": [
+   [
+    "NIST PQC project (CNSA context)",
+    "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   ]
+  ]
+ },
+ {
+  "n": "NATO",
+  "sec": "def",
+  "score": 70,
+  "conf": "High",
+  "what": "Published its first Quantum Technologies Strategy naming the transition of Alliance cryptographic systems to quantum-safe cryptography as a strategic end-state, with PQC and QKD development encouraged across all domains.",
+  "why": "Elevates migration from best practice to alliance-level readiness objective — a signal that cascades into 30+ national defence ministries and their suppliers.",
+  "ev": [
+   [
+    "NATO quantum strategy analysis",
+    "https://postquantum.com/industry-news/nato-quantum-technologies-strategy/"
+   ],
+   [
+    "PQShield on the NATO strategy",
+    "https://pqshield.com/nato-releases-quantum-strategy/"
+   ]
+  ]
+ },
+ {
+  "n": "Healthcare providers (sector view)",
+  "sec": "hea",
+  "score": 18,
+  "conf": "Low",
+  "what": "No major hospital group or health system worldwide was found to have announced a quantum-readiness programme in this analysis. The NHS is named a priority estate in NCSC guidance — direction is coming from regulators, not providers.",
+  "why": "The starkest gap relative to stakes: lifetime medical records are the longest-shelf-life data there is, making healthcare the canonical harvest-now-decrypt-later victim. Scored on public absence; Low confidence.",
+  "ev": [
+   [
+    "NCSC three-phase guidance & sector priorities",
+    "https://www.venarisecurity.com/post-quantum-cryptography-guide/ncsc-guidance/"
+   ]
+  ]
+ },
+ {
+  "n": "Energy & utility operators (sector view)",
+  "sec": "egy",
+  "score": 20,
+  "conf": "Low",
+  "what": "No grid or utility operator was found with a public quantum-readiness announcement in this analysis. Sector analyses flag SCADA, smart metering and 15–30-year field devices as the hard cases; direction comes via NCSC/EU deadlines rather than operator programmes.",
+  "why": "Mirrors the OT vendor picture on the chart above: the sector with some of the longest-lived cryptography has the quietest public posture. Scored on public absence — a supplier- and operator-engagement prompt, not a verdict.",
+  "ev": [
+   [
+    "Sector migration challenges (NCSC-aligned analysis)",
+    "https://www.venarisecurity.com/post-quantum-cryptography-guide/ncsc-guidance/"
+   ],
+   [
+    "Internet-wide PQC readiness measurement (2026)",
+    "https://arxiv.org/pdf/2606.16473"
+   ]
+  ]
+ },
+ {
+  "n": "Mastercard",
+  "sec": "fin",
+  "score": 78,
+  "conf": "High",
+  "what": "The most aggressive card network on PQC: quantum-resistant contactless cards since 2022, an October 2025 R&D white paper making crypto-agility the “cornerstone of quantum readiness”, and active participation in Europol’s Quantum Safe Financial Forum.",
+  "why": "First-mover hardware deployment (cards in wallets, not lab pilots) plus published strategy — competitive pressure that moves an entire payments ecosystem, as EMV migration did.",
+  "ev": [
+   [
+    "Mastercard quantum-safe white paper (primary)",
+    "https://www.mastercard.com/us/en/news-and-trends/Insights/2025/post-quantum-cryptography-white-paper.html"
+   ],
+   [
+    "Payments-sector analysis",
+    "https://postquantum.com/post-quantum/payments-quantum-pqc/"
+   ]
+  ]
+ },
+ {
+  "n": "SWIFT",
+  "sec": "fin",
+  "score": 58,
+  "conf": "Medium",
+  "what": "Committed to quantum-safe messaging in SwiftNet 8.0 — the cooperative that glues global interbank payment messaging together bringing PQC into its core network roadmap.",
+  "why": "Systemically the most important single commitment in finance given SWIFT’s position, but sourced via sector analysis rather than detailed primary publication — hence a mid score and Medium confidence.",
+  "ev": [
+   [
+    "Payments-sector analysis (SwiftNet 8.0)",
+    "https://postquantum.com/post-quantum/payments-quantum-pqc/"
+   ]
+  ]
+ },
+ {
+  "n": "LG Uplus",
+  "sec": "tel",
+  "score": 66,
+  "conf": "Medium",
+  "what": "Deployed multi-layered PQC across enterprise data lines with 300 Gbps PQC-capable private-line equipment; its PQC SDN interface and a lattice-based signature scheme were adopted as Korean TTA standards (Dec 2025); public-sector and financial pilots scheduled for 2026.",
+  "why": "One of the few operators worldwide with PQC (not just QKD) in commercial network products and national standardisation — a useful non-Western counterpoint to the GSMA-centred picture. Medium confidence: sourced via industry directory rather than primary pages.",
+  "ev": [
+   [
+    "PQC company & operator directory (LG Uplus entry)",
+    "https://entangledfuture.com/pqc/"
+   ]
+  ]
+ }
+]

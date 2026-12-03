@@ -1,0 +1,434 @@
+{
+ "scenarios": {
+  "fast": {
+   "label": "Aggressive",
+   "year": 2036,
+   "date": "2036-01-01T00:00:00Z",
+   "text": "Aggressive sits at the front edge of the GRI 2025 expert window — a CRQC \"quite possible\" (28–49%) within ~10 years. A risk-management lower bound, not a claim that RSA/ECC fails in 2036."
+  },
+  "weighted": {
+   "label": "Source-weighted",
+   "year": 2038,
+   "date": "2038-01-01T00:00:00Z",
+   "text": "Source-weighted takes the middle of the 10–15 year GRI window and cross-checks the NCSC 2035 deadline. It matches the roadmap-vs-requirement crossover on the Trends chart."
+  },
+  "cautious": {
+   "label": "Cautious",
+   "year": 2041,
+   "date": "2041-01-01T00:00:00Z",
+   "text": "Cautious uses the far edge of the GRI window — a CRQC \"likely\" (51–70%) within ~15 years. It assumes scaling, error correction and long-depth reliable execution stay genuinely hard."
+  }
+ },
+ "targets": {
+  "rsa": {
+   "label": "RSA-2048",
+   "floor": 1000000,
+   "src": "Gidney 2025: RSA-2048 with <1M noisy qubits (~1,000 logical)."
+  },
+  "ecc": {
+   "label": "ECC-256",
+   "floor": 500000,
+   "src": "Google 2026: ECC-256 with ~500k physical (~1,200 logical) — about half of RSA-2048."
+  }
+ },
+ "ncsc": [
+  {
+   "year": "2028",
+   "title": "Discover & plan",
+   "date": "2028-12-31T23:59:59Z",
+   "info": "NCSC’s first checkpoint: define migration goals, complete a full discovery of where cryptography is used, and build a prioritised plan — engaging suppliers on the PQC support you will need.",
+   "novice": "Plain terms: find every place you rely on vulnerable encryption, and write the plan to replace it.",
+   "href": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "srcLabel": "NCSC guidance"
+  },
+  {
+   "year": "2031",
+   "title": "Migrate priorities",
+   "date": "2031-12-31T23:59:59Z",
+   "info": "By the midpoint, the highest-priority migrations should be complete — the most critical systems and the longest-lived secrets — with infrastructure in place and the plan refined to finish on schedule.",
+   "novice": "Plain terms: upgrade your most important and most sensitive systems first, and get set up to finish the rest.",
+   "href": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "srcLabel": "NCSC guidance"
+  },
+  {
+   "year": "2035",
+   "title": "Complete",
+   "date": "2035-12-31T23:59:59Z",
+   "info": "The end state: migration to PQC complete across all systems, services and products, with PQC the new default and broader cyber resilience improved along the way.",
+   "novice": "Plain terms: everything is quantum-safe.",
+   "href": "https://www.ncsc.gov.uk/news/pqc-migration-roadmap-unveiled",
+   "srcLabel": "NCSC roadmap"
+  }
+ ],
+ "components": [
+  {
+   "name": "Logical qubits",
+   "pct": 8,
+   "conf": "reported",
+   "metric": "Best public: 94 logical (Quantinuum, Mar 2026)",
+   "novice": "In plain terms: “reliable” qubits assembled from many error-prone ones. A real attack needs thousands; the best public result so far is 94.",
+   "detail": "Quantinuum reported 48 logical qubits via 'Skinny Logic' codes on the 98-physical Helios in Nov 2025, and 94 logical in Mar 2026 — still far below the ~1,000 logical framed for RSA-2048. IBM’s Starling targets 200 logical qubits (~10,000 physical) in 2029; its Kookaburra module (2026) is the first to pair a logical processing unit with quantum memory.",
+   "href": "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
+   "srcLabel": "Quantinuum"
+  },
+  {
+   "name": "Physical scale",
+   "pct": 5,
+   "conf": "roadmap",
+   "metric": "Largest today ≈ 1,100–1,200 physical qubits",
+   "novice": "In plain terms: the raw qubit count. Today’s biggest machines hold ~1,200; RSA-2048 needs under a million — about a thousandfold more.",
+   "detail": "The biggest published processors sit near 1,100–1,200. IBM’s roadmap targets ~10,000 (Starling, 2029) and ~100,000 (Blue Jay, 2033); Gidney (2025) puts the RSA-2048 requirement under a million.",
+   "href": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+   "srcLabel": "IBM roadmap"
+  },
+  {
+   "name": "Error correction",
+   "pct": 22,
+   "conf": "reported",
+   "metric": "Verified: Willow d=7, 0.143%/cycle, Λ=2.14",
+   "novice": "In plain terms: the trick that stops errors snowballing as a calculation runs longer. Google showed errors shrinking as the code grew — a landmark.",
+   "detail": "Google's Willow: below-threshold surface-code memory, 101-qubit distance-7 code at 0.143% ± 0.003% logical error per cycle, Λ = 2.14, 2.4× beyond break-even (Nature, 2024). 2026 markers: IBM is prototyping a real-time decoder, and a Sydney/IBM redesign of mid-circuit measurement lifted logical survival from <90% to >96% per cycle (Jul 2026).",
+   "href": "https://www.nature.com/articles/s41586-024-08449-y",
+   "srcLabel": "Nature 2024"
+  },
+  {
+   "name": "Gate fidelity",
+   "pct": 34,
+   "conf": "reported",
+   "metric": "Verified: 99.921% two-qubit · 99.9975% single",
+   "novice": "In plain terms: how cleanly each step runs. The best machines now slip only about 8 times in 100,000 two-qubit operations.",
+   "detail": "Quantinuum Helios: single-qubit 99.9975%, two-qubit 99.921% across all pairs, peer-reviewed in Nature (Jun 2026) and validated by Sandia.",
+   "href": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+   "srcLabel": "Nature / Sandia 2026"
+  },
+  {
+   "name": "Depth & speed",
+   "pct": 6,
+   "conf": "roadmap",
+   "metric": "Target: sustained fault-tolerant runs",
+   "novice": "In plain terms: can a machine run a giant calculation, error-corrected, long enough to finish? Today’s runs still trip over rare errors.",
+   "detail": "Willow held below-threshold over a million cycles at d=5, but was limited by rare correlated errors (~once/hour). Cryptanalysis needs many logical qubits running deep circuits, corrected, long enough to finish.",
+   "href": "https://www.nature.com/articles/s41586-024-08449-y",
+   "srcLabel": "Nature 2024"
+  },
+  {
+   "name": "Algorithm & stack",
+   "pct": 15,
+   "conf": "reported",
+   "metric": "Gidney 2025: 20× fewer qubits than 2019",
+   "novice": "In plain terms: the software and methods to actually run the attack. These are improving fast — the qubit bill fell ~20× since 2019.",
+   "detail": "Gidney (2025) cut the qubit requirement ~20× vs 2019 and the Toffoli count >100× vs Chevignard 2024. Full-stack cryptanalytic demonstrations remain far off.",
+   "href": "https://arxiv.org/abs/2505.15917",
+   "srcLabel": "Gidney 2025"
+  }
+ ],
+ "regulations": [
+  {
+   "region": "US",
+   "body": "Federal implementation wave (2026)",
+   "milestones": [
+    [
+     "Sep 2026",
+     "All FIPS 140-2 certificates become Historical — only 140-3 validated modules for new federal procurement"
+    ],
+    [
+     "2030–31",
+     "OMB M-26-15 five-phase civilian timeline (to 2035); Dept of War sets department-wide PQC key-establishment (2030) and signature (2031) gates"
+    ],
+    [
+     "2026",
+     "CISA PQC product-categories list published; NIST drafts PQC for PIV identity credentials"
+    ]
+   ],
+   "href": "https://postquantum.com/security-pqc/us-pqc-regulatory-framework-2026/",
+   "srcLabel": "US PQC regulatory framework analysis"
+  },
+  {
+   "region": "US",
+   "body": "Executive Order 14412 (Jun 2026)",
+   "milestones": [
+    [
+     "2030",
+     "Federal high-value systems: PQC key establishment; contractors PQC-FIPS via FAR"
+    ],
+    [
+     "2031",
+     "Federal high-value systems: PQC digital signatures"
+    ],
+    [
+     "2027",
+     "CBOM guidance & CISA-supported CNI migration plans under way"
+    ]
+   ],
+   "href": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "srcLabel": "White House EO 14412"
+  },
+  {
+   "region": "UK",
+   "body": "NCSC PQC migration",
+   "milestones": [
+    [
+     "2028",
+     "Discover & plan"
+    ],
+    [
+     "2031",
+     "Priority migration"
+    ],
+    [
+     "2035",
+     "Complete"
+    ]
+   ],
+   "href": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "srcLabel": "NCSC"
+  },
+  {
+   "region": "US",
+   "body": "NSA CNSA 2.0 / NSM-10",
+   "milestones": [
+    [
+     "2027",
+     "New acquisitions support PQC"
+    ],
+    [
+     "2030",
+     "Firmware & networking exclusive"
+    ],
+    [
+     "2033",
+     "OS, apps & cloud exclusive"
+    ],
+    [
+     "2035",
+     "All NSS quantum-resistant"
+    ]
+   ],
+   "href": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+   "srcLabel": "NIST / NSA"
+  },
+  {
+   "region": "EU",
+   "body": "Coordinated PQC roadmap (Jun 2025)",
+   "milestones": [
+    [
+     "2026",
+     "National transition roadmaps"
+    ],
+    [
+     "2030",
+     "High-risk use cases migrated"
+    ],
+    [
+     "2035",
+     "Full transition"
+    ]
+   ],
+   "href": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+   "srcLabel": "EU NIS Cooperation Group"
+  },
+  {
+   "region": "AU",
+   "body": "ASD Information Security Manual",
+   "milestones": [
+    [
+     "2026",
+     "Refined transition plan"
+    ],
+    [
+     "2030",
+     "Cease traditional asymmetric"
+    ]
+   ],
+   "href": "",
+   "srcLabel": "Australian Signals Directorate"
+  }
+ ],
+ "changelog": [
+  {
+   "d": "Jul 2026",
+   "t": "IBM’s live 2026 roadmap: Nighthawk to run 7,500-gate circuits this year across up to three 120-qubit modules; Kookaburra to debut as the first error-correction-enabled module (logical processing unit + quantum memory) with a real-time decoder prototype; community-verified quantum advantage expected by end-2026 via an open tracker — all staging posts to Starling, the 200-logical-qubit fault-tolerant machine targeted for 2029.",
+   "u": "https://www.ibm.com/roadmaps/quantum/2026/",
+   "s": "IBM roadmap (primary)"
+  },
+  {
+   "d": "Jul 2026",
+   "t": "Fault-tolerance engineering keeps compounding: a University of Sydney/IBM study cut mid-circuit-measurement idling errors, lifting logical-qubit survival from under 90% to over 96% per error-correction cycle, while LBNL ran a 104-qubit physics simulation on IBM Heron beyond classical reach.",
+   "u": "https://quantumcomputingreport.com/news/",
+   "s": "Quantum Computing Report digest"
+  },
+  {
+   "d": "Jun 2026",
+   "t": "Microsoft pulls its own post-quantum deadline forward to 2029 (from 2033) for critical products and services — stating a capable quantum computer could arrive sooner than it previously expected. When the vendor half the world runs on compresses its timeline, forecasts become schedules.",
+   "u": "https://qtonicquantum.substack.com/p/microsoft-moved-its-quantum-deadline",
+   "s": "Commentary on Microsoft announcement"
+  },
+  {
+   "d": "Jun 2026",
+   "t": "Microsoft claims its Majorana 2 topological chip improves qubit coherence ~1,000× (to ~20 s average) — hard data awaited by the industry; with Atom Computing, the “Magne” system targets ~50 logical qubits from 1,200 physical atoms by end-2026.",
+   "u": "https://www.computing.co.uk/feature/2026/roadmap-to-q-day-the-window-for-action-is-narrowing-for-some-more-than-others",
+   "s": "Computing"
+  },
+  {
+   "d": "Apr 2026",
+   "t": "Cloudflare moves its own full post-quantum target to 2029, citing the Google and Oratomic research breakthroughs — over two-thirds of browser traffic to its network is already post-quantum encrypted.",
+   "u": "https://blog.cloudflare.com/post-quantum-eo-2026/",
+   "s": "Cloudflare"
+  },
+  {
+   "d": "Mar 2026",
+   "t": "“Three papers in three months” rewrite the threat timeline: RSA-2048 under 1M qubits (Gidney), ~100k under qLDPC architectures (Pinnacle), ECC-256 under 500k — with a “primed” attack fast enough (~9 minutes) to beat a Bitcoin block confirmation under idealised assumptions.",
+   "u": "https://thequantuminsider.com/2026/03/31/q-day-just-got-closer-three-papers-in-three-months-are-rewriting-the-quantum-threat-timeline/",
+   "s": "The Quantum Insider"
+  },
+  {
+   "d": "Mar 2026",
+   "t": "Oratomic/Caltech (Cain, Preskill, Bluvstein et al.): Shor’s algorithm at cryptographically relevant scale with as few as 10,000 reconfigurable neutral-atom qubits — P-256 discrete logs in days at ~26,000 physical qubits. Another order-of-magnitude fall in requirements.",
+   "u": "https://arxiv.org/abs/2603.28627v1",
+   "s": "arXiv"
+  },
+  {
+   "d": "Jun 2026",
+   "t": "Helios two-qubit fidelity (99.921%) peer-reviewed in Nature, validated by Sandia.",
+   "u": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+   "s": "phys.org"
+  },
+  {
+   "d": "Mar 2026",
+   "t": "GRI 2025: 10-year CRQC likelihood jumps to 28–49% — highest in the report’s seven-year history.",
+   "u": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+   "s": "GRI"
+  },
+  {
+   "d": "2026",
+   "t": "Google whitepaper: ECC-256 breakable with ~500k physical qubits — about half of RSA-2048.",
+   "u": "https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/",
+   "s": "Physics World"
+  },
+  {
+   "d": "Jun 2025",
+   "t": "IBM roadmap: Starling (2029, 200 logical / ~10k physical) and Blue Jay (2033, 2,000 logical / ~100k).",
+   "u": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+   "s": "IBM"
+  },
+  {
+   "d": "May 2025",
+   "t": "Gidney (Google): RSA-2048 factorable with <1M noisy qubits — down ~20× from 20M (2019).",
+   "u": "https://arxiv.org/abs/2505.15917",
+   "s": "arXiv"
+  },
+  {
+   "d": "Mar 2025",
+   "t": "NIST selects HQC as a backup KEM (final standard expected ~2027).",
+   "u": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+   "s": "NIST"
+  }
+ ],
+ "sources": [
+  {
+   "t": "NCSC — Timelines for migration to post-quantum cryptography",
+   "u": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "d": "ncsc.gov.uk · guidance · checked Jun 2026"
+  },
+  {
+   "t": "NCSC — PQC migration roadmap announcement",
+   "u": "https://www.ncsc.gov.uk/news/pqc-migration-roadmap-unveiled",
+   "d": "ncsc.gov.uk · news"
+  },
+  {
+   "t": "Global Risk Institute — Quantum Threat Timeline Report 2025",
+   "u": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+   "d": "globalriskinstitute.org · Mar 2026"
+  },
+  {
+   "t": "Nature — QEC below the surface-code threshold (Willow)",
+   "u": "https://www.nature.com/articles/s41586-024-08449-y",
+   "d": "nature.com · peer-reviewed 2024"
+  },
+  {
+   "t": "Gidney — Factoring RSA-2048 with < 1M noisy qubits",
+   "u": "https://arxiv.org/abs/2505.15917",
+   "d": "arxiv.org · 2505.15917 · 2025"
+  },
+  {
+   "t": "IBM — Path to large-scale, fault-tolerant quantum (roadmap)",
+   "u": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+   "d": "ibm.com · Jun 2025"
+  },
+  {
+   "t": "IonQ — Accelerated roadmap (2M physical by 2030)",
+   "u": "https://www.ionq.com/roadmap",
+   "d": "ionq.com · 2025"
+  },
+  {
+   "t": "Quantinuum — Helios announcement",
+   "u": "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
+   "d": "quantinuum.com · 2026"
+  },
+  {
+   "t": "phys.org — Helios fidelity verified in Nature (Sandia)",
+   "u": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+   "d": "phys.org · Jun 2026"
+  },
+  {
+   "t": "Physics World — ECC-256 with ~500k physical qubits (Google 2026)",
+   "u": "https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/",
+   "d": "physicsworld.com · 2026"
+  },
+  {
+   "t": "NIST — Post-Quantum Cryptography project",
+   "u": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+   "d": "nist.gov"
+  },
+  {
+   "t": "NIST — Selects HQC as fifth (backup) PQC algorithm",
+   "u": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+   "d": "nist.gov · Mar 2025"
+  },
+  {
+   "t": "CISA / NSA / NIST — Quantum-Readiness: Migration to PQC (factsheet)",
+   "u": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+   "d": "cisa.gov · roadmap, inventory, risk, vendors"
+  },
+  {
+   "t": "NIST NCCoE — Migration to Post-Quantum Cryptography (practice guide)",
+   "u": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/",
+   "d": "pages.nist.gov · cryptographic inventory / CBOM"
+  },
+  {
+   "t": "European Commission — Coordinated Implementation Roadmap for the transition to PQC",
+   "u": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+   "d": "digital-strategy.ec.europa.eu · NIS Cooperation Group"
+  },
+  {
+   "t": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards (deprecation 2030 / disallowed 2035)",
+   "u": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+   "d": "csrc.nist.gov · RSA/ECC timeline"
+  },
+  {
+   "t": "CISA — LockBit 3.0 exploits Citrix Bleed (AA23-325A)",
+   "u": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a",
+   "d": "cisa.gov · CVE-2023-4966 advisory"
+  },
+  {
+   "t": "Mandiant / Google Cloud — UNC2452 merged into APT29 (SolarWinds)",
+   "u": "https://cloud.google.com/blog/topics/threat-intelligence/unc2452-merged-into-apt29",
+   "d": "cloud.google.com · Golden SAML attribution"
+  },
+  {
+   "t": "Secura — Zerologon: subverting Netlogon cryptography (CVE-2020-1472)",
+   "u": "https://www.secura.com/blog/zero-logon",
+   "d": "secura.com · original disclosure"
+  },
+  {
+   "t": "Binarly — PKfail: default test keys break UEFI Secure Boot",
+   "u": "https://www.binarly.io/advisories/brly-2024-005",
+   "d": "binarly.io · BRLY-2024-005"
+  },
+  {
+   "t": "Terrapin Attack — SSH protocol integrity flaw (CVE-2023-48795)",
+   "u": "https://terrapin-attack.com",
+   "d": "terrapin-attack.com · Ruhr University Bochum"
+  }
+ ]
+}

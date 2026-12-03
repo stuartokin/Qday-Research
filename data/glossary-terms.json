@@ -1,0 +1,282 @@
+[
+ [
+  "ACME",
+  "Automatic Certificate Management Environment — a protocol for automating certificate issuance and renewal, useful for crypto-agility."
+ ],
+ [
+  "ADFS",
+  "Active Directory Federation Services — Microsoft’s federated sign-on service; its token-signing key was abused in the SolarWinds campaign."
+ ],
+ [
+  "AES-CFB8",
+  "AES in 8-bit cipher feedback mode — the flawed Netlogon use of this mode (with an all-zero IV) enabled Zerologon."
+ ],
+ [
+  "AMI",
+  "American Megatrends International — a major UEFI firmware vendor; its leaked test Platform Key caused PKfail."
+ ],
+ [
+  "APT29",
+  "“Advanced Persistent Threat 29” — a Russian SVR-linked espionage group, attributed to the SolarWinds campaign."
+ ],
+ [
+  "ASD",
+  "Australian Signals Directorate — Australia’s signals-intelligence and cyber-security agency."
+ ],
+ [
+  "BOD",
+  "Binding Operational Directive — a compulsory CISA instruction to US federal civilian agencies, with deadlines (BOD 26-04 gave three days to patch the SimpleHelp KEV entry)."
+ ],
+ [
+  "CBOM",
+  "Cryptographic Bill of Materials — an inventory of every algorithm, key, certificate and protocol in a system; mandated direction under US EO 14412 and the foundation of any migration."
+ ],
+ [
+  "CIO / CISO",
+  "Chief Information Officer / Chief Information Security Officer."
+ ],
+ [
+  "CISA",
+  "Cybersecurity and Infrastructure Security Agency — the US civilian cyber-defence agency."
+ ],
+ [
+  "CNSA 2.0",
+  "Commercial National Security Algorithm Suite 2.0 — the NSA’s required algorithms and timeline for US National Security Systems."
+ ],
+ [
+  "CRQC",
+  "Cryptographically Relevant Quantum Computer — one capable of breaking RSA/ECC; its arrival is “Q-Day”."
+ ],
+ [
+  "CSRB",
+  "Cyber Safety Review Board — the US board that investigated the Storm-0558 intrusion."
+ ],
+ [
+  "CVE",
+  "Common Vulnerabilities and Exposures — the standard identifier scheme for public vulnerabilities (e.g. CVE-2020-1472)."
+ ],
+ [
+  "CVSS",
+  "Common Vulnerability Scoring System — a 0–10 severity score for vulnerabilities."
+ ],
+ [
+  "DH",
+  "Diffie–Hellman — a classical key-exchange method; quantum-vulnerable."
+ ],
+ [
+  "DNSSEC",
+  "DNS Security Extensions — cryptographic signing of DNS records; target of the KeyTrap flaw."
+ ],
+ [
+  "ECC",
+  "Elliptic-Curve Cryptography — compact classical public-key cryptography; expected to fall to a quantum computer before RSA-2048."
+ ],
+ [
+  "ECDH",
+  "Elliptic-Curve Diffie–Hellman — key exchange over elliptic curves; replaced by ML-KEM."
+ ],
+ [
+  "ECDSA",
+  "Elliptic-Curve Digital Signature Algorithm — replaced by ML-DSA and SLH-DSA."
+ ],
+ [
+  "ENISA",
+  "European Union Agency for Cybersecurity."
+ ],
+ [
+  "EUCC",
+  "The EU cybersecurity certification scheme based on Common Criteria — the assurance regime new secure chips (such as mobile PQC silicon) certify against."
+ ],
+ [
+  "FIPS",
+  "Federal Information Processing Standard — US standards; FIPS 203/204/205 are the finalised PQC algorithms."
+ ],
+ [
+  "FN-DSA",
+  "FFT-over-NTRU-lattice Digital Signature Algorithm (Falcon) — a compact PQC signature, in draft as FIPS 206."
+ ],
+ [
+  "GRI",
+  "Global Risk Institute — publisher of the annual expert Quantum Threat Timeline survey."
+ ],
+ [
+  "HNDL",
+  "Harvest Now, Decrypt Later — recording encrypted traffic today to decrypt it once a CRQC exists."
+ ],
+ [
+  "HQC",
+  "Hamming Quasi-Cyclic — the code-based backup encryption algorithm NIST selected in March 2025."
+ ],
+ [
+  "HSM",
+  "Hardware Security Module — tamper-resistant hardware for holding cryptographic keys; keeps signing keys exfiltration-resistant."
+ ],
+ [
+  "IND-CCA2",
+  "The standard security notion for encryption against adaptive chosen-ciphertext attack — what a KEM like ML-KEM must satisfy; implementation shortcuts can silently weaken it."
+ ],
+ [
+  "IV",
+  "Initialisation Vector — a per-message random value; reusing or zeroing it (Zerologon) breaks security."
+ ],
+ [
+  "JNDI",
+  "Java Naming and Directory Interface — the lookup mechanism abused by Log4Shell."
+ ],
+ [
+  "KEK",
+  "Key Exchange Key — a UEFI Secure Boot database key, subordinate to the Platform Key."
+ ],
+ [
+  "KEM",
+  "Key Encapsulation Mechanism — the modern construction for establishing shared keys; ML-KEM is the PQC standard."
+ ],
+ [
+  "KEV",
+  "CISA’s Known Exploited Vulnerabilities catalog — the authoritative list of flaws confirmed exploited in the wild, each with a federal remediation deadline."
+ ],
+ [
+  "KMS",
+  "Key Management Service — a managed service for creating and controlling encryption keys."
+ ],
+ [
+  "LDAP",
+  "Lightweight Directory Access Protocol — directory look-ups; an outbound channel abused via Log4Shell."
+ ],
+ [
+  "MFA",
+  "Multi-factor authentication."
+ ],
+ [
+  "ML-DSA",
+  "Module-Lattice Digital Signature Algorithm (Dilithium) — the primary PQC signature, FIPS 204."
+ ],
+ [
+  "ML-KEM",
+  "Module-Lattice Key-Encapsulation Mechanism (Kyber) — the primary PQC encryption/key-exchange standard, FIPS 203."
+ ],
+ [
+  "MS-NRPC",
+  "Microsoft Netlogon Remote Protocol — the domain-controller protocol exploited by Zerologon."
+ ],
+ [
+  "MSA",
+  "Microsoft account — the consumer identity system whose signing key was stolen in Storm-0558."
+ ],
+ [
+  "NCSC",
+  "National Cyber Security Centre — the UK’s technical authority for cyber security, part of GCHQ."
+ ],
+ [
+  "NIS",
+  "Network and Information Systems — the EU/UK security regulations and the EU cooperation group behind the PQC roadmap."
+ ],
+ [
+  "NIST",
+  "National Institute of Standards and Technology — the US body that standardised the PQC algorithms."
+ ],
+ [
+  "NIST IR",
+  "NIST Interagency Report — e.g. IR 8547, which schedules the deprecation of RSA/ECC."
+ ],
+ [
+  "NSA",
+  "National Security Agency — the US signals-intelligence agency; author of CNSA 2.0."
+ ],
+ [
+  "NSM-10",
+  "National Security Memorandum 10 — the 2022 US directive on quantum computing risk and PQC migration."
+ ],
+ [
+  "NSS",
+  "National Security Systems — US government systems handling classified or military information."
+ ],
+ [
+  "NVD",
+  "National Vulnerability Database — the US database of CVEs and their CVSS scores."
+ ],
+ [
+  "OIDC",
+  "OpenID Connect — the identity-token layer on OAuth used for single sign-on; tokens are only as trustworthy as the signature verification a server actually performs."
+ ],
+ [
+  "OT",
+  "Operational Technology — hardware and software controlling physical processes (e.g. energy infrastructure)."
+ ],
+ [
+  "PBKDF2",
+  "Password-Based Key Derivation Function 2 — a deliberately slow, salted hash for storing passwords; FortiBleed happened because legacy devices used fast salted SHA-256 instead."
+ ],
+ [
+  "PK",
+  "Platform Key — the root-of-trust key for UEFI Secure Boot; the leaked test PK is the heart of PKfail."
+ ],
+ [
+  "PKI",
+  "Public Key Infrastructure — the system of certificates and authorities that binds keys to identities."
+ ],
+ [
+  "PQC",
+  "Post-Quantum Cryptography — algorithms believed secure against both classical and quantum computers."
+ ],
+ [
+  "Q-Day",
+  "Not an acronym, but the app’s core term: the day a quantum computer can break current public-key cryptography."
+ ],
+ [
+  "QEC",
+  "Quantum Error Correction — combining many noisy physical qubits into reliable logical qubits."
+ ],
+ [
+  "qLDPC",
+  "Quantum low-density parity-check codes — error-correction codes needing far fewer physical qubits per logical qubit; a driver of falling attack-resource estimates."
+ ],
+ [
+  "RCE",
+  "Remote Code Execution — an attacker running arbitrary code on a target system."
+ ],
+ [
+  "RMI",
+  "(Java) Remote Method Invocation — an outbound channel abused via Log4Shell."
+ ],
+ [
+  "RMM",
+  "Remote Monitoring and Management — the tooling MSPs use to administer client fleets; compromising one RMM server (Kaseya, SimpleHelp) compromises every client below it."
+ ],
+ [
+  "RSA",
+  "Rivest–Shamir–Adleman — the classical public-key workhorse; RSA-2048 is the usual quantum-threat benchmark."
+ ],
+ [
+  "SAML",
+  "Security Assertion Markup Language — single-sign-on tokens; forged in the SolarWinds “Golden SAML” technique."
+ ],
+ [
+  "SLH-DSA",
+  "Stateless Hash-based Digital Signature Algorithm (SPHINCS+) — the hash-based backup signature, FIPS 205."
+ ],
+ [
+  "SSH",
+  "Secure Shell — encrypted remote administration; target of the Terrapin and regreSSHion flaws."
+ ],
+ [
+  "SVR",
+  "Russia’s Foreign Intelligence Service — the agency to which APT29 is attributed."
+ ],
+ [
+  "TLS",
+  "Transport Layer Security — the encryption behind HTTPS; PQC key exchange is already deploying here."
+ ],
+ [
+  "UEFI",
+  "Unified Extensible Firmware Interface — modern PC firmware; home of Secure Boot."
+ ],
+ [
+  "VPN",
+  "Virtual Private Network."
+ ],
+ [
+  "WDAC",
+  "Windows Defender Application Control — Windows allow-listing that limits abuse of stolen code-signing certificates."
+ ]
+]

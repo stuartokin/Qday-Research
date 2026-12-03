@@ -1,0 +1,72 @@
+[
+ {
+  "g": "std",
+  "n": "FIPS 203 · ML-KEM",
+  "d": "The standardised post-quantum key-exchange (Kyber) — the workhorse replacement for RSA/ECDH.",
+  "u": "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+  "s": "Federal Register"
+ },
+ {
+  "g": "std",
+  "n": "FIPS 204 · ML-DSA",
+  "d": "The default post-quantum signature (Dilithium) for certificates and code signing.",
+  "u": "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+  "s": "Federal Register"
+ },
+ {
+  "g": "std",
+  "n": "FIPS 205 · SLH-DSA",
+  "d": "The conservative hash-based signature (SPHINCS+) for firmware and long-lived roots of trust.",
+  "u": "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+  "s": "Federal Register"
+ },
+ {
+  "g": "std",
+  "n": "HQC (5th algorithm)",
+  "d": "Code-based backup KEM selected March 2025 — deliberate mathematical diversity if lattices ever fall.",
+  "u": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+  "s": "NIST"
+ },
+ {
+  "g": "std",
+  "n": "NIST IR 8547",
+  "d": "The US transition schedule: classical public-key crypto deprecated after 2030, disallowed after 2035.",
+  "u": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+  "s": "NIST"
+ },
+ {
+  "g": "gov",
+  "n": "NCSC migration timelines",
+  "d": "The UK plan: discovery by 2028, priority migration by 2031, complete by 2035.",
+  "u": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+  "s": "NCSC"
+ },
+ {
+  "g": "gov",
+  "n": "NCSC “next steps”",
+  "d": "UK whitepaper on preparing: inventory, prioritise, plan — and use hybrid schemes on the way.",
+  "u": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+  "s": "NCSC"
+ },
+ {
+  "g": "gov",
+  "n": "NSA CNSA 2.0",
+  "d": "US national-security suite: exclusively quantum-resistant algorithms across NSS by 2035, earlier for firmware.",
+  "u": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+  "s": "NSA/NIST"
+ },
+ {
+  "g": "gov",
+  "n": "EO 14412 (Jun 2026)",
+  "d": "US executive order: federal high-value systems on PQC key establishment by 2030, signatures by 2031; contractors follow via the FAR.",
+  "u": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+  "s": "White House"
+ },
+ {
+  "g": "gov",
+  "n": "EU coordinated roadmap",
+  "d": "EU member states: national transition roadmaps by 2026, high-risk use cases migrated by 2030, full transition by 2035.",
+  "u": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+  "s": "European Commission"
+ }
+]

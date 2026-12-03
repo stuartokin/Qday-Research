@@ -1,6 +1,7 @@
 # Plan: Q-Day Research rebuilt to update itself (absorbing the Quantum Observatory)
 
-Status: **plan, not built.** Written 3 December 2026 with Stuart. Nothing here is code yet.
+Status: **being built.** Written 3 December 2026 with Stuart; Stuart said go the same day (keys added).
+Progress: step 1 done (3 Dec 2026). See `docs/ROADMAP.md`.
 The hub shows Q-Day as "🔧 Upgrading" and the Quantum Observatory as "Moving to Q-Day" from version 2026-12-03b.
 
 ---
@@ -263,12 +264,14 @@ The clock shows real motion only after a few weekly runs; the hub's "Upgrading" 
 
 ## 12. Waiting on Stuart
 
-1. Add two secrets to **this repo** (Settings → Secrets and variables → Actions): `ANTHROPIC_API_KEY` and
-   `OPENAI_API_KEY`. Nothing is needed before step 4.
-2. Say go.
+Done 3 Dec 2026: keys added, go given.
 
-## 13. Still open (decide any time before step 5)
+1. ~~Add two secrets to **this repo** (Settings → Secrets and variables → Actions): `ANTHROPIC_API_KEY` and
+   `OPENAI_API_KEY`. Nothing is needed before step 4.~~
+2. ~~Say go.~~
 
-- Organisations list: same weekly treatment as vendors (assumed), or monthly only to save cost?
-- "Report an error" on vendors: GitHub issue (public) or email (stuart@horizonqltd.com)?
-- Run day: Monday early morning (assumed), like the Observatory.
+## 13. Settled later (3 Dec 2026)
+
+- Organisations get the same weekly treatment as vendors.
+- "Report an error" opens a public GitHub issue on this repo.
+- The weekly run is on Monday, early morning UTC.

@@ -1,0 +1,141 @@
+{
+ "inventory": {
+  "t": "Start with discovery. Build and maintain a cryptographic inventory — effectively a Cryptographic Bill of Materials (CBOM) — covering every algorithm, key, certificate and protocol across IT and OT. NCSC, CISA/NSA/NIST and the EU all treat this as the essential first step: you cannot prioritise, protect or migrate what you cannot see.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ],
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ],
+   [
+    "NIST NCCoE (CBOM)",
+    "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/"
+   ]
+  ]
+ },
+ "criticality": {
+  "t": "Map cryptography to the business services, partners and data it protects, then feed the inventory into your risk-assessment process to prioritise the highest-impact and longest-lived systems first — NCSC’s 2031 priority-migration milestone and the CISA/NSA/NIST risk-based approach.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ],
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ]
+  ]
+ },
+ "keymgmt": {
+  "t": "Bring keys into managed HSMs/KMS with a documented lifecycle and clear ownership. NCSC expects cryptographic hardware roots of trust (HSMs, secure boot) supporting the NIST standards — the same foundation that makes rapid rotation and PQC adoption possible.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ]
+  ]
+ },
+ "agility": {
+  "t": "Prioritise cryptographic agility — changing algorithms without re-engineering systems. NCSC advises choosing solutions that readily support alternative algorithm suites; automate certificate and key lifecycle (e.g. ACME) so you can rotate or replace at scale in hours, not weeks. Supervisors increasingly treat demonstrable agility as the core capability.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ],
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ]
+  ]
+ },
+ "migrate": {
+  "t": "Produce a migration plan covering the whole estate and choose a route per system — in-place upgrade, re-platform, retire, run-to-end-of-life, or (explicitly) tolerate the risk. Use standardised, tested hybrid (traditional + PQC) where suitable, and adopt the NIST algorithms ML-KEM / ML-DSA / SLH-DSA.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ],
+   [
+    "NIST PQC",
+    "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   ]
+  ]
+ },
+ "data": {
+  "t": "Identify data that must stay confidential for 5, 10 or 25+ years and protect it first. “Harvest now, decrypt later” means the deadline for long-lived secrets is effectively today, not 2035 — NCSC and CISA/NSA/NIST both single out long-secrecy-lifetime data as the priority.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ],
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ]
+  ]
+ },
+ "algorithms": {
+  "t": "Adopt the finalised NIST standards — FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) — and remove deprecated algorithms. NIST plans to deprecate RSA-2048 / ECC-P256 around 2030 and disallow them by 2035; ENISA advises supporting more than one algorithm family for resilience.",
+  "l": [
+   [
+    "NIST PQC",
+    "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   ],
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ]
+  ]
+ },
+ "suppliers": {
+  "t": "Actively manage the supply chain: obtain each vendor’s and cloud provider’s published PQC roadmap, and write post-quantum readiness into new contracts and procurement (as Canada now mandates and CISA/NSA/NIST recommend). Buying non-PQC-ready technology today is buying a liability.",
+  "l": [
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ],
+   [
+    "EU roadmap",
+    "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography"
+   ]
+  ]
+ },
+ "techready": {
+  "t": "Check that HSMs, load balancers, VPNs and identity platforms can run hybrid/PQC and handle larger key and signature sizes, and test interoperability before rollout. NCSC expects PQC-capable roots of trust and hybrid key exchange to mature through 2026–27.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ]
+  ]
+ },
+ "governance": {
+  "t": "Make cryptographic risk a board-level, named-owner responsibility with a resourced PQC programme and reporting. CISA/NSA/NIST advise an executive mandate and a dedicated project team; NCSC frames migration as part of good cyber-security governance. Insurers are beginning to ask for exactly this.",
+  "l": [
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ],
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ]
+  ]
+ },
+ "evidence": {
+  "t": "Be ready to demonstrate cryptographic agility with evidence, not assertion: a current inventory, automated rotation you can show, tested migration playbooks and board reporting. UK, EU and US supervisors are converging on precisely these questions.",
+  "l": [
+   [
+    "NCSC timelines",
+    "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+   ],
+   [
+    "CISA/NSA/NIST factsheet",
+    "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+   ]
+  ]
+ }
+}

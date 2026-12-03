@@ -1,0 +1,22 @@
+{
+ "fin": {
+  "label": "Banking & Payments",
+  "color": "#46d4c4"
+ },
+ "tel": {
+  "label": "Telecoms",
+  "color": "#b48cff"
+ },
+ "def": {
+  "label": "Defence & Alliances",
+  "color": "#ff9e3d"
+ },
+ "hea": {
+  "label": "Healthcare",
+  "color": "#ff7ab8"
+ },
+ "egy": {
+  "label": "Energy & Utilities",
+  "color": "#f4d35e"
+ }
+}

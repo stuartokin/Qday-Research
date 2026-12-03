@@ -1,0 +1,30 @@
+{
+ "cloud": {
+  "label": "Cloud & Internet",
+  "color": "#46d4c4"
+ },
+ "ent": {
+  "label": "Enterprise & Silicon",
+  "color": "#b48cff"
+ },
+ "net": {
+  "label": "Network Security",
+  "color": "#ff9e3d"
+ },
+ "hsm": {
+  "label": "HSM, PKI & Certs",
+  "color": "#ff7ab8"
+ },
+ "oss": {
+  "label": "Open Source & Msg",
+  "color": "#7ee081"
+ },
+ "ot": {
+  "label": "OT & Automation",
+  "color": "#6aa9ff"
+ },
+ "egy": {
+  "label": "Energy & Grid OEM",
+  "color": "#f4d35e"
+ }
+}

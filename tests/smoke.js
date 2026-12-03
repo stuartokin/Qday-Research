@@ -1,0 +1,96 @@
+// Smoke test: loads the page (and, while the rebuild is in progress, compares /next/ with the live page)
+// on a laptop and a phone. Checks: no script errors, never wider than the screen, every tab draws,
+// the Mosca test answers, and (compare mode) every tab shows the same words as the original.
+//
+//   node tests/smoke.js                  test / and /next/, and compare them
+//   node tests/smoke.js --only=/next/    test one path
+//
+// Needs Playwright (in CI: npm i playwright; in a cloud session: NODE_PATH=$(npm root -g)).
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
+const ONLY = arg('only');
+const PATHS = ONLY ? [ONLY] : ['/', '/next/'];
+const DEVICES = [
+  { name: 'laptop', viewport: { width: 1440, height: 900 } },
+  { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+];
+const TABS = ['clocks', 'trends', 'stack', 'plan', 'threats', 'vendors', 'learn'];
+// What must have been drawn on each tab (element id → at least this many children)
+const DRAWN = {
+  clocks: { scenario: 2 }, trends: { chartCollapse: 5, chartOutlook: 5, changelog: 3 }, stack: { stack: 4 },
+  plan: { chartGantt: 5, regs: 3, nodes: 2, chartSizes: 3 }, threats: { chartVuln: 5, vulnList: 5, attackList: 5 },
+  vendors: { chartVendors: 5, chartOrgs: 5 }, learn: {},
+};
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.mp4': 'video/mp4', '.css': 'text/css' };
+function serve() {
+  return new Promise(res => {
+    const srv = http.createServer((req, r) => {
+      let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+      const f = path.join(ROOT, p);
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+      r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+    }).listen(0, () => res(srv));
+  });
+}
+
+let pass = 0, fail = 0;
+const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${dev.padEnd(6)} ${p.padEnd(7)} ${name}${ok ? '' : '  — ' + detail}`); };
+// Words on a tab, with the ticking counters and today-relative numbers taken out.
+const tabText = page => page.evaluate(() => {
+  const v = document.querySelector('.view.active');
+  const c = v.cloneNode(true);
+  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip').forEach(x => x.remove());
+  return c.innerText.replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
+});
+
+(async () => {
+  const srv = await serve();
+  const base = `http://localhost:${srv.address().port}`;
+  const browser = await chromium.launch();
+  const texts = {};
+  for (const dev of DEVICES) {
+    for (const p of PATHS) {
+      const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1 });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('console', m => { if (m.type() === 'error' && !/favicon|\.mp4/.test(m.text())) errors.push(m.text()); });
+      await page.goto(base + p); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(600);
+      await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
+      T(dev.name, p, 'page starts', await page.evaluate(() => typeof window.showView === 'function'));
+      for (const t of TABS) {
+        await page.evaluate(t => showView(t), t); await page.waitForTimeout(500);
+        const counts = await page.evaluate(ids => Object.fromEntries(Object.keys(ids).map(id => [id, (document.getElementById(id) || { childElementCount: -1 }).childElementCount])), DRAWN[t]);
+        const short = Object.entries(DRAWN[t]).filter(([id, n]) => counts[id] < n);
+        T(dev.name, p, `${t} draws`, short.length === 0, JSON.stringify(counts));
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        T(dev.name, p, `${t} not wider than the screen`, wide <= 1, `${wide}px`);
+        (texts[`${dev.name} ${t}`] ||= {})[p] = await tabText(page);
+      }
+      // the drawer panes (menu → glossary, sources, methodology …) read the data too
+      for (const k of await page.evaluate(() => Object.keys(panes))) {
+        const txt = await page.evaluate(k => { open_(k); const t = document.getElementById('paneBody').innerText.replace(/\s+/g, ' ').trim(); close_(); return t; }, k);
+        T(dev.name, p, `pane ${k} opens`, txt.length > 20, txt.slice(0, 60));
+        (texts[`${dev.name} pane:${k}`] ||= {})[p] = txt;
+      }
+      await page.evaluate(() => showView('clocks'));
+      const verdict = await page.evaluate(() => { const x = document.getElementById('mX'); x.value = 20; x.dispatchEvent(new Event('input')); return document.getElementById('mVerdict').textContent.trim(); });
+      T(dev.name, p, 'Mosca test answers', verdict.length > 3, verdict);
+      T(dev.name, p, 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
+  }
+  if (PATHS.length === 2) for (const [k, v] of Object.entries(texts)) {
+    const [a, b] = [v[PATHS[0]], v[PATHS[1]]];
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    T(k.split(' ')[0], 'compare', `${k.split(' ')[1]} reads the same as the live page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`);
+  }
+  await browser.close(); srv.close();
+  console.log(`${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();

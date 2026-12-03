@@ -1,0 +1,23 @@
+[
+ null,
+ {
+  "n": "Level 1 — Unknown",
+  "d": "No inventory of cryptography; manual processes. You cannot yet see your exposure."
+ },
+ {
+  "n": "Level 2 — Visible",
+  "d": "Most keys and certificates identified, but change is still slow and manual."
+ },
+ {
+  "n": "Level 3 — Managed",
+  "d": "Centralised PKI and key management with defined lifecycles."
+ },
+ {
+  "n": "Level 4 — Agile",
+  "d": "Automated discovery, issuance and rotation; cryptographic changes can be made quickly."
+ },
+ {
+  "n": "Level 5 — Quantum-ready",
+  "d": "Inventory complete, migration tested, hybrid/PQC supported, rapid enterprise-wide replacement possible."
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "crypto": {
+  "label": "Crypto attacks",
+  "color": "#ff5a5f"
+ },
+ "hndl": {
+  "label": "HNDL / harvest",
+  "color": "#c274ff"
+ },
+ "ransom": {
+  "label": "Ransomware",
+  "color": "#ff8a3d"
+ }
+}

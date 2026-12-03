@@ -1,0 +1,125 @@
+{
+ "_readme": "Each file becomes the global of that name before app.js runs (see the loader in index.html).",
+ "files": [
+  {
+   "name": "NCSC_DEADLINE",
+   "file": "ncsc-deadline.json"
+  },
+  {
+   "name": "model",
+   "file": "model.json"
+  },
+  {
+   "name": "collapse",
+   "file": "collapse.json"
+  },
+  {
+   "name": "outlook",
+   "file": "outlook.json"
+  },
+  {
+   "name": "griCurve",
+   "file": "gri-curve.json"
+  },
+  {
+   "name": "catMeta",
+   "file": "cat-meta.json"
+  },
+  {
+   "name": "vulns",
+   "file": "vulns.json"
+  },
+  {
+   "name": "attacks",
+   "file": "attacks.json"
+  },
+  {
+   "name": "akMeta",
+   "file": "ak-meta.json"
+  },
+  {
+   "name": "ransomVolume",
+   "file": "ransom-volume.json"
+  },
+  {
+   "name": "gantt",
+   "file": "gantt.json"
+  },
+  {
+   "name": "sizes",
+   "file": "sizes.json"
+  },
+  {
+   "name": "assess",
+   "file": "assess.json"
+  },
+  {
+   "name": "levels",
+   "file": "levels.json"
+  },
+  {
+   "name": "CHECKED",
+   "file": "checked.json"
+  },
+  {
+   "name": "G",
+   "file": "g.json"
+  },
+  {
+   "name": "recTopics",
+   "file": "rec-topics.json"
+  },
+  {
+   "name": "recMap",
+   "file": "rec-map.json"
+  },
+  {
+   "name": "aNotes",
+   "file": "a-notes.json"
+  },
+  {
+   "name": "sublabels",
+   "file": "sublabels.json"
+  },
+  {
+   "name": "submax",
+   "file": "submax.json"
+  },
+  {
+   "name": "vendSectors",
+   "file": "vend-sectors.json"
+  },
+  {
+   "name": "vendors",
+   "file": "vendors.json"
+  },
+  {
+   "name": "glossaryTerms",
+   "file": "glossary-terms.json"
+  },
+  {
+   "name": "mgFw",
+   "file": "mg-fw.json"
+  },
+  {
+   "name": "mgPr",
+   "file": "mg-pr.json"
+  },
+  {
+   "name": "orgSectors",
+   "file": "org-sectors.json"
+  },
+  {
+   "name": "orgs",
+   "file": "orgs.json"
+  },
+  {
+   "name": "constData",
+   "file": "const-data.json"
+  },
+  {
+   "name": "cycleData",
+   "file": "cycle-data.json"
+  }
+ ]
+}

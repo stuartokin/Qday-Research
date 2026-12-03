@@ -1,0 +1,14 @@
+{
+  "name": "qday-tests",
+  "private": true,
+  "description": "Tests for Q-Day Research. See tests/README.md.",
+  "scripts": {
+    "test": "node smoke.js && node figures.js",
+    "smoke": "node smoke.js",
+    "figures": "node figures.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1",
+    "typescript": "^5.6.0"
+  }
+}

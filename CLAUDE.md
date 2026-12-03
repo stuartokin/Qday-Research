@@ -12,11 +12,11 @@ Stuart's decisions are in its §1. Build in `next/` until switchover.
 
 ## How it is built
 
-- **One self-contained `index.html`**: markup, styles, script and data in a single file. Edit it directly.
-- No tests and no docs folder yet. On the first real change, create `docs/KNOWLEDGE.md` (what the page shows,
-  where its data comes from, how the file is laid out), `docs/LESSONS.md`, `docs/ROADMAP.md`, `CHANGELOG.md`,
-  and a smoke test (e.g. a Playwright script that loads the page on a laptop and a phone size, checks for
-  script errors and that the page is no wider than the screen).
+- **Live (`/`)**: v3.5, one self-contained `index.html`. Leave it alone until switchover except for urgent fixes.
+- **Preview (`/next/`)**: `next/index.html` + `next/app.js`, data in `data/*.json` (loaded by name from
+  `data/manifest.json`). All new work goes here. How it fits together: `docs/KNOWLEDGE.md`.
+- **Tests** (`tests/`, run before every push): `smoke.js` and `figures.js` ("no figures in code"; ratchet).
+  Docs: `docs/KNOWLEDGE.md`, `docs/LESSONS.md`, `docs/ROADMAP.md`, `CHANGELOG.md`.
 - Keep facts sourced and dated; the hub promises every claim carries its source and date.
 - The page shows its own version ("Version 3.5"); bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
 

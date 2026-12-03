@@ -1,0 +1,38 @@
+[
+ {
+  "n": "Discover",
+  "d": "Build a cryptographic inventory (CBOM): every algorithm, key, certificate and protocol — you cannot migrate what you cannot see. EO 14412 makes CBOMs formal US policy; NCSC discovery phase runs to 2028.",
+  "u": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+  "s": "EO 14412"
+ },
+ {
+  "n": "Assess",
+  "d": "Score exposure: data shelf-life vs migration time vs threat timeline — the Mosca test on the Clocks tab is exactly this stage.",
+  "u": "https://eprint.iacr.org/2015/1075",
+  "s": "Mosca 2015"
+ },
+ {
+  "n": "Plan",
+  "d": "Prioritise long-lived and high-value systems, budget, and sequence suppliers — the core of the NCSC’s “next steps” guidance.",
+  "u": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+  "s": "NCSC"
+ },
+ {
+  "n": "Migrate",
+  "d": "Deploy hybrid schemes (classical + ML-KEM) first, then pure PQC — matching the deprecation clock in NIST IR 8547.",
+  "u": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+  "s": "NIST IR 8547"
+ },
+ {
+  "n": "Validate",
+  "d": "Test interoperability and performance — bigger keys break fixed buffers — and use validated (FIPS/CAVP) implementations.",
+  "u": "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+  "s": "FIPS issuance"
+ },
+ {
+  "n": "Monitor",
+  "d": "Watch certificate estates, algorithm deprecations and cryptanalysis — and stay agile enough to swap algorithms again. This cycle is a loop, not a project.",
+  "u": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+  "s": "NCSC timelines"
+ }
+]

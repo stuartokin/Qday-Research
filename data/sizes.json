@@ -1,0 +1,66 @@
+[
+ {
+  "name": "ECDSA P-256 signature",
+  "bytes": 64,
+  "pqc": false,
+  "std": "Classical",
+  "what": "Elliptic-curve digital signature — the modern default for TLS, SSH, code-signing and documents.",
+  "lay": "Today’s tiny digital “wax seal”: fast and small, but a future quantum computer could forge it.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ },
+ {
+  "name": "ECDH P-256 public key",
+  "bytes": 64,
+  "pqc": false,
+  "std": "Classical",
+  "what": "Elliptic-curve Diffie–Hellman key-exchange public value.",
+  "lay": "The little packet two sides swap to agree a shared secret — this is exactly what ML-KEM has to replace.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ },
+ {
+  "name": "RSA-2048 signature",
+  "bytes": 256,
+  "pqc": false,
+  "std": "Classical",
+  "what": "Classical RSA signature/key, long the workhorse of PKI, TLS and email.",
+  "lay": "The old-reliable seal used across the web — also quantum-breakable, and being phased out by 2035.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ },
+ {
+  "name": "FN-DSA-512 signature (Falcon)",
+  "bytes": 666,
+  "pqc": true,
+  "std": "FIPS 206 (draft)",
+  "what": "A compact lattice-based post-quantum signature (formerly Falcon).",
+  "lay": "A quantum-safe seal kept deliberately small — handy where space is tight (firmware, IoT), but tricky to implement safely.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ },
+ {
+  "name": "ML-KEM-768 public key",
+  "bytes": 1184,
+  "pqc": true,
+  "std": "FIPS 203",
+  "what": "NIST’s primary post-quantum key-exchange public key (formerly Kyber).",
+  "lay": "The quantum-safe replacement for today’s key swap — about 18× bigger, which inflates every TLS handshake.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ },
+ {
+  "name": "ML-DSA-65 signature",
+  "bytes": 3300,
+  "pqc": true,
+  "approx": true,
+  "std": "FIPS 204",
+  "what": "NIST’s primary post-quantum signature (formerly Dilithium) — the default replacement for RSA/ECDSA.",
+  "lay": "The quantum-safe seal most systems will adopt — roughly 50× bigger than today’s, so certificates and updates grow.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ },
+ {
+  "name": "SLH-DSA-128f signature",
+  "bytes": 17088,
+  "pqc": true,
+  "std": "FIPS 205",
+  "what": "Hash-based backup signature (formerly SPHINCS+), built on different maths for resilience.",
+  "lay": "The “belt-and-braces” seal that still works even if lattice maths is ever broken — but enormous (~17KB), so used sparingly for high-assurance signing.",
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+ }
+]
