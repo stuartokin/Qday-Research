@@ -14,6 +14,12 @@ import { build, load, save, counts, claimStatus, hash } from './claims.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 export const CACHE = path.join(ROOT, '.agent-run', 'sources');
 
+// NIST's vulnerability pages need a browser; NIST provides an official data service for automated readers
+export function readVia(u) {
+  const nvd = u.match(/^https:\/\/nvd\.nist\.gov\/vuln\/detail\/(CVE-\d{4}-\d+)/i);
+  return nvd ? `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${nvd[1].toUpperCase()}` : u;
+}
+
 const hasNumber = (normText, n) => new RegExp(`(^|[^\\d.,])${n.replace(/\./g, '\\.')}(?![\\d]|[.,]\\d)`).test(normText.replace(/(\d),(?=\d{3}\b)/g, '$1'));
 
 // Judge one source of one claim against the source's text (pure; tested)
@@ -48,7 +54,7 @@ async function readAll(urls, log) {
       lastHit[h] = Date.now() + Math.max(0, wait);
       if (wait > 0) await new Promise(r => setTimeout(r, wait));
       let res;
-      try { const s = await readSource(u); res = { ok: true, ...s, fingerprint: fingerprint(s.text) }; }
+      try { const s = await readSource(readVia(u)); res = { ok: true, ...s, fingerprint: fingerprint(s.text), ...(readVia(u) !== u ? { viaNote: 'Read through NIST\'s official data service (the same record).' } : {}) }; }
       catch (e) { res = { ok: false, kind: e instanceof SourceError ? e.kind : 'link-broken', note: e.message }; }
       out.set(u, res);
       fs.writeFileSync(cacheFile(u), JSON.stringify({ url: u, ...res }));
@@ -68,6 +74,7 @@ export async function checkAll({ claims, limit = Infinity, today, log = console.
       if (!p) return s;
       if (!p.ok) return { ...s, status: p.kind, note: p.note, checked: today };
       const a = assess(c, s, p.text, today);
+      if (p.viaNote) a.note = [p.viaNote, a.note].filter(Boolean).join(' ');
       if (s.fingerprint && s.fingerprint !== p.fingerprint) a.changed = today;
       return { ...a, fingerprint: p.fingerprint };
     });

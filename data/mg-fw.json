@@ -17,7 +17,7 @@
   "n": "FIPS 140-3 / CMVP",
   "c": "#ff9e3d",
   "d": "Validated cryptographic modules — the assurance regime behind HSMs and approved algorithm implementations.",
-  "u": "https://csrc.nist.gov/projects/cmvp/",
+  "u": "https://csrc.nist.gov/projects/cryptographic-module-validation-program",
   "s": "NIST CMVP"
  },
  {

@@ -128,6 +128,10 @@
   {
    "name": "signals",
    "file": "signals.json"
+  },
+  {
+   "name": "claims",
+   "file": "claims.json"
   }
  ]
 }

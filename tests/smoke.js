@@ -46,7 +46,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved').forEach(x => x.remove());
+  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum').forEach(x => x.remove());
   return c.innerText.replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
 
@@ -82,7 +82,7 @@ const tabText = page => page.evaluate(() => {
       }
       // the drawer panes (menu → glossary, sources, methodology …) read the data too
       for (const k of await page.evaluate(() => Object.keys(panes))) {
-        const txt = await page.evaluate(k => { open_(k); const t = document.getElementById('paneBody').innerText.replace(/\s+/g, ' ').trim(); close_(); return t; }, k);
+        const txt = await page.evaluate(k => { open_(k); const b = document.getElementById('paneBody').cloneNode(true); b.querySelectorAll('.chk, .chksum').forEach(x => x.remove()); document.body.appendChild(b); const t = b.innerText.replace(/\s+/g, ' ').trim(); b.remove(); close_(); return t; }, k);
         T(dev.name, p, `pane ${k} opens`, txt.length > 20, txt.slice(0, 60));
         (texts[`${dev.name} pane:${k}`] ||= {})[p] = txt;
       }
@@ -113,6 +113,18 @@ const tabText = page => page.evaluate(() => {
     T('moved', '/next/', 'AI text cannot add markup or script links', !/<script|<img/i.test(m.html) && !m.links.some(h => /^javascript:/i.test(h)), JSON.stringify(m.links));
     const mv = await page.evaluate(() => { const x = document.getElementById('mX'), y = document.getElementById('mY'); x.value = 7; y.value = 5; x.dispatchEvent(new Event('input')); const n = document.getElementById('moscaMoved'); return { hidden: n.hidden, text: n.textContent }; });
     T('moved', '/next/', 'Mosca says the answer changed because Q-Day moved', !mv.hidden && mv.text.includes('Q-Day moved'), JSON.stringify(mv));
+    // Source badges: a confirmed claim shows its checked quote (escaped); the Sources pane explains the checks
+    const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'claims.json'), 'utf8'));
+    const c0 = reg.claims.find(c => c.id === 'vendors.json:[0].crypto');
+    c0.status = 'confirmed'; c0.sources[0] = { ...c0.sources[0], status: 'confirmed', quote: 'TEST quote <img src=x onerror=alert(1)>', checked: '2026-12-04' };
+    await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
+    await page.goto(base + '/next/'); await page.waitForTimeout(800);
+    await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('vendors'); showVendInfo(vendors[0].n); });
+    const b = await page.evaluate(() => { const x = document.querySelector('#vendInfo .chk-ok'); return x ? { text: x.innerText, imgs: x.querySelectorAll('img').length } : null; });
+    T('moved', '/next/', 'a confirmed claim shows its checked quote', !!b && /TEST quote/.test(b.text), JSON.stringify(b));
+    T('moved', '/next/', 'quotes are escaped', !!b && b.imgs === 0);
+    const sp = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
+    T('moved', '/next/', 'Sources pane explains the checks', /How the sources are checked/.test(sp) && /factual claims/.test(sp), sp.slice(0, 120));
     T('moved', '/next/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }

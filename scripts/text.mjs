@@ -93,6 +93,10 @@ export async function readSource(url, { timeoutMs = 45000 } = {}) {
     try { return { text: await pdfToText(buf), kind: 'pdf', title: null }; }
     catch (e) { throw new SourceError('not-text', `PDF could not be read (${e.message})`); }
   }
+  if (/json/i.test(type)) {
+    const flat = []; (function walk(v) { if (typeof v === 'string') flat.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })(JSON.parse(buf.toString('utf8')));
+    return { text: flat.join('\n'), kind: 'json', title: null };
+  }
   if (!/html|xml|text\/plain/i.test(type)) throw new SourceError('not-text', `not a page (${type})`);
   const body = buf.toString('utf8');
   const text = htmlToText(body);

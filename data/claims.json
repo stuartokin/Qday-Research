@@ -19,8 +19,8 @@
   "quote-not-found": 0,
   "blocked": 35,
   "not-text": 0,
-  "link-broken": 3,
-  "unchecked": 0,
+  "link-broken": 2,
+  "unchecked": 1,
   "no-source": 36,
   "assessment": 55
  },
@@ -12426,20 +12426,20 @@
    "figures": [],
    "sources": [
     {
-     "url": "https://csrc.nist.gov/projects/cmvp/",
+     "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program",
      "title": "NIST CMVP",
      "quote": null,
      "quoteBy": null,
      "date": null,
-     "checked": "2026-12-03",
-     "status": "link-broken",
-     "note": "the site answered 404 (not found)",
+     "checked": null,
+     "status": "unchecked",
+     "note": null,
      "foundFigures": [],
      "missingFigures": []
     }
    ],
    "since": "2026-12-03",
-   "status": "link-broken"
+   "status": "unchecked"
   },
   {
    "id": "mg-fw.json:[3].d",
