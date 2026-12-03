@@ -56,6 +56,8 @@ async function readPage(url) {
 
 // Add what one claim's search found (pure apart from reading pages; tested with a stand-in reader)
 export async function takeAnswer(c, a, { model, today, read = readPage }) {
+  // No answer about this claim is not the same as "nothing found": leave it to be searched again
+  if (!a) return c;
   const tried = [];
   if (a?.about === 'this-site' && c.file === 'text.json') c.site = true;
   const pages = (a?.pages || []).filter(p => /^https:\/\//.test(p.url) && !OWN.test(new URL(p.url).hostname))
@@ -67,8 +69,7 @@ export async function takeAnswer(c, a, { model, today, read = readPage }) {
     const base = { url: p.url, title: p.title || page.title || null, sourceKind: p.kind, foundBy: model, found: today, quote: null, quoteBy: null, date: null, fingerprint: page.fingerprint };
     let s;
     if (p.quote && norm(page.text).includes(norm(p.quote))) {
-      s = assess(c, { ...base, quote: p.quote, quoteBy: model, quoteFound: today }, page.text, today);
-      if (p.supports === 'partly' && s.status === 'confirmed') { s.status = 'partial'; s.note = `${model} judged that this quote supports only part of the claim.`; }
+      s = assess(c, { ...base, quote: p.quote, quoteBy: model, quoteFound: today, supports: p.supports }, page.text, today);
     } else {
       s = { ...base, status: 'quote-missing', checked: today, note: p.quote ? `${model}'s quote is not in the page word for word; looked for supporting words instead.` : null, foundFigures: [], missingFigures: [] };
     }
@@ -106,8 +107,8 @@ export async function searchAll({ claims, search, ask, prompts, today, cfg, max 
       try { r = await search({ job: 'source search', system: prompts.search, user, tool: TOOL }); }
       catch (e) { if (!(e instanceof CapReached)) throw e; stopped = e.message; log(`Stopped: ${stopped}`); return; }
       if (r.error) { log(`${batch[0].label}…: ${r.error}`); continue; }
-      for (const [k, c] of batch.entries()) await takeAnswer(c, (r.json.claims || []).find(x => x.claim === `c${k + 1}`), { model: r.model, today, read });
-      searched.push(...batch);
+      const answerFor = k => (r.json.claims || []).find(x => String(x.claim).trim().toLowerCase() === `c${k + 1}`);
+      for (const [k, c] of batch.entries()) { const a = answerFor(k); if (!a) { log(`${c.label}: no answer this time`); continue; } await takeAnswer(c, a, { model: r.model, today, read }); searched.push(c); }
       log(`${searched.length}/${todo.length} claims searched (${r.searches} searches in this batch)`);
     }
   }

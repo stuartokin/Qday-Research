@@ -106,3 +106,23 @@ test('claimStatus: a found source brings a withdrawn claim back', () => {
   c.sources[0].status = 'confirmed';
   assert.equal(claimStatus(c), 'confirmed');
 });
+
+test('an AI\'s "partly" stays partial when the free check runs again next week', async () => {
+  const { assess } = await import('./sources-check.mjs');
+  const c = claim();
+  const s = assess(c, { url: 'u', quote: 'NIST published FIPS 203, FIPS 204 and FIPS 205 on 13 August 2024.', quoteBy: 'm', supports: 'partly' }, PAGE, today);
+  assert.equal(s.status, 'partial');
+  assert.match(s.note, /only part/);
+  const again = assess(c, s, PAGE, '2026-12-14');
+  assert.equal(again.status, 'partial', 'still partial a week later');
+});
+
+test('a claim the AI gave no answer about is not removed; it waits for the next search', async () => {
+  const claims = [claim({ id: 'a' }), claim({ id: 'b' })];
+  const search = async () => ({ model: 'm', searches: 1, json: { claims: [{ claim: 'C1', about: 'world', pages: [] }] } });
+  const r = await searchAll({ claims, search, ask: null, prompts: {}, today, cfg: { search: { batch: 2, retryDays: 28 } }, read: reader({}), log: () => {} });
+  assert.equal(claims[0].status, 'withdrawn', 'answered "nothing found"');
+  assert.equal(claims[1].status, 'no-source', 'no answer: left as it was');
+  assert.equal(claims[1].sourceSearch, undefined);
+  assert.equal(r.waiting, 1);
+});

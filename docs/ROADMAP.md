@@ -17,7 +17,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 - 2026-12-03: **Source search and removal** — claims without a checked source are searched for on the web
   (official first) and removed from the page if none is found (`scripts/source-search.mjs`, `next/withdraw.js`).
-  First catch-up run £4 (about half the backlog); the weekly £1 search carries on with the rest.
+  Catch-up runs: £3.52 (results lost to a test bug of mine; cost recorded) and £2.29 (60 claims: 29 found a
+  checked source, 5 removed, 26 returned to the queue after a fix). The weekly £1 search carries on with the rest.
 - 2026-12-03: **Step 5** — threats timeline, vendor and organisation verdicts with history and "Report an error",
   both AIs' Stack gauges (`scripts/opinions.mjs`). Live from the next Monday run; nothing shown until then.
 - 2026-12-03: fixed the weekly run's monthly-spend sum (a comment had swallowed it); every AI job now stops at the
@@ -44,5 +45,6 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- Whether to let the one-off catch-up search finish in one go (about £4 more this month, over the £10 cap), or let
-  the weekly £1 search work through it over the coming weeks (the default). Hand-started runs count toward the cap.
+- About 170 claims still wait for a source search. December has about £1.80 of the £10 cap left, which the Monday
+  runs need, so the search pauses until January and then does about £1 a week (roughly 25 claims a week). To finish
+  it in one go costs about £6 more, over the cap: Stuart to say yes or no. Hand-started runs count toward the cap.

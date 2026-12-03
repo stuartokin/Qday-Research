@@ -31,6 +31,8 @@ export function assess(claim, source, text, today) {
   if (source.quote) {
     if (!t.includes(norm(source.quote))) { status = 'quote-not-found'; note = 'The stored quote is no longer in the source.'; }
     else if (missing.length) { status = 'partial'; note = `Figures in the claim not found in the source: ${missing.join(', ')}.`; }
+    // An AI's judgement that the quote supports only part of the claim stays, week after week
+    else if (source.supports === 'partly') { status = 'partial'; note = `${source.quoteBy || 'The AI'} judged that this quote supports only part of the claim.`; }
     else status = 'confirmed';
   } else {
     status = 'quote-missing';

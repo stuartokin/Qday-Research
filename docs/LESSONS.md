@@ -42,3 +42,11 @@
     unconfirmed claim removed found all three; lists that others point into are blanked, not shortened.
 17. **The bot pushes from an old checkout** (3 Dec 2026). A long run started before a code push could not push its
     results; the workflow now pulls (rebase) before pushing, and records the cost even if tests fail.
+18. **An AI's judgement must be stored, not only its effect** (3 Dec 2026). The quote finder's "supports only part"
+    was written as a status; the next free re-check recomputed the status from the quote and figures and turned 135
+    "partly" into "confirmed". The judgement is now kept on the source (`supports: 'partly'`) and `assess` honours it.
+    Repaired from the previous commit's notes.
+19. **No answer is not "nothing found"** (3 Dec 2026). The search sometimes left a claim out of its answer; those
+    were removed as if searched. Now a claim without an answer is left for the next search (26 returned to the queue).
+20. **Long page tests and session restarts** (3 Dec 2026). A foreground test run was killed by a worker restart; run
+    the full page test in the background and read its output file.
