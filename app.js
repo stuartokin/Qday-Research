@@ -624,7 +624,7 @@ function drawGantt(){
   gantt.forEach((g,i)=>{
     const y=T+i*rowH+rowH/2;
     svg.appendChild(el('text',{x:L-8,y:y-1,'text-anchor':'end',fill:cInk,'font-family':'monospace','font-size':10,'font-weight':700},g.region));
-    svg.appendChild(el('text',{x:L-8,y:y+9,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':7.5},g.body.length>16?g.body.slice(0,15)+'…':g.body));
+    svg.appendChild(el('text',{x:L-8,y:y+9,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':7.5},g.body.length>12?g.body.slice(0,11)+'…':g.body));
     svg.appendChild(el('rect',{x:px(g.start),y:y-4,width:Math.max(3,px(g.end)-px(g.start)),height:8,rx:4,fill:cD,opacity:.32}));
     g.marks.forEach(m=>{
       const cx=px(m.y);
@@ -644,10 +644,15 @@ function drawGantt(){
   });
 }
 let _coAt=0;
+// rows the weekly run added (Stage 4) are AI-found text: strip anything that could be markup, once, so every place
+// that prints a row (charts, tiles, tips) is safe; their quote and label are shown escaped in the detail
+const plainTxt=t=>String(t==null?'':t).replace(/&/g,' and ').replace(/[<>"`]/g,'').replace(/\s+/g,' ').trim();
+function cleanAutoGantt(){(window.gantt||[]).filter(g=>g.auto).forEach(g=>{g.body=plainTxt(g.body);g.region=plainTxt(g.region).slice(0,6);g.url=safeUrl(g.url);
+  g.marks.forEach(m=>{m.l=plainTxt(m.l);m.d=plainTxt(m.d);m.y=+m.y;if(m.url)m.url=safeUrl(m.url);});});}
 function showGanttInfo(g,m,e){
   const box=$('ganttInfo');if(!box)return;
-  const link=g.url?`<a class="srclink" href="${g.url}" target="_blank" rel="noopener" style="margin-top:9px">${linkIcon}${g.region} source ↗</a>`:'<div class="vhint" style="margin-top:8px">No public link for this row — see Methodology &amp; sources.</div>';
-  box.innerHTML=`<button class="cox" onclick="closeCallout('ganttInfo')" aria-label="Close">×</button><div class="siname">${g.region} · ${m.y} <span class="sistd pq">${g.body}</span></div><div class="silbl">${m.l}</div><div class="sitext">${m.d}</div>${chkOf(m)}${link}`;
+  const link=(m.url||g.url)?`<a class="srclink" href="${m.url||g.url}" target="_blank" rel="noopener" style="margin-top:9px">${linkIcon}${g.region} source ↗</a>`:'<div class="vhint" style="margin-top:8px">No public link for this row — see Methodology &amp; sources.</div>';
+  box.innerHTML=`<button class="cox" onclick="closeCallout('ganttInfo')" aria-label="Close">×</button><div class="siname">${g.region} · ${m.y} <span class="sistd pq">${g.body}</span></div><div class="silbl">${m.l}</div><div class="sitext">${m.d}</div>${m.quote?`<div class="sitext rsq">“${escH(m.quote)}”</div><div class="vhint">${escH(TX('rgAuto'))}</div>`:''}${chkOf(m)}${link}`;
   box.hidden=false;_coAt=Date.now();placeCallout(box,e);
 }
 function closeCallout(id){if(Date.now()-_coAt<450)return;const b=$(id);if(b)b.hidden=true;}
@@ -807,7 +812,7 @@ function planPlain(){
     who=`${escH(rgName(g.region))} · ${escH(g.body)}`;
     $('planTiles').innerHTML=tile(fillTX('tileDeadline',{body:g.body}),end,fillTX('tileDaysLeft',{n:dl(end)}))+(first?tile(first.l,first.y,g.body):tile(TX('tileSteps'),g.marks.length,g.body))+qTile;
     track=g.marks.map((m,i)=>({y:m.y,c:(m.y===end?'f ':'')+(i%2?'':'lo'),t:String(m.y)}));
-    explain=`<p>${escH(TX('rgExplain_'+g.region)||'')}</p><p>${escH(fillTX('planSteps',{body:g.body,steps:g.marks.map(m=>fillTX('countryBy',{l:m.l.toLowerCase(),y:m.y})).join(', ')}))}</p><p>${escH(TX('planExplain'))}</p>`;
+    explain=`<p>${escH(TX('rgExplain_'+g.region)||(g.auto?TX('rgAuto'):''))}</p><p>${escH(fillTX('planSteps',{body:g.body,steps:g.marks.map(m=>fillTX('countryBy',{l:m.l.toLowerCase(),y:m.y})).join(', ')}))}</p><p>${escH(TX('planExplain'))}</p>`;
     tech=techList(g)+(g.region==='UK'?`<p>${escH(TX('planTechMore'))}</p>`:'');
   }else{const ends=gantt.map(x=>x.end),cnt={};ends.forEach(e=>cnt[e]=(cnt[e]||0)+1);
     const mode=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a-b)[0],firstG=gantt.slice().sort((a,b)=>a.end-b.end)[0],n=yrsTo(mode);
@@ -1138,7 +1143,7 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
   svg.appendChild(el('text',{x:cx,y:cy+8,fill:mut,'font-family':'monospace','font-size':7.2,'text-anchor':'middle',style:'pointer-events:none'},'= go round again'));
 }
 
-mergeNewVulns();mergeNewAttacks();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildInShort();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
+cleanAutoGantt();mergeNewVulns();mergeNewAttacks();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildInShort();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
 // Every date on the page reads "8 Jan 2034" or "Jan 2034", whoever wrote it (quotes and source titles stay exact)
 niceDates(document.body);

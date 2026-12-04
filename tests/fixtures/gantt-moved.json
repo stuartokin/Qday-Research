@@ -1,0 +1,156 @@
+[
+ {
+  "region": "UK",
+  "body": "NCSC",
+  "start": 2028,
+  "end": 2035,
+  "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+  "marks": [
+   {
+    "y": 2028,
+    "l": "Discover & plan",
+    "d": "NCSC step 1: define your migration goals, build a full cryptographic inventory and identify your highest-priority systems."
+   },
+   {
+    "y": 2031,
+    "l": "Priority migration",
+    "d": "NCSC step 2: complete migration of your highest-priority systems and services to post-quantum cryptography."
+   },
+   {
+    "y": 2035,
+    "l": "Complete",
+    "d": "NCSC step 3: migration to post-quantum cryptography complete across all systems."
+   }
+  ]
+ },
+ {
+  "region": "US",
+  "body": "CNSA 2.0 / NSM-10",
+  "start": 2027,
+  "end": 2035,
+  "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+  "marks": [
+   {
+    "y": 2027,
+    "l": "New acquisitions",
+    "d": "CNSA 2.0: software and firmware signing begins supporting PQC; new acquisitions expected to be quantum-resistant."
+   },
+   {
+    "y": 2030,
+    "l": "Firmware & networking",
+    "d": "CNSA 2.0: networking equipment and firmware/software signing should use PQC by default."
+   },
+   {
+    "y": 2033,
+    "l": "OS, apps & cloud",
+    "d": "CNSA 2.0: operating systems, applications, cloud services and the remaining estate transitioned."
+   },
+   {
+    "y": 2035,
+    "l": "All NSS",
+    "d": "CNSA 2.0 / NSM-10 target: all US National Security Systems fully quantum-resistant."
+   }
+  ]
+ },
+ {
+  "region": "EU",
+  "body": "PQC roadmap",
+  "start": 2026,
+  "end": 2035,
+  "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+  "marks": [
+   {
+    "y": 2026,
+    "l": "National plans",
+    "d": "EU coordinated roadmap: member states publish national PQC transition plans and align approaches."
+   },
+   {
+    "y": 2030,
+    "l": "High-risk migrated",
+    "d": "EU roadmap: high-risk use cases such as critical infrastructure migrated to PQC."
+   },
+   {
+    "y": 2035,
+    "l": "Full transition",
+    "d": "EU roadmap: complete transition to post-quantum cryptography across the Union."
+   }
+  ]
+ },
+ {
+  "region": "AU",
+  "body": "ASD ISM",
+  "start": 2026,
+  "end": 2030,
+  "url": "",
+  "marks": [
+   {
+    "y": 2026,
+    "l": "Transition plan",
+    "d": "Australian Signals Directorate: organisations plan their transition away from traditional asymmetric cryptography."
+   },
+   {
+    "y": 2030,
+    "l": "Cease RSA/ECC",
+    "d": "ASD Information Security Manual: RSA, ECDH and ECDSA no longer approved for protecting sensitive information."
+   }
+  ]
+ },
+ {
+  "region": "NIST",
+  "body": "Standards & deprecation",
+  "start": 2024,
+  "end": 2035,
+  "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+  "marks": [
+   {
+    "y": 2024,
+    "l": "FIPS 203/204/205",
+    "d": "NIST published the first three finalised PQC standards — ML-KEM, ML-DSA and SLH-DSA — on 13 August 2024."
+   },
+   {
+    "y": 2030,
+    "l": "Deprecate RSA/ECC",
+    "d": "NIST IR 8547: RSA-2048 and ECC (P-256) deprecated for US federal use from around 2030."
+   },
+   {
+    "y": 2035,
+    "l": "Disallowed",
+    "d": "NIST IR 8547: quantum-vulnerable algorithms (RSA, ECDSA, EdDSA, DH) disallowed after 2035."
+   }
+  ]
+ },
+ {
+  "region": "CA",
+  "body": "TEST Centre <img src=x onerror=alert(1)>",
+  "start": 2026,
+  "end": 2035,
+  "url": "https://www.cyber.gc.ca/test",
+  "auto": true,
+  "checked": "2026-12-04",
+  "label": "test",
+  "marks": [
+   {
+    "y": 2026,
+    "l": "Plans <b>ready</b>",
+    "d": "TEST plans <script>alert(1)</script> ready.",
+    "quote": "TEST quote 2026 <img src=x>",
+    "url": "https://www.cyber.gc.ca/test",
+    "by": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "y": 2035,
+    "l": "Complete",
+    "d": "TEST all systems moved.",
+    "quote": "TEST quote 2035",
+    "url": "javascript:alert(1)",
+    "by": [
+     "a",
+     "b"
+    ]
+   }
+  ]
+ }
+]

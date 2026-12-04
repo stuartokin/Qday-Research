@@ -1,0 +1,52 @@
+{
+ "tasks": {
+  "roadmap-IBM": {
+   "kind": "roadmap",
+   "company": "IBM",
+   "date": "2026-12-04",
+   "items": [
+    {
+     "type": "delivered",
+     "year": 2024,
+     "what": "TEST Heron <img src=x onerror=alert(1)>",
+     "quote": "TEST delivered quote <b>x</b>",
+     "url": "https://newsroom.ibm.com/t",
+     "title": "TEST page",
+     "date": "2024-12-01"
+    },
+    {
+     "type": "promised",
+     "year": 2029,
+     "what": "TEST Starling",
+     "quote": "TEST promised quote",
+     "url": "https://newsroom.ibm.com/t",
+     "title": "TEST page",
+     "date": "2025-06-10"
+    }
+   ]
+  },
+  "pq-traffic": {
+   "kind": "metric",
+   "company": "Cloudflare",
+   "date": "2026-12-04",
+   "items": [
+    {
+     "month": "2024-03",
+     "share": 2,
+     "quote": "TEST 2% quote",
+     "url": "https://blog.cloudflare.com/t",
+     "title": "t",
+     "date": "2024-03-01"
+    },
+    {
+     "month": "2025-10",
+     "share": 38,
+     "quote": "TEST 38% quote",
+     "url": "javascript:alert(1)",
+     "title": "t",
+     "date": "2025-10-01"
+    }
+   ]
+  }
+ }
+}

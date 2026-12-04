@@ -143,6 +143,37 @@ function dashTrends(){
     {k:TX('dGap'),v:'×'+dNum(floor/Math.max(1,mb.y)),s:escH(TX('dGapSub')),cls:'thr'},
     {k:TX('dMeet'),v:isFinite(xr)?String(xr):'–',s:escH(TX('dMeetSub'))}])+`<div class="dgrid g2">${dCard('dEvMonth',TX('dEvTitle'),TX('dEvSub'))}${dCard('dEvKind',TX('dKindTitle'),TX('dKindSub'))}</div>`);
   drawEvMonth();drawEvKind();
+  // Stage 4 research (data/research.json): promised vs delivered, and post-quantum traffic share; shown once there is data
+  const RT=Object.values((window.research&&research.tasks)||{}),rm=RT.filter(t=>t.kind==='roadmap'&&t.items&&t.items.length),pq=RT.filter(t=>t.kind==='metric').flatMap(t=>t.items||[]);
+  const box=$('dash-trends');if(box&&(rm.length||pq.length)){box.insertAdjacentHTML('beforeend',`<div class="dgrid g2 drsch">${rm.length?dCard('dPvd',TX('pvdTitle'),TX('pvdSub')):''}${pq.length?dCard('dPqt',TX('pqtTitle'),TX('pqtSub')):''}</div>`);
+    if(rm.length)drawPvd(rm);if(pq.length)drawPqt(pq);}
+}
+function rsItem(x,badge,col){return{k:badge,col,badge,date:x.date?fmt(x.date):'',title:x.what||x.l||(x.share!=null?x.share+'%':''),text:'“'+x.quote+'”',url:x.url,src:x.title||''};}
+function drawPvd(rm){
+  const c=DASH_C(),W=dW(560),RH=52,L=100,R=16,T=14,H=T+rm.length*RH+30,all=rm.flatMap(t=>t.items),ys=all.map(x=>x.year);
+  const x0=Math.min(...ys,Math.floor(NOW_Y))-.5,x1=Math.max(...ys,Math.ceil(NOW_Y))+.5,px=v=>L+(v-x0)/(x1-x0)*(W-L-R);
+  const s=dSvg('dPvd',W,H,TX('pvdTitle'));if(!s)return;
+  for(let y=Math.ceil(x0);y<=x1;y++){s.appendChild(el('line',{x1:px(y),x2:px(y),y1:T,y2:H-24,stroke:c.line,'stroke-width':.6,opacity:.5}));if(W>420||y%2===0)dText(s,px(y),H-8,y,{'text-anchor':'middle'});}
+  s.appendChild(el('line',{x1:px(NOW_Y),x2:px(NOW_Y),y1:T,y2:H-24,stroke:c.def,'stroke-dasharray':'3 3','stroke-width':1.2}));
+  rm.forEach((t,i)=>{const y=T+i*RH+RH/2;dText(s,L-10,y+4,t.company,{'text-anchor':'end',fill:c.ink,'font-family':'inherit','font-size':13});
+    s.appendChild(el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:c.line,'stroke-width':1}));
+    const open=()=>dDrawer(t.company+' · '+TX('pvdTitle'),[['promised',TX('pvdPromised'),c.thr],['delivered',TX('pvdDelivered'),c.def]].map(([k,lab,col])=>({k,lab,col,items:t.items.filter(x=>x.type===k).sort((a,b)=>a.year-b.year).map(x=>({...rsItem(x,lab,col),title:x.year+' · '+x.what}))})),TX('pvdNote'));
+    t.items.forEach(x=>{const pr=x.type==='promised',cy=y+(pr?-9:9),n=el('circle',{cx:px(x.year),cy,r:7,class:'dhit pvd'+(pr?' pr':''),fill:pr?'none':c.def,stroke:pr?c.thr:c.def,'stroke-width':2.2,tabindex:0,'aria-label':`${t.company} ${x.year}: ${x.what}`});
+      s.appendChild(n);dTipOn(n,s,`<b>${escH(x.year+' · '+(pr?TX('pvdPromised'):TX('pvdDelivered')))}</b><br>${escH(x.what)}`,open);n.addEventListener('keydown',e=>{if(e.key==='Enter')open();});});});
+  $('dPvd').insertAdjacentHTML('beforeend',dLegend([[c.thr,TX('pvdPromised')],[c.def,TX('pvdDelivered')]])+`<p class="dnote">${escH(TX('pvdNote'))}</p>`);
+}
+function drawPqt(pq){
+  const c=DASH_C(),W=dW(520),H=230,L=40,R=16,T=14,B=28,P=pq.slice().sort((a,b)=>a.month.localeCompare(b.month));
+  const mv=m=>+m.slice(0,4)+(+m.slice(5,7)-1)/12,xs=P.map(p=>mv(p.month)),x0=Math.min(...xs,NOW_Y-1)-.2,x1=Math.max(...xs,NOW_Y)+.2,top=Math.min(100,Math.ceil(Math.max(...P.map(p=>p.share))/20)*20+20);
+  const px=v=>L+(v-x0)/(x1-x0)*(W-L-R),py=v=>T+(1-v/top)*(H-T-B);const s=dSvg('dPqt',W,H,TX('pqtTitle'));if(!s)return;
+  for(let v=0;v<=top;v+=20){s.appendChild(el('line',{x1:L,x2:W-R,y1:py(v),y2:py(v),stroke:c.line,'stroke-width':.6,opacity:.6}));dText(s,L-6,py(v)+4,v+'%',{'text-anchor':'end'});}
+  for(let y=Math.ceil(x0);y<=x1;y++)dText(s,px(y),H-8,y,{'text-anchor':'middle'});
+  s.appendChild(el('polyline',{points:P.map((p,i)=>px(xs[i])+','+py(p.share)).join(' '),fill:'none',stroke:c.def,'stroke-width':2.4}));
+  const open=()=>dDrawer(TX('pqtTitle'),[{k:'pq',lab:TX('pqtTitle'),col:c.def,items:P.slice().reverse().map(p=>({...rsItem(p,fmtYM(p.month),c.def),title:p.share+'% · '+fmtYM(p.month)}))}],TX('pqtNote'));
+  P.forEach((p,i)=>{const n=el('circle',{cx:px(xs[i]),cy:py(p.share),r:6,class:'dhit pqt',fill:c.def,stroke:c.bg,'stroke-width':2,tabindex:0,'aria-label':`${fmtYM(p.month)}: ${p.share}%`});s.appendChild(n);
+    dTipOn(n,s,`<b>${escH(p.share+'% · '+fmtYM(p.month))}</b>`,open);n.addEventListener('keydown',e=>{if(e.key==='Enter')open();});});
+  const last=P[P.length-1];dText(s,px(xs[xs.length-1])-8,py(last.share)-12,last.share+'%',{'text-anchor':'end',fill:c.ink,'font-weight':700,'font-size':13});
+  $('dPqt').insertAdjacentHTML('beforeend',`<p class="dnote">${escH(TX('pqtNote'))}</p>`);
 }
 
 /* ---------- Stack: every layer as one bar ---------- */

@@ -87,7 +87,8 @@ function* rules() {
     yield { file: 'model.json', path: `regulations[${i}].milestones[${j}]`, label: `${r.region} ${r.body}: ${ms[0]}`, kind: 'fact', text: `${ms[0]}: ${ms[1]}`, sources: src(r.href, r.srcLabel), remove: { drop: true } };
   for (const [i, s] of D('sizes.json').entries()) yield { file: 'sizes.json', path: `[${i}].bytes`, label: `Size: ${s.name}`, kind: 'fact', text: `${s.name}: ${s.bytes} bytes`, sources: src(s.url), remove: { drop: true } };
   for (const [i, g] of D('gantt.json').entries()) for (const [j, mk] of (g.marks || []).entries())
-    yield { file: 'gantt.json', path: `[${i}].marks[${j}]`, label: `${g.region} ${g.body}: ${mk.y} ${mk.l}`, kind: 'fact', text: `${mk.y}: ${mk.d}`, sources: src(g.url, g.body), remove: { drop: true } };
+    yield { file: 'gantt.json', path: `[${i}].marks[${j}]`, label: `${g.region} ${g.body}: ${mk.y} ${mk.l}`, kind: 'fact', text: `${mk.y}: ${mk.d}`, sources: mk.quote ? [{ url: mk.url || g.url, title: g.body, quote: mk.quote, quoteBy: 'Research: found by AI, checked word for word by script, agreed by a second AI', quoteFound: g.checked }] : src(g.url, g.body),
+      ...(g.auto ? { origin: 'Research (weekly run)' } : {}), remove: { drop: true } };
   for (const f of ['const-data.json', 'cycle-data.json', 'mg-fw.json']) for (const [i, x] of D(f).entries())
     yield { file: f, path: `[${i}].d`, label: x.n, kind: 'fact', text: x.d, sources: src(x.u, x.s), remove: { blank: ['d'] } };   // other lists point at these by position: keep the name
   for (const [k, t] of Object.entries(D('rec-topics.json'))) yield { file: 'rec-topics.json', path: `${k}.t`, label: `Recommendation: ${k}`, kind: 'fact', text: t.t, sources: evList(t.l), remove: { blank: ['t'] } };

@@ -164,6 +164,10 @@
   {
    "name": "takeaways",
    "file": "takeaways.json"
+  },
+  {
+   "name": "research",
+   "file": "research.json"
   }
  ]
 }

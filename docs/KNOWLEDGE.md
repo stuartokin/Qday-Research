@@ -109,6 +109,20 @@ The AIs are asked for the same format (RULES.md rule 11).
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
 
+### Version 5.5.0: research (Stage 4) — `scripts/research.mjs`, `agents/research.json`
+- Tasks: `kind` plan (region, body), roadmap (company) or metric (company); `hosts` (the only sites read),
+  `urls` (lead pages), `search` (used only if the leads give nothing). Each task at most every `everyDays` (28).
+- Per page: Claude (`research.md`, schema per kind) → `checkFound` (quote on the page word for word; plan year and
+  roadmap year in the quote, or a delivered item's year is the page's year; figures in the quote; a share needs a
+  % in the quote) → OpenAI (`research-check.md`, agree per item). Kept items carry `url`, `title`, `date`, `by`.
+- A plan task with two or more milestones in different years becomes a gantt row (`ganttRow`: `auto: true`,
+  `checked`, marks with `quote`, `url`); `mergeGantt` replaces only auto rows. `claims.mjs` registers the marks with
+  their quotes. If a month finds nothing, the earlier items are kept.
+- Page: `cleanAutoGantt()` (app.js) strips markup from auto rows; `showGanttInfo` shows the quote and `rgAuto`.
+  Region names: `rgName_XX`, `rgPlainName_XX`, `rgWho_XX` in text.json. Trends: `drawPvd`, `drawPqt` in dash.js
+  (only when `research.tasks` has data); `rsItem` builds the side-panel items.
+- Mode `research` in the workflow runs every task (`--all`) at the budget given; the full run does those due.
+
 ### Version 5.4.0: flaws kept, filters, reported attacks, score age, share image
 - **Flaws** (`scripts/vulns-new.mjs`): `forever(v,cfg)` = KEV or CVSS ≥ `foreverScore`; `merge` keeps those
   (`kept: true`), others drop after `keepDays`/`maxItems`. On the page (`mergeNewVulns`) every record is `isRec`,

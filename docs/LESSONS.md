@@ -111,3 +111,6 @@
 43. **Keep two AIs' scores only where they agree** (4 Dec 2026). The vendor re-score averages a part only when both
     AIs are within a fifth of its maximum; otherwise the old score stays and the panel says which part was
     disputed. A single model's number would move the grid on one opinion.
+44. **Clean AI-found text once, where it enters the page** (4 Dec 2026). Plan rows were written by hand, so a dozen
+    places print them without escaping. Rather than escape each (and risk double escaping), rows the weekly run adds
+    are stripped of markup characters once on load (`cleanAutoGantt`), and the rig feeds a row full of tags to prove it.

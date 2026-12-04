@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: **5.5.0** (Stage 4 code): research through the weekly run; new countries join the Plan race,
+  promised vs delivered and post-quantum traffic on Trends, once checked data arrives (first run dispatched by hand).
 - 2026-12-04: **5.4.0** (Stage 3): serious flaws kept for good with a "new" ring; New this month and year filters;
   reported attacks from the weekly reading; tap a point for the panel; score age and the vendor re-score; weekly
   share image.
@@ -53,10 +55,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Stage 4 (through the weekly run, Stuart 4 Dec 2026):** Canada, Germany, France, Japan, Singapore and India in Plan; "promised vs
-  delivered" (IBM, Google, Quantinuum); PQC share of web traffic (Cloudflare). Leads gathered 4 Dec 2026 but no quote
-  could be checked: this cloud session cannot reach the official sites. The weekly run (GitHub Actions, which can reach them)
-  fetches and checks them.
+- **Stage 4 results:** read `data/research.json` after the research run: which tasks found items, what was held
+  and why. Japan has no lead page (search only); Germany's lead is a guess at BSI's page. Add better leads to
+  `agents/research.json` if a country finds nothing.
 - **UI, pictures first:** done in 4.2.0 for Clocks, Trends, Stack, Plan, Threats and Readiness (Stuart, 4 Dec 2026:
   "go for it all in one go"). Still to do: Learn; a "what if" slider on Trends; Explain it / Tech details layers on
   the other tabs' key numbers; the Clocks counters could become a compact strip.

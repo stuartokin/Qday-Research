@@ -124,6 +124,8 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/stack.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'stack-moved.json') }));
     await page.route('**/data/readiness.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'readiness-moved.json') }));
     await page.route('**/data/vulns-new.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'vulns-new-moved.json') }));
+    await page.route('**/data/gantt.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'gantt-moved.json') }));
+    await page.route('**/data/research.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'research-moved.json') }));
     await page.route('**/data/takeaways.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'takeaways-moved.json') }));
     // a reader who last saw the original, with answers that flip when Q-Day moves earlier
     await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
@@ -169,6 +171,17 @@ const tabText = page => page.evaluate(() => {
         atk: a ? a.textContent : null, atkImgs: a ? a.querySelectorAll('img').length + [...a.querySelectorAll('b')].filter(b => b.textContent === 'x').length : -1, rings: dots }; });
     T('moved', '/', 'CVSS 9+ records stay for good, marked new only in their first month', !!s3.old && s3.oldNew === false && s3.nwNew === true && s3.rings > 0, JSON.stringify(s3).slice(0, 200));
     T('moved', '/', 'a reported attack shows its quote, source and AI-opinion impact, escaped', !!s3.atk && /TEST attack quote <b>x<\/b>/.test(s3.atk) && /TEST agency/.test(s3.atk) && /AI opinion/.test(s3.atk) && s3.atkImgs === 0, JSON.stringify(s3.atk).slice(0, 200));
+    // 5.5: research rows join the Plan race (AI text stripped of markup); promised vs delivered and post-quantum traffic on Trends
+    const s4 = await page.evaluate(() => { const r = {}; showView('plan'); const row = gantt.find(g => g.region === 'CA');
+      r.chip = [...document.querySelectorAll('#view-plan .cchips button')].some(b => /Canada/.test(b.textContent));
+      r.clean = !!row && !/[<>]/.test(row.body + row.marks.map(m => m.l + m.d).join('')); r.badUrl = row ? row.marks.map(m => m.url).join(' ') : '';
+      showGanttInfo(row, row.marks[0], { clientX: 10, clientY: 10 }); const gi = document.getElementById('ganttInfo'); r.info = gi.textContent; r.infoImgs = gi.querySelectorAll('img,script').length;
+      showView('trends'); r.pvd = document.querySelectorAll('#dPvd circle.pvd').length; r.pqt = document.querySelectorAll('#dPqt circle.pqt').length;
+      document.querySelector('#dPvd circle.pvd').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); const D = document.getElementById('ddrawer');
+      r.drawer = D && !D.hidden ? D.textContent : ''; r.drawerImgs = D ? D.querySelectorAll('.dlist img, .dlist b b').length : -1; r.js = D ? [...D.querySelectorAll('a')].some(a => /^javascript/i.test(a.getAttribute('href') || '')) : true; dDrawerClose();
+      document.querySelector('#dPqt circle.pqt').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); r.js2 = [...D.querySelectorAll('a')].some(a => /^javascript/i.test(a.getAttribute('href') || '')); r.pqDrawer = D.textContent; dDrawerClose(); showView('clocks'); return r; });
+    T('moved', '/', 'a country added by the research joins the Plan race; its text is stripped of markup; quote and label shown', s4.chip && s4.clean && !/javascript/i.test(s4.badUrl) && /TEST quote 2026 <img src=x>/.test(s4.info) && /quotes checked word for word/.test(s4.info) && s4.infoImgs === 0, JSON.stringify(s4).slice(0, 300));
+    T('moved', '/', 'promised vs delivered and post-quantum traffic drawn; a tap lists the checked quotes, escaped, no unsafe links', s4.pvd === 2 && s4.pqt === 2 && /TEST delivered quote <b>x<\/b>/.test(s4.drawer) && /TEST promised quote/.test(s4.drawer) && s4.drawerImgs === 0 && !s4.js && !s4.js2 && /TEST 38% quote/.test(s4.pqDrawer), JSON.stringify(s4).slice(0, 300));
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
     T('moved', '/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
     T('moved', '/', 'vendor verdict escaped', !!vv && vv.imgs === 0);
@@ -369,10 +382,12 @@ const tabText = page => page.evaluate(() => {
       document.querySelector('#thCtl button[data-th="new"]')?.click(); r.back = n(); r.all = all;
       focusThreatCard('v', vulns[0].cve); const D = document.getElementById('ddrawer'); r.panel = D && !D.hidden; r.cardBtn = !!(D && D.querySelector('.dcardbtn')); dDrawerClose();
       showView('vendors'); showVendInfo(vendors[0].n); r.age = (document.querySelector('#vendInfo .vscored') || {}).textContent || ''; r.hage = document.querySelectorAll('#dHeat .hage').length;
-      const m = document.querySelector('#hmenu a.mshareimg'); r.img = m ? m.getAttribute('href') : ''; r.og = (document.querySelector('meta[property="og:image"]') || {}).content || ''; showView('clocks'); return r; });
+      const m = document.querySelector('#hmenu a.mshareimg'); r.img = m ? m.getAttribute('href') : ''; r.og = (document.querySelector('meta[property="og:image"]') || {}).content || '';
+      showView('plan'); const gs = document.getElementById('chartGantt'), gl = gs.getBoundingClientRect().left; r.ganttIn = Math.min(...[...gs.querySelectorAll('text')].map(t => t.getBoundingClientRect().left - gl)); showView('clocks'); return r; });
     T(dev.name, 'threats', 'year buttons narrow the landscape; New this month narrows chart and list; both undo', v54.x05 > v54.x0all && v54.five[1] < v54.all[1] && v54.newOnly[1] < v54.all[1] && v54.pressed === 'true' && v54.back[1] === v54.all[1], JSON.stringify(v54).slice(0, 220));
     T(dev.name, 'threats', 'tapping a point opens the side panel, with a button to its card', v54.panel && v54.cardBtn, JSON.stringify([v54.panel, v54.cardBtn]));
     T(dev.name, 'vendors', 'each vendor shows when it was scored, in the panel and the grid', /Scored/i.test(v54.age) && v54.hage > 0, JSON.stringify([v54.age, v54.hage]));
+    T(dev.name, 'plan', 'the Plan timeline\'s row labels sit inside the chart', v54.ganttIn >= -1, String(v54.ganttIn));
     T(dev.name, 'page', "this week's image is in the menu and is the link preview", /data\/share\.png$/.test(v54.img) && /data\/share\.png$/.test(v54.og), JSON.stringify([v54.img, v54.og]));
     // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
     await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);

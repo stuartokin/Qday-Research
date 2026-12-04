@@ -71,6 +71,11 @@
   "weeklyBudgetGBP": 0.5,
   "_note": "Vendor re-scores (scripts/rescore.mjs): Claude and OpenAI each score a vendor's five parts from its checked Readiness sentences; within 20% of a part's maximum they are averaged, otherwise the old score stands. Each week the vendors whose Readiness was rewritten since they were last scored, up to perWeek; mode 'rescore' by hand does more (one-off re-score of all 40, 4 Dec 2026). About £0.02 a vendor."
  },
+ "research": {
+  "weeklyBudgetGBP": 0.6,
+  "search": { "maxUses": 3, "worstInTok": 60000 },
+  "_note": "Research (scripts/research.mjs, tasks in agents/research.json): more countries in the Plan race, promised vs delivered, and post-quantum traffic share. Each task at most every 28 days in the weekly run, up to weeklyBudgetGBP; mode 'research' by hand does all tasks (about £1–2). Claude reads each page, the script checks every quote and figure, OpenAI must agree."
+ },
  "threats": {
   "maxUses": 5,
   "maxTokens": 4000,

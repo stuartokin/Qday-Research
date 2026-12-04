@@ -377,3 +377,9 @@ body.demoing .ddrawer{display:none}
 .dcardbtn{margin-top:8px}
 .vscored{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin:4px 0 8px}
 .hn .hage{display:block;font-family:var(--mono);font-size:9px;color:var(--faint);font-weight:400}
+
+/* 5.5: research (Stage 4) */
+.sitext.rsq{font-style:italic;opacity:.9;border-left:2px solid var(--line2,rgba(255,255,255,.2));padding-left:8px;margin-top:6px}
+.drsch{margin-top:14px}
+.drsch .dnote{font-size:12px;color:var(--faint);margin:6px 2px 0}
+#dPvd circle.pr{fill:var(--bg)}

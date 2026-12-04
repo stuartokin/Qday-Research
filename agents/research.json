@@ -1,0 +1,67 @@
+{
+ "_readme": "Research read by the weekly run (scripts/research.mjs, mode 'research' by hand; the full run does tasks not done for 'everyDays'). Each task reads its lead pages ('urls'); if no checked item comes from them and 'search' is set, Claude's web search looks for pages on the task's own 'hosts' only. Claude finds the items with a quote; a script checks every quote word for word against the page and every figure and year against the quote; OpenAI gives a second opinion on each, and only items both accept are kept. kind 'plan': a country's migration milestones, official pages only, added to the Plan race (data/gantt.json, rows marked auto; the hand-made rows are never changed). kind 'roadmap': a company's promised and delivered machines (Trends: promised vs delivered). kind 'metric': the share of web traffic using post-quantum key agreement (Trends). Results: data/research.json. Add or remove tasks freely.",
+ "everyDays": 28,
+ "tasks": [
+  {
+   "id": "plan-CA", "kind": "plan", "region": "CA", "body": "Canadian Centre for Cyber Security",
+   "hosts": ["cyber.gc.ca", "canada.ca"],
+   "urls": ["https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"],
+   "search": "Government of Canada roadmap for the migration to post-quantum cryptography: milestone years"
+  },
+  {
+   "id": "plan-DE", "kind": "plan", "region": "DE", "body": "BSI",
+   "hosts": ["bsi.bund.de"],
+   "urls": ["https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Quantentechnologien-und-Post-Quanten-Kryptografie/quantentechnologien-und-post-quanten-kryptografie_node.html"],
+   "search": "BSI Germany post-quantum cryptography migration deadline years (in English or German)"
+  },
+  {
+   "id": "plan-FR", "kind": "plan", "region": "FR", "body": "ANSSI",
+   "hosts": ["cyber.gouv.fr", "ssi.gouv.fr"],
+   "urls": ["https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/"],
+   "search": "ANSSI France post-quantum cryptography transition timeline years"
+  },
+  {
+   "id": "plan-JP", "kind": "plan", "region": "JP", "body": "National Cybersecurity Office",
+   "hosts": ["cyber.go.jp", "nisc.go.jp", "go.jp"],
+   "urls": [],
+   "search": "Japan government post-quantum cryptography migration target year 2035 interim report (English or Japanese)"
+  },
+  {
+   "id": "plan-SG", "kind": "plan", "region": "SG", "body": "Cyber Security Agency of Singapore",
+   "hosts": ["csa.gov.sg"],
+   "urls": ["https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/"],
+   "search": "CSA Singapore quantum-safe migration timeline for organisations"
+  },
+  {
+   "id": "plan-IN", "kind": "plan", "region": "IN", "body": "Department of Science and Technology",
+   "hosts": ["dst.gov.in", "gov.in", "nic.in"],
+   "urls": ["https://dst.gov.in/sites/default/files/Quantum-Safe-Ecosystem-in-India.pdf"],
+   "search": "India quantum-safe ecosystem roadmap post-quantum migration timeline years"
+  },
+  {
+   "id": "roadmap-IBM", "kind": "roadmap", "company": "IBM",
+   "hosts": ["ibm.com"],
+   "urls": ["https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+            "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance"],
+   "search": "IBM quantum roadmap: processors promised by year, and processors delivered"
+  },
+  {
+   "id": "roadmap-Google", "kind": "roadmap", "company": "Google",
+   "hosts": ["blog.google", "quantumai.google", "research.google"],
+   "urls": ["https://blog.google/technology/research/google-willow-quantum-chip/", "https://quantumai.google/roadmap"],
+   "search": "Google Quantum AI roadmap milestones and what has been achieved"
+  },
+  {
+   "id": "roadmap-Quantinuum", "kind": "roadmap", "company": "Quantinuum",
+   "hosts": ["quantinuum.com"],
+   "urls": ["https://www.quantinuum.com/blog/quantinuums-accelerated-roadmap-to-achieve-universal-fault-tolerant-quantum-computing-by-2030"],
+   "search": "Quantinuum roadmap Helios Sol Apollo years, and Helios launch"
+  },
+  {
+   "id": "pq-traffic", "kind": "metric", "company": "Cloudflare",
+   "hosts": ["blog.cloudflare.com", "radar.cloudflare.com", "cloudflare.com"],
+   "urls": ["https://blog.cloudflare.com/pq-2024/", "https://blog.cloudflare.com/radar-2024-year-in-review/", "https://blog.cloudflare.com/pq-2025/", "https://blog.cloudflare.com/post-quantum-zero-trust/"],
+   "search": "Cloudflare share of human HTTPS traffic using post-quantum key agreement, latest figure"
+  }
+ ]
+}

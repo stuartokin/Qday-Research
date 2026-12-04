@@ -3,6 +3,20 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.5.0: research through the weekly run (Stage 4)
+- **New `scripts/research.mjs`** (tasks and lead pages in `agents/research.json`, prompts `research*.md`): reads
+  official and company pages, Claude finds the items with a quote, the script checks every quote word for word and
+  every year and figure against the quote, OpenAI gives a second opinion; only items both accept are kept. If the
+  lead pages give nothing, a web search on the task's own sites only. Each task monthly in the weekly run (up to
+  £0.60 a week); mode `research` runs them all by hand. Results in `data/research.json`, held items with reasons.
+- **Plan:** Canada, Germany, France, Japan, Singapore and India are added to the race as their official milestones
+  are found (rows marked "auto" in `data/gantt.json`; the hand-made UK, US, EU, Australia and NIST rows are never
+  changed). Their text is stripped of markup; the detail shows the quote and that it was found by AI.
+- **Trends:** "Promised vs delivered" (IBM, Google, Quantinuum: ring = promised, dot = delivered) and "Web traffic
+  protected by post-quantum key agreement" (Cloudflare's figures). Each appears once it has checked data; a tap
+  lists the quotes.
+- **Fixed:** the Plan timeline's long body names ran off the left edge.
+
 ## 2026-12-04 — Version 5.4.0: the weekly run keeps more, finds attacks, re-scores vendors, makes a share image
 - **Serious flaws stay.** New NVD and CISA records with a CVSS score of 9 or more, or on CISA's exploited list
   (KEV), are kept for good (`keepForever`, `foreverScore` in `agents/vulns.json`); others still drop after their
