@@ -127,6 +127,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: ${{ env.MODE == 'restore' && 200 || 1 }}   # restore mode looks at the commits since the failed run
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -152,10 +153,18 @@ jobs:
           path: /tmp/restored
       - name: Put the restored data in place (the run log on main already records that run's cost)
         if: env.MODE == 'restore'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cp data/run.json /tmp/run.json
           cp -r /tmp/restored/. data/
           cp /tmp/run.json data/run.json
+          # a data file a person changed on main since that run (e.g. the version in text.json) keeps main's copy
+          BASE=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.event.inputs.run_id }} --jq .head_sha)
+          for c in $(git rev-list "$BASE..HEAD"); do
+            [ "$(git log -1 --format=%an "$c")" = "qday-weekly[bot]" ] && continue
+            for f in $(git diff-tree --no-commit-id --name-only -r "$c" -- data/); do git checkout HEAD -- "$f" && echo "kept main's $f"; done
+          done
           git diff --stat data/ || true
           git diff -U0 data/vulns.json | head -80 || true
           node -e "const r=require('./data/reword.json');console.log('reworded:',r.changes.map(c=>c.id).join(' '))" || true
