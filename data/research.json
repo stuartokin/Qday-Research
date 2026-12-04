@@ -618,6 +618,255 @@
     "https://unit42.paloaltonetworks.com/2025-unit-42-global-incident-response-report/",
     "https://unit42.paloaltonetworks.com/unit-42-ransomware-retrospective-2024/"
    ]
+  },
+  "ransom-fbi": {
+   "kind": "volume",
+   "date": "2026-12-04",
+   "company": "FBI IC3",
+   "items": [
+    {
+     "year": 2023,
+     "count": 2825,
+     "quote": "In 2023, the IC3 received 2,825 complaints identified as ransomware with adjusted losses of more than $59.6 million.",
+     "url": "https://ic3.gov/annualreport/reports/2023_ic3report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "year": 2022,
+     "count": 2385,
+     "quote": "In 2022, the IC3 received 2,385 complaints identified as ransomware with adjusted losses of more than $34.3 million.",
+     "url": "https://www.ic3.gov/media/pdf/annualreport/2022_ic3report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "year": 2021,
+     "count": 3729,
+     "quote": "In 2021, the IC3 received 3,729 complaints identified as ransomware with adjusted losses of more than $49.2 million.",
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2021_IC3Report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "year": 2019,
+     "count": 2047,
+     "quote": "In 2019, the IC3 received 2,047 complaints identified as ransomware with adjusted losses of over $8.9 million.",
+     "url": "https://ic3.gov/media/pdf/annualreport/2019_ic3Report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [
+    {
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "item": {
+      "year": 2025,
+      "count": 3611,
+      "quote": "Ransomware 3,611 3,156 2,825"
+     },
+     "reason": "year 2025 not in the quote or the page date"
+    },
+    {
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "item": {
+      "year": 2024,
+      "count": 3156,
+      "quote": "Ransomware 3,611 3,156 2,825"
+     },
+     "reason": "year 2024 not in the quote or the page date"
+    },
+    {
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "item": {
+      "year": 2023,
+      "count": 2825,
+      "quote": "Ransomware 3,611 3,156 2,825"
+     },
+     "reason": "year 2023 not in the quote or the page date"
+    },
+    {
+     "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+     "item": {
+      "year": 2024,
+      "count": 3156,
+      "quote": "Ransomware 3,156 2,825 2,385"
+     },
+     "reason": "year 2024 not in the quote or the page date"
+    },
+    {
+     "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+     "item": {
+      "year": 2023,
+      "count": 2825,
+      "quote": "Ransomware 3,156 2,825 2,385"
+     },
+     "reason": "year 2023 not in the quote or the page date"
+    },
+    {
+     "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+     "item": {
+      "year": 2022,
+      "count": 2385,
+      "quote": "Ransomware 3,156 2,825 2,385"
+     },
+     "reason": "year 2022 not in the quote or the page date"
+    },
+    {
+     "url": "https://ic3.gov/annualreport/reports/2023_ic3report.pdf",
+     "item": {
+      "year": 2022,
+      "count": 2385,
+      "quote": "Ransomware 2,825  2,385  3,729"
+     },
+     "reason": "quote not found word for word on the page"
+    },
+    {
+     "url": "https://ic3.gov/annualreport/reports/2023_ic3report.pdf",
+     "item": {
+      "year": 2021,
+      "count": 3729,
+      "quote": "Ransomware 2,825  2,385  3,729"
+     },
+     "reason": "quote not found word for word on the page"
+    },
+    {
+     "url": "https://www.ic3.gov/media/pdf/annualreport/2022_ic3report.pdf",
+     "item": {
+      "year": 2021,
+      "count": 3729,
+      "quote": "Ransomware 2,385  3,729  2,474"
+     },
+     "reason": "quote not found word for word on the page"
+    },
+    {
+     "url": "https://www.ic3.gov/media/pdf/annualreport/2022_ic3report.pdf",
+     "item": {
+      "year": 2020,
+      "count": 2474,
+      "quote": "Ransomware 2,385  3,729  2,474"
+     },
+     "reason": "quote not found word for word on the page"
+    },
+    {
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2021_IC3Report.pdf",
+     "item": {
+      "year": 2020,
+      "count": 2474,
+      "quote": "Ransomware 3,729  2,474  2,047"
+     },
+     "reason": "quote not found word for word on the page"
+    },
+    {
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2021_IC3Report.pdf",
+     "item": {
+      "year": 2019,
+      "count": 2047,
+      "quote": "Ransomware 3,729  2,474  2,047"
+     },
+     "reason": "quote not found word for word on the page"
+    },
+    {
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
+     "item": {
+      "year": 2020,
+      "count": 2474,
+      "quote": "Ransomware 2,474 2,047 1,493"
+     },
+     "reason": "year 2020 not in the quote or the page date"
+    },
+    {
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
+     "item": {
+      "year": 2019,
+      "count": 2047,
+      "quote": "Ransomware 2,474 2,047 1,493"
+     },
+     "reason": "year 2019 not in the quote or the page date"
+    },
+    {
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
+     "item": {
+      "year": 2018,
+      "count": 1493,
+      "quote": "Ransomware 2,474 2,047 1,493"
+     },
+     "reason": "year 2018 not in the quote or the page date"
+    }
+   ],
+   "tried": [
+    "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+    "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+    "https://ic3.gov/annualreport/reports/2023_ic3report.pdf",
+    "https://www.ic3.gov/media/pdf/annualreport/2022_ic3report.pdf",
+    "https://www.ic3.gov/Media/PDF/AnnualReport/2021_IC3Report.pdf",
+    "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
+    "https://ic3.gov/media/pdf/annualreport/2019_ic3Report.pdf"
+   ]
+  },
+  "ransom-leak": {
+   "kind": "volume",
+   "date": "2026-12-04",
+   "company": "Emsisoft",
+   "items": [
+    {
+     "year": 2023,
+     "count": 5422,
+     "quote": "RansomLook.io 2023 2024 2025 Claimed victims 5422 6034 8835",
+     "url": "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
+     "title": "The State of Ransomware in the U.S.: Report and Statistics 2025 2025 Ransomware Statistics",
+     "date": "2026-01-07",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "year": 2024,
+     "count": 6034,
+     "quote": "RansomLook.io 2023 2024 2025 Claimed victims 5422 6034 8835",
+     "url": "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
+     "title": "The State of Ransomware in the U.S.: Report and Statistics 2025 2025 Ransomware Statistics",
+     "date": "2026-01-07",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "year": 2025,
+     "count": 8835,
+     "quote": "RansomLook.io 2023 2024 2025 Claimed victims 5422 6034 8835",
+     "url": "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
+     "title": "The State of Ransomware in the U.S.: Report and Statistics 2025 2025 Ransomware Statistics",
+     "date": "2026-01-07",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [],
+   "tried": [
+    "https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
+    "https://www.emsisoft.com/en/blog/46288/the-state-of-ransomware-in-the-u-s-report-and-statistics-2024/"
+   ]
   }
  },
  "label": "Found by AI on the page named and checked by script: every quote is on the page word for word, every year and figure is in its quote, and a second AI agreed. Not checked by a person.",
