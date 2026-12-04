@@ -55,9 +55,13 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Stage 4 results:** read `data/research.json` after the research run: which tasks found items, what was held
-  and why. Japan has no lead page (search only); Germany's lead is a guess at BSI's page. Add better leads to
-  `agents/research.json` if a country finds nothing.
+- **Stage 4 results (first research run, 4 Dec 2026, £0.88 after a £0.80 run that failed one page test):** France
+  (2027, 2030) and Singapore (2027, 2031, 2035) joined the Plan race. Canada found only its 2035 milestone and
+  Germany only 2030 milestones (two different years are needed), Japan found nothing (no lead page) and India's PDF
+  could not be read. Better lead pages for these in `agents/research.json` would fill them. IBM 11, Google 3,
+  Quantinuum 5 items; Cloudflare traffic 2% (Apr 2024) to over 50% (Oct 2025). Tasks repeat monthly.
+- **Readiness:** 23 of 40 vendors still have no checked sentences; the Readiness pass will not retry them for 90
+  days (`everyDays`). The re-score did the 17 that have them (£0.72; two with a disputed part kept).
 - **UI, pictures first:** done in 4.2.0 for Clocks, Trends, Stack, Plan, Threats and Readiness (Stuart, 4 Dec 2026:
   "go for it all in one go"). Still to do: Learn; a "what if" slider on Trends; Explain it / Tech details layers on
   the other tabs' key numbers; the Clocks counters could become a compact strip.

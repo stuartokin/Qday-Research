@@ -114,3 +114,7 @@
 44. **Clean AI-found text once, where it enters the page** (4 Dec 2026). Plan rows were written by hand, so a dozen
     places print them without escaping. Rather than escape each (and risk double escaping), rows the weekly run adds
     are stripped of markup characters once on load (`cleanAutoGantt`), and the rig feeds a row full of tags to prove it.
+45. **A page check that counts charts exactly fails when real data adds more** (4 Dec 2026). The first research run
+    (£0.80) was not published because a check expected exactly two Trends charts; with research data there are four.
+    Checks on things data can add say "at least". Its results were kept as an artifact, which this sandbox cannot
+    download, so it was run again.
