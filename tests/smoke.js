@@ -522,6 +522,15 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'removed', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
+  // 5.9.1: every window width between phone and laptop: never wider than the screen, the menu reachable, the name on one line
+  { const ctx = await browser.newContext({ viewport: { width: 700, height: 800 } }); const page = await ctx.newPage();
+    await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); } catch (e) {} });
+    for (const w of [661, 700, 760, 820, 900, 1000, 1100, 1199]) {
+      await page.setViewportSize({ width: w, height: 800 }); await page.goto(base + '/'); await page.waitForTimeout(400);
+      const r = await page.evaluate(() => { const m = document.getElementById('menuBtn').getBoundingClientRect(), wm = document.querySelector('.appbar .wordmark').getBoundingClientRect();
+        return { wide: document.documentElement.scrollWidth - innerWidth, menu: m.right <= innerWidth, oneLine: wm.height < 30 }; });
+      T(`w${w}`, '/', 'not wider than the screen, menu on screen, name on one line', r.wide <= 1 && r.menu && r.oneLine, JSON.stringify(r)); }
+    await ctx.close(); }
   // Nothing from the archived v3.5 page is lost: every piece of its words is somewhere on the new page (any tab;
   // blocks have moved, e.g. the Mosca test to Your exposure). The panes must still read exactly the same.
   if (COMPARE) for (const dev of DEVICES) {

@@ -174,6 +174,9 @@
 .qpop .qa1{margin:0 0 6px;font-size:14.5px;line-height:1.5}.qpop .qa1 b.q{color:var(--threat)}.qpop .qa1 b.d{color:var(--defence)}
 .qpop .qa2{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
 .qpop .qnot{margin:0 0 8px;font-weight:600;font-size:12.5px}
+/* 5.9.1: the name never breaks over two lines (it did at 700-900 px beside the long header chip) */
+.appbar .wordmark{white-space:nowrap;flex-shrink:0}
+@media(max-width:860px){.qchip small,.qchip .qhd{display:none}}   /* and the header chip is shortened, so the menu stays on screen */
 @media(max-width:699px){.qchip small,.qchip .qhd{display:none}.qchip{font-size:11.5px;padding:5px 10px}.appbar .wordmark{white-space:nowrap}.appbar .wordmark span{display:none}}
 @media(max-width:360px){.qchip .qi{display:none}.appbar{gap:6px}}
 @media(min-width:1200px){

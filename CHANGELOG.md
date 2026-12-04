@@ -7,6 +7,9 @@ Newest first. The page shows its version at the foot of every tab and in the cha
 - **Clock cards no longer squeezed** on screens 661–1199 px wide (tablets, an iPad held sideways, small laptop
   windows): the two clocks sit side by side and the headroom box goes full width below them. Before, three columns
   squeezed the clock cards to a word a line. New rig check: "clock cards are not squeezed" on every device.
+- **Header fits from 661 to 860 px**: the page was up to 95 px wider than the screen there, pushing the ⋮ menu off
+  the edge; the header chip is now shortened below 861 px and the name never wraps. New rig check across eight window
+  widths (661 to 1199 px).
 
 ## 2026-12-04 — Version 5.9.0: claims reworded to say no more than their sources
 - Claims whose sources support only part of them can be **rewritten sentence by sentence**, each sentence with its
