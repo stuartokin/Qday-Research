@@ -39,7 +39,8 @@
   "impact": "Boeing’s parts business breached; ICBC (the world’s largest bank) had its US unit disrupted, affecting Treasury-market trades; Comcast Xfinity notified 35,879,455 individuals; DP World Australia’s ports were halted for days.",
   "prevented": "As a zero-day, rapid patching plus immediate session invalidation was the practical defence; binding sessions to client attributes and alerting on anomalous session reuse would have limited the damage.",
   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a",
-  "src": "CISA AA23-325A"
+  "src": "CISA AA23-325A",
+  "story": "hard"
  },
  {
   "akind": "crypto",
@@ -109,7 +110,8 @@
   "impact": "NHS disruption estimated at £92m with ~19,000 appointments cancelled; global manufacturing and logistics halts — encryption used as a weapon of denial rather than confidentiality",
   "prevented": "The MS17-010 patch (available two months earlier), disabling SMBv1, network segmentation, and offline backups — the kill-switch domain registration by a researcher limited the spread.",
   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-106a",
-  "src": "CISA DPRK guidance (AA20-106A)"
+  "src": "CISA DPRK guidance (AA20-106A)",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -123,7 +125,8 @@
   "impact": "Maersk, Merck, FedEx TNT and many others crippled; Maersk alone rebuilt 45,000 PCs and 4,000 servers — encryption weaponised purely to destroy",
   "prevented": "MS17-010 patching, supply-chain scrutiny of update servers, network segmentation and credential hygiene (LAPS/limited admin reuse) to stop Mimikatz lateral movement, and tested offline backups.",
   "url": "https://en.wikipedia.org/wiki/2017_Ukraine_ransomware_attacks",
-  "src": "Attribution & impact record (Wikipedia summary of official attributions)"
+  "src": "Attribution & impact record (Wikipedia summary of official attributions)",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -137,7 +140,8 @@
   "impact": "Widespread fuel shortages and panic buying; $4.4m ransom paid (partially recovered by the US DoJ); the case that put ransomware on the critical-infrastructure policy map",
   "prevented": "MFA on all remote access, disabling dormant accounts, IT/OT segmentation so an IT compromise need not stop physical operations, and rehearsed OT-safe shutdown/restart procedures.",
   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a",
-  "src": "CISA DarkSide advisory (AA21-131A)"
+  "src": "CISA DarkSide advisory (AA21-131A)",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -151,7 +155,8 @@
   "impact": "US claims and pharmacy processing crippled for weeks; ~$22m ransom paid (data still not returned; a second gang demanded more); UnitedHealth advanced $9bn+ to struggling providers; total costs estimated well beyond $1.5bn",
   "prevented": "MFA on every remote-access portal (the CEO told Congress this single gap enabled the attack), post-acquisition security integration, segmentation to contain lateral movement, and tested offline backups so payment is never the recovery plan.",
   "url": "https://www.congress.gov/crs_external_products/IN/HTML/IN12330.web.html",
-  "src": "Congressional Research Service"
+  "src": "Congressional Research Service",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -165,7 +170,8 @@
   "impact": "Roughly 60 MSPs and up to 1,500 client businesses encrypted worldwide (Swedish supermarket chain Coop closed ~800 stores); the definitive demonstration that one management-tool compromise scales to thousands of victims",
   "prevented": "Rapid vendor shutdown limited the blast radius; structurally — hardened update/signing pipelines, MSP tooling isolated from the open Internet, and least-privilege agent design.",
   "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
-  "src": "Incident summary (Fluid Attacks)"
+  "src": "Incident summary (Fluid Attacks)",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -179,7 +185,8 @@
   "impact": "Slaughterhouse operations stopped across three countries; JBS paid $11m in Bitcoin to prevent data release and speed recovery — food supply joined fuel (Colonial, weeks earlier) on the critical-infrastructure ransomware map",
   "prevented": "Credential hygiene and MFA (the leaked-credential entry route), egress monitoring to catch multi-month exfiltration, and segmentation between corporate IT and plant systems.",
   "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
-  "src": "Incident summary (Fluid Attacks)"
+  "src": "Incident summary (Fluid Attacks)",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -193,7 +200,8 @@
   "impact": "Tax and customs systems down for months, import/export paralysed, public-sector pay disrupted; President Chaves declared a national emergency — ransomware escalated from corporate crime to an instrument capable of destabilising a state",
   "prevented": "Basic hardening at scale across government estates — patched perimeters, MFA, segmentation between ministries — and rehearsed continuity plans; the episode drove US bounty programmes against Conti’s operators.",
   "url": "https://www.getastra.com/blog/security-audit/ransomware-attack-statistics/",
-  "src": "Incident record (Astra statistics compilation)"
+  "src": "Incident record (Astra statistics compilation)",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -207,7 +215,8 @@
   "impact": "Government agencies, airlines, the BBC, payroll providers and universities among 2,500+ victims; 95M+ people’s data exposed — proof that a ransomware business no longer needs ransomware",
   "prevented": "Rapid patching of edge/file-transfer systems, minimising data retained in transfer platforms, egress monitoring — and treating managed file transfer as tier-zero attack surface.",
   "url": "https://socradar.io/resources/radar/major-cyber-attacks/",
-  "src": "SOCRadar incident record"
+  "src": "SOCRadar incident record",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -221,7 +230,8 @@
   "impact": "~$100m hit and nine days of manual operations — slot machines, room keys and check-in all failed; MGM refused to pay",
   "prevented": "Phishing-resistant identity verification for help-desk resets, MFA that cannot be reset by phone, and privileged-access segmentation — the human perimeter, not the cryptographic one.",
   "url": "https://www.techtarget.com/searchsecurity/tip/The-biggest-ransomware-attacks-in-history",
-  "src": "TechTarget incident record"
+  "src": "TechTarget incident record",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -235,7 +245,8 @@
   "impact": "Caesars paid roughly $15m — half the demand — avoiding MGM-style disruption but funding the ecosystem; the pair became the case study in pay-vs-refuse economics",
   "prevented": "The same help-desk hardening as MGM plus third-party-supplier identity controls — and data minimisation in loyalty databases.",
   "url": "https://www.techtarget.com/searchsecurity/tip/The-biggest-ransomware-attacks-in-history",
-  "src": "TechTarget incident record"
+  "src": "TechTarget incident record",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -249,7 +260,8 @@
   "impact": "$27m+ costs per SEC filings with disruption running into 2024 — a reminder that compromising an OT/building-systems vendor threatens every site running its products",
   "prevented": "ESXi hardening and segmentation, regional network isolation to contain lateral spread, and supplier-side scrutiny of what sensitive customer facility data vendors retain.",
   "url": "https://www.bleepingcomputer.com/news/security/johnson-controls-says-ransomware-attack-cost-27-million-data-stolen/",
-  "src": "BleepingComputer / SEC filing"
+  "src": "BleepingComputer / SEC filing",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -263,7 +275,8 @@
   "impact": "Sales, financing and parts systems down ~ two weeks; ~$25m ransom reportedly paid and dealer losses estimated beyond $1bn — vendor-concentration risk made vivid",
   "prevented": "For the vendor: hardened restoration procedures (the second hit came mid-recovery); for the sector: contingency processes and contractual security assurance where one SaaS platform is a single point of failure.",
   "url": "https://www.bleepingcomputer.com/news/security/cdk-global-outage-caused-by-blacksuit-ransomware-attack/",
-  "src": "BleepingComputer"
+  "src": "BleepingComputer",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -277,7 +290,8 @@
   "impact": "Thousands of operations and appointments postponed across south-east London, a national blood-stock appeal, £33m in costs, ~400GB of data on ~1m patients leaked when the $50m demand was refused — and an unexpected patient death investigation citing the attack",
   "prevented": "Resilience by design in clinical suppliers: segmentation, tested manual fallback for blood sciences, restoration-time objectives measured in hours — plus the NHS supplier-security levers now being strengthened.",
   "url": "https://www.techtarget.com/searchsecurity/tip/The-biggest-ransomware-attacks-in-history",
-  "src": "TechTarget / NHS reporting"
+  "src": "TechTarget / NHS reporting",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -291,7 +305,8 @@
   "impact": "Roughly £300m operating-profit impact, weeks of empty shelves and suspended online trade — with Co-op, rated a Category 2 event (£270–440m) by the UK Cyber Monitoring Centre and cited by the Bank of England",
   "prevented": "Identity verification for help-desk resets at third-party providers, MFA resistant to social engineering, and rehearsed retail continuity (manual logistics, inventory fallback).",
   "url": "https://www.computerweekly.com/news/366626336/MS-Co-op-attacks-a-Category-2-cyber-hurricane-say-UK-experts",
-  "src": "Computer Weekly / Cyber Monitoring Centre"
+  "src": "Computer Weekly / Cyber Monitoring Centre",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -305,7 +320,8 @@
   "impact": "Food availability problems across stores for weeks, particularly in remote communities; combined with M&S it forms the CMC’s Category 2 systemic retail event",
   "prevented": "The same help-desk identity controls — and Co-op’s rapid self-isolation is itself the lesson: pre-authorised, rehearsed disconnect decisions limit encryption at the cost of shorter, controlled disruption.",
   "url": "https://www.computerweekly.com/news/366626336/MS-Co-op-attacks-a-Category-2-cyber-hurricane-say-UK-experts",
-  "src": "Computer Weekly / Cyber Monitoring Centre"
+  "src": "Computer Weekly / Cyber Monitoring Centre",
+  "story": "hard"
  },
  {
   "akind": "ransom",
@@ -319,7 +335,8 @@
   "impact": "£50m/week losses, 5,000+ UK supply-chain organisations affected, a £1.5bn government loan guarantee, a measurable drag on UK GDP — rated Category 3 by the Cyber Monitoring Centre at £1.9bn",
   "prevented": "Publicly unconfirmed root cause limits firm lessons; the CMC highlights OT/IT dependency mapping, supplier-shock planning and restart engineering — the systemic-risk lens now shaping UK policy, including for energy.",
   "url": "https://www.computerweekly.com/news/366633395/Jaguar-Land-Rover-attack-to-cost-UK-19bn-say-cyber-monitors",
-  "src": "Computer Weekly / Cyber Monitoring Centre"
+  "src": "Computer Weekly / Cyber Monitoring Centre",
+  "story": "hard"
  },
  {
   "akind": "crypto",
@@ -347,6 +364,7 @@
   "impact": "A single victim and modest demand — the significance is the template: intrusion economics change when the operator cost per attack approaches zero, and June 2026 already saw ransomware incidents up 33% year-on-year",
   "prevented": "Patch and never internet-expose AI-development tooling; least-privilege database access; egress monitoring — and tested backups, since encryption-less destruction leaves nothing to decrypt.",
   "url": "https://research.checkpoint.com/2026/13th-july-threat-intelligence-report/",
-  "src": "Check Point Research"
+  "src": "Check Point Research",
+  "story": "hard"
  }
 ]

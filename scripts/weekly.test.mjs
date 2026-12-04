@@ -117,3 +117,34 @@ test('a real attack from a primary source becomes a diamond with an AI-rated imp
   assert.ok(primarySource({ url: 'https://www.ncsc.gov.uk/news/x', from: 'NCSC news' }, ['ncsc\\.gov\\.uk']));
   assert.equal(attackOf({ ...it, impact: 99 }, { url: 'https://eprint.iacr.org/2026/1', from: 'IACR ePrint' }).impact, 10);
 });
+
+// 5.8.0: a calmer clock
+import { reviewDue, strongEvidence, isPreprint, combine as clockCombine } from './clock.mjs';
+test('the clock is reviewed at most once every 28 days', () => {
+  const rules = { minDaysBetweenReviews: 28 };
+  const pos = [{ kind: 'original', date: '2026-07-16' }, { kind: 'ai', date: '2026-12-04' }];
+  assert.deepEqual(reviewDue(pos, '2026-12-20', rules), { due: false, next: '2027-01-01' });
+  assert.equal(reviewDue(pos, '2027-01-01', rules).due, true);
+  assert.equal(reviewDue(pos.slice(0, 1), '2026-12-05', rules).due, true);
+  assert.equal(reviewDue(pos, '2026-12-05', {}).due, true);
+});
+test('preprints alone are weak evidence and move the clock by only a few months', () => {
+  assert.equal(isPreprint('https://arxiv.org/abs/2505.15917'), true);
+  assert.equal(isPreprint('https://eprint.iacr.org/2025/1'), true);
+  assert.equal(isPreprint('https://www.nature.com/articles/x'), false);
+  const pre = { kind: 'estimate', source: { url: 'https://arxiv.org/abs/1' } };
+  const pub = { kind: 'hardware', source: { url: 'https://www.nature.com/articles/x' } };
+  const pol = { kind: 'deadline', source: { url: 'https://www.ncsc.gov.uk/x' } };
+  assert.equal(strongEvidence([pre, pol]), false);
+  assert.equal(strongEvidence([pre, pub]), true);
+  const prev = { earliest: '2035-01', likely: '2037-12', latest: '2041-01' };
+  const op = (m) => ({ earliest: '2034-01', likely: '2036-12', latest: '2040-01', reasoning: 'A long enough piece of reasoning for the test, over forty characters.', signals: ['s1'], model: m });
+  const rules = { maxMonthsWithoutAgreement: 12, weakEvidenceMonths: 3 };
+  const one = [op('a'), { ...op('b'), likely: '2037-12', earliest: '2035-01', latest: '2041-01' }];
+  const weak = clockCombine(prev, one, { rules, signalIds: new Set(['s1']), date: '2027-01-04', strong: false });
+  const strong = clockCombine(prev, one, { rules, signalIds: new Set(['s1']), date: '2027-01-04', strong: true });
+  const months = (a, b) => { const [y1, m1] = a.split('-'), [y2, m2] = b.split('-'); return (y1 - y2) * 12 + (m1 - m2); };
+  assert.ok(weak.position && strong.position);
+  assert.ok(Math.abs(months(weak.position.likely, prev.likely)) <= 3, 'weak evidence moved more than 3 months');
+  assert.ok(Math.abs(months(strong.position.likely, prev.likely)) >= Math.abs(months(weak.position.likely, prev.likely)));
+});

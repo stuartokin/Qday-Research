@@ -3,6 +3,39 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.8.0: after the expert review (a calmer clock, two Threats stories, Mosca headroom, a Readiness gate)
+- **A calmer clock.** Q-Day dates are shown to the quarter (Q4 2037), not the month, everywhere on the page, the
+  header chip, the demo, Your exposure and the weekly share image. The weekly run now reconsiders the clock **once a
+  month** (`minDaysBetweenReviews` 28 in `data/clock.json`) using everything found since the last review; when the
+  only new evidence is preprints, policy or news, a move is capped at **3 months** (`weakEvidenceMonths`), against 12
+  for a hardware demonstration or a peer-reviewed or official estimate. The clock prompt says so. The page says
+  "Reviewed once a month … next review on or after …".
+- **Q-Day defined beside the clock**, with the method in three lines (two AIs, range covering both, monthly, capped
+  moves, demonstrations above preprints, shown to the quarter).
+- **Headroom by data lifetime (Mosca).** The headroom box keeps the deadline-to-Q-Day gap but calls it what it is,
+  headroom for short-lived data, and lists data that must stay secret 5 and 10 years: today 3.1 and 8.1 years late.
+  The header chip, timeline and share image say "short-lived data"; the share image adds the ten-year line.
+- **Threats: two stories.** A Story switch above the landscape: *Cryptographic breaks* (keys stolen or forged,
+  certificates, weak algorithms, backdoors), *Why migration is hard* (Log4Shell, Citrix Bleed, regreSSHion,
+  SpookySSL, the OpenSSL CMS overflow, the FortiCloud and SimpleHelp bypasses and all ransomware, with the ransomware
+  haze) or *Both* (the default). The sentence at the top is rewritten for each and no longer claims every item was
+  fixed by replacing cryptography. Data: `"story": "hard"` in `vulns.json` and `attacks.json`.
+- **Readiness gate.** The vendor and organisation scores are hidden until the reader accepts that they are
+  AI-managed, may be wrong and are not checked by a person (remembered for the visit). A **right of reply** link
+  opens a GitHub issue titled "Vendor right of reply: …", on the gate and in every vendor's panel, which now opens with
+  an AI-score label.
+- **What each tab rests on.** A line at the foot of each tab counts its claims: checked word for word, partly
+  checked, our own judgement, not yet checked, withdrawn.
+- **Small fixes.** The US row is "NSA CNSA 2.0 (national security systems) / NSM-10" (chart label "CNSA 2.0 (NSS)");
+  the ransomware key says leak-site trackers count differently and this one is at the high end; the share image
+  carries the full personal-capacity disclaimer.
+- **Confirmed claims: the quote finder did not help, and a bug was found.** The quote finder (mode `quotes`, £0.87)
+  asked about 131 partly checked or unquoted claims and found no new word-for-word support: those claims say more
+  than their sources do, so they need rewording or better sources, not more searching. The same run showed that a
+  temporary error (NVD rate-limiting, a 504 from the EU site) turned nine checked claims into withdrawn ones.
+  Fixed: a rate limit, server error or timeout now keeps the last good result for up to 28 days, marked with the
+  failure (`failedCheck` in `scripts/sources-check.mjs`); the nine were restored (140 confirmed, 262 partly).
+
 ## 2026-12-04 — Version 5.7.0: one Plan chart, full screen for every chart, ransomware volume back
 - **Plan:** "Deadlines by country" and "All milestones vs Q-Day" are one chart, *Deadlines vs Q-Day, by country*, in
   the country card: a row per country with its migration bar (faint before today), milestones (hover for the

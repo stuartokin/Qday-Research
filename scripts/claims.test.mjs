@@ -88,3 +88,17 @@ test('quote finder: "partly" is never shown as confirmed; searched sources are n
   await backfill({ claims: [c], ask, prompt: 'p', today, read, log: () => {} });
   assert.equal(calls, 1);
 });
+
+// 5.8.0: a temporary failure keeps the last good check for up to 28 days
+import { failedCheck, transient } from './sources-check.mjs';
+test('a rate limit or server error does not undo a confirmed source; a dead link or an old result does', () => {
+  const s = { url: 'https://x', status: 'confirmed', checked: '2026-12-01', quote: 'q' };
+  assert.equal(transient('the site answered 429'), true);
+  assert.equal(transient('the site answered 504'), true);
+  assert.equal(transient('the site answered 404'), false);
+  const kept = failedCheck(s, { ok: false, kind: 'blocked', note: 'the site answered 429' }, '2026-12-04');
+  assert.equal(kept.status, 'confirmed'); assert.equal(kept.failed.kind, 'blocked'); assert.equal(kept.checked, '2026-12-01');
+  assert.equal(failedCheck(s, { ok: false, kind: 'link-broken', note: 'the site answered 404' }, '2026-12-04').status, 'link-broken');
+  assert.equal(failedCheck(s, { ok: false, kind: 'blocked', note: 'the site answered 429' }, '2027-02-01').status, 'blocked');
+  assert.equal(failedCheck({ ...s, status: 'quote-missing' }, { ok: false, kind: 'blocked', note: 'the site answered 429' }, '2026-12-04').status, 'blocked');
+});

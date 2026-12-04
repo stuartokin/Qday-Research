@@ -60,7 +60,7 @@
       (V.length>16?`<button type="button" class="eopt emore" data-more="1">${escH(vAll?TX('dHeatLess'):dTX('dHeatMore',{n:V.length}))}</button>`:'');
     const r=result(),res=$('expRes');
     if(!r){res.innerHTML=`<h3>${escH(ux('resultTitle'))}</h3><p class="ewait">${escH(ux('resultWait'))}</p>`;return;}
-    const sum=r.x+r.y,diff=sum-r.z,qd=fmtYM(clockNow[AXES[scen]]);
+    const sum=r.x+r.y,diff=sum-r.z,qd=fmtQ(clockNow[AXES[scen]]);
     const g=gantt.find(x=>x.region===(A.country||'UK'))||gantt[0],end=g.end,safe=r.qy-r.x,dl=Math.min(end,safe);
     const sec=A.sector&&A.sector!=='oth'&&typeof secStats==='function'?secStats().find(s=>s.k===A.sector):null;
     const pv=picked.map(n=>V.find(v=>v.n===n)).filter(Boolean),low=pv.slice().sort((a,b)=>a.t-b.t)[0];

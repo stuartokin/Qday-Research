@@ -68,6 +68,16 @@ async function readAll(urls, log) {
   return out;
 }
 
+// A temporary failure (rate limit, server error, timeout) does not undo an earlier good check (5.8.0): the last
+// result is kept, marked with the failure, for up to GRACE_DAYS after it was last read; then the failure counts.
+export const GRACE_DAYS = 28;
+export const transient = note => /\b(429|5\d\d)\b|time(d)? ?out|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|socket hang up|fetch failed|aborted/i.test(String(note || ''));
+export function failedCheck(s, p, today) {
+  const good = ['confirmed', 'partial'].includes(s.status), age = (Date.parse(today) - Date.parse(s.checked || 0)) / 864e5;
+  if (good && transient(p.note) && age <= GRACE_DAYS) return { ...s, failed: { date: today, kind: p.kind, note: p.note } };
+  return { ...s, status: p.kind, note: p.note, checked: today };
+}
+
 export async function checkAll({ claims, limit = Infinity, today, log = console.log }) {
   const urls = [...new Set(claims.flatMap(c => c.sources.map(s => s.url)))].slice(0, limit);
   const pages = await readAll(urls, log);
@@ -75,8 +85,9 @@ export async function checkAll({ claims, limit = Infinity, today, log = console.
     c.sources = c.sources.map(s => {
       const p = pages.get(s.url);
       if (!p) return s;
-      if (!p.ok) return { ...s, status: p.kind, note: p.note, checked: today };
+      if (!p.ok) return failedCheck(s, p, today);
       const a = assess(c, s, p.text, today);
+      delete a.failed;
       if (p.viaNote) a.note = [p.viaNote, a.note].filter(Boolean).join(' ');
       if (s.fingerprint && s.fingerprint !== p.fingerprint) a.changed = today;
       return { ...a, fingerprint: p.fingerprint };

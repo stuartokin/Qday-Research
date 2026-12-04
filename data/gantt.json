@@ -25,7 +25,8 @@
  },
  {
   "region": "US",
-  "body": "CNSA 2.0 / NSM-10",
+  "body": "NSA CNSA 2.0 (national security systems) / NSM-10",
+  "short": "CNSA 2.0 (NSS)",
   "start": 2027,
   "end": 2035,
   "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",

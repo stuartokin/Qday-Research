@@ -123,6 +123,39 @@ The AIs are asked for the same format (RULES.md rule 11).
   (only when `research.tasks` has data); `rsItem` builds the side-panel items.
 - Mode `research` in the workflow runs every task (`--all`) at the budget given; the full run does those due.
 
+### Version 5.8.0: after the expert review
+- **Clock cadence** (`scripts/clock.mjs`, `scripts/weekly.mjs` step 4): `reviewDue(positions, today, rules)` says
+  whether `rules.minDaysBetweenReviews` (28) have passed since the last `kind: 'ai'` position; if not, the run notes
+  the next review date and keeps the week's signals for it. A review sees every signal since the last AI position
+  (`fresh`), each marked "(preprint)" where `isPreprint(url)` (arXiv, IACR ePrint, SSRN, bioRxiv, ResearchGate,
+  preprints.org). `strongEvidence(fresh)` is true when any is a `hardware`, `estimate` or `attack` signal not on a
+  preprint server; otherwise `combine(…, {strong:false})` caps every axis at `rules.weakEvidenceMonths` (3). Tests in
+  `scripts/weekly.test.mjs`.
+- **Quarters**: `fmtQ` (app.js, wording `qFmt`) for clock dates only; `fmtYM` stays for months of data (pq traffic,
+  score dates). `scripts/share-image.mjs` `ym` writes quarters too. The takeaways prompt asks for quarters.
+- **Q-Day definition** `#qDef` (`qDef` in text.json), placed after `#scenWrap` (heroBuild moves it with the controls);
+  the cadence line `.mcad` (`clockCadence`) in `#motion`.
+- **Mosca headroom**: `mosLives()` (app.js) = (Q-Day − NCSC deadline) − each lifetime in `hLives` ("5 10");
+  `setBuffer` writes `#bufLives` under the headroom note (`hLivesHead`, `hLife`, `hLifeOk`, `hLifeLate`).
+- **Threat stories**: `thF.story` ('both' by default), `thStoryOf(x)` ('hard' when `x.story==='hard'`, else
+  'crypto'), `thOk` filters by it; `setThStory(s)` updates the buttons `#thStory`, the sentence `#thWhy`
+  (`thWhy_both|crypto|hard`), the chart, lists and year strip, and turns ransomware attacks on for 'hard'/'both'.
+  The haze and its key show only when `volShown()` (not off, has data, story not 'crypto'). New records from NVD have
+  no story, so count as cryptographic.
+- **Readiness gate**: `vendGate()`/`vendOpen()`/`vendAccept()` (app.js); sessionStorage `qdVendGate`; while gated,
+  `#view-vendors.gated` hides every child but `.vhead`, `.vdesc`, `.aidisc` and `#vGate` (dash.css), and the vendor
+  charts are not drawn until accepted. `replyLink(name)` builds the right-of-reply issue (`vgReplyTitle`,
+  `vgReplyBody`); each vendor panel starts with `.vailbl` (`vAiLbl`). The smoke test accepts the gate in every context
+  (init script) and checks the gate itself once with it removed.
+- **Rests on**: `RESTS` (app.js) maps each tab to its data files (or file:key); `restsOn()` counts their claims by
+  status and appends `.restson` to the tab (`rests*` in text.json; amber edge when over half is partly checked or
+  our judgement).
+- **Temporary failures** (`failedCheck`, `transient` in `scripts/sources-check.mjs`): when a source that was confirmed
+  or partly confirmed cannot be read because of a 429, a 5xx, a timeout or a network error, the source keeps its
+  status and its `checked` date and gains `failed {date, kind, note}`; after `GRACE_DAYS` (28) from the last good read
+  the failure counts. A 404 or a refusal counts at once. The next good read clears `failed`.
+- **Gantt**: a row may carry `short`, used as the chart label (US: "CNSA 2.0 (NSS)").
+
 ### Version 5.7.0: one Plan chart, full screen, ransomware volume
 - **Plan** (`buildRace`, `drawGantt` in app.js): `buildRace` writes the chips into `#raceHead` and moves the old
   `#secGantt .chart` (h3, csub, `#chartGantt`, `#ganttInfo`, legend, takeaway, sources) into `#planRace` (class

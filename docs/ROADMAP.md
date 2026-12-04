@@ -3,6 +3,9 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: **5.8.0**: after the expert review: quarters and a monthly clock (preprints capped at 3 months), Q-Day
+  definition beside the clock, Mosca headroom by data lifetime, two Threats stories, CNSA 2.0 label, ransomware tracker
+  note, disclaimer on the share image, Readiness gate with right of reply, "rests on" line per tab, quote finder run.
 - 2026-12-04: **5.7.0**: one Plan chart (deadlines vs Q-Day, by country, with hover); full screen for every chart;
   Trends "All"; ransomware volume as two shades (FBI complaints; leak-site victims), sourced through the research.
 - 2026-12-04: **5.6.0**: Threats review (key above the chart, tiles first, one sortable list opening the side
@@ -60,6 +63,12 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
+- **Partly checked claims (262):** the quote finder found nothing more on 4 Dec 2026 (£0.87). Next step is to reword
+  claims to what their sources say (biggest groups: vendors 69, attacks 48, vulns 35, evidence 25), a person's job
+  or a proposal for Stuart.
+- **Right of reply (5.8.0):** replies arrive as GitHub issues titled "Vendor right of reply: …". Nothing answers them
+  automatically: read each, check the source, then run mode `readiness` or `rescore` for that vendor.
+- **Clock:** next monthly review on or after 1 Jan 2027 (the weekly run notes it until then).
 - **Ransomware volume (5.7.0, 4 Dec 2026):** tasks `ransom-fbi` (IC3 annual reports 2019–2025, PDFs) and
   `ransom-leak` (Emsisoft's yearly reports, RansomLook.io counts) dispatched by hand on 4 Dec; each shade appears
   once three years are checked. First run (£0.26): leak-site 2023–2025 (5,422 / 6,034 / 8,835) and FBI 2019, 2021–2023;
@@ -92,6 +101,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-04 (Stuart): from the review, do 1 (calmer clock), 2 (two Threats stories), 4 (Mosca headroom), 7 (more
+  confirmed claims, say which tabs rest on judgement) and 8 (small fixes); not 3, 5 or 6. Not concerned about
+  cryptocurrency. Vendor scores hidden until the reader accepts they are AI-managed, with a right of reply.
 - 2026-12-04 (Stuart): go ahead with Stage 3; Stage 4 through the weekly run. One-off re-score of all vendors capped
   at £5.
 - 2026-12-04 (Stuart): do all of stages 1–4 and suggestions 1–10; keep the conference intro video; browser voice is

@@ -32,6 +32,8 @@ const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?escH(u):'#';
 function monthsBetween(a,b){const[ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return(by-ay)*12+(bm-am);}
 function fmtYM(s){const[y,m]=String(s).split('-');return fmtMonth(Date.UTC(+y,(+m||1)-1,1));}
+// Clock dates are shown to the quarter (5.8.0): a month would claim more precision than the evidence has
+function fmtQ(s){const[y,m]=String(s).split('-');return m?fillTX('qFmt',{q:Math.floor((+m-1)/3)+1,y}):String(s);}
 const DIR={closer:'Closer',further:'Further',none:'No change',disputed:'AIs disagree'};
 // Source checks (data/claims.json, scripts/sources-check.mjs): a badge per claim, the checked quote when there is one
 const CLAIMS=new Map(((window.claims&&claims.claims)||[]).map(c=>[c.id,c]));
@@ -71,6 +73,22 @@ const curVerdict=h=>[...(h||[])].reverse().find(x=>x.agreed)||null;
 function reportLink(what,url){const u=TX('reportIssueUrl');if(!u)return'';
   const q=`?title=${encodeURIComponent('Error report: '+what)}&body=${encodeURIComponent(`What is wrong (and a source if you have one):\n\n\n---\nItem: ${what}\nPage: ${location.href}${url?'\nSource: '+url:''}`)}`;
   return `<a class="rpt" href="${safeUrl(u+q)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Report an error ↗</a>`;}
+// Vendors' right of reply (5.8.0): a public GitHub issue titled for the vendor, words in data/text.json
+function replyLink(name){const u=TX('reportIssueUrl');if(!u)return'';
+  const q=`?title=${encodeURIComponent(fillTX('vgReplyTitle',{v:name||''}))}&body=${encodeURIComponent(fillTX('vgReplyBody',{v:name||'',p:location.href}))}`;
+  return `<a class="rpt vreply" href="${safeUrl(u+q)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(TX('vgReply'))}</a>`;}
+/* Readiness gate (5.8.0): the vendor and organisation scores are AI-managed and may be wrong, so they stay hidden until
+   the reader says they understand. Remembered for the visit (sessionStorage). Words: data/text.json (vg*). */
+const VG_KEY='qdVendGate';
+function vendOpen(){try{return sessionStorage.getItem(VG_KEY)==='1';}catch(e){return !!window._vgOpen;}}
+function vendGate(){const v=$('view-vendors');if(!v)return;const open=vendOpen();v.classList.toggle('gated',!open);
+  let g=$('vGate');if(open){if(g)g.remove();return;}
+  if(!g){g=document.createElement('div');g.id='vGate';g.className='vgate';g.setAttribute('role','region');g.setAttribute('aria-labelledby','vgT');
+    g.innerHTML=`<h3 id="vgT">${escH(TX('vgTitle'))}</h3>${TX('vgBody')}<div class="vgact"><button type="button" class="vgok" onclick="vendAccept()">${escH(TX('vgAccept'))}</button>${replyLink('')}</div>`;
+    const at=v.querySelector('.aidisc')||v.querySelector('.vhead');at.after(g);}}
+function vendAccept(){try{sessionStorage.setItem(VG_KEY,'1');}catch(e){}window._vgOpen=true;vendGate();
+  if(!vendCharted){drawVendors();drawOrgs();vendCharted=true;}if(typeof drawHeat==='function')drawHeat();
+  window.dispatchEvent(new Event('resize'));const d=$('dash-vendors');if(d)try{d.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
 // Readiness written by the Readiness pass (data/readiness.json): checked sentences, the stage both AIs agreed, and
 // the original v3.5 text kept underneath. Returns '' when there is no entry yet (the page then shows the original).
 const RCLS={'in use':'fwd','being tested':'ann','plan published':'ann','no public plan':'same',"can't tell":'unk'};
@@ -111,13 +129,16 @@ function buildMotion(){
   const box=$('motion');if(!box)return;
   const P=clock.positions,d=monthsBetween(clockFirst.likely,clockNow.likely);
   const moved=d===0?'the same as the original':`${Math.abs(d)} month${Math.abs(d)===1?'':'s'} ${d<0?'earlier':'later'} than the original`;
-  let h=`<div class="mhead"><span class="mlab">${d<0?'↙ Closer':d>0?'↗ Further':'Motion'}</span> Most likely Q-Day <b>${fmtYM(clockNow.likely)}</b>, ${moved} (${escH(clockFirst.by)}, ${fmt(clockFirst.date)}).</div>`;
-  h+=`<div class="mtrail" aria-label="How the most likely date has moved">${P.filter((p,i)=>i===0||i===P.length-1||p.likely!==P[i-1].likely).map(p=>`<span class="mstep${p.kind==='original'?' orig':''}"><small>${fmt(p.date)}</small>${fmtYM(p.likely)}</span>`).join('<span class="marr" aria-hidden="true">→</span>')}</div>`;
+  const cl=document.querySelector('#view-clocks .clocks');
+  if(cl&&!$('qDef')){const q=document.createElement('p');q.id='qDef';q.className='ai5 qdef';q.innerHTML=TX('qDef');($('scenWrap')||cl).after(q);}
+  const R=clock.rules||{},lastAi=[...P].reverse().find(p=>p.kind==='ai'),nextRev=lastAi&&R.minDaysBetweenReviews?new Date(Date.parse(lastAi.date)+R.minDaysBetweenReviews*864e5):null;
+  let h=`<div class="mhead"><span class="mlab">${d<0?'↙ Closer':d>0?'↗ Further':'Motion'}</span> Most likely Q-Day <b>${fmtQ(clockNow.likely)}</b>, ${moved} (${escH(clockFirst.by)}, ${fmt(clockFirst.date)}).</div>`+(nextRev?`<p class="mnote mcad">${escH(fillTX('clockCadence',{d:fmt(nextRev),m:R.weakEvidenceMonths}))}</p>`:'');
+  h+=`<div class="mtrail" aria-label="How the most likely date has moved">${P.filter((p,i)=>i===0||fmtQ(p.likely)!==fmtQ(P[i-1].likely)).map(p=>`<span class="mstep${p.kind==='original'?' orig':''}"><small>${fmt(p.date)}</small>${fmtQ(p.likely)}</span>`).join('<span class="marr" aria-hidden="true">→</span>')}</div>`;
   if(P.length===1){
-    h+=`<p class="mnote">This is the original estimate. From the first weekly run it is recalculated every Monday from new evidence and the opinions of two AIs; each move shows here with the evidence behind it.</p>`;
+    h+=`<p class="mnote">This is the original estimate. From the first weekly run it is reviewed once a month against new evidence and the opinions of two AIs; each move shows here with the evidence behind it.</p>`;
   }else{
     h+=`<div class="mops"><div class="mwarn">⚠ ${escH(clock.label)} · ${fmt(clockNow.date)}</div>`+
-      (clockNow.opinions||[]).map(o=>`<div class="mop"><b>${escH(o.model)}</b> <span>earliest ${fmtYM(o.earliest)} · most likely ${fmtYM(o.likely)} · latest ${fmtYM(o.latest)}</span><p>${escH(o.reasoning)}</p></div>`).join('')+
+      (clockNow.opinions||[]).map(o=>`<div class="mop"><b>${escH(o.model)}</b> <span>earliest ${fmtQ(o.earliest)} · most likely ${fmtQ(o.likely)} · latest ${fmtQ(o.latest)}</span><p>${escH(o.reasoning)}</p></div>`).join('')+
       (clockNow.held?`<p class="mnote">${escH(clockNow.held)}</p>`:'')+`</div>`;
     const why=(clockNow.signals||[]).map(id=>signals.signals.find(g=>g.id===id)).filter(Boolean);
     if(why.length)h+=`<div class="msub">Why it moved</div>`+why.map(signalRow).join('');
@@ -155,7 +176,7 @@ function showView(v,fromPop){
   if(v==='trends'&&!charted){drawCollapse();drawOutlook();charted=true;}
   if(v==='threats'&&!threatsCharted){drawThreatFeed();drawVulnCluster();threatsCharted=true;}
   if(v==='plan'&&!planCharted){drawSizes();drawGantt();buildPlanTop();planCharted=true;}
-  if(v==='vendors'&&!vendCharted){drawVendors();drawOrgs();vendCharted=true;}
+  if(v==='vendors'){vendGate();if(!vendCharted&&vendOpen()){drawVendors();drawOrgs();vendCharted=true;}}
   if(v==='learn'&&!learnCharted){drawEcc();buildSizeBars();drawConst();drawCycle();drawMgmt();learnCharted=true;}
   if(v==='clocks')requestAnimationFrame(fitDigits);
   syncURL(v,!fromPop);window.scrollTo({top:0,behavior:'auto'});
@@ -180,13 +201,19 @@ function tick(){
   const spin=performance.now()<_tlSpin;if(!spin)$('q_d').textContent=q.d;$('q_h').textContent=String(q.h).padStart(2,'0');$('q_m').textContent=String(q.m).padStart(2,'0');$('q_s').textContent=String(q.s).padStart(2,'0');
   if(!spin)$('n_d').textContent=n.d;$('n_h').textContent=String(n.h).padStart(2,'0');$('n_m').textContent=String(n.m).padStart(2,'0');$('n_s').textContent=String(n.s).padStart(2,'0');
   const len=Math.max(String(q.d).length,String(n.d).length);if(len!==lastLen){lastLen=len;fitDigits();}
-  if(q.d!==lastDay){lastDay=q.d;$('srCountdown').textContent='Estimated Q-Day '+fmtYM(clockNow[AXES[scen]])+', about '+q.d.toLocaleString('en-GB')+' days away. NCSC deadline '+n.d.toLocaleString('en-GB')+' days away.';}
+  if(q.d!==lastDay){lastDay=q.d;$('srCountdown').textContent='Estimated Q-Day '+fmtQ(clockNow[AXES[scen]])+', about '+q.d.toLocaleString('en-GB')+' days away. NCSC deadline '+n.d.toLocaleString('en-GB')+' days away.';}
 }
 function setBuffer(){
   const gap=Math.round((qTarget-nTarget)/864e5),b=$('buffer');
   if(gap>=0){b.className='buffer pos';$('bufVal').textContent='+'+(gap/365).toFixed(1)+' yr';$('bufNote').textContent=TX('headroomIfMet');}
   else{b.className='buffer neg';$('bufVal').textContent=(gap/365).toFixed(1)+' yr';$('bufNote').textContent='Q-Day BEFORE migration completes.';}
+  // Mosca (5.8.0): data that must stay secret X years after it is sent is exposed if X + migration time > time to Q-Day,
+  // so the headroom for it is (Q-Day − deadline) − X. Lifetimes from data/text.json (hLives).
+  let l=$('bufLives');if(!l){l=document.createElement('div');l.id='bufLives';l.className='hlives';$('bufNote').after(l);}
+  l.innerHTML=`<div class="hlt">${escH(TX('hLivesHead'))}</div>`+mosLives().map(r=>`<div class="hl${r.h<0?' late':''}"><span>${escH(fillTX('hLife',{x:r.x}))}</span><b>${escH(fillTX(r.h<0?'hLifeLate':'hLifeOk',{n:Math.abs(r.h).toFixed(1)}))}</b></div>`).join('');
 }
+// Headroom for each data lifetime in text.json (hLives): (Q-Day − deadline) − lifetime, in years
+function mosLives(){const gap=(qTarget-nTarget)/864e5/365.25;return TX('hLives').split(/\s+/).filter(Boolean).map(Number).map(x=>({x,h:gap-x}));}
 
 /* ============================ THE TIMELINE (Clocks, v4) ============================
    One picture of the race: the estimate range, Today, the NCSC deadline, the original and current Q-Day, the headroom
@@ -202,7 +229,7 @@ function moscaSet(){try{return localStorage.getItem('qday_mosca_set')==='1';}cat
 function buildAnswer(){
   const box=$('qAnswer');if(!box)return;
   const s=model.scenarios[scen],gap=(qTarget-nTarget)/864e5/365.25,first=ymDate(clockFirst[AXES[scen]]),mv=monthsBetween(clockFirst[AXES[scen]],clockNow[AXES[scen]]);
-  const o={label:escH(s.label),date:escH(fmtYM(clockNow[AXES[scen]])),gap:Math.abs(gap).toFixed(1),ncsc:escH(fmt(nTarget)),orig:escH(fmt(clockFirst.date)),when:escH(fmt(clockNow.date)),n:Math.abs(mv),
+  const o={label:escH(s.label),date:escH(fmtQ(clockNow[AXES[scen]])),gap:Math.abs(gap).toFixed(1),ncsc:escH(fmt(nTarget)),orig:escH(fmt(clockFirst.date)),when:escH(fmt(clockNow.date)),n:Math.abs(mv),
     dir:escH(TX(mv<0?'tlEarlier':'tlLater')),s:Math.abs(mv)===1?'':'s'};
   box.innerHTML=`<p class="qa1">${fillTX(gap>=0?'tlAnswerAfter':'tlAnswerBefore',o)}</p><p class="qa2">${fillTX(mv===0?'tlSame':'tlMoved',o)} ${fillTX(clock.positions.length>1?'tlReconsidered':'tlWeekly',o)}</p>`;
 }
@@ -215,7 +242,7 @@ function drawTimeline(mode){   // mode: 'full' | 'short' | undefined (no animati
   const span=Math.max(yrsOf(hi)+2,yrsOf(nTarget)+2)-t0,x1=t0+Math.min(Math.max(span,tlMosca?Math.min(X+Yv,span+6)+1:0),24);
   const L=narrow?14:30,R=narrow?16:34,px0=y=>L+(y-t0)/(x1-t0)*(W-L-R);
   // Q-Day's label goes right of its line; where that would run off the edge it is lifted above the NCSC label
-  const ql=narrow?[TX('tlQdayShort'),fmtYM(clockNow[AXES[scen]])]:[fillTX('tlQdayLong',{label:model.scenarios[scen].label,d:fmtYM(clockNow[AXES[scen]])})];
+  const ql=narrow?[TX('tlQdayShort'),fmtQ(clockNow[AXES[scen]])]:[fillTX('tlQdayLong',{label:model.scenarios[scen].label,d:fmtQ(clockNow[AXES[scen]])})];
   // Text widths measured, not guessed (a hidden tab measures 0: then a generous guess)
   const MF=cssvar('--mono')||'monospace',meas=(t,size,weight=400)=>{const e=el('text',{x:0,y:-99,'font-family':MF,'font-size':size,'font-weight':weight},t);svg.appendChild(e);const w=e.getBBox().width;e.remove();return w||String(t).length*size*.68;};
   const qw=Math.max(...ql.map(t=>meas(t,fs,700))),qxa=px0(yrsOf(qTarget)),lift=qxa>=px0(yrsOf(nTarget))&&qxa+7+qw>W-2;
@@ -237,7 +264,7 @@ function drawTimeline(mode){   // mode: 'full' | 'short' | undefined (no animati
   const bx=px(yrsOf(lo)),bw=Math.max(4,px(yrsOf(hi))-bx);
   const band=add('rect',{x:bx,y:Y-20,width:bw,height:40,rx:8,fill:'rgba(255,158,61,.12)',stroke:'rgba(255,158,61,.38)'});
   fade(band,.9);A(band,[{opacity:1},{opacity:.45},{opacity:1}],.7,1.4,'ease-in-out');
-  fade(T(Math.min(bx+bw,W-4),rows.rng,fillTX(narrow?'tlRangeShort':'tlRange',{from:fmtYM(clockNow.earliest),to:fmtYM(clockNow.latest)}),{'text-anchor':'end',fill:C.thr2}),1);
+  fade(T(Math.min(bx+bw,W-4),rows.rng,fillTX(narrow?'tlRangeShort':'tlRange',{from:fmtQ(clockNow.earliest),to:fmtQ(clockNow.latest)}),{'text-anchor':'end',fill:C.thr2}),1);
   // today
   const tx=px(yrsOf(today));
   fade(add('line',{x1:tx,y1:Y-30,x2:tx,y2:Y+6,stroke:C.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'}),.6);
@@ -249,7 +276,7 @@ function drawTimeline(mode){   // mode: 'full' | 'short' | undefined (no animati
   nl.forEach((t,k)=>fade(T(qLeft?nx+7:nx-7,top+k*15,t,{'text-anchor':qLeft?'start':'end',fill:C.def,'font-size':fs,'font-weight':600}),.7));
   const moved=Math.abs(px(yrsOf(qx0))-qx)>1;
   if(moved){const g=add('g',{});g.appendChild(el('circle',{cx:px(yrsOf(qx0)),cy:Y,r:9,fill:'none',stroke:'rgba(255,158,61,.55)','stroke-width':2,'stroke-dasharray':'3 3'}));fade(g,1.2);}
-  const og=fillTX('tlOriginal',{d:fmtYM(clockFirst[AXES[scen]])}),ow=meas(og,fsm)/2+2;
+  const og=fillTX('tlOriginal',{d:fmtQ(clockFirst[AXES[scen]])}),ow=meas(og,fsm)/2+2;
   fade(T(Math.min(W-ow,Math.max(ow,moved?px(yrsOf(qx0)):qx)),rows.gho,og,{'text-anchor':'middle'}),1.2);
   const qg=add('g',{class:'qmark'});
   qg.appendChild(el('circle',{cx:qx,cy:Y,r:7,fill:C.thr}));
@@ -263,7 +290,7 @@ function drawTimeline(mode){   // mode: 'full' | 'short' | undefined (no animati
   const gap=(qTarget-nTarget)/864e5/365.25,hc=gap>=0?C.def:C.bad,ha=Math.min(nx,qx),hb=Math.max(nx,qx);
   draw(add('path',{d:`M${gap>=0?ha:hb} ${rows.head} L${gap>=0?hb:ha} ${rows.head}`,stroke:hc,'stroke-width':3,fill:'none'}),hb-ha+1,2.2,.6);
   const ht=T((ha+hb)/2,rows.head+18,'',{'text-anchor':'middle',fill:hc,'font-size':fs,'font-weight':700});fade(ht,2.2);
-  const hText=v=>fillTX(gap>=0?'tlHeadroom':'tlShortfall',{n:(gap>=0?'+':'−')+v.toFixed(1)});
+  const hText=v=>fillTX(gap>=0?(narrow?'tlHeadroomShort':'tlHeadroom'):'tlShortfall',{n:(gap>=0?'+':'−')+v.toFixed(1)});
   if(anim){const t1=performance.now()+2200*sp,d=700*sp;const f=t=>{const k=Math.max(0,Math.min(1,(t-t1)/d));ht.textContent=hText(Math.abs(gap)*k);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}else ht.textContent=hText(Math.abs(gap));
   // the reader's Mosca bar: from today, X + Y years
   if(tlMosca){const need=X+Yv,end=yrsOf(today)+need,ex=Math.min(px(end),W-R),qy=yrsOf(q),exposed=end>qy,cut=exposed?qx:ex;
@@ -296,7 +323,7 @@ function setScenario(k){
   scen=k;qTarget=new Date(model.scenarios[k].date);
   document.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   $('qScenarioLabel').textContent=model.scenarios[k].label;
-  $('qDate').innerHTML=escH(fmtYM(clockNow[AXES[scen]]))+'<small class="qdm">'+escH(TX('qDateNote'))+'</small>';$('scenText').textContent=model.scenarios[k].text;
+  $('qDate').innerHTML=escH(fmtQ(clockNow[AXES[scen]]))+'<small class="qdm">'+escH(TX('qDateNote'))+'</small>';$('scenText').textContent=model.scenarios[k].text;
   const zc=$('zChip');if(zc){const Z=model.scenarios[k].year-nowYear();zc.innerHTML='Z &#8776; <b>'+Z+' years</b> &#8212; this scenario puts Q-Day at <b>'+model.scenarios[k].year+'</b>';}
   setBuffer();tick();mosca();buildAnswer();if(tlShown)drawTimeline();syncURL();
 }
@@ -468,8 +495,8 @@ function drawVulnCluster(){
     if((wide||(phone&&!v.isRec))&&!/^CVE-/.test(nm))svg.appendChild(el('text',{x:cx,y:cy-r-4,fill:ink,'font-family':'monospace','font-size':LF,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none','data-p':pr,'data-cx':cx,'data-cy':cy,'data-r':r},nm.length>mx?nm.slice(0,mx-1)+'\u2026':nm));
   });
   // attacks: diamonds sized by impact
-  {const vn=$('volNote');if(vn)vn.hidden=volOff||!volOk();}
-  if(!volOff&&volOk()){
+  {const vn=$('volNote');if(vn)vn.hidden=!volShown();}
+  if(volShown()){
     const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);},V=volSeries(),yrs=[...new Set([...Object.keys(V.fbi),...Object.keys(V.leak)])].filter(y=>+y>=x0&&+y<=x1);
     const fmtK=c=>c>=1000?(c/1000).toFixed(1).replace(/\.0$/,'')+'k':''+c,solid=cssvar('--solid')||'#0d1417';
     yrs.forEach(yr=>{const xc=px(+yr),f=V.fbi[yr],l=V.leak[yr];
@@ -549,7 +576,14 @@ function showSizeInfo(name,e){
 // New vulnerabilities found by the weekly check (data/vulns-new.json, from NVD and CISA KEV; their words are the
 // official records', so they are escaped here). Only scored ones go on the chart.
 // Threats chart filters (5.4): only what is new this month, and from a year onwards; the strip and cards follow
-let thF={newOnly:false,from:0};const thOk=x=>(!thF.newOnly||!!x.isNew)&&(!thF.from||x.year>=thF.from);
+// 5.8.0: two stories. "crypto" = cryptography failed or was bypassed; "hard" = other flaws and ransomware, which show why
+// migration is slow (data: "story":"hard" in vulns.json and attacks.json; anything else is crypto)
+let thF={newOnly:false,from:0,story:'both'};const thStoryOf=x=>x.story==='hard'?'hard':'crypto';
+const thOk=x=>(!thF.newOnly||!!x.isNew)&&(!thF.from||x.year>=thF.from)&&(thF.story==='both'||thStoryOf(x)===thF.story);
+const volShown=()=>!volOff&&volOk()&&thF.story!=='crypto';
+function setThStory(s){thF.story=s;if(s!=='crypto'&&atkOff.ransom)toggleCat('atk_ransom');
+  document.querySelectorAll('#thStory button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)));
+  const w=$('thWhy');if(w)w.textContent=TX('thWhy_'+s);drawVulnCluster();buildVulns();buildAttacks();if(typeof drawThYear==='function')drawThYear();}
 // Real attacks found by the weekly run (signals with an attack: a primary source, impact rated by AI) join the diamonds
 function mergeNewAttacks(){const sg=window.signals&&signals.signals;if(!sg||!window.attacks)return;const from=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   sg.filter(g=>g.attack&&g.source&&!attacks.some(a=>a.sig===g.id)).forEach(g=>attacks.push({sig:g.id,rep:true,akind:g.threat==='hndl'?'hndl':'crypto',name:escH(g.title),year:+String(g.date).slice(0,4),date:g.date,
@@ -621,6 +655,7 @@ function showVendInfo(name){
   <div class="silbl">Cryptographic situation</div><div class="sitext">${v.crypto}</div>${chk('vendors.json',`[${vendors.indexOf(v)}].crypto`)}`;
   const evd=v.ev.map(e=>`<a class="srclink" href="${e[1]}" target="_blank" rel="noopener">${linkIcon}${e[0]} \u2197</a>`).join('');
   box.innerHTML=`<button class="cox" onclick="closeCallout('vendInfo')" aria-label="Close">\u00d7</button>
+  <div class="vailbl">${escH(TX('vAiLbl'))} ${replyLink(v.n)}</div>
   <div class="siname">${v.n} <span class="sistd" style="border-color:${col};color:${col}">${vendSectors[v.sec].label}</span> <span class="sibytes">${v.score}/100 \u00b7 ${v.tier}</span></div>
   <div class="vsub">${bars}</div>${vendAge(v)}
   <div class="silbl">Rationale (AI analysis \u2014 unverified)</div><div class="sitext">${v.why}</div>
@@ -659,7 +694,7 @@ function drawGantt(){
     const bgr=el('rect',{x:2,y:T+i*rowH+2,width:W-4,height:rowH-4,rx:8,fill:sel?'rgba(70,212,196,.07)':'transparent',stroke:sel?'rgba(70,212,196,.5)':'none',style:'cursor:pointer'});
     bgr.addEventListener('click',()=>raceSel(g.region));grp.appendChild(bgr);
     grp.appendChild(el('text',{x:8,y:y+4,fill:sel?cInk:cM,'font-family':'monospace','font-size':12,'font-weight':700,style:'pointer-events:none'},g.region));
-    if(!narrow)grp.appendChild(el('text',{x:46,y:y+4,fill:cM,'font-size':11,style:'pointer-events:none'},g.body.length>13?g.body.slice(0,12)+'…':g.body));
+    if(!narrow)grp.appendChild(el('text',{x:46,y:y+4,fill:cM,'font-size':11,style:'pointer-events:none'},(g.short||g.body).length>14?(g.short||g.body).slice(0,13)+'…':(g.short||g.body)));
     if(g.auto)grp.appendChild(el('text',{x:narrow?8:46,y:y+16,fill:cD2,'font-family':'monospace','font-size':8.5,style:'pointer-events:none'},TX('ganttAi')));
     // the migration window: faint before today, solid from today to the finish
     const op=sel||all?1:.55,now=Math.max(NOW_Y,g.start);
@@ -846,7 +881,7 @@ function buildPlanTop(){
 }
 // The sentence, the track, the key numbers and the two layers follow the country picked in the race (or All)
 function planPlain(){
-  const g=gantt.find(x=>x.region===_raceSel),yrsTo=y=>Math.round(QWIN.likely-(y+1)),qd=escH(fmtYM(clockNow.likely));
+  const g=gantt.find(x=>x.region===_raceSel),yrsTo=y=>Math.round(QWIN.likely-(y+1)),qd=escH(fmtQ(clockNow.likely));
   const dl=y=>Math.max(0,Math.ceil((Date.UTC(y,11,31)-Date.now())/864e5)).toLocaleString('en-GB');
   const tile=(k,v,sub,cls)=>`<div class="ptile"><div class="k">${escH(k)}</div><div class="v${cls?' '+cls:''}">${v}</div><div class="s">${escH(sub)}</div></div>`;
   const qTile=tile(TX('tileQday'),qd,fillTX('tileQdaySub',{d:fmt(clockNow.date)}),'thr');
@@ -895,7 +930,7 @@ function buildInShort(){
   const box=$('inShort');if(!box)return;
   const ic={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trend:'<polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',threat:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'};
   const uk=gantt.find(g=>g.region==='UK')||gantt[0],xr=Math.round(crossover(model.targets.rsa.floor)),nv=(vulns||[]).length;
-  const rows=[['clock',true,fillTX('isClock',{likely:escH(fmtYM(clockNow.likely)),early:escH(fmtYM(clockNow.earliest))}),'clocks'],
+  const rows=[['clock',true,fillTX('isClock',{likely:escH(fmtQ(clockNow.likely)),early:escH(fmtQ(clockNow.earliest))}),'clocks'],
     isFinite(xr)?['trend',false,fillTX('isTrend',{y:xr}),'trends']:null,
     uk?['plan',false,fillTX('isPlan',{end:uk.end,plan:(uk.marks[0]||{}).y}),'plan']:null,
     nv?['threat',true,fillTX('isThreat',{n:nv}),'threats']:null].filter(Boolean);
@@ -1175,6 +1210,22 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
 function setFooters(last){const v=TX('appVersion'),d=last?fmt(last):'';
   document.querySelectorAll('.verfoot').forEach(x=>x.textContent=fillTX(d?'footVersion':'footVersionNoRun',{v,d}));}
 setFooters(null);
+/* What each tab rests on (5.8.0): its claims in data/claims.json, counted by status, said plainly at the foot of the tab.
+   Which data files feed which tab is listed here; the words are in data/text.json (rests*). */
+const RESTS={clocks:['evidence/items.json','gri-curve.json'],trends:['evidence/items.json','collapse.json','outlook.json','gri-curve.json'],
+  stack:['model.json:components'],plan:['gantt.json','deadlines.json','sizes.json','mg-fw.json','model.json:targets','model.json:ncsc','model.json:regulations'],
+  threats:['vulns.json','vulns-new.json','attacks.json','ransom-volume.json'],vendors:['vendors.json','orgs.json','readiness.json'],
+  learn:['const-data.json','cycle-data.json','rec-topics.json']};
+function restsOn(){const all=(window.claims&&claims.claims)||[];if(!all.length)return;
+  Object.entries(RESTS).forEach(([tab,files])=>{const v=$('view-'+tab);if(!v||v.querySelector(':scope>.restson'))return;
+    const mine=all.filter(c=>files.some(f=>{const[file,key]=f.split(':');const[cf,cp]=c.id.split(':');return cf===file&&(!key||String(cp).startsWith(key));}));if(!mine.length)return;
+    const n={ok:0,part:0,judge:0,gone:0,open:0};mine.forEach(c=>{const s=c.status;n[s==='confirmed'?'ok':s==='partial'?'part':s==='assessment'?'judge':s==='withdrawn'?'gone':'open']++;});
+    const shown=mine.length-n.gone,pc=k=>Math.round(100*n[k]/Math.max(1,shown));
+    const parts=[['ok','restsOk'],['part','restsPart'],['judge','restsJudge'],['open','restsOpen']].filter(([k])=>n[k]).map(([k,t])=>fillTX(t,{n:n[k],p:pc(k)}));
+    const p=document.createElement('p');p.className='restson'+(pc('judge')+pc('part')>50?' weak':'');
+    p.innerHTML=`<b>${escH(fillTX('restsHead',{t:shown}))}</b> ${escH(parts.join(' · '))}${n.gone?' · '+escH(fillTX('restsGone',{n:n.gone})):''}. ${escH(TX(tab==='clocks'?'restsClock':tab==='vendors'?'restsVend':'restsTail'))}`;
+    v.appendChild(p);});}
+restsOn();
 fetch((document.documentElement.dataset.data||'data/')+'run.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const r=(j.runs||[])[0];if(r&&r.date)setFooters(r.date);}).catch(()=>{});
 if($('howMenuLbl'))$('howMenuLbl').textContent=TX('howItWorksLink');
 if(panes.applog&&TX('applogVersion')){const al=panes.applog;panes.applog=()=>al().replace('<div class="chglist">',fillTX('applogVersion',{v:TX('appVersion'),d:TX('appVersionDate')})+'<div class="chglist">');}

@@ -443,3 +443,31 @@ body.hasmax .appmain,body.hasmax .view{transform:none!important;animation:none!i
 .volnote .vs{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle;background:radial-gradient(circle,#ff6a2d 1.3px,transparent 1.6px) 0 0/4px 4px}
 .volnote .vs.f{opacity:.6;background:radial-gradient(circle,#ffb27a 1.1px,transparent 1.4px) 0 0/5px 5px}
 .volnote a{color:var(--defence-2);text-decoration:none}.volnote .vfl{color:var(--faint)}
+
+/* 5.8.0: Mosca headroom by data lifetime, the Q-Day definition and method, the clock's review cadence */
+.hlives{margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--muted);text-align:left;width:100%}
+.hlives .hlt{margin-bottom:3px}
+.hlives .hl{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid var(--line2)}
+.hlives .hl b{color:var(--defence)}
+.hlives .hl.late b{color:var(--alert)}
+@media(max-width:660px){.clocks.hero .hlives{flex-basis:100%}}
+.qdef{font-size:12.5px;line-height:1.55;color:var(--muted);margin:10px 2px 4px;max-width:900px}
+.qdef b{color:var(--ink)}
+.mcad{font-size:12px}
+
+/* 5.8.0: Readiness gate. The AI-managed scores stay hidden until the reader accepts; vendors have a right of reply */
+#view-vendors.gated>:not(.vhead):not(.vdesc):not(.aidisc):not(#vGate):not(.vfootv){display:none!important}
+.vgate{margin:16px 0;padding:20px 22px;border:1px solid var(--threat);border-radius:var(--r);background:var(--card)}
+.vgate h3{margin:0 0 10px;font-family:var(--disp);font-size:18px}
+.vgate ul{margin:0 0 14px;padding-left:20px;line-height:1.6;font-size:14px;color:var(--muted)}
+.vgate ul b{color:var(--ink)}
+.vgact{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.vgok{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;min-height:44px;border-radius:12px;border:1px solid var(--threat);background:rgba(255,158,61,.12);color:var(--ink);cursor:pointer;text-align:left}
+.vgok:hover,.vgok:focus-visible{background:rgba(255,158,61,.22)}
+.vgate .vreply{font-size:13px}
+.vailbl{font-family:var(--mono);font-size:11px;color:var(--threat-2);border:1px dashed var(--threat);border-radius:8px;padding:6px 9px;margin:0 30px 10px 0;line-height:1.5}
+.vailbl .rpt{margin-left:6px}
+/* 5.8.0: what each tab rests on */
+.restson{margin:22px 2px 6px;padding:10px 12px;border-left:3px solid var(--defence);font-size:12.5px;line-height:1.55;color:var(--muted);background:var(--card);border-radius:0 10px 10px 0}
+.restson b{color:var(--ink)}
+.restson.weak{border-left-color:var(--threat)}

@@ -9,7 +9,8 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export const ym = s => { const [y, m] = String(s).split('-'); return `${MON[(+m || 1) - 1]} ${y}`; };
+// Clock dates to the quarter (5.8.0), as the page shows them
+export const ym = s => { const [y, m] = String(s).split('-'); return m ? `Q${Math.floor((+m - 1) / 3) + 1} ${y}` : String(s); };
 export const day = s => { const d = new Date(s); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
@@ -36,6 +37,7 @@ export function shareSvg({ clock, ncsc, T, today }) {
 <text x="80" y="168" fill="${amber}" font-size="64" font-weight="bold">${esc(fill(T.shareQday, { q: ym(now.likely) }))}</text>
 <text x="80" y="218" fill="${ink}" font-size="26">${esc(fill(T.shareRange, { a: ym(now.earliest), b: ym(now.latest), m: moved, first: day(first.date) }))}</text>
 <text x="80" y="300" fill="${head >= 0 ? teal : red}" font-size="34" font-weight="bold">${esc(fill(T.shareHead, { n: nd.getUTCFullYear(), h: hTxt }))}</text>
+<text x="80" y="334" fill="${mute}" font-size="20">${esc(fill(T[head - 10 < 0 ? 'shareMoscaLate' : 'shareMoscaOk'], { n: Math.abs(head - 10).toFixed(1) }))}</text>
 <line x1="${bx}" x2="${bx + bw}" y1="${by}" y2="${by}" stroke="#2a3b3f" stroke-width="4"/>
 <rect x="${X(yr(now.earliest))}" y="${by - 16}" width="${X(yr(now.latest)) - X(yr(now.earliest))}" height="32" rx="8" fill="${amber}" opacity=".22"/>
 <line x1="${nX}" x2="${nX}" y1="${by - 46}" y2="${by + 18}" stroke="${teal}" stroke-width="4"/>
@@ -45,9 +47,10 @@ export function shareSvg({ clock, ncsc, T, today }) {
 <line x1="${bx}" x2="${bx}" y1="${by - 14}" y2="${by + 14}" stroke="${ink}" stroke-width="3"/>
 <text x="${bx}" y="${by - 26}" fill="${ink}" font-size="20">${esc(T.shareToday)}</text>
 ${ticks.join('')}
-<text x="80" y="540" fill="${mute}" font-size="19">${esc(T.shareFoot)}</text>
-<text x="80" y="574" fill="${mute}" font-size="19">${esc(T.shareBy)}</text>
-<text x="${W - 80}" y="574" fill="${teal}" font-size="22" text-anchor="end" font-weight="bold">${esc(T.shareUrl)}</text>
+<text x="80" y="526" fill="${mute}" font-size="19">${esc(T.shareFoot)}</text>
+<text x="80" y="560" fill="${ink}" font-size="19">${esc(T.shareBy)}</text>
+<text x="80" y="596" fill="${mute}" font-size="16">${esc(T.shareDisc)}</text>
+<text x="${W - 80}" y="560" fill="${teal}" font-size="22" text-anchor="end" font-weight="bold">${esc(T.shareUrl)}</text>
 </svg>`;
 }
 

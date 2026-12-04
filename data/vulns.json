@@ -57,7 +57,8 @@
   "desc": "A JNDI lookup in the ubiquitous Log4j logging library let a single crafted string trigger unauthenticated remote code execution. Not cryptographic, but an associated-component flaw that touched a vast share of enterprise software.",
   "fix": "Upgrade Log4j to 2.17.1+; as an interim step remove the JndiLookup class or disable message lookups, and block outbound LDAP/RMI.",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
-  "src": "NVD"
+  "src": "NVD",
+  "story": "hard"
  },
  {
   "name": "SpookySSL",
@@ -69,7 +70,8 @@
   "desc": "A stack buffer overflow while verifying the email field of an X.509 certificate. Initially feared “critical”, later downgraded to high — a reminder that certificate parsing itself is attack surface.",
   "fix": "Upgrade OpenSSL to 3.0.7 or later; only 3.0.x deployments were affected.",
   "url": "https://www.openssl.org/news/secadv/20221101.txt",
-  "src": "OpenSSL"
+  "src": "OpenSSL",
+  "story": "hard"
  },
  {
   "name": "Terrapin",
@@ -93,7 +95,8 @@
   "desc": "A memory over-read leaked valid session tokens from NetScaler appliances, letting attackers hijack authenticated sessions and bypass MFA entirely. Weaponised at scale by ransomware crews.",
   "fix": "Patch NetScaler to the October 2023 build AND terminate all active sessions — patching alone leaves already-stolen session tokens valid.",
   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a",
-  "src": "CISA"
+  "src": "CISA",
+  "story": "hard"
  },
  {
   "name": "KeyTrap",
@@ -117,7 +120,8 @@
   "desc": "A signal-handler race condition reintroduced an old bug, allowing unauthenticated remote code execution as root on glibc Linux — a rare, serious pre-auth hole in the most-deployed remote-access service.",
   "fix": "Update OpenSSH to 9.8p1 or later; if you cannot, setting LoginGraceTime to 0 blocks the race (at the cost of a possible connection-exhaustion DoS).",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
-  "src": "NVD"
+  "src": "NVD",
+  "story": "hard"
  },
  {
   "name": "PKfail",
@@ -245,7 +249,8 @@
   "desc": "A flaw in the FortiCloud SSO implementation allowed unauthorised administrator-account creation on fully patched FortiGate firewalls — one of the overlapping compromise waves whose harvested configurations later fed the FortiBleed credential dataset.",
   "fix": "Apply Fortinet’s fixes, audit for unauthorised admin accounts (e.g. forticloud/fortiuser variants), and treat exposed management interfaces as an architecture fault, not a setting.",
   "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-fortibleed-default-credentials-20260620-cs/",
-  "src": "Cloud Security Alliance research note"
+  "src": "Cloud Security Alliance research note",
+  "story": "hard"
  },
  {
   "name": "OpenSSL CMS overflow",
@@ -258,7 +263,8 @@
   "desc": "A stack buffer overflow in parsing crafted CMS structures with the potential for remote code execution — one of twelve OpenSSL flaws found in a single sweep by an AI-driven analysis system (AISLE), a sign of how machine-scale auditing is now finding what humans missed for years.",
   "fix": "Update OpenSSL (patched alongside 11 further fixes); Red Hat and distributions shipped coordinated updates in Jan 2026.",
   "url": "https://aisle.com/blog/aisle-discovered-12-out-of-12-openssl-vulnerabilities",
-  "src": "AISLE disclosure / Red Hat RHSA-2026:1473"
+  "src": "AISLE disclosure / Red Hat RHSA-2026:1473",
+  "story": "hard"
  },
  {
   "name": "ML-DSA truncation bug",
@@ -297,7 +303,8 @@
   "desc": "Identity tokens submitted during login were accepted without verifying their cryptographic signature (CWE-347) — so a forged token with arbitrary identity claims yielded a fully authenticated technician session, in some configurations bypassing MFA. Exploited in the wild (TaskWeaver loader deployed through compromised instances) and KEV-listed: RMM servers sit at the apex of the managed-services hierarchy, so one forged token inherits every downstream client — and the entire value of a signature is the verification step someone skipped.",
   "fix": "Patch SimpleHelp and audit OIDC configurations; treat remote-support tooling as tier-zero attack surface — and test that token signatures are actually verified, not merely present.",
   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-  "src": "CISA KEV catalog"
+  "src": "CISA KEV catalog",
+  "story": "hard"
  },
  {
   "name": "Attested-TLS relay (intra-handshake.fail)",

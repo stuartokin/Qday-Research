@@ -10,6 +10,8 @@ test('the share image says this week\'s Q-Day, range, headroom and byline', () =
   const now = clock.positions.at(-1);
   assert.match(svg, new RegExp(`Most likely Q-Day: ${ym(now.likely)}`));
   assert.match(svg, /Headroom against the NCSC's \d{4} deadline: (\+[\d.]+ years|[\d.]+ years late)/);
-  assert.match(svg, /written in a personal capacity/);
+  assert.match(svg, /Written in a personal capacity and do not represent the position of any organisation I am engaged with\./);
+  assert.match(svg, /secret for ten years/);
+  assert.match(svg, /Most likely Q-Day: Q[1-4] 20[0-9]{2}/);
   assert.match(svg, /^<svg[^>]+width="1200" height="627"/);
 });

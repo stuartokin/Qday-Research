@@ -2,8 +2,10 @@
  "_readme": "The Q-Day clock's history. positions[0] is the original (Q-Day Research v3.5); every later entry is added by the weekly run and never edited. The page counts down to the latest position. Each position: earliest / likely / latest (YYYY-MM), the labels and words shown for each, the AI opinions behind it, the signals that moved it, and its sources.",
  "label": "AI opinion, not a forecast, not checked by a person",
  "rules": {
-  "_readme": "Used by scripts/clock.mjs. A move of the most likely date larger than this needs both AIs to move the same way by more than it; otherwise the move is capped and the rest waits.",
-  "maxMonthsWithoutAgreement": 12
+  "_readme": "Used by scripts/clock.mjs. A move of the most likely date larger than this needs both AIs to move the same way by more than it; otherwise the move is capped and the rest waits. The clock is reviewed at most once every minDaysBetweenReviews days; when the only new evidence is preprints, policy or news (no hardware result or peer-reviewed or official estimate), a move is capped at weakEvidenceMonths.",
+  "maxMonthsWithoutAgreement": 12,
+  "minDaysBetweenReviews": 28,
+  "weakEvidenceMonths": 3
  },
  "positions": [
   {

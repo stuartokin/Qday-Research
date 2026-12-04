@@ -83,7 +83,7 @@ function drawProb(){
     dText(s,px(g.y),py(g.p)-10,dTX('dPct',{n:g.p}),{'text-anchor':'middle',fill:c.ink,'font-weight':700});});
   // the readout: chance by our most likely year and by the deadline, read off the line
   const rl=probAt(l),rn=probAt(nd),box=$('dProb');
-  box.insertAdjacentHTML('beforeend',`<p class="dread">${[rl!=null?escH(dTX('dProbBy',{y:fmtYM(clockNow.likely),p:Math.round(rl)})):'',rn!=null?escH(dTX('dProbByNcsc',{y:Math.floor(nd),p:Math.round(rn)})):''].filter(Boolean).join(' · ')}</p>`+
+  box.insertAdjacentHTML('beforeend',`<p class="dread">${[rl!=null?escH(dTX('dProbBy',{y:fmtQ(clockNow.likely),p:Math.round(rl)})):'',rn!=null?escH(dTX('dProbByNcsc',{y:Math.floor(nd),p:Math.round(rn)})):''].filter(Boolean).join(' · ')}</p>`+
     dLegend([[c.def2,TX('dProbLeg')],[c.thr,TX('dLegLikely')],['rgba(255,158,61,.35)',TX('dLegRange')],[c.def,TX('dLegNcsc')]])+`<p class="dnote">${escH(TX('dProbNote'))}</p>`);
 }
 function drawClockHist(){
@@ -102,8 +102,8 @@ function drawClockHist(){
   // NCSC deadline as a reference line
   const nd=nTarget.getUTCFullYear()+(nTarget.getUTCMonth()+1)/12;if(nd>y0&&nd<y1){s.appendChild(el('line',{x1:L,x2:W-R,y1:py(nd),y2:py(nd),stroke:c.def,'stroke-dasharray':'4 4','stroke-width':1.4}));dText(s,W-R+6,py(nd)+4,TX('dNcsc'),{fill:c.def2,'font-weight':700});}
   pts.forEach(q=>{const d=el('circle',{cx:px(q.t),cy:py(q.l),r:5,fill:c.bg,stroke:c.thr,'stroke-width':2.4});s.appendChild(d);
-    dTipOn(d,s,`<b>${escH(fmt(q.p.date))}</b><br>${escH(TX('dQdayLikely'))}: ${escH(fmtYM(q.p.likely))}<br>${escH(dTX('dRange',{a:fmtYM(q.p.earliest),b:fmtYM(q.p.latest)}))}${q.p.by?'<br>'+escH(q.p.by):''}`);});
-  const last=pts[pts.length-1];dText(s,W-R+6,py(last.l)+4,fmtYM(clockNow.likely),{fill:c.thr2,'font-weight':700,'font-size':12});
+    dTipOn(d,s,`<b>${escH(fmt(q.p.date))}</b><br>${escH(TX('dQdayLikely'))}: ${escH(fmtQ(q.p.likely))}<br>${escH(dTX('dRange',{a:fmtQ(q.p.earliest),b:fmtQ(q.p.latest)}))}${q.p.by?'<br>'+escH(q.p.by):''}`);});
+  const last=pts[pts.length-1];dText(s,W-R+6,py(last.l)+4,fmtQ(clockNow.likely),{fill:c.thr2,'font-weight':700,'font-size':12});
   dText(s,px(t0),H-8,fmt(P[0].date),{'text-anchor':'start'});dText(s,W-R,H-8,TX('trackToday'),{'text-anchor':'end',fill:c.ink});
   $('dClockHist').insertAdjacentHTML('beforeend',dLegend([[c.thr,TX('dLegLikely')],['rgba(255,158,61,.35)',TX('dLegRange')],[c.def,TX('dLegNcsc')]]));
 }
@@ -206,7 +206,7 @@ function dashThreats(){
   const sig=(window.signals&&signals.signals)||[],th=sig.filter(g=>g.threat),since=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
   const nv=(window.vulns||[]).filter(v=>v.isNew),kev=nv.filter(v=>v.kev).length;
   // 5.6: one plain sentence on why this tab matters for Q-Day, then the key numbers, then the landscape with its key
-  dMount('threats',`<p class="dplain">${escH(TX('thWhy'))}</p>`+dTiles([
+  dMount('threats',`<p class="dplain" id="thWhy">${escH(TX('thWhy_'+thF.story))}</p>`+dTiles([
     {k:TX('dThReports'),v:String(th.filter(g=>g.date>=since).length),s:escH(TX('dThReportsSub'))},
     {k:TX('dThNew'),v:String(nv.length),s:escH(dTX('dThNewSub',{n:kev})),cls:nv.length?'thr':''},
     {k:TX('dThPqc'),v:String(th.filter(g=>g.threat==='pqc-attack').length),s:escH(TX('dThPqcSub'))},
@@ -226,12 +226,16 @@ function dashThreats(){
   // the key sits right above the chart, so both are on screen together: key (categories, Show, hint), chart, flaws strip, sources
   if(land&&cf){const svg=$('chartVuln'),hint=land.querySelector('.cathint');let key=$('thKey');
     if(!key){key=document.createElement('div');key.id='thKey';key.className='thkey';svg.before(key);}
+    // the two stories (5.8.0)
+    if(!$('thStory')){const st=document.createElement('div');st.id='thStory';st.className='thctl thstory';st.setAttribute('role','group');st.setAttribute('aria-label',TX('thStoryLbl'));
+      st.innerHTML=`<span>${escH(TX('thStoryLbl'))}</span>`+[['crypto','thStoryCrypto'],['hard','thStoryHard'],['both','thStoryBoth']].map(([k,l])=>`<button type="button" class="catchip" data-s="${k}" aria-pressed="${k===thF.story}">${escH(TX(l))}</button>`).join('');
+      st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setThStory(b.dataset.s);});key.prepend(st);}
     key.appendChild(cf);
     // what the two shades of the ransomware layer are, with their sources (5.7)
     let vn=$('volNote');if(!vn){vn=document.createElement('div');vn.id='volNote';vn.className='volnote';key.appendChild(vn);}
     {const V=volSeries(),u=o=>{const k=Object.keys(o).sort();for(let i=k.length-1;i>=0;i--)if(o[k[i]].url)return o[k[i]];return null;},f=u(V.fbi),l=u(V.leak),a=d=>d?` <a href="${safeUrl(d.url)}" target="_blank" rel="noopener">${escH(d.title||TX('volSrc'))} ↗</a>`:'';
       vn.innerHTML=(Object.keys(V.fbi).length?`<span><i class="vs s"></i>${escH(TX('volKeyFbi'))}${a(f)}</span>`:'')+(Object.keys(V.leak).length?`<span><i class="vs f"></i>${escH(TX('volKeyLeak'))}${a(l)}</span>`:'')+`<span class="vfl">${escH(TX('volFloor'))}</span>`;
-      vn.hidden=volOff||!volOk();}
+      vn.hidden=!volShown();}
     if($('thCtl'))key.appendChild($('thCtl'));if(hint)key.appendChild(hint);
     if(!$('dThYear')){const w=document.createElement('div');w.className='dstrip';
       w.innerHTML=`<div class="dsh"><b>${escH(TX('dThYearTitle'))}</b><span>${escH(TX('dThYearSub'))}</span></div><div id="dThYear"></div>`;svg.after(w);}
@@ -415,7 +419,7 @@ function buildChip(){const bar=document.querySelector('.appbar');if(!bar||typeof
     chip.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;chip.setAttribute('aria-expanded',String(o));});
     document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))shut();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){shut();chip.focus();}});}
-  const gap=(qTarget-nTarget)/864e5/365.25,g=Math.abs(gap).toFixed(1),d=fmtYM(clockNow[AXES[scen]]);
+  const gap=(qTarget-nTarget)/864e5/365.25,g=Math.abs(gap).toFixed(1),d=fmtQ(clockNow[AXES[scen]]);
   chip.innerHTML=`<small>${escH(TX('chipAI'))}</small><b>${escH(dTX('chipQ',{d}))}</b><span class="qhd">${escH(dTX(gap>=0?'chipHead':'chipLate',{g}))}</span><span class="qi" aria-hidden="true">ⓘ</span>`;
   const a=$('qAnswer');
   pop.innerHTML=(a?a.innerHTML:'')+`<p class="qnot">${escH(TX('chipNot'))}</p><button type="button" class="disc" onclick="$('qPop').hidden=true;hmenuAct('how')">${escH(TX('chipHow'))}</button>`;
@@ -427,6 +431,7 @@ const RING_R=42,RING_C=2*Math.PI*RING_R;
 function heroBuild(){const v=$('view-clocks'),cl=v&&v.querySelector('.clocks');if(!cl||cl.dataset.hero)return;cl.dataset.hero='1';
   const head=v.querySelector('.hero-head'),sr=$('srCountdown'),ctl=$('scenario')&&$('scenario').closest('.controls'),sw=$('scenWrap');
   head.after(cl);cl.after(sr);if(ctl){sr.after(ctl);if(sw)ctl.after(sw);}
+  const qd=$('qDef');if(qd)(sw||ctl||sr).after(qd);
   cl.classList.add('hero');
   cl.querySelectorAll('.cl').forEach(c=>{const r=document.createElement('div');r.className='cring';
     r.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rb" cx="50" cy="50" r="${RING_R}"/><circle class="rf" cx="50" cy="50" r="${RING_R}" stroke-dasharray="${RING_C.toFixed(1)}" stroke-dashoffset="${RING_C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="crt"><b>–</b><span>${escH(TX('ringLeft'))}</span></div>`;

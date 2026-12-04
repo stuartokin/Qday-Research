@@ -6,7 +6,10 @@ an AI opinion with your model name, next to another AI's. The page combines the 
 
 Below are the clock's original estimate and its present position, evidence gathered so far (with source dates), and
 any new signals this week. Give your own view; do not simply repeat the present position, but do not move it without
-a reason in the evidence. Small weekly changes are normal; none at all is fine.
+a reason in the evidence. The clock is reviewed once a month; no change is a normal answer.
+Weigh the evidence by its strength: a hardware demonstration or a peer-reviewed paper counts for more than a
+preprint, and a preprint alone should rarely move a date by more than a few months. Policy deadlines, standards and
+warnings are not evidence about when such a computer will exist.
 
 Answer with:
 - earliest, likely, latest: months as YYYY-MM (earliest <= likely <= latest; earliest not in the past).

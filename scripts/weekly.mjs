@@ -11,7 +11,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fetchText, htmlToText, parseFeed, pageDate, titleOf, fingerprint } from './text.mjs';
 import { checkItem, checkPoint, excerpt, norm, DIRECTIONS, KINDS, SERIES, TARGETS } from './verify.mjs';
-import { combine } from './clock.mjs';
+import { combine, reviewDue, strongEvidence, isPreprint } from './clock.mjs';
 import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
 import { threatSearch, deepSearch } from './threat-search.mjs';
 import { takeawayPass } from './takeaways.mjs';
@@ -185,7 +185,12 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, offic
   // 4. The clock: both AIs give an opinion when there is new evidence (or on the first run); combine() decides
   let position = null;
   const prev = data.clock.positions[data.clock.positions.length - 1];
-  if (signals.length || data.clock.positions.length === 1) {
+  const rev = reviewDue(data.clock.positions, day, data.clock.rules);
+  if (!rev.due) notes.push(`The clock is reviewed once a month; the next review is on or after ${rev.next}. This week's evidence is kept for it.`);
+  else if (signals.length || data.clock.positions.length === 1) {
+    // a monthly review weighs everything found since the last one, not just this week's
+    const since = ([...data.clock.positions].reverse().find(p => p.kind === 'ai') || {}).date || '';
+    const fresh = [...data.signals.filter(s => s.date > since), ...signals];
     const allSig = [...data.signals, ...signals];
     const recent = allSig.filter(s => s.date >= new Date(today - 365 * 864e5).toISOString().slice(0, 10)).slice(-60);
     const orig = data.clock.positions[0];
@@ -201,16 +206,16 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, offic
         `- ${i.id}: ${i.title}. ${i.evidence.claim} (${i.evidence.level}; ${i.evidence.sources?.[0]?.date || 'undated'}; ${sourceMark(data.claims, `evidence/items.json:items[${k}].evidence.claim`)})`),
       '', `Signals from the last year (${recent.length}):`,
       ...recent.map(s => `- [${s.id}] ${s.date} ${s.direction}: ${s.title}. Quote: "${s.source.quote}" (${s.source.publisher})`),
-      '', `New this week: ${signals.length ? signals.map(s => s.id).join(', ') : 'none (first run: give your starting view)'}.`,
+      '', `New since the last review: ${fresh.length ? fresh.map(s => `${s.id}${isPreprint(s.source?.url) ? ' (preprint)' : ''}`).join(', ') : 'none (first run: give your starting view)'}.`,
     ].join('\n');
     const ops = [];
     for (const p of ['claude', 'openai']) {
       const r = await ask(p, { job: 'clock', system: prompts.clock, user: ctx, schema: SCHEMA.clock });
       if (r.error) notes.push(`Clock opinion: ${r.error}`); else ops.push({ ...r.json, model: r.model });
     }
-    const { position: pos, note } = combine(prev, ops, { rules: data.clock.rules, signalIds: new Set(signals.map(s => s.id)), date: day, today });
+    const { position: pos, note } = combine(prev, ops, { rules: data.clock.rules, signalIds: new Set(fresh.map(s => s.id)), date: day, today, strong: strongEvidence(fresh) });
     if (pos) {
-      pos.sources = pos.signals.map(id => signals.find(s => s.id === id)).filter(Boolean).map(s => ({ url: s.source.url, title: s.source.title, date: s.source.date }));
+      pos.sources = pos.signals.map(id => fresh.find(s => s.id === id)).filter(Boolean).map(s => ({ url: s.source.url, title: s.source.title, date: s.source.date }));
       position = pos;
     } else notes.push(note);
   } else notes.push('No new evidence passed the checks this week, so the clock was not reconsidered.');

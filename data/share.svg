@@ -2,9 +2,10 @@
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1316"/><stop offset="1" stop-color="#101d21"/></linearGradient></defs>
 <rect width="1200" height="627" fill="url(#bg)"/><rect x="0" y="0" width="1200" height="6" fill="#46d4c4"/>
 <text x="80" y="82" fill="#46d4c4" font-size="22" font-family="DejaVu Sans Mono, monospace" letter-spacing="3">Q-DAY OBSERVATORY · WEEK OF 4 Dec 2026</text>
-<text x="80" y="168" fill="#ff9e3d" font-size="64" font-weight="bold">Most likely Q-Day: Dec 2037</text>
-<text x="80" y="218" fill="#e8f1ef" font-size="26">Range Mar 2035 to Jan 2041 · moved 1 month earlier since 16 Jul 2026</text>
+<text x="80" y="168" fill="#ff9e3d" font-size="64" font-weight="bold">Most likely Q-Day: Q4 2037</text>
+<text x="80" y="218" fill="#e8f1ef" font-size="26">Range Q1 2035 to Q1 2041 · moved 1 month earlier since 16 Jul 2026</text>
 <text x="80" y="300" fill="#46d4c4" font-size="34" font-weight="bold">Headroom against the NCSC's 2035 deadline: +1.9 years</text>
+<text x="80" y="334" fill="#8fa7a3" font-size="20">That is for short-lived data. Data that must stay secret for ten years is already 8.1 years late (Mosca).</text>
 <line x1="80" x2="1120" y1="430" y2="430" stroke="#2a3b3f" stroke-width="4"/>
 <rect x="675.8333333333383" y="414" width="379.16666666666174" height="32" rx="8" fill="#ff9e3d" opacity=".22"/>
 <line x1="724.5833333333383" x2="724.5833333333383" y1="384" y2="448" stroke="#46d4c4" stroke-width="4"/>
@@ -14,7 +15,8 @@
 <line x1="80" x2="80" y1="416" y2="444" stroke="#e8f1ef" stroke-width="3"/>
 <text x="80" y="404" fill="#e8f1ef" font-size="20">Today</text>
 <text x="80" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2026</text><text x="210" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2028</text><text x="340" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2030</text><text x="470" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2032</text><text x="600" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2034</text><text x="730" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2036</text><text x="860" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2038</text><text x="990" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2040</text><text x="1120" y="474" fill="#8fa7a3" font-size="18" text-anchor="middle">2042</text>
-<text x="80" y="540" fill="#8fa7a3" font-size="19">Estimates, not predictions · AI-assisted from checked public sources, each with its source and date</text>
-<text x="80" y="574" fill="#8fa7a3" font-size="19">Stuart Okin · written in a personal capacity</text>
-<text x="1120" y="574" fill="#46d4c4" font-size="22" text-anchor="end" font-weight="bold">stuartokin.github.io/Qday-Research</text>
+<text x="80" y="526" fill="#8fa7a3" font-size="19">Estimates, not predictions · AI-assisted from checked public sources, each with its source and date</text>
+<text x="80" y="560" fill="#e8f1ef" font-size="19">Stuart Okin</text>
+<text x="80" y="596" fill="#8fa7a3" font-size="16">Written in a personal capacity and do not represent the position of any organisation I am engaged with.</text>
+<text x="1120" y="560" fill="#46d4c4" font-size="22" text-anchor="end" font-weight="bold">stuartokin.github.io/Qday-Research</text>
 </svg>

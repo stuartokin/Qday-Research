@@ -133,3 +133,19 @@
 50. **One source per series** (4 Dec 2026). Ransomware counts differ by a factor of two between trackers; mixing them
     year to year draws trends that are only changes of counter. Each series (FBI complaints; one leak-site tracker)
     takes all its years from one publisher, named in the key.
+51. **Precision is a claim** (4 Dec 2026). Showing Q-Day to the month, and moving it three times in one day, implied
+    a precision no source has; an expert reader reads that as noise. Dates are shown to the quarter and the clock is
+    reviewed monthly, with preprints alone capped at three months.
+52. **Say what the headroom is for** (4 Dec 2026). "Q-Day minus the deadline" is only the headroom for data that need
+    not stay secret; by Mosca's inequality data with a ten-year shelf life is already late. A headline number needs
+    its condition next to it.
+53. **Don't mix stories under one sentence** (4 Dec 2026). The Threats sentence said every item was fixed by replacing
+    cryptography, which is false for Log4Shell or ransomware. Tag the items by story and let the reader choose.
+54. **Scores about named companies need consent and a reply route** (4 Dec 2026). AI-written scores of real vendors
+    carry reputational risk; they now sit behind an explicit acknowledgement with a right-of-reply link, and each
+    panel is labelled.
+55. **A failed check is not evidence against a claim** (4 Dec 2026). NVD rate-limited the weekly check (429) and an EU
+    page timed out (504); both turned confirmed claims into withdrawn ones and hid them. Temporary failures now keep
+    the last good result for 28 days. Also: more AI quote-searching does not lift "partly checked" claims; they say
+    more than their sources, so reword them or find better sources.
+

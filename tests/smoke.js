@@ -60,6 +60,8 @@ const tabText = page => page.evaluate(() => {
   const srv = await serve();
   const base = `http://localhost:${srv.address().port}`;
   const browser = await chromium.launch();
+  // 5.8.0: the Readiness gate is accepted for the visit in every test context (one check below shows it unaccepted)
+  { const nc = browser.newContext.bind(browser); browser.newContext = async o => { const c = await nc(o); await c.addInitScript(() => { try { sessionStorage.setItem('qdVendGate', '1'); } catch (e) {} }); return c; }; }
   const texts = {};
   for (const dev of DEVICES) {
     for (const p of PATHS) {
@@ -309,7 +311,7 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'ticker', 'labelled AI summary, with the week\'s sentences and checked evidence; All shows more', /AI summary of checked sources/.test(dsh.tkLab) && dsh.tkWeek > 0 && dsh.tki > dsh.tkWeek && dsh.tkAll > dsh.tki, JSON.stringify([dsh.tki, dsh.tkWeek, dsh.tkAll]));
     T(dev.name, 'ticker', 'follows the tab: Plan shows deadlines only', dsh.tkPlan.every(b => b === 'Deadline'), dsh.tkPlan.join(','));
     T(dev.name, 'ticker', 'moves on laptop and tablet, a still swipe strip on phones', dsh.still === (dsh.w < 700), JSON.stringify([dsh.still, dsh.w]));
-    T(dev.name, 'header', 'Q-Day chip shows the date (and headroom from tablet up); its panel has the answer', dsh.chipVis && /Q-Day \w{3} \d{4}/.test(dsh.chipTxt) && (dsh.w < 700 || /headroom/.test(dsh.chipTxt)) && /NCSC deadline/.test(dsh.popTxt) && /Estimates, not predictions/.test(dsh.popTxt), dsh.chipTxt + ' | ' + dsh.popTxt.slice(0, 80));
+    T(dev.name, 'header', 'Q-Day chip shows the date (and headroom from tablet up); its panel has the answer', dsh.chipVis && /Q-Day (Q[1-4]|\w{3}) \d{4}/.test(dsh.chipTxt) && (dsh.w < 700 || /headroom/.test(dsh.chipTxt)) && /NCSC deadline/.test(dsh.popTxt) && /Estimates, not predictions/.test(dsh.popTxt), dsh.chipTxt + ' | ' + dsh.popTxt.slice(0, 80));
     T(dev.name, 'dash', 'threat feed: one line each, a tap opens the detail', dsh.hid === null || (dsh.hid && dsh.shown), JSON.stringify([dsh.hid, dsh.shown]));
     T(dev.name, 'dash', 'tabs are a rail on the left from laptop width, a bar below on smaller screens', dsh.rail === (dsh.w >= 1200), JSON.stringify([dsh.rail, dsh.w]));
     // 5.1: the clocks come first with rings and a headroom gauge; charts open their items; Your exposure works
@@ -364,7 +366,7 @@ const tabText = page => page.evaluate(() => {
       pageFs(1); r.zoom = document.querySelector('.appmain').style.zoom; r.fsStored = localStorage.getItem('qday_fs'); pageFs(0); r.zoomOff = document.querySelector('.appmain').style.zoom;
       r.lowSec = secStats().filter(s => s.low).length; r.lowLast = (() => { const S = secStats(); const i = S.findIndex(s => s.low); return i < 0 || S.slice(i).every(s => s.low); })();
       r.welcomed = !!localStorage.getItem('qday_welcomed'); return r; });
-    T(dev.name, 'clocks', 'scenario buttons sit inside the Q-Day clock; the date is a month', v52.scenIn && /^[A-Z][a-z]{2} \d{4}counting/.test(v52.qDate), v52.qDate);
+    T(dev.name, 'clocks', 'scenario buttons sit inside the Q-Day clock; the date is a quarter (5.8.0)', v52.scenIn && /^Q[1-4] \d{4}shown to the quarter/.test(v52.qDate), v52.qDate);
     T(dev.name, 'clocks', 'chance-by-year chart with survey points and a readout; one summary line under the timeline', v52.prob >= 4 && /about \d+%/.test(v52.read) && /checked items this month/.test(v52.sum), v52.read + ' | ' + v52.sum);
     T(dev.name, 'page', 'A+ enlarges the whole page and is remembered; A resets', v52.zoom === '1.1' && v52.fsStored === '1.1' && v52.zoomOff === '', JSON.stringify([v52.zoom, v52.fsStored, v52.zoomOff]));
     T(dev.name, 'page', 'the tab is called "Your Exposure"; the welcome is remembered after closing', v52.tab === 'Your Exposure' && v52.welcomed, JSON.stringify([v52.tab, v52.welcomed]));
@@ -438,6 +440,31 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'trends', 'What the evidence is about has an All row; it clears a chosen kind', v57.picked && v57.cleared && v57.allRow >= 2, JSON.stringify([v57.picked, v57.cleared, v57.allRow]));
     T(dev.name, 'plan', 'one Plan chart: deadlines vs Q-Day in the country card, a row per country, chips select, hover shows the milestone', v57.inCard && v57.oldGone && v57.rows === v57.gn && v57.sel && v57.hover, JSON.stringify([v57.inCard, v57.oldGone, v57.rows, v57.sel, v57.hover]));
     T(dev.name, 'page', 'every chart has a full-screen button; full screen fills the window, keeps the side panel, Esc closes panel then chart', Object.values(v57.btns).every(n => n >= 1) && v57.full && v57.wide <= 0 && v57.panel && v57.escPanelFirst && v57.closed && v57.planMax, JSON.stringify(v57).slice(0, 260));
+    // 5.8.0: calmer clock, Mosca headroom, two Threats stories, CNSA 2.0 label, Readiness gate, what each tab rests on
+    const v58 = await page.evaluate(() => { const r = {}; showView('clocks');
+      r.q = $('qDate').textContent; r.def = !!document.querySelector('#view-clocks #qDef') && /Q-Day/.test($('qDef').textContent);
+      r.cad = clock.positions.length < 2 || !!document.querySelector('#motion .mcad');
+      const gap = (qTarget - nTarget) / 864e5 / 365.25, L = TX('hLives').split(/\s+/).filter(Boolean).map(Number), rows = [...document.querySelectorAll('#bufLives .hl')];
+      r.lives = rows.length === L.length && rows.every((x, i) => x.classList.contains('late') === (gap - L[i] < 0) && x.textContent.includes(Math.abs(gap - L[i]).toFixed(1)));
+      showView('threats'); const names = () => [...document.querySelectorAll('#vulnList .vname')].map(x => x.textContent);
+      r.stories = document.querySelectorAll('#thStory button').length;
+      setThStory('crypto'); r.crypto = !names().some(n => /Log4Shell/.test(n)) && names().some(n => /ROCA/.test(n)) && !document.querySelector('#chartVuln .vdot') && /cryptography itself/.test($('thWhy').textContent);
+      setThStory('hard'); r.hard = names().some(n => /Log4Shell/.test(n)) && !names().some(n => /ROCA/.test(n)) && document.querySelectorAll('#attackList .atk').length > 0;
+      setThStory('both'); r.both = names().some(n => /Log4Shell/.test(n)) && names().some(n => /ROCA/.test(n));
+      showView('plan'); r.cnsa = [...document.querySelectorAll('#chartGantt text')].some(t => /CNSA 2\.0/.test(t.textContent)) || innerWidth < 600;
+      sessionStorage.removeItem('qdVendGate'); window._vgOpen = false; showView('vendors');
+      const vis = e => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0;
+      r.gated = vis($('vGate')) && !vis($('chartVendors').closest('.chart')) && !vis($('dash-vendors')) && /right of reply/i.test($('vGate').textContent);
+      vendAccept(); r.open = !$('vGate') && vis($('chartVendors').closest('.chart')) && document.querySelectorAll('#chartVendors circle').length > 5;
+      showVendInfo(vendors[0].n); const rp = document.querySelector('#vendInfo .vreply'); r.reply = !!rp && /Vendor%20right%20of%20reply/.test(rp.href) && !!document.querySelector('#vendInfo .vailbl');
+      r.rests = ['clocks', 'trends', 'plan', 'threats', 'vendors'].every(t => /\d+ checked word for word/.test((document.querySelector('#view-' + t + ' > .restson') || {}).textContent || ''));
+      showView('clocks'); return r; });
+    T(dev.name, 'clocks', 'Q-Day shown to the quarter, with its definition and method beside the clock and the monthly review', /^Q[1-4] \d{4}/.test(v58.q) && v58.def && v58.cad, JSON.stringify([v58.q.slice(0, 8), v58.def, v58.cad]));
+    T(dev.name, 'clocks', 'headroom by data lifetime (Mosca): late when the lifetime is longer than the headroom', v58.lives, '');
+    T(dev.name, 'threats', 'two stories: cryptographic breaks, why migration is hard, both', v58.stories === 3 && v58.crypto && v58.hard && v58.both, JSON.stringify([v58.stories, v58.crypto, v58.hard, v58.both]));
+    T(dev.name, 'plan', 'the US row is labelled CNSA 2.0 (national security systems)', v58.cnsa, '');
+    T(dev.name, 'vendors', 'scores hidden until the reader accepts they are AI-managed; right of reply link and AI label on each vendor', v58.gated && v58.open && v58.reply, JSON.stringify([v58.gated, v58.open, v58.reply]));
+    T(dev.name, 'page', 'each tab says what it rests on (checked, partly, our judgement)', v58.rests, '');
     // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
     await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);
     const ret = await page.evaluate(() => ({ welcome: document.getElementById('welcome').classList.contains('open'), tl: document.getElementById('qtlSvg').childElementCount }));
@@ -494,7 +521,9 @@ const tabText = page => page.evaluate(() => {
       // 5.2: the Q-Day date is shown as a month ("Jan 2038", not "1 Jan 2038"), as the estimate is to the month
       // 5.6: the Threats chart's instructions were rewritten (one tap opens the side panel; the key sits above the chart)
       const rewritten = t => /double-tap to open its card · ransomware layer starts hidden/.test(t);
-      const lost = v['/v3/'].filter(t => !all.includes(t) && !rewritten(t) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
+      // 5.8.0: Q-Day dates are shown to the quarter, so the archive's "1 Jan 2038" is "Q1 2038" now
+      const MQ = { Jan: 1, Feb: 1, Mar: 1, Apr: 2, May: 2, Jun: 2, Jul: 3, Aug: 3, Sep: 3, Oct: 4, Nov: 4, Dec: 4 }, asQ = t => { const m = /^(?:\d{1,2} )?([A-Z][a-z]{2}) (\d{4})$/.exec(t); return m && MQ[m[1]] ? `Q${MQ[m[1]]} ${m[2]}` : null; };
+      const lost = v['/v3/'].filter(t => !all.includes(t) && !rewritten(t) && !(asQ(t) && all.includes(asQ(t))) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
       T(dev.name, 'compare', `${k.split(' ')[1]}: nothing from the archived page is lost`, lost.length === 0, lost.slice(0, 3).join(' | '));
     }
   }

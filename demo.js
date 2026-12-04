@@ -17,7 +17,7 @@
   // live values for the sentences
   function vals(){const yr=(qTarget-nTarget)/864e5/365.25,nd=nTarget.getUTCFullYear()+nTarget.getUTCMonth()/12;
     const pn=typeof probAt==='function'?probAt(nd):null,cr=typeof crossover==='function'?Math.round(crossover(model.targets.rsa.floor)):NaN;
-    return{qday:fmtYM(clockNow.likely),earliest:fmtYM(clockNow.earliest),latest:fmtYM(clockNow.latest),ncsc:fmt(nTarget),
+    return{qday:fmtQ(clockNow.likely),earliest:fmtQ(clockNow.earliest),latest:fmtQ(clockNow.latest),ncsc:fmt(nTarget),
       head:(yr>=0?'':'minus ')+Math.abs(yr).toFixed(1),pNcsc:pn!=null?Math.round(pn):'–',cross:isFinite(cr)?cr:'–',
       nPlans:(window.gantt||[]).length,nFlaws:(window.vulns||[]).length,nVend:(window.vendors||[]).length};}
   const say=k=>String(S[k].t).replace(/\{(\w+)\}/g,(m,x)=>{const v=vals();return v[x]!=null?v[x]:m;});

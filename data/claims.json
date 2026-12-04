@@ -15,17 +15,17 @@
   "assessment": "The site's own assessment (opinion)"
  },
  "counts": {
-  "confirmed": 134,
-  "partial": 259,
+  "confirmed": 140,
+  "partial": 262,
   "quote-missing": 8,
   "quote-not-found": 0,
-  "blocked": 3,
+  "blocked": 2,
   "not-text": 0,
-  "link-broken": 3,
+  "link-broken": 0,
   "unchecked": 0,
-  "no-source": 4,
-  "withdrawn": 75,
-  "site": 9,
+  "no-source": 3,
+  "withdrawn": 70,
+  "site": 11,
   "assessment": 60
  },
  "claims": [
@@ -16711,12 +16711,17 @@
      "quoteFound": "2026-12-04",
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "8f0528a1dbef19dc",
-     "changed": "2026-12-04"
+     "changed": "2026-12-04",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "blocked",
+      "note": "the site answered 429"
+     }
     }
    ],
    "since": "2026-12-04",
@@ -16736,7 +16741,7 @@
     ],
     "prompt": "e7c6ccb1df"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "vulns-new.json:items[7].desc",
@@ -16759,14 +16764,19 @@
      "quoteFound": "2026-12-04",
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [
       "3.1.1"
      ],
      "missingFigures": [],
      "fingerprint": "5a1533b41eb9a626",
-     "changed": "2026-12-04"
+     "changed": "2026-12-04",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "blocked",
+      "note": "the site answered 429"
+     }
     }
    ],
    "since": "2026-12-04",
@@ -16779,7 +16789,7 @@
     "tried": [],
     "prompt": "e7c6ccb1df"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "vulns-new.json:items[8].desc",
@@ -16802,21 +16812,26 @@
      "quoteFound": "2026-12-04",
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [
       "2.4.3"
      ],
      "missingFigures": [],
      "fingerprint": "57776d15dbacf815",
-     "changed": "2026-12-04"
+     "changed": "2026-12-04",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "blocked",
+      "note": "the site answered 429"
+     }
     }
    ],
    "since": "2026-12-04",
    "remove": {
     "drop": true
    },
-   "status": "blocked"
+   "status": "confirmed"
   },
   {
    "id": "vulns-new.json:items[9].desc",
@@ -16839,14 +16854,19 @@
      "quoteFound": "2026-12-04",
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [
       "0.96"
      ],
      "missingFigures": [],
      "fingerprint": "d7e11579e2ab6917",
-     "changed": "2026-12-04"
+     "changed": "2026-12-04",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "blocked",
+      "note": "the site answered 429"
+     }
     }
    ],
    "since": "2026-12-04",
@@ -16859,7 +16879,7 @@
     "tried": [],
     "prompt": "e7c6ccb1df"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "vulns-new.json:items[10].desc",
@@ -16890,8 +16910,8 @@
      "quoteFound": "2026-12-04",
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "confirmed",
+     "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [
       "8",
       "511",
@@ -16904,7 +16924,12 @@
       "21.3.20.0.2"
      ],
      "missingFigures": [],
-     "fingerprint": "d0b07969ab1592f4"
+     "fingerprint": "d0b07969ab1592f4",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "blocked",
+      "note": "the site answered 429"
+     }
     }
    ],
    "since": "2026-12-04",
@@ -16917,7 +16942,7 @@
     "tried": [],
     "prompt": "e7c6ccb1df"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "model.json:targets.rsa.src",
@@ -18144,8 +18169,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-04",
-     "status": "link-broken",
-     "note": "the site answered 504",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026"
      ],
@@ -18154,14 +18179,19 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "6b276ddd45f134c3",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "link-broken",
+      "note": "the site answered 504"
+     }
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "link-broken"
+   "status": "partial"
   },
   {
    "id": "model.json:regulations[4].milestones[1]",
@@ -19043,7 +19073,7 @@
    "id": "gantt.json:[1].marks[0]",
    "file": "gantt.json",
    "path": "[1].marks[0]",
-   "label": "US CNSA 2.0 / NSM-10: 2027 New acquisitions",
+   "label": "US NSA CNSA 2.0 (national security systems) / NSM-10: 2027 New acquisitions",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
    "text": "2027: CNSA 2.0: software and firmware signing begins supporting PQC; new acquisitions expected to be quantum-resistant.",
@@ -19055,7 +19085,7 @@
    "sources": [
     {
      "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
-     "title": "CNSA 2.0 / NSM-10",
+     "title": "NSA CNSA 2.0 (national security systems) / NSM-10",
      "quote": null,
      "quoteBy": null,
      "date": null,
@@ -19092,7 +19122,7 @@
    "id": "gantt.json:[1].marks[1]",
    "file": "gantt.json",
    "path": "[1].marks[1]",
-   "label": "US CNSA 2.0 / NSM-10: 2030 Firmware & networking",
+   "label": "US NSA CNSA 2.0 (national security systems) / NSM-10: 2030 Firmware & networking",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
    "text": "2030: CNSA 2.0: networking equipment and firmware/software signing should use PQC by default.",
@@ -19104,7 +19134,7 @@
    "sources": [
     {
      "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
-     "title": "CNSA 2.0 / NSM-10",
+     "title": "NSA CNSA 2.0 (national security systems) / NSM-10",
      "quote": null,
      "quoteBy": null,
      "date": null,
@@ -19141,7 +19171,7 @@
    "id": "gantt.json:[1].marks[2]",
    "file": "gantt.json",
    "path": "[1].marks[2]",
-   "label": "US CNSA 2.0 / NSM-10: 2033 OS, apps & cloud",
+   "label": "US NSA CNSA 2.0 (national security systems) / NSM-10: 2033 OS, apps & cloud",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
    "text": "2033: CNSA 2.0: operating systems, applications, cloud services and the remaining estate transitioned.",
@@ -19153,7 +19183,7 @@
    "sources": [
     {
      "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
-     "title": "CNSA 2.0 / NSM-10",
+     "title": "NSA CNSA 2.0 (national security systems) / NSM-10",
      "quote": null,
      "quoteBy": null,
      "date": null,
@@ -19190,7 +19220,7 @@
    "id": "gantt.json:[1].marks[3]",
    "file": "gantt.json",
    "path": "[1].marks[3]",
-   "label": "US CNSA 2.0 / NSM-10: 2035 All NSS",
+   "label": "US NSA CNSA 2.0 (national security systems) / NSM-10: 2035 All NSS",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
    "text": "2035: CNSA 2.0 / NSM-10 target: all US National Security Systems fully quantum-resistant.",
@@ -19203,7 +19233,7 @@
    "sources": [
     {
      "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
-     "title": "CNSA 2.0 / NSM-10",
+     "title": "NSA CNSA 2.0 (national security systems) / NSM-10",
      "quote": null,
      "quoteBy": null,
      "date": null,
@@ -19257,8 +19287,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-04",
-     "status": "link-broken",
-     "note": "the site answered 504",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2026"
      ],
@@ -19267,14 +19297,19 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "6b276ddd45f134c3",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "link-broken",
+      "note": "the site answered 504"
+     }
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "link-broken"
+   "status": "partial"
   },
   {
    "id": "gantt.json:[2].marks[1]",
@@ -19316,13 +19351,18 @@
      "fingerprint": "cc85ebb103a4d678",
      "quoteFound": "2026-12-03",
      "supports": "yes",
-     "status": "link-broken",
-     "note": "the site answered 504",
+     "status": "confirmed",
+     "note": null,
      "checked": "2026-12-04",
      "foundFigures": [
       "2030"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "link-broken",
+      "note": "the site answered 504"
+     }
     }
    ],
    "since": "2026-12-03",
@@ -19341,7 +19381,7 @@
     ],
     "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "confirmed"
   },
   {
    "id": "gantt.json:[2].marks[2]",
@@ -19363,8 +19403,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-04",
-     "status": "link-broken",
-     "note": "the site answered 504",
+     "status": "partial",
+     "note": "Figures in the claim not found in the source: 2035.",
      "foundFigures": [],
      "missingFigures": [
       "2035"
@@ -19372,14 +19412,19 @@
      "fingerprint": "6b276ddd45f134c3",
      "searched": "2026-12-03",
      "searchedFingerprint": "6b276ddd45f134c3",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "failed": {
+      "date": "2026-12-04",
+      "kind": "link-broken",
+      "note": "the site answered 504"
+     }
     }
    ],
    "since": "2026-12-03",
    "remove": {
     "drop": true
    },
-   "status": "link-broken"
+   "status": "partial"
   },
   {
    "id": "gantt.json:[3].marks[0]",
@@ -24893,20 +24938,15 @@
    "label": "Page text: headroomIfMet",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
-   "text": "Q-Day after the 2035 deadline — if 2035 is met.",
-   "textHash": "c59bec392ec3",
+   "text": "If 2035 is met, for data that need not stay secret after Q-Day.",
+   "textHash": "0912edc2965d",
    "figures": [
     "2035"
    ],
    "sources": [],
-   "since": "2026-12-03",
+   "since": "2026-12-04",
    "remove": {
     "blank": true
-   },
-   "sourceSearch": {
-    "date": "2026-12-03",
-    "model": "claude-sonnet-5-5",
-    "tried": []
    },
    "site": true,
    "status": "site"
@@ -25361,8 +25401,8 @@
    "label": "Page text: volFloor",
    "kind": "fact",
    "origin": "Q-Day Research v3.5",
-   "text": "Reported attacks only: the real number is higher. One dot ≈ 50 attacks.",
-   "textHash": "f313d8146ee3",
+   "text": "Reported attacks only: the real number is higher. Leak-site trackers count differently, and the one used here is at the high end of the range. One dot ≈ 50 attacks.",
+   "textHash": "5f5b6fce11d9",
    "figures": [
     "50"
    ],
@@ -25371,7 +25411,28 @@
    "remove": {
     "blank": true
    },
-   "status": "no-source"
+   "site": true,
+   "status": "site"
+  },
+  {
+   "id": "text.json:strings.qDef",
+   "file": "text.json",
+   "path": "strings.qDef",
+   "label": "Page text: qDef",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Q-Day is the day a quantum computer can break the RSA-2048 or elliptic-curve keys in everyday use within days, not years. Method: two AIs (Claude and OpenAI) give a view from sourced, dated evidence; the clock takes the range that covers both, reviewed once a month, and moves by at most a year unless both agree. Hardware demonstrations and peer-reviewed work outweigh preprints. Shown to the quarter: no one can know the month.",
+   "textHash": "3c5a538c2f23",
+   "figures": [
+    "2048"
+   ],
+   "sources": [],
+   "since": "2026-12-04",
+   "remove": {
+    "blank": true
+   },
+   "site": true,
+   "status": "site"
   },
   {
    "id": "deadlines.json:deadlines[0].what",

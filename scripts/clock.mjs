@@ -6,6 +6,8 @@
 //  - The new range covers both: earliest = the earlier of the two, latest = the later, likely = their midpoint.
 //  - Steadiness: on any axis, a move larger than rules.maxMonthsWithoutAgreement needs BOTH models to move that
 //    way by more than it. Otherwise the move is capped at that size and the rest waits (the page says so).
+//  - Evidence strength (5.8): when none of the new signals is a hardware result or an estimate from a peer-reviewed or
+//    official source (only preprints, policy or other news), the cap is rules.weakEvidenceMonths instead.
 //  - Order is kept: earliest <= likely <= latest.
 //  - Signals cited must exist; unknown ids are dropped.
 
@@ -27,8 +29,20 @@ export function validOpinion(o, today = new Date()) {
   return problems;
 }
 
-export function combine(prev, opinions, { rules, signalIds = new Set(), date, today = new Date() } = {}) {
-  const cap = rules?.maxMonthsWithoutAgreement ?? 12;
+// Preprint servers: a paper there has not been peer reviewed (pure; tested)
+export const isPreprint = url => /(^|\.|\/\/)(arxiv\.org|eprint\.iacr\.org|ssrn\.com|biorxiv\.org|researchgate\.net|preprints\.org)(\/|$)/i.test(String(url || ''));
+// Is any new signal strong evidence about timing? A hardware result or estimate that is not only a preprint (pure; tested)
+export const strongEvidence = signals => (signals || []).some(s => ['hardware', 'estimate', 'attack'].includes(s.kind) && !isPreprint(s.source?.url));
+// The clock is reconsidered at most once per rules.minDaysBetweenReviews (pure; tested)
+export function reviewDue(positions, today, rules) {
+  const days = rules?.minDaysBetweenReviews ?? 0, last = [...(positions || [])].reverse().find(p => p.kind === 'ai' || p.kind === 'review');
+  if (!days || !last) return { due: true };
+  const next = new Date(Date.parse(last.reviewed || last.date) + days * 864e5).toISOString().slice(0, 10);
+  return { due: today >= next, next };
+}
+
+export function combine(prev, opinions, { rules, signalIds = new Set(), date, today = new Date(), strong = true } = {}) {
+  const cap = strong ? (rules?.maxMonthsWithoutAgreement ?? 12) : (rules?.weakEvidenceMonths ?? rules?.maxMonthsWithoutAgreement ?? 12);
   const bad = opinions.map(o => [o?.model || '?', validOpinion(o, today)]).filter(([, p]) => p.length);
   if (opinions.length < 2 || bad.length) {
     return { position: null, note: opinions.length < 2 ? 'Only one AI answered; the clock waits for both.' : 'An AI opinion was not usable (' + bad.map(([m, p]) => `${m}: ${p.join(', ')}`).join('; ') + '); the clock waits a week.' };
@@ -53,7 +67,7 @@ export function combine(prev, opinions, { rules, signalIds = new Set(), date, to
       text: { fast: why('earliest'), weighted: why('likely'), cautious: why('latest') },
       opinions: [A, B].map(o => ({ model: o.model, earliest: o.earliest, likely: o.likely, latest: o.latest, reasoning: String(o.reasoning) })),
       signals: sig,
-      held: held.length ? `A larger move (${held.join('; ')}) is waiting for both AIs to agree; it moved at most ${cap} months this week.` : null,
+      held: held.length ? (strong ? `A larger move (${held.join('; ')}) is waiting for both AIs to agree; it moved at most ${cap} months this time.` : `A larger move (${held.join('; ')}) rests only on preprints or news, so it moved at most ${cap} months; it waits for a demonstration or a peer-reviewed result.`) : null,
       sources: [],
     },
     note: held.length ? 'capped' : 'ok',
