@@ -10,10 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fetchText, htmlToText, parseFeed, pageDate, titleOf, fingerprint } from './text.mjs';
-import { checkItem, excerpt, norm, DIRECTIONS, KINDS } from './verify.mjs';
+import { checkItem, checkPoint, excerpt, norm, DIRECTIONS, KINDS, SERIES, TARGETS } from './verify.mjs';
 import { combine } from './clock.mjs';
 import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
-import { threatSearch } from './threat-search.mjs';
+import { threatSearch, deepSearch } from './threat-search.mjs';
 import { takeawayPass } from './takeaways.mjs';
 import { entities, verdictPass, stackPass, stackDue } from './opinions.mjs';
 import { cached } from './sources-check.mjs';
@@ -29,15 +29,16 @@ const LABEL_SIGNAL = 'Found by AI; quote and figures checked against the source 
 const str = { type: 'string' };
 const obj = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 export const SCHEMA = {
-  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str }, threat: { type: 'string', enum: THREATS }, meaning: str }) } }),
-  second: obj({ in_scope: { type: 'boolean' }, supported: { type: 'boolean' }, direction: { type: 'string', enum: DIRECTIONS }, reason: str }),
+  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str }, threat: { type: 'string', enum: THREATS }, meaning: str,
+    point: obj({ series: { type: 'string', enum: SERIES }, target: { type: 'string', enum: TARGETS }, year: str, qubits: str }) }) } }),
+  second: obj({ in_scope: { type: 'boolean' }, supported: { type: 'boolean' }, direction: { type: 'string', enum: DIRECTIONS }, point_ok: { type: 'boolean' }, reason: str }),
   clock: obj({ earliest: str, likely: str, latest: str, why: obj({ earliest: str, likely: str, latest: str }), reasoning: str, signals: { type: 'array', items: str } }),
 };
 
 export const loadPrompts = () => {
   const rules = fs.readFileSync(P('agents', 'RULES.md'), 'utf8');
   const p = n => fs.readFileSync(P('agents', 'prompts', n + '.md'), 'utf8').replace('{{RULES}}', rules);
-  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack'), threats: p('threat-search'), takeaways: p('takeaways'), takeaways2: p('takeaways2') };
+  return { extract: p('extract'), second: p('second'), clock: p('clock'), verdict: p('verdict'), verdict2: p('verdict2'), stack: p('stack'), threats: p('threat-search'), deep: p('deep-search'), takeaways: p('takeaways'), takeaways2: p('takeaways2') };
 };
 
 // How the AIs see a claim's source check (RULES.md rule 9)
@@ -133,18 +134,22 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
       // 2. Verify (script)
       const c = checkItem(it, byId);
       if (!c.ok) { holdIt(it, c.reasons.join('; '), r.model); continue; }
-      accepted.push({ it, by: r.model });
+      // An offered Trends data point is kept only if its year and number are in the quote; the item stands either way
+      const pt = checkPoint(it, byId.get(it.doc)?.date);
+      if (pt.reason) notes.push(`${it.title}: ${pt.reason}; the item is kept without it`);
+      accepted.push({ it, by: r.model, point: pt.point || null });
     }
   }
 
   // 3. Second opinion (OpenAI) on every item that passed
   const signals = [];
-  for (const { it, by } of accepted) {
+  for (const { it, by, point } of accepted) {
     const d = byId.get(it.doc);
     const id = sigId(d.date, d.url, it.quote);
     if (known.has(id) || signals.some(s => s.id === id)) continue;
     const r = await ask('openai', { job: 'second', system: prompts.second,
-      user: `Item put forward:\nTitle: ${it.title}\nSummary: ${it.summary}\nDirection: ${it.direction}\nQuote: ${it.quote}\n\n<document url="${d.url}" date="${d.date}">\n${excerpt(d, it.quote)}\n</document>`, schema: SCHEMA.second });
+      user: `Item put forward:\nTitle: ${it.title}\nSummary: ${it.summary}\nDirection: ${it.direction}\nQuote: ${it.quote}\n` +
+        `Data point put forward: ${point ? `${point.series === 'qubits-required' ? `qubits needed to break ${point.target}` : `qubits shown on a machine (${point.target})`}: ${point.as} in ${point.year}` : 'none'}\n\n<document url="${d.url}" date="${d.date}">\n${excerpt(d, it.quote)}\n</document>`, schema: SCHEMA.second });
     if (r.error) { holdIt(it, `no second opinion (${r.error}); will try again`, by, true); continue; }
     const o = r.json;
     if (!o.in_scope) { holdIt(it, `second AI (${r.model}): not about Q-Day: ${o.reason}`, by); continue; }
@@ -158,6 +163,7 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
       ...(it.threat && it.threat !== 'none' ? { threat: it.threat, meaning: it.meaning || '', meaningLabel: `What this means for Q-Day: AI opinion (${by}), not checked by a person` } : {}),
       by, second: { model: r.model, direction: o.direction, reason: o.reason },
       ...(agree ? {} : { disputed: `${by} says ${it.direction}; ${r.model} says ${o.direction}` }),
+      ...(point && o.point_ok ? { point } : {}),
       checked: day, label: LABEL_SIGNAL,
     });
   }
@@ -221,26 +227,38 @@ function write(f, v) { fs.writeFileSync(P(f), JSON.stringify(v, null, 1) + '\n')
 
 async function main() {
   const args = new Set(process.argv.slice(2));
-  const dry = args.has('--dry'), collectOnly = args.has('--collect-only');
+  const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
+  const dry = args.has('--dry'), collectOnly = args.has('--collect-only'), deep = args.has('--deep');
   const today = new Date();
   const day = today.toISOString().slice(0, 10), month = day.slice(0, 7);
   const cfg = readJson('agents/models.json'), sources = readJson('agents/sources.json');
   const data = loadData();
   const last = data.run.runs.find(r => !r.job);
-  const since = new Date(Math.min(today - sources.lookbackDays * 864e5, last ? Date.parse(last.date) : Infinity)).toISOString().slice(0, 10);
+  const deepCfg = deep ? readJson('agents/deep.json') : null;
+  const since = deep ? (arg('since') || deepCfg.since) : new Date(Math.min(today - sources.lookbackDays * 864e5, last ? Date.parse(last.date) : Infinity)).toISOString().slice(0, 10);
+  if (deep && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new Error(`--since must be YYYY-MM-DD, not ${since}`);
 
   const { docs, pages } = process.env.QDAY_DOCS
     ? { docs: JSON.parse(fs.readFileSync(process.env.QDAY_DOCS, 'utf8')), pages: data.watch.pages }
+    : deep ? { docs: [], pages: data.watch.pages }   // the deep search finds its own pages (below); the feeds are the weekly run's
     : await collect({ sources, watch: data.watch, since });
   console.log(`\n${docs.length} document(s) to read (since ${since}).`);
   if (collectOnly) { docs.forEach(d => console.log(`  ${d.id} ${d.date} ${d.title} — ${d.url}`)); return; }
 
   const spent = monthSpent(data.run.runs, month);
-  const meter = new Meter(cfg, spent);
+  // The deep search may spend at most its budget this run, and never past the month's cap
+  const budget = deep ? +(arg('budget') || 5) : null;
+  const meter = new Meter(deep ? { ...cfg, capGBP: Math.min(cfg.capGBP, spent + budget) } : cfg, spent);
+  if (deep) console.log(`Deep search since ${since}: budget £${budget.toFixed(2)} (£${Math.max(0, cfg.capGBP - spent).toFixed(2)} left of this month's £${cfg.capGBP} cap).`);
   const ask = makeAsk(cfg, meter);
   // The weekly threat search: pages it finds join this week's reading and go through the same checks
   const threatNotes = [];
-  if (cfg.threats && !process.env.QDAY_DOCS) try {
+  if (deep && !process.env.QDAY_DOCS) try {
+    const found = await deepSearch({ search: makeSearch({ ...cfg, search: { ...cfg.search, ...cfg.threats } }, meter), prompt: loadPrompts().deep, topics: deepCfg.topics,
+      since, today: day, seen: data.watch.seen, have: docs.map(d => d.url), max: deepCfg.maxPages, log: m => { threatNotes.push(m); console.log(m); } });
+    found.forEach(d => docs.push({ id: `d${docs.length + 1}`, ...d }));
+  } catch (e) { if (!(e instanceof CapReached)) throw e; threatNotes.push(`Deep search stopped: ${e.message}`); }
+  if (cfg.threats && !deep && !process.env.QDAY_DOCS) try {
     const found = await threatSearch({ search: makeSearch({ ...cfg, search: { ...cfg.search, ...cfg.threats } }, meter), prompt: loadPrompts().threats,
       since, today: day, seen: data.watch.seen, have: docs.map(d => d.url), log: m => { threatNotes.push(m); console.log(m); } });
     found.forEach(d => docs.push({ id: `d${docs.length + 1}`, ...d }));
@@ -260,7 +278,7 @@ async function main() {
   if (!stopped) try {
     const o = cfg.opinions || {};
     verd = await verdictPass({ ents: entities(data.vendors, data.orgs), docs, claims: data.claims, history: data.verdicts.history, ask, prompts: loadPrompts(), today: day, cfg: o, official: sources.officialHosts || [], read: cached, log: m => res.notes.push(m) });
-    if (stackDue(data.stack, res.signals.length, day, o.stackEveryDays))
+    if (deep || stackDue(data.stack, res.signals.length, day, o.stackEveryDays))
       stackRes = await stackPass({ model: data.model, stack: data.stack, signals: [...data.signals, ...res.signals], items: data.items, claims: data.claims, ask, prompts: loadPrompts(), today: day, cfg: o });
   } catch (e) { if (!(e instanceof CapReached)) throw e; stopped = e.message; res.notes.push(`Stopped before finishing the opinions: ${e.message}`); }
   res.held.push(...verd.held);
@@ -284,7 +302,7 @@ async function main() {
   res.held.push(...tk.held.map(h => ({ date: day, url: null, title: `Takeaway (${h.tab})${h.text ? ': ' + h.text : ''}`, quote: null, reason: h.reason, by: 'takeaways' })));
 
   const cost = +(meter.spentGBP - spent).toFixed(4);
-  const run = { date: day, read: docs.length, signals: res.signals.length, held: res.held.length, verdicts: verd.added.length, stack: !!stackRes.entry, clockMoved: !!res.position && res.position.likely !== data.clock.positions.at(-1).likely,
+  const run = { date: day, ...(deep ? { job: 'deep', since } : {}), read: docs.length, signals: res.signals.length, held: res.held.length, verdicts: verd.added.length, stack: !!stackRes.entry, clockMoved: !!res.position && res.position.likely !== data.clock.positions.at(-1).likely,
     models: [...new Set(meter.calls.map(c => c.model))], costGBP: cost, monthGBP: +meter.spentGBP.toFixed(4), capGBP: cfg.capGBP,
     warning: meter.spentGBP > cfg.capGBP * cfg.warnAt ? `Over ${Math.round(cfg.warnAt * 100)}% of the monthly cap` : null, stopped, notes: res.notes, calls: meter.calls };
   console.log(JSON.stringify({ ...run, calls: undefined }, null, 1));

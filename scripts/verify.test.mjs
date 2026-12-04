@@ -1,7 +1,7 @@
 // node --test scripts/  — the word-for-word check and the feed reader
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkItem, norm, numbersIn } from './verify.mjs';
+import { checkItem, checkPoint, norm, numbersIn } from './verify.mjs';
 import { parseFeed, htmlToText } from './text.mjs';
 
 const doc = { id: 'd1', url: 'https://example.org/p', text: 'We estimate that RSA-2048 could be factored with fewer than 1 million noisy qubits in under a week. The authors’ earlier 2019 estimate was 20 million.' };
@@ -47,4 +47,15 @@ test('feeds: RSS and Atom', () => {
   const atom = '<feed><entry><title>T</title><link rel="alternate" href="https://b.org/2"/><published>2026-12-01T00:00:00Z</published><summary>S</summary></entry></feed>';
   assert.deepEqual(parseFeed(atom), [{ title: 'T', url: 'https://b.org/2', date: '2026-12-01', summary: 'S' }]);
   assert.equal(htmlToText('<p>a<script>x</script> b&nbsp;&#8217;c</p>'), 'a b ’c');
+});
+
+test('a Trends data point: number in the quote, year in the quote or the document\'s year', () => {
+  const it = (p, quote = good.quote) => checkPoint({ quote, point: p });
+  assert.deepEqual(it({ series: 'none', target: 'other', year: '', qubits: '' }), { point: null });
+  assert.equal(checkPoint({ quote: good.quote, point: { series: 'qubits-required', target: 'rsa-2048', year: '2025', qubits: '1 million' } }, '2025-05-21').point.qubits, 1e6);
+  assert.match(it({ series: 'qubits-required', target: 'rsa-2048', year: '2025', qubits: '1 million' }).reason, /2025 not in the quote/);
+  assert.match(it({ series: 'qubits-required', target: 'other', year: '2025', qubits: '1 million' }).reason, /not for RSA/);
+  assert.match(it({ series: 'qubits-built', target: 'other', year: 'soon', qubits: '1,121' }).reason, /not a year/);
+  assert.equal(it({ series: 'qubits-built', target: 'other', year: '2023', qubits: '1,121' }, 'Condor, shown in 2023, has 1,121 qubits.').point.qubits, 1121);
+  assert.match(it({ series: 'qubits-built', target: 'other', year: '2023', qubits: '1 billion' }, 'In 2023 it had 1 million qubits.').reason, /billion/);
 });

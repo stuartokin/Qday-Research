@@ -44,6 +44,30 @@ export function checkItem(item, docs) {
   return { ok: reasons.length === 0, reasons };
 }
 
+// A data point for the Trends chart (qubits needed to break RSA-2048 or ECC-256, or qubits a machine has shown), offered
+// with an item: kept only if its number is in the item's quote, and its year is in the quote or is the year the
+// document was published. Returns the point, or a reason.
+export const SERIES = ['none', 'qubits-required', 'qubits-built'];
+export const TARGETS = ['rsa-2048', 'ecc-256', 'other'];
+const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9 };
+export function checkPoint(item, docDate = '') {
+  const p = item?.point;
+  if (!p || p.series === 'none') return { point: null };
+  if (!SERIES.includes(p.series) || !TARGETS.includes(p.target)) return { reason: 'data point: series or target not allowed' };
+  if (p.series === 'qubits-required' && p.target === 'other') return { reason: 'data point: qubits required, but not for RSA-2048 or ECC-256' };
+  const year = +String(p.year).trim();
+  if (!/^\d{4}$/.test(String(p.year).trim()) || year < 2010 || year > 2060) return { reason: `data point: year "${p.year}" not a year` };
+  const m = norm(p.qubits).match(/^(\d+(?:[.,]\d+)*)\s*(thousand|million|billion)?\b/);
+  if (!m) return { reason: `data point: "${p.qubits}" not a number of qubits` };
+  const n = Math.round(+m[1].replace(/,/g, '') * (SCALE[m[2]] || 1));
+  if (!(n >= 1 && n <= 1e10)) return { reason: `data point: ${p.qubits} qubits out of range` };
+  const inQuote = new Set(numbersIn(item.quote));
+  const missing = [String(year) === String(docDate).slice(0, 4) ? null : String(year), m[1].replace(/,(?=\d{3}\b)/g, '')].filter(x => x && !inQuote.has(x));
+  if (missing.length) return { reason: `data point: ${missing.join(' and ')} not in the quote` };
+  if (m[2] && !norm(item.quote).includes(m[2])) return { reason: `data point: "${m[2]}" not in the quote` };
+  return { point: { series: p.series, target: p.target, year, qubits: n, as: String(p.qubits).trim() } };
+}
+
 // The text around the quote, for the second opinion
 export function excerpt(doc, quote, span = 1500) {
   const t = String(doc.text).replace(/\s+/g, ' ');

@@ -140,6 +140,7 @@ let charted=false;let vendCharted=false;let _wideT=null;
 function showView(v,fromPop){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  if(v==='clocks'&&!$('welcome').classList.contains('open'))setTimeout(()=>playClock(),60);
   if(v==='trends'&&!charted){drawCollapse();drawOutlook();charted=true;}
   if(v==='threats'&&!threatsCharted){drawThreatFeed();drawVulnCluster();threatsCharted=true;}
   if(v==='plan'&&!planCharted){drawSizes();drawGantt();planCharted=true;}
@@ -165,8 +166,8 @@ function parts(ms){ms=Math.max(0,ms);return{d:Math.floor(ms/864e5),h:Math.floor(
 let lastLen=0,lastDay=-1;
 function tick(){
   const q=parts(qTarget-new Date()),n=parts(nTarget-new Date());
-  $('q_d').textContent=q.d;$('q_h').textContent=String(q.h).padStart(2,'0');$('q_m').textContent=String(q.m).padStart(2,'0');$('q_s').textContent=String(q.s).padStart(2,'0');
-  $('n_d').textContent=n.d;$('n_h').textContent=String(n.h).padStart(2,'0');$('n_m').textContent=String(n.m).padStart(2,'0');$('n_s').textContent=String(n.s).padStart(2,'0');
+  const spin=performance.now()<_tlSpin;if(!spin)$('q_d').textContent=q.d;$('q_h').textContent=String(q.h).padStart(2,'0');$('q_m').textContent=String(q.m).padStart(2,'0');$('q_s').textContent=String(q.s).padStart(2,'0');
+  if(!spin)$('n_d').textContent=n.d;$('n_h').textContent=String(n.h).padStart(2,'0');$('n_m').textContent=String(n.m).padStart(2,'0');$('n_s').textContent=String(n.s).padStart(2,'0');
   const len=Math.max(String(q.d).length,String(n.d).length);if(len!==lastLen){lastLen=len;fitDigits();}
   if(q.d!==lastDay){lastDay=q.d;$('srCountdown').textContent='Estimated Q-Day '+fmt(qTarget)+', about '+q.d.toLocaleString('en-GB')+' days away. NCSC deadline '+n.d.toLocaleString('en-GB')+' days away.';}
 }
@@ -176,6 +177,108 @@ function setBuffer(){
   else{b.className='buffer neg';$('bufVal').textContent=(gap/365).toFixed(1)+' yr';$('bufNote').textContent='Q-Day BEFORE migration completes.';}
 }
 
+/* ============================ THE TIMELINE (Clocks, v4) ============================
+   One picture of the race: the estimate range, Today, the NCSC deadline, the original and current Q-Day, the headroom
+   between them, and the reader's own Mosca bar (X + Y from today). It animates on the first view of each visit: the
+   full version when it is the reader's first visit or the clock has moved since their last, a short one otherwise,
+   none for readers who ask for less motion. "Replay" plays the full version. Words: data/text.json (tl*). */
+const ymDate=s=>new Date(s.length>7?s:s+'-01T00:00:00Z');
+const yrsOf=d=>d.getUTCFullYear()+(d.getUTCMonth()+d.getUTCDate()/31)/12;
+const fillTX=(k,o)=>TX(k).replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m);
+const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+let tlShown=false,tlMosca=false,_tlSpin=0;
+function moscaSet(){try{return localStorage.getItem('qday_mosca_set')==='1';}catch(e){return false;}}
+function buildAnswer(){
+  const box=$('qAnswer');if(!box)return;
+  const s=model.scenarios[scen],gap=(qTarget-nTarget)/864e5/365.25,first=ymDate(clockFirst[AXES[scen]]),mv=monthsBetween(clockFirst[AXES[scen]],clockNow[AXES[scen]]);
+  const o={label:escH(s.label),date:escH(fmtYM(clockNow[AXES[scen]])),gap:Math.abs(gap).toFixed(1),ncsc:escH(fmt(nTarget)),orig:escH(fmt(clockFirst.date)),when:escH(fmt(clockNow.date)),n:Math.abs(mv),
+    dir:escH(TX(mv<0?'tlEarlier':'tlLater')),s:Math.abs(mv)===1?'':'s'};
+  box.innerHTML=`<p class="qa1">${fillTX(gap>=0?'tlAnswerAfter':'tlAnswerBefore',o)}</p><p class="qa2">${fillTX(mv===0?'tlSame':'tlMoved',o)} ${fillTX(clock.positions.length>1?'tlReconsidered':'tlWeekly',o)}</p>`;
+}
+function drawTimeline(mode){   // mode: 'full' | 'short' | undefined (no animation)
+  const svg=$('qtlSvg');if(!svg)return;const box=svg.parentElement;
+  const cs=getComputedStyle(box),W=Math.max(280,Math.floor(box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))),narrow=W<600,fs=narrow?12:14,fsm=narrow?10:11.5;
+  const X=+$('mX').value,Yv=+$('mY').value;tlMosca=moscaSet();
+  const today=new Date(),t0=today.getUTCFullYear(),q=qTarget,qx0=ymDate(clockFirst[AXES[scen]]);
+  const lo=ymDate(clockNow.earliest),hi=ymDate(clockNow.latest);
+  const span=Math.max(yrsOf(hi)+2,yrsOf(nTarget)+2)-t0,x1=t0+Math.min(Math.max(span,tlMosca?Math.min(X+Yv,span+6)+1:0),24);
+  const L=narrow?14:30,R=narrow?16:34,px0=y=>L+(y-t0)/(x1-t0)*(W-L-R);
+  // Q-Day's label goes right of its line; where that would run off the edge it is lifted above the NCSC label
+  const ql=narrow?[TX('tlQdayShort'),fmtYM(clockNow[AXES[scen]])]:[fillTX('tlQdayLong',{label:model.scenarios[scen].label,d:fmtYM(clockNow[AXES[scen]])})];
+  // Text widths measured, not guessed (a hidden tab measures 0: then a generous guess)
+  const MF=cssvar('--mono')||'monospace',meas=(t,size,weight=400)=>{const e=el('text',{x:0,y:-99,'font-family':MF,'font-size':size,'font-weight':weight},t);svg.appendChild(e);const w=e.getBBox().width;e.remove();return w||String(t).length*size*.68;};
+  const qw=Math.max(...ql.map(t=>meas(t,fs,700))),qxa=px0(yrsOf(qTarget)),lift=qxa>=px0(yrsOf(nTarget))&&qxa+7+qw>W-2;
+  const px=px0,Y=(narrow?104:96)+(lift?ql.length*15+6:0);
+  const rows={rng:Y+(narrow?36:38),gho:Y+(narrow?52:56),head:Y+(narrow?74:80)};rows.mos=rows.head+(narrow?58:54);
+  const H=(tlMosca?rows.mos+30:rows.head+30);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML='';
+  const C={ink:cssvar('--ink'),mut:cssvar('--muted'),fnt:cssvar('--faint'),thr:cssvar('--threat'),thr2:cssvar('--threat-2'),def:cssvar('--defence'),bad:cssvar('--alert')||'#ff5d6c'},M=cssvar('--mono')||'monospace';
+  const add=(n,a,t)=>{const e=el(n,a,t);svg.appendChild(e);return e;};
+  const T=(x,y,t,a={})=>add('text',{x,y,fill:C.mut,'font-family':M,'font-size':fsm,...a},t);
+  const anim=mode&&!reduceMotion(),sp=mode==='full'?1:0.4,A=(e,k,dur,delay,ease='ease-out')=>{if(anim&&e.animate)try{e.animate(k,{duration:dur*1000*sp,delay:delay*1000*sp,easing:ease,fill:'backwards'});}catch(x){}return e;};
+  const fade=(e,d)=>A(e,[{opacity:0},{opacity:1}],.5,d);
+  const draw=(e,len,d,dur=.9)=>A(e,[{strokeDasharray:len,strokeDashoffset:len},{strokeDasharray:len,strokeDashoffset:0}],dur,d);
+  // axis and years
+  draw(add('line',{x1:px(t0),y1:Y,x2:px(x1),y2:Y,stroke:C.fnt,'stroke-width':2}),W,0,1);
+  const step=narrow?(x1-t0>14?4:2):(x1-t0>18?2:1);
+  for(let y=t0+1;y<=x1;y++){const x=px(y);fade(add('line',{x1:x,y1:Y-4,x2:x,y2:Y+4,stroke:C.fnt}),.05*(y-t0));if((y-t0)%step===0&&x+meas(y,fsm)/2<W-1)fade(T(x,Y+18,y,{'text-anchor':'middle',fill:C.fnt}),.05*(y-t0));}
+  // estimate range
+  const bx=px(yrsOf(lo)),bw=Math.max(4,px(yrsOf(hi))-bx);
+  const band=add('rect',{x:bx,y:Y-20,width:bw,height:40,rx:8,fill:'rgba(255,158,61,.12)',stroke:'rgba(255,158,61,.38)'});
+  fade(band,.9);A(band,[{opacity:1},{opacity:.45},{opacity:1}],.7,1.4,'ease-in-out');
+  fade(T(Math.min(bx+bw,W-4),rows.rng,fillTX(narrow?'tlRangeShort':'tlRange',{from:fmtYM(clockNow.earliest),to:fmtYM(clockNow.latest)}),{'text-anchor':'end',fill:C.thr2}),1);
+  // today
+  const tx=px(yrsOf(today));
+  fade(add('line',{x1:tx,y1:Y-30,x2:tx,y2:Y+6,stroke:C.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'}),.6);
+  fade(T(tx+3,Y-36,TX('tlToday'),{fill:C.ink}),.6);
+  // NCSC deadline and Q-Day: labels go on the outer side of each line
+  const nx=px(yrsOf(nTarget)),qx=px(yrsOf(q)),qLeft=qx<nx,top=Y-(narrow?70:58);
+  fade(add('line',{x1:nx,y1:top-4,x2:nx,y2:Y+10,stroke:C.def,'stroke-width':3}),.7);
+  const nl=narrow?[TX('tlNcsc'),fillTX('tlNcscYear',{y:nTarget.getUTCFullYear()})]:[fillTX('tlNcscLong',{y:nTarget.getUTCFullYear()})];
+  nl.forEach((t,k)=>fade(T(qLeft?nx+7:nx-7,top+k*15,t,{'text-anchor':qLeft?'start':'end',fill:C.def,'font-size':fs,'font-weight':600}),.7));
+  const moved=Math.abs(px(yrsOf(qx0))-qx)>1;
+  if(moved){const g=add('g',{});g.appendChild(el('circle',{cx:px(yrsOf(qx0)),cy:Y,r:9,fill:'none',stroke:'rgba(255,158,61,.55)','stroke-width':2,'stroke-dasharray':'3 3'}));fade(g,1.2);}
+  const og=fillTX('tlOriginal',{d:fmtYM(clockFirst[AXES[scen]])}),ow=meas(og,fsm)/2+2;
+  fade(T(Math.min(W-ow,Math.max(ow,moved?px(yrsOf(qx0)):qx)),rows.gho,og,{'text-anchor':'middle'}),1.2);
+  const qg=add('g',{class:'qmark'});
+  qg.appendChild(el('circle',{cx:qx,cy:Y,r:7,fill:C.thr}));
+  qg.appendChild(el('line',{x1:qx,y1:top-4,x2:qx,y2:Y-9,stroke:C.thr,'stroke-width':2}));
+  const qtop=lift?top-ql.length*15-6:top;
+  if(lift)qg.appendChild(el('line',{x1:qx,y1:qtop-4,x2:qx,y2:top-4,stroke:C.thr,'stroke-width':2}));
+  ql.forEach((t,k)=>qg.appendChild(el('text',{x:lift?W-2:qLeft?qx-7:qx+7,y:qtop+k*15,'text-anchor':lift||qLeft?'end':'start',fill:C.thr,'font-family':M,'font-size':fs,'font-weight':700},t)));
+  if(moved)A(qg,[{transform:`translateX(${px(yrsOf(qx0))-qx}px)`,opacity:.3},{transform:'translateX(0)',opacity:1}],1,1.4,'cubic-bezier(.3,.7,.3,1)');
+  else A(qg,[{transform:'translateY(-26px)',opacity:0},{transform:'translateY(0)',opacity:1}],.8,1.4,'cubic-bezier(.34,1.56,.64,1)');
+  // headroom between the deadline and Q-Day
+  const gap=(qTarget-nTarget)/864e5/365.25,hc=gap>=0?C.def:C.bad,ha=Math.min(nx,qx),hb=Math.max(nx,qx);
+  draw(add('path',{d:`M${gap>=0?ha:hb} ${rows.head} L${gap>=0?hb:ha} ${rows.head}`,stroke:hc,'stroke-width':3,fill:'none'}),hb-ha+1,2.2,.6);
+  const ht=T((ha+hb)/2,rows.head+18,'',{'text-anchor':'middle',fill:hc,'font-size':fs,'font-weight':700});fade(ht,2.2);
+  const hText=v=>fillTX(gap>=0?'tlHeadroom':'tlShortfall',{n:(gap>=0?'+':'−')+v.toFixed(1)});
+  if(anim){const t1=performance.now()+2200*sp,d=700*sp;const f=t=>{const k=Math.max(0,Math.min(1,(t-t1)/d));ht.textContent=hText(Math.abs(gap)*k);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}else ht.textContent=hText(Math.abs(gap));
+  // the reader's Mosca bar: from today, X + Y years
+  if(tlMosca){const need=X+Yv,end=yrsOf(today)+need,ex=Math.min(px(end),W-R),qy=yrsOf(q),exposed=end>qy,cut=exposed?qx:ex;
+    const g1=add('path',{d:`M${tx} ${rows.mos} L${cut} ${rows.mos}`,stroke:C.def,'stroke-width':8,'stroke-linecap':'round',fill:'none'});draw(g1,cut-tx+1,2.7,.7);
+    if(exposed){const g2=add('path',{d:`M${qx} ${rows.mos} L${ex} ${rows.mos}`,stroke:C.bad,'stroke-width':8,'stroke-linecap':'round',fill:'none'});draw(g2,ex-qx+1,3.3,.4);
+      if(px(end)>W-R)fade(T(W-4,rows.mos-8,'→',{'text-anchor':'end',fill:C.bad,'font-size':fs}),3.5);}
+    const over=Math.round(end-qy);
+    fade(T(tx,rows.mos+22,fillTX(narrow?(exposed?'tlMoscaExposedShort':'tlMoscaOkShort'):(exposed?'tlMoscaExposed':'tlMoscaOk'),{x:X,y:Yv,n:Math.abs(over),s:Math.abs(over)===1?'':'s'}),{fill:exposed?C.bad:C.def,'font-size':fs,'font-weight':600}),3.4);
+    fade(T(tx,rows.mos-12,TX(narrow?'tlMoscaLabShort':'tlMoscaLab'),{fill:C.fnt}),2.7);}
+  // the counters spin up with it
+  if(anim){_tlSpin=performance.now()+1900*sp;const q0=parts(qTarget-new Date()).d,n0=parts(nTarget-new Date()).d,s0=performance.now()+300*sp,d=1600*sp;
+    const f=t=>{const k=Math.max(0,Math.min(1,(t-s0)/d)),e=1-Math.pow(1-k,3);$('q_d').textContent=Math.round(q0*e);$('n_d').textContent=Math.round(n0*e);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);
+    const a2=document.querySelector('#qAnswer .qa2');if(a2)A(a2,[{opacity:0},{opacity:1}],.6,2.8);}
+  $('qtlFoot').textContent=TX('tlFoot');
+}
+function playClock(force){
+  if(curView()!=='clocks'&&!force)return;
+  let mode='short';try{const seen=localStorage.getItem('qday_seen');if(force||!seen||seen!==clockNow.date)mode='full';localStorage.setItem('qday_seen',clockNow.date);}catch(e){mode='full';}
+  if(tlShown&&!force)return;tlShown=true;
+  drawTimeline(mode);
+  if(mode==='full'&&!force&&!moscaSet()&&!reduceMotion()){const c=$('moscaCta');if(c)setTimeout(()=>{c.classList.add('glow');setTimeout(()=>c.classList.remove('glow'),2600);},3600);}
+}
+function goMosca(){const b=$('moscaToggle'),box=$('moscaBox');if(b&&box&&box.hidden)toggle(b);try{localStorage.setItem('qday_mosca_set','1');}catch(e){}drawTimeline();
+  const f=$('moscaForm');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'start'});}
+let _tlRz=null;addEventListener('resize',()=>{clearTimeout(_tlRz);_tlRz=setTimeout(()=>{if(tlShown)drawTimeline();},150);});
+
 /* ============================ SCENARIO + MOSCA ============================ */
 function buildScenario(){$('scenario').innerHTML=Object.entries(model.scenarios).map(([k,s])=>`<button class="sbtn" data-k="${k}" onclick="setScenario('${k}')">${s.label}</button>`).join('');}
 function setScenario(k){
@@ -184,9 +287,10 @@ function setScenario(k){
   $('qScenarioLabel').textContent=model.scenarios[k].label;
   $('qDate').textContent=fmt(qTarget);$('scenText').textContent=model.scenarios[k].text;
   const zc=$('zChip');if(zc){const Z=model.scenarios[k].year-nowYear();zc.innerHTML='Z &#8776; <b>'+Z+' years</b> &#8212; this scenario puts Q-Day at <b>'+model.scenarios[k].year+'</b>';}
-  setBuffer();tick();mosca();syncURL();
+  setBuffer();tick();mosca();buildAnswer();if(tlShown)drawTimeline();syncURL();
 }
-function mosca(){
+function mosca(user){
+  if(user===true){try{if(localStorage.getItem('qday_mosca_set')!=='1'){localStorage.setItem('qday_mosca_set','1');}}catch(e){}if(tlShown)drawTimeline();}
   const X=+$('mX').value,Y=+$('mY').value,Z=model.scenarios[scen].year-nowYear();
   $('xOut').textContent=X+'y';$('yOut').textContent=Y+'y';
   const need=X+Y,scaleMax=Math.max(need,Z,1);
@@ -292,7 +396,13 @@ function buildStack(){
 }
 function buildNodes(){$('nodes').innerHTML=model.ncsc.map((n,i)=>`<div class="node"><div class="yr">${n.year}</div><div class="ttl">${n.title}</div><div class="days" data-i="${i}">${daysTo(n.date).toLocaleString('en-GB')} days left</div><div class="act">${n.info}${chkMini(n,'info')}</div><div class="novice">${n.novice}</div><a class="srclink" href="${n.href}" target="_blank" rel="noopener">${linkIcon}${n.srcLabel} ↗</a></div>`).join('');}
 function buildRegs(){$('regs').innerHTML=model.regulations.map(r=>`<div class="regcard"><div class="rtop"><span class="flag">${r.region}</span><span class="rbody">${r.body}</span></div>${r.milestones.map(m=>`<div class="milestone"><b>${m[0]}</b><span>${m[1]}${chkMini(m)}</span></div>`).join('')}${r.href?`<a class="srclink" href="${r.href}" target="_blank" rel="noopener">${linkIcon}${r.srcLabel} ↗</a>`:`<div class="rsrc">${r.srcLabel}</div>`}</div>`).join('');}
-function buildChangelog(){$('changelog').innerHTML=model.changelog.map(c=>`<div class="logitem"><time>${c.d}</time><span>${c.t} <a class="srclink" href="${c.u}" target="_blank" rel="noopener">${c.s} ↗</a></span></div>`).join('');}
+// New evidence from the weekly run, newest first (signals.json), as log items with their source
+const newSignals=f=>(window.signals&&signals.signals||[]).filter(f||(()=>true)).slice().sort((a,b)=>b.date.localeCompare(a.date));
+const sigItem=s=>`<div class="logitem new"><time>${fmt(s.date)}</time><span><em class="newtag">${escH(TX('newChangeTag'))}</em> ${escH(s.title)}. ${escH(s.summary||'')} <a class="srclink" href="${escH(s.source.url)}" target="_blank" rel="noopener">${escH(s.source.publisher||s.source.title)} ↗</a></span></div>`;
+function buildPlanNew(){const b=$('planNew');if(!b)return;const since=TX('newSince'),list=newSignals(s=>s.kind==='deadline'&&s.date>=since);
+  b.innerHTML=`<h4>${escH(fillTX('planNewHead',{d:fmt(since)}))}</h4>`+(list.length?`<p class="pn-sub">${escH(TX('planNewSub'))}</p>`+list.map(sigItem).join(''):`<p>${escH(TX('planNewNone'))}</p>`);}
+function buildChangelog(){buildPlanNew();const fresh=newSignals(s=>['estimate','hardware','survey','attack'].includes(s.kind));
+  $('changelog').innerHTML=fresh.map(s=>sigItem(s).replace('class="logitem new"','class="logitem new ai5"')).join('')+model.changelog.map(c=>`<div class="logitem"><time>${c.d}</time><span>${c.t} <a class="srclink" href="${c.u}" target="_blank" rel="noopener">${c.s} ↗</a></span></div>`).join('');}
 
 /* ============================ THREATS ============================ */
 function sevClass(c){return c>=9?'sevpill-crit':c>=7?'sevpill-high':'sevpill-med';}
@@ -609,6 +719,14 @@ function drawCollapse(){
   req.forEach(p=>addPt(svg,px(p.x),py(log(p.y)),3.2,cT,'<b>'+p.x+'</b><br>'+p.ev+chkTip(p)));
   rep.forEach(p=>addPt(svg,px(p.x),py(log(p.y)),2.9,cD,'<b>'+p.x+'</b><br>'+p.ev+chkTip(p)));
   road.slice(1).forEach(p=>addPt(svg,px(p.x),py(log(p.y)),2.9,cD,'<b>'+p.x+'</b><br>'+p.ev+chkTip(p)));
+  // new points from the weekly run (signals with a checked data point): hollow diamonds, with a note
+  const since=TX('newSince');
+  const np=newSignals(s=>s.point&&s.date>=since&&(s.point.series==='qubits-built'||s.point.target.startsWith(tgt+'-')));
+  np.forEach(s=>{const p=s.point,col=p.series==='qubits-built'?cD:cT,x=px(Math.min(x1,Math.max(x0,p.year+.5))),y=py(Math.min(yTop,Math.max(yBot,log(p.qubits))));
+    const tip=`<b>${p.year}: ${escH(p.as)}</b><br>${escH(s.title)}<br><i>${escH(TX('newPointTip'))}</i><br>${escH(s.source.publisher||'')} ${fmt(s.date)}`;
+    svg.appendChild(el('rect',{x:x-5,y:y-5,width:10,height:10,transform:`rotate(45 ${x} ${y})`,fill:'none',stroke:col,'stroke-width':1.6,class:'ai5'}));
+    addPt(svg,x,y,3,col,tip);});
+  if(np.length)svg.appendChild(el('text',{x:L+2,y:H-6,fill:cF,'font-family':'monospace','font-size':9,class:'ai5'},fillTX('newPointsNote',{d:fmt(since)})));
   // labels
   svg.appendChild(el('text',{x:px(req[0].x)+3,y:py(log(req[0].y))-8,fill:cT2,'font-family':'monospace','font-size':10,'font-weight':600},'required'));
   svg.appendChild(el('text',{x:px(rep[0].x)+3,y:py(log(rep[0].y))+14,fill:cD2,'font-family':'monospace','font-size':10,'font-weight':600},'built'));
@@ -684,7 +802,7 @@ function showDemo(){$('wvidBtn').hidden=true;$('wvidWrap').hidden=false;const v=
   const err=()=>{$('wvidErr').hidden=false;};
   v.addEventListener('error',err);const s=$('wvidSrc');if(s)s.addEventListener('error',err);
   try{v.load();const p=v.play();if(p&&p.catch)p.catch(()=>{});}catch(e){err();}}
-function closeWelcome(){$('welcome').classList.remove('open');const v=$('wvid');if(v&&!v.paused){try{v.pause();}catch(e){}}}
+function closeWelcome(){$('welcome').classList.remove('open');setTimeout(()=>playClock(),120);const v=$('wvid');if(v&&!v.paused){try{v.pause();}catch(e){}}}
 const vendOff={};
 vendors.forEach(v=>{v.score=v.s.reduce((a,b)=>a+b,0);v.tier=v.score>=75?'Leading':v.score>=50?'Advancing':v.score>=30?'Emerging':'Lagging';});
 // The drawer's sections live in data/text.json (no figures in code); {{name}} takes a live value
@@ -702,7 +820,7 @@ if(panes.methodology&&TX('howItWorks')){const m=panes.methodology,mn=panes.menu;
 function open_(k){$('paneBody').innerHTML=(panes[k]||panes.sources)();$('drawer').classList.add('open');document.body.style.overflow='hidden';}
 function close_(){$('drawer').classList.remove('open');document.body.style.overflow='';}
 function toggleHmenu(e){if(e){e.stopPropagation();}const m=$('hmenu'),b=$('menuBtn');const willOpen=m.hidden;m.hidden=!willOpen;b.setAttribute('aria-expanded',willOpen?'true':'false');}
-function hmenuAct(a){const m=$('hmenu'),b=$('menuBtn');m.hidden=true;b.setAttribute('aria-expanded','false');if(a==='tour'){showWelcome();}else if(a==='intro'){openIntro();}else if(a==='share')shareCard();else if(a==='copy')copyLink();else if(a==='gloss')open_('glossary');else if(a==='applog')open_('applog');else if(a==='author')open_('author');else if(a==='ref')open_('menu');}
+function hmenuAct(a){const m=$('hmenu'),b=$('menuBtn');m.hidden=true;b.setAttribute('aria-expanded','false');if(a==='tour'){showWelcome();}else if(a==='intro'){openIntro();}else if(a==='share')shareCard();else if(a==='copy')copyLink();else if(a==='gloss')open_('glossary');else if(a==='applog')open_('applog');else if(a==='author')open_('author');else if(a==='ref')open_('menu');else if(a==='how')open_('methodology');}
 document.addEventListener('click',e=>{const m=$('hmenu');if(!m||m.hidden)return;if(!e.target.closest('#hmenu')&&!e.target.closest('#menuBtn')){m.hidden=true;$('menuBtn').setAttribute('aria-expanded','false');}});
 document.addEventListener('click',e=>{if(Date.now()-_coAt<450)return;['ganttInfo','sizeInfo'].forEach(id=>{const b=$(id);if(b&&!b.hidden&&!e.target.closest('#'+id))b.hidden=true;});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('hmenu');if(m&&!m.hidden){m.hidden=true;$('menuBtn').setAttribute('aria-expanded','false');}const w=$('welcome');if(w&&w.classList.contains('open'))closeWelcome();const io=$('introOv');if(io&&!io.hidden)closeIntro();exitFS();}});
@@ -895,6 +1013,15 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
 
 mergeNewVulns();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
+// The version and the weekly run's last date, at the foot of every tab; "How this works" in the menu
+function setFooters(last){const v=TX('appVersion'),d=last?fmt(last):'';
+  document.querySelectorAll('.verfoot').forEach(x=>x.textContent=fillTX(d?'footVersion':'footVersionNoRun',{v,d}));}
+setFooters(null);
+fetch((document.documentElement.dataset.data||'../data/')+'run.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const r=(j.runs||[])[0];if(r&&r.date)setFooters(r.date);}).catch(()=>{});
+if($('howMenuLbl'))$('howMenuLbl').textContent=TX('howItWorksLink');
+if(panes.applog&&TX('applogVersion')){const al=panes.applog;panes.applog=()=>al().replace('<div class="chglist">',fillTX('applogVersion',{v:TX('appVersion'),d:TX('appVersionDate')})+'<div class="chglist">');}
+[['qtlHead','tlHead'],['qReplay','tlReplay'],['moscaCta','moscaCta']].forEach(([i,k])=>{const e=$(i);if(e)e.textContent=TX(k);});
+{const ul=document.querySelector('#welcome ul');if(ul&&TX('tourMosca')){const li=document.createElement('li');li.className='ai5';li.innerHTML=TX('tourMosca');ul.insertBefore(li,ul.children[1]||null);}}
 applyTargetText();setScenario(scen);mosca();
 tick();setInterval(tick,1000);
 requestAnimationFrame(fitDigits);addEventListener('resize',fitDigits);addEventListener('resize',()=>{try{const w=innerWidth>=1200;if(_wideT!==null&&w!==_wideT&&threatsCharted)drawVulnCluster();_wideT=w;}catch(e){}});addEventListener('orientationchange',()=>setTimeout(fitDigits,80));

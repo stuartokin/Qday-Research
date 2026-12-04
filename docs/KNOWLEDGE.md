@@ -56,6 +56,41 @@ opinion (format, order, earliest in the past, latest over 60 years, no reasoning
 label. `data/evidence/` and `data/deadlines.json`: the Quantum Observatory's Q-Day evidence (38 items, 70 news,
 19 deadlines), imported once by `scripts/import-observatory.mjs` (3 Dec 2026), labelled as imported.
 
+### The timeline, the animation and Mosca (4 Dec 2026, version 4.0.0)
+
+`#qAnswer` (one sentence: most likely Q-Day and its distance from the NCSC deadline) and `#qTimeline` sit above
+the three scenario cards. `drawTimeline(mode)` in `next/app.js` draws an SVG sized to its container (narrow layout
+below 600 px: short labels, the Q-Day label lifted above the NCSC one when they would collide): axis from this
+year, Today, NCSC, the estimate range, a ghost at the original date, the Q-Day marker, the headroom bar, and,
+once the reader has used Mosca (`localStorage` `qday_mosca_set`), their X+Y as a bar from today, green up to Q-Day
+and red past it. `playClock(force)` chooses the full animation (first visit, or `clockNow.date` differs from
+`localStorage` `qday_seen`), the short one, or none (`prefers-reduced-motion`). It runs when the welcome closes or
+the Clocks tab opens; "Replay" forces the full one. All words: `tl*`, `moscaCta`, `tourMosca` in `data/text.json`.
+
+### Version and footer
+
+`appVersion` and `appVersionDate` in `data/text.json` (bump on every release of `/next/`). Every tab ends with
+`.verfoot`: the version, the date of the latest run in `data/run.json` (read by the page after it starts) and the
+personal-capacity line. The change log pane opens with `applogVersion`.
+
+### New evidence on Trends and Plan
+
+The weekly run's extraction may offer a data point with an item (`point`: qubits-required for rsa-2048 or ecc-256,
+or qubits-built): `checkPoint` (scripts/verify.mjs) keeps it only if the number is in the quote and the year is in
+the quote or is the document's year; the second AI must agree (`point_ok`). The item stands either way. Trends
+draws signals with a point as diamonds (required ones only for the chosen target) and lists estimate, hardware,
+survey and attack signals first in "What's changed"; Plan lists deadline signals since `newSince` in `#planNew`.
+
+### The deep search (mode `deep`, by hand)
+
+`node scripts/weekly.mjs --deep --budget=5 [--since=YYYY-MM-DD]`, or the workflow's mode `deep` with its budget
+and since inputs. Instead of the feeds and the weekly threat search, `deepSearch` (scripts/threat-search.mjs) runs
+one Claude web search per topic in `agents/deep.json` (prompt `agents/prompts/deep-search.md`), reads up to
+`maxPages` pages per topic dated since the date given, and the weekly pipeline does the rest (extraction with
+data points, word-for-word checks, second opinion, the clock, verdicts, Stack always, takeaways). Signals keep the
+pages' own dates. The run is logged with `job: 'deep'`, so the Monday run's "since" is unaffected. Spend: at most
+the budget, and never past the month's cap (the meter's cap is the lower of the two).
+
 ## Claims and source checks (step 2, 3 Dec 2026)
 
 **`data/claims.json`** lists every factual claim in `data/` in one shape (501 at first): `id` (file + path into the
@@ -196,7 +231,7 @@ build it cannot reach the feeds; the first real test is a hand-started run on Gi
 ## Tests
 
 `scripts/*.test.mjs` (the weekly run, above). `tests/` (see its README): `clock.test.mjs` (combining rules),
-`smoke.js` (both versions, laptop and phone, every tab and pane; `/next/` reads word for word like `/` when given
+`smoke.js` (both versions on laptop, phone, tablet, Fold folded and Fold open, every tab and pane; the clock timeline on every device and scenario, labels inside the picture, with and without reduced motion; made-up new evidence on Trends and Plan; `/next/` reads word for word like `/` when given
 the original clock; `/next/?live` on the real data; a made-up moved clock), `figures.js` (no new figures in code). CI: `.github/workflows/ci.yml` on every push.
 
 ## Hosting

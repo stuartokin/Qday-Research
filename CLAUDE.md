@@ -19,7 +19,7 @@ Stuart's decisions are in its §1. Build in `next/` until switchover.
   `tests/`: `node --test *.test.mjs`, `figures.js` ("no figures in code"; ratchet) and `smoke.js`.
   Docs: `docs/KNOWLEDGE.md`, `docs/LESSONS.md`, `docs/ROADMAP.md`, `CHANGELOG.md`.
 - Keep facts sourced and dated; the hub promises every claim carries its source and date.
-- The page shows its own version ("Version 3.5"); bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
+- The live page shows its own version ("Version 3.5"); the rebuild shows "Version 4.0.x" (`appVersion` in `data/text.json`) at the foot of every tab. Bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
 
 ## Claims and sources
 
@@ -43,6 +43,7 @@ official sources only; a change needs both AIs), Stack gauges (`data/stack.json`
 `readiness` by hand), `scripts/threat-search.mjs` (weekly web search for threats), `scripts/vulns-new.mjs` (NVD and
 CISA KEV, no AI; settings `agents/vulns.json`), `scripts/takeaways.mjs` ("This week" per tab; `agents/takeaways.json`).
 All AI text is labelled, checked by script (quotes word for word, figures in the quotes) and second-opinioned.
+Deep search (mode `deep`, by hand, `agents/deep.json`): one web search per topic since a date, through the same checks.
 
 ## Automation: the weekly run
 

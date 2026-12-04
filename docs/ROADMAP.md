@@ -3,6 +3,9 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: Version 4.0.0 of `/next/`: Clocks timeline with animation and Mosca on it; version footer; "How this
+  works" in the menu; Trends new points and "What's changed" from the weekly run; Plan "Deadline changes since July";
+  deep search mode; tablet and Fold in the page tests.
 - 2026-12-03: **Step 1** — data out of the page into `data/` (preview at `/next/`), smoke test comparing it with
   the live page, "no figures in code" ratchet, CI. The live page is unchanged.
 
@@ -34,7 +37,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Clocks redesign**: proofs sent 3 Dec 2026; build when Stuart has given his view.
+- Run the deep search once (mode `deep`, budget about £5, since 16 Jul 2026) and look at what it fills: Trends
+  points, Plan deadlines, Threats, Stack, takeaways.
 - Watch Monday 7 Dec: the first takeaways, threat search and Readiness week; read `data/held.json` for what the
   checks stopped.
 - Google and others with nothing passing in Readiness: look at why (held reasons in `data/readiness.json`).
@@ -44,12 +48,15 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Fix the known slips: "37 vendors" in the change log (40 records); ML-DSA-65 3,300 vs 3,309 bytes.
 - The methodology pane's original sections still describe the original clock (Aggressive 2036 / Source-weighted
   2038 / Cautious 2041); "How this works" now sits above them. Rewrite those sections when the Clocks are redesigned.
-- **Step 3 rest:** Trends, Stack, Learn and the panes read figures from data; a "What's changed" list on the page
-  (from `data/changes.json`); a "How this works" pane; a page notice when a week is skipped.
+- **Step 3 rest:** Stack, Learn and the panes read figures from data; a page notice when a week is skipped.
+- Plan: the Australia (ASD) card shows only its title when all its milestones were removed; hide an empty card.
 - `watch.yml` (daily, no AI): fingerprint official pages between runs (the weekly run fingerprints them for now).
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-04 (Stuart): build all five (Clocks, version 4.0 and footer, How this works in the menu, Trends points and
+  What's changed, Plan deadline list), a deep search started by hand, the clock animation and more weight on Mosca;
+  optimised for laptop, phone, tablet and the Fold.
 - 2026-12-03 (Stuart): raise the monthly cap to £35 and finish Readiness now; back to £10 at switchover.
   Clocks proofs approved.
 - 2026-12-03 (Stuart): spend about £6 to finish the source search now; happy to go over budget while building.

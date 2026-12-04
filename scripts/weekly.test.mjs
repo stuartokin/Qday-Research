@@ -12,16 +12,16 @@ const docs = [
 const R = 'Reasoning long enough to count as reasoning for this test case, naming the evidence.';
 const op = (e, l, t) => ({ earliest: e, likely: l, latest: t, why: { earliest: 'e', likely: 'l', latest: 't' }, reasoning: R, signals: [] });
 
-function fake({ second = 'closer', claudeClock = op('2035-06', '2037-06', '2040-06'), openaiClock = op('2035-09', '2037-08', '2040-09') } = {}) {
+function fake({ second = 'closer', point = null, pointOk = true, claudeClock = op('2035-06', '2037-06', '2040-06'), openaiClock = op('2035-09', '2037-08', '2040-09') } = {}) {
   const calls = [];
   const ask = async (p, req) => {
     calls.push(`${p}:${req.job}`);
     if (req.job === 'extract') return { model: 'claude-test', json: { items: [
-      { doc: 'd1', title: 'RSA-2048 under 1 million qubits', summary: 'Down from 20 million.', direction: 'closer', kind: 'estimate', quote: 'RSA-2048 can be factored with fewer than 1 million noisy qubits', figures: ['1 million'], why: 'w', threat: 'quantum-cryptanalysis', meaning: 'Fewer qubits needed.', about: ['crqc', 'not-a-topic'] },
+      { doc: 'd1', title: 'RSA-2048 under 1 million qubits', summary: 'Down from 20 million.', direction: 'closer', kind: 'estimate', quote: 'RSA-2048 can be factored with fewer than 1 million noisy qubits', figures: ['1 million'], why: 'w', threat: 'quantum-cryptanalysis', meaning: 'Fewer qubits needed.', about: ['crqc', 'not-a-topic'], ...(point ? { point } : {}) },
       { doc: 'd2', title: 'Vendor plans 50,000 logical qubits', summary: 'A plan.', direction: 'none', kind: 'hardware', quote: 'A vendor says it will build 10,000 logical qubits by 2030.', figures: ['50,000'], why: 'w', about: [] },
       { doc: 'd7', title: 'Invented', summary: 's', direction: 'closer', kind: 'other', quote: 'nothing like this anywhere', figures: [], why: 'w', about: [] },
     ] } };
-    if (req.job === 'second') return { model: 'openai-test', json: { in_scope: true, supported: true, direction: second, reason: 'r' } };
+    if (req.job === 'second') return { model: 'openai-test', json: { in_scope: true, supported: true, direction: second, point_ok: pointOk, reason: 'r' } };
     if (req.job === 'clock') return p === 'claude' ? { model: 'claude-test', json: claudeClock } : { model: 'openai-test', json: openaiClock };
   };
   return { ask, calls };
@@ -94,4 +94,15 @@ test('an item that is a cryptographic threat carries its kind and a labelled "wh
   assert.equal(s.threat, 'quantum-cryptanalysis');
   assert.equal(s.meaning, 'Fewer qubits needed.');
   assert.match(s.meaningLabel, /AI opinion.*not checked by a person/);
+});
+
+test('a Trends data point is kept when its number is in the quote and the second AI agrees', async () => {
+  const point = { series: 'qubits-required', target: 'rsa-2048', year: '2026', qubits: '1 million' };
+  let r = await runWeek({ docs, data: data(), ask: fake({ point }).ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.deepEqual(r.signals[0].point, { series: 'qubits-required', target: 'rsa-2048', year: 2026, qubits: 1e6, as: '1 million' });
+  r = await runWeek({ docs, data: data(), ask: fake({ point, pointOk: false }).ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.equal(r.signals[0].point, undefined);                                   // second AI disagrees: item kept, point dropped
+  r = await runWeek({ docs, data: data(), ask: fake({ point: { ...point, qubits: '2 million' } }).ask, prompts: loadPrompts(), today, log: () => {} });
+  assert.equal(r.signals.length, 1); assert.equal(r.signals[0].point, undefined);   // number not in the quote
+  assert.ok(r.notes.some(n => /data point: 2 not in the quote/.test(n)));
 });

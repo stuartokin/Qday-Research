@@ -17,7 +17,7 @@ export const TOOL = {
 const RANK = { official: 0, paper: 1, company: 2, press: 3, other: 4 };
 
 // Pages to read (pure apart from reading; tested with a stand-in reader)
-export async function threatDocs({ answer, since, today, seen = [], have = [], read = readPage, max = 8, log = () => {} }) {
+export async function threatDocs({ answer, since, today, seen = [], have = [], read = readPage, max = 8, from = 'threat search', log = () => {} }) {
   const skip = new Set([...seen, ...have]);
   const out = [];
   const pages = (answer?.pages || []).filter(p => /^https:\/\//.test(p.url)).sort((a, b) => (RANK[a.kind] ?? 9) - (RANK[b.kind] ?? 9));
@@ -25,11 +25,11 @@ export async function threatDocs({ answer, since, today, seen = [], have = [], r
     if (out.length >= max) break;
     let h; try { h = new URL(p.url).hostname; } catch { continue; }
     if (OWN.test(h) || skip.has(p.url)) continue;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date) || p.date < since || p.date > today) { log(`threat search: ${p.url} skipped (date ${p.date || 'none'} outside ${since} to ${today})`); continue; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date) || p.date < since || p.date > today) { log(`${from}: ${p.url} skipped (date ${p.date || 'none'} outside ${since} to ${today})`); continue; }
     const page = await read(p.url);
-    if (!page?.ok) { log(`threat search: ${p.url} could not be read (${page?.kind || 'error'})`); continue; }
+    if (!page?.ok) { log(`${from}: ${p.url} could not be read (${page?.kind || 'error'})`); continue; }
     if (page.text.length < 300) continue;
-    out.push({ url: p.url, title: p.title || page.title || h, date: p.date, from: `threat search (${p.kind})`, text: page.text.slice(0, 12000) });
+    out.push({ url: p.url, title: p.title || page.title || h, date: p.date, from: `${from} (${p.kind})`, text: page.text.slice(0, 12000) });
     skip.add(p.url);
   }
   return out;
@@ -40,5 +40,19 @@ export async function threatSearch({ search, prompt, since, today, seen, have, r
   if (r.error) { log(`threat search: ${r.error}`); return []; }
   const docs = await threatDocs({ answer: r.json, since, today, seen, have, read, log });
   log(`threat search: ${r.json.pages?.length || 0} pages proposed, ${docs.length} new and read (${r.searches} searches)`);
+  return docs;
+}
+
+// The deep search (mode 'deep', by hand): one search per topic in agents/deep.json, for pages since a date given;
+// the pages join the reading like the threat search's. Stops cleanly when the budget is reached.
+export async function deepSearch({ search, prompt, topics, since, today, seen, have, read, max = 6, log = () => {} }) {
+  const docs = [];
+  for (const t of topics) {
+    const r = await search({ job: `deep search (${t.section})`, system: prompt, user: `Today is ${today}. Topic: ${t.find}.\nFind pages published from ${since} to ${today}.`, tool: TOOL });
+    if (r.error) { log(`deep search, ${t.section}: ${r.error}`); continue; }
+    const got = await threatDocs({ answer: r.json, since, today, seen, have: [...have, ...docs.map(d => d.url)], read, max, from: `deep search, ${t.section}`, log });
+    log(`deep search, ${t.section}: ${r.json.pages?.length || 0} pages proposed, ${got.length} new and read (${r.searches} searches)`);
+    docs.push(...got);
+  }
   return docs;
 }

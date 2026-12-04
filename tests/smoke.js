@@ -19,6 +19,9 @@ const COMPARE = PATHS.includes('/') && PATHS.includes('/next/');
 const DEVICES = [
   { name: 'laptop', viewport: { width: 1440, height: 900 } },
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  { name: 'tablet', viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  { name: 'fold-shut', viewport: { width: 344, height: 882 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 },
+  { name: 'fold-open', viewport: { width: 884, height: 1104 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
 ];
 const TABS = ['clocks', 'trends', 'stack', 'plan', 'threats', 'vendors', 'learn'];
 // What must have been drawn on each tab (element id → at least this many children)
@@ -46,7 +49,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow').forEach(x => x.remove());
+  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style])').forEach(x => x.remove());
   return c.innerText.replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
 
@@ -173,6 +176,71 @@ const tabText = page => page.evaluate(() => {
       T('phone', 'step5', `${t} AI parts not wider than the screen`, wide <= 1, `${wide}px`);
     }
     T('phone', 'step5', 'no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  // The clock timeline: drawn, every label inside the picture, the Mosca bar, no motion when the reader asks for none
+  if (PATHS.includes('/next/')) for (const dev of DEVICES) for (const motion of ['no-preference', 'reduce']) {
+    const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1, reducedMotion: motion });
+    const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(600); await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
+    const tag = motion === 'reduce' ? 'clock, reduced motion' : 'clock';
+    if (motion === 'reduce') {
+      await page.waitForTimeout(300);
+      const anims = await page.evaluate(() => document.getElementById('qtlSvg').getAnimations({ subtree: true }).length);
+      T(dev.name, tag, 'the timeline does not move', anims === 0, `${anims} animations`);
+    } else await page.waitForTimeout(3800);
+    const out = () => page.evaluate(() => { const svg = document.getElementById('qtlSvg'), W = svg.getBoundingClientRect().width, bad = [];
+      svg.querySelectorAll('text').forEach(t => { const b = t.getBBox(); if (b.width && (b.x < -1 || b.x + b.width > W + 1)) bad.push(`${t.textContent} (${Math.round(b.x)}–${Math.round(b.x + b.width)} of ${Math.round(W)})`); });
+      return { n: svg.childElementCount, q: !!svg.querySelector('.qmark'), answer: document.getElementById('qAnswer').textContent.trim(), bad }; });
+    for (const sc of ['fast', 'weighted', 'cautious']) {
+      await page.evaluate(sc => setScenario(sc), sc); await page.waitForTimeout(100);
+      const r = await out();
+      T(dev.name, tag, `${sc}: timeline drawn with the Q-Day marker and an answer`, r.n > 5 && r.q && r.answer.length > 20, r.answer.slice(0, 60));
+      T(dev.name, tag, `${sc}: every label inside the timeline`, r.bad.length === 0, r.bad.slice(0, 3).join(' | '));
+    }
+    await page.evaluate(() => goMosca()); await page.waitForTimeout(200);
+    for (const [x, want] of [[20, /Exposed/], [0, /On track/]]) {
+      await page.evaluate(x => { const e = document.getElementById('mX'); e.value = x; e.dispatchEvent(new Event('input')); document.getElementById('mY').value = 1; document.getElementById('mY').dispatchEvent(new Event('input')); }, x);
+      await page.waitForTimeout(150);
+      const t = await page.evaluate(() => document.getElementById('qtlSvg').textContent);
+      T(dev.name, tag, `Mosca bar on the timeline (X=${x})`, want.test(t), t.slice(-80));
+      const r = await out();
+      T(dev.name, tag, `Mosca labels inside the timeline (X=${x})`, r.bad.length === 0, r.bad.slice(0, 3).join(' | '));
+    }
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    T(dev.name, tag, 'not wider than the screen', wide <= 1, `${wide}px`);
+    T(dev.name, tag, 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  // New evidence from the weekly run (made-up): Trends points and log, the Plan's deadline list, escaping
+  if (PATHS.includes('/next/')) for (const dev of [DEVICES[0], DEVICES[3]]) {
+    const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1 });
+    const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    const src = (u) => ({ url: 'https://example.org/' + u, title: 'T', publisher: 'example.org', date: '2026-09-01', quote: 'q' });
+    const sig = [
+      { id: 's1', date: '2026-09-01', direction: 'closer', kind: 'estimate', title: 'Fewer qubits <img src=x onerror=alert(1)>', summary: 's', source: src(1), point: { series: 'qubits-required', target: 'rsa-2048', year: 2026, qubits: 8e5, as: '800,000' } },
+      { id: 's2', date: '2026-10-01', direction: 'closer', kind: 'hardware', title: 'A record machine', summary: 's', source: src(2), point: { series: 'qubits-built', target: 'other', year: 2026, qubits: 3000, as: '3,000' } },
+      { id: 's3', date: '2026-11-01', direction: 'none', kind: 'deadline', title: 'A new deadline', summary: 's', source: src(3) },
+    ];
+    await page.route('**/data/signals.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ signals: sig }) }));
+    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(600); await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('trends'); });
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => ({ pts: document.querySelectorAll('#chartCollapse rect.ai5').length, log: document.querySelectorAll('#changelog .logitem.new').length,
+      first: document.querySelector('#changelog .logitem.new span')?.textContent || '', img: !!document.querySelector('#changelog img'),
+      plan: document.querySelectorAll('#planNew .logitem').length }));
+    T(dev.name, 'new evidence', 'Trends chart shows the new points (RSA target)', r.pts === 2, `${r.pts}`);
+    T(dev.name, 'new evidence', "Trends 'What's changed' lists them first, newest first", r.log === 2 && /record machine/.test(r.first), r.first.slice(0, 40));
+    T(dev.name, 'new evidence', 'titles are shown as text, never as markup', !r.img);
+    T(dev.name, 'new evidence', 'Plan lists the new deadline', r.plan === 1, `${r.plan}`);
+    await page.evaluate(() => { setTarget('ecc'); drawCollapse(); });
+    T(dev.name, 'new evidence', 'ECC target: only the built point', await page.evaluate(() => document.querySelectorAll('#chartCollapse rect.ai5').length) === 1);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    T(dev.name, 'new evidence', 'not wider than the screen', wide <= 1, `${wide}px`);
+    T(dev.name, 'new evidence', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
   // Every claim without a confirmed or partly confirmed source removed at once: the page must still work

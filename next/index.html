@@ -690,6 +690,19 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 .rlist{margin:4px 0 8px;padding-left:18px;font-size:12px;line-height:1.55}.rlist li{margin:3px 0;overflow-wrap:anywhere}.rorig{margin-top:8px;font-size:11.5px;color:var(--muted)}.rorig summary{cursor:pointer}
 .vnew{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--threat-2);border-radius:8px;font-size:9.5px;font-weight:600;color:var(--threat-2);vertical-align:middle}
 .aitk{margin:4px 0 12px;padding:10px 13px;border-left:2px solid var(--defence);background:rgba(70,212,196,.05);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.6}.aitk p{margin:4px 0 6px}.aitk-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--defence)}.aitk-h time{color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}.tkc a{margin-left:2px;text-decoration:none;font-size:10px}.howit{margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+.qanswer{text-align:center;max-width:780px;margin:-6px auto 14px}.qanswer .qa1{font-size:clamp(15px,1.7vw,19px);line-height:1.5;margin:0 0 4px;color:var(--ink)}.qanswer .qa1 b.q{color:var(--threat)}.qanswer .qa1 b.d{color:var(--defence)}.qanswer .qa2{font-size:12.5px;color:var(--muted);margin:0}
+.qtl{border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--panel2));padding:12px clamp(8px,1.6vw,16px) 10px;margin-bottom:14px}
+.qtl-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.qreplay{background:none;border:1px solid var(--line2);border-radius:14px;color:var(--muted);font-family:var(--mono);font-size:11px;padding:4px 10px;cursor:pointer;letter-spacing:0;text-transform:none}.qreplay:hover{color:var(--defence);border-color:var(--defence)}
+#qtlSvg{display:block;width:100%;margin-top:6px;overflow:visible}.qtl-foot{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:4px}
+.mcta-wrap{text-align:center;margin:0 0 16px}.mcta{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--threat-2);background:rgba(255,158,61,.08);border:1px solid rgba(255,158,61,.45);border-radius:22px;padding:10px 18px;cursor:pointer;max-width:100%;white-space:normal;line-height:1.4}
+.mcta:hover{background:rgba(255,158,61,.16)}.mcta.glow{animation:ctaglow 1.3s ease-in-out 2}@keyframes ctaglow{50%{box-shadow:0 0 0 6px rgba(255,158,61,.18),0 0 22px rgba(255,158,61,.45)}}
+@media(prefers-reduced-motion:reduce){.mcta.glow{animation:none}}
+@media(pointer:coarse){.qreplay{min-height:34px}.mcta{min-height:44px}}
+.plannew{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(70,212,196,.04)}
+.plannew h4{margin:0 0 4px;font-size:13.5px}.plannew .pn-sub{font-size:11.5px;color:var(--faint);margin:0 0 8px}
+.plannew .logitem{margin-top:6px}.plannew p{margin:0;font-size:13px;color:var(--muted)}
+.newtag{display:inline-block;font-style:normal;font-family:var(--mono);font-size:9.5px;padding:1px 6px;margin-right:4px;border-radius:8px;border:1px solid var(--defence);color:var(--defence);vertical-align:1px;white-space:nowrap}
 .srcrow{margin:6px 2px 2px;font-size:10.5px;line-height:1.7;color:var(--muted)}.srcrow summary{cursor:pointer;font-weight:600}.srcrow[open] summary{margin-bottom:3px}.srcrow .chkm{margin-right:8px}
 .ai5 .ailab,.ailab{display:block;color:var(--faint);font-size:10px;line-height:1.5;margin-top:4px}
 .rpt{display:inline-block;margin-top:6px;font-size:10.5px;color:var(--muted);text-decoration:underline}
@@ -723,6 +736,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
   <button role="menuitem" onclick="hmenuAct('gloss')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Glossary</button>
   <button role="menuitem" onclick="hmenuAct('applog')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>Change log</button>
   <button role="menuitem" onclick="hmenuAct('author')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Feedback &amp; more from the author</button>
+  <button role="menuitem" onclick="hmenuAct('how')" id="howMenu"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg><span id="howMenuLbl"></span></button>
   <button role="menuitem" onclick="hmenuAct('ref')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".7" fill="currentColor" stroke="none"/></svg>Reference &amp; sources</button>
 </div>
 
@@ -740,6 +754,13 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       </div>
     </div>
 
+    <div class="ai5 qanswer" id="qAnswer" aria-live="polite"></div>
+    <div class="ai5 qtl" id="qTimeline">
+      <div class="qtl-h"><span id="qtlHead"></span><button class="qreplay" onclick="playClock(true)" id="qReplay"></button></div>
+      <svg id="qtlSvg" role="img" aria-labelledby="qAnswer"></svg>
+      <div class="qtl-foot" id="qtlFoot"></div>
+    </div>
+    <div class="ai5 mcta-wrap"><button class="mcta" id="moscaCta" onclick="goMosca()"></button></div>
     <div class="clocks">
       <div class="cl threat" role="button" tabindex="0" style="cursor:pointer" title="See how this estimate is derived — open Trends" onclick="showView('trends')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('trends')}">
         <div class="tag"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M21 7v5h-5"/></svg> Capability · est. Q-Day <span style="opacity:.55;font-size:.85em">→ Trends</span></div>
@@ -828,11 +849,11 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
         <div class="mgrid">
           <div class="mfield">
             <label><b>X</b> · data shelf-life</label>
-            <div class="mrow"><input id="mX" type="range" min="1" max="50" value="10" oninput="mosca()" aria-label="Data shelf-life in years"><output id="xOut">10y</output></div>
+            <div class="mrow"><input id="mX" type="range" min="1" max="50" value="10" oninput="mosca(true)" aria-label="Data shelf-life in years"><output id="xOut">10y</output></div>
           </div>
           <div class="mfield">
             <label><b>Y</b> · migration time</label>
-            <div class="mrow"><input id="mY" type="range" min="1" max="15" value="5" oninput="mosca()" aria-label="Migration time in years"><output id="yOut">5y</output></div>
+            <div class="mrow"><input id="mY" type="range" min="1" max="15" value="5" oninput="mosca(true)" aria-label="Migration time in years"><output id="yOut">5y</output></div>
           </div>
         </div>
         <div class="mbar" aria-hidden="true"><i class="x" id="barX"></i><i class="y" id="barY"></i></div>
@@ -846,7 +867,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       </div>
     </div>
 
-    <p class="minifoot">AI built from public primary sources · no trackers or analytics · last checked <span data-checked data-t="span-9"></span></p>
+    <p class="minifoot verfoot"></p>
   </section>
 
   <section class="view" id="view-trends">
@@ -886,7 +907,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     </div>
     <div class="vhead" style="margin-top:22px"><span class="lab">What's changed</span></div>
     <div class="grid-auto log" id="changelog"></div>
-    <p class="minifoot">AI built from public primary sources · no trackers or analytics · last checked <span data-checked data-t="span-16"></span></p>
+    <p class="minifoot verfoot"></p>
   </section>
 
   <section class="view" id="view-stack">
@@ -899,7 +920,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       <div class="txt"><h3>Indicative readiness</h3><p data-t="p-17"></p><button class="disc calc-btn" aria-expanded="false" data-target="scoreCalc" onclick="toggle(this)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".7" fill="currentColor" stroke="none"/></svg>How it's calculated<svg class="ic chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="disc-body" id="scoreCalc" hidden></div></div>
     </div>
     <div class="grid-auto stack" id="stack"></div>
-    <p class="minifoot">AI built from public primary sources · no trackers or analytics · last checked <span data-checked data-t="span-18"></span></p>
+    <p class="minifoot verfoot"></p>
   </section>
 
   <section class="view" id="view-plan">
@@ -925,6 +946,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 
     <button class="sechead" aria-expanded="true" data-target="secRegs" onclick="toggle(this)"><span class="lab">Global Deadlines</span><svg class="ic chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
     <div id="secRegs" class="secbody">
+      <div class="ai5 plannew" id="planNew"></div>
       <div class="grid-auto reg" id="regs"></div>
       <p class="minifoot" style="text-align:left" data-t="p-21"></p>
     </div>
@@ -965,7 +987,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       </div>
     </div>
 
-    <p class="minifoot">AI built from public primary sources · no trackers or analytics · last checked <span data-checked data-t="span-27"></span></p>
+    <p class="minifoot verfoot"></p>
   </section>
 
   <section class="view" id="view-threats">
@@ -987,7 +1009,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     <p class="thead-lead">Documented, attributed incidents where cryptographic keys, certificates or trust were the pivot. Dollar losses are frequently undisclosed, so impact is shown by verified scale — victims, records and scope — not invented figures.</p>
     <div class="grid-auto attacks" id="attackList"></div>
     <p class="minifoot" style="text-align:left" data-t="p-29"></p>
-    <p class="minifoot">AI built from public primary sources · no trackers or analytics · last checked <span data-checked data-t="span-30"></span></p>
+    <p class="minifoot verfoot"></p>
   </section>
 
   <section class="view" id="view-vendors">
@@ -1005,7 +1027,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       <div class="sizeinfo callout vendcall" id="vendInfo" hidden></div>
     </div>
     <p class="minifoot" style="text-align:left">Scores are an AI-generated synthesis (see methodology). Evidence checked against vendor primary sources where linked; OT-sector entries rely on thinner public evidence and carry Low confidence. Not procurement advice.</p>
-    <p class="minifoot">AI built from public primary sources · no trackers or analytics · last checked <span data-checked data-t="span-32"></span></p>
+    <p class="minifoot verfoot"></p>
   
     <div class="chart" style="margin-top:18px">
       <h3>End-user organisation readiness</h3>

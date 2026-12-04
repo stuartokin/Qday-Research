@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { threatDocs, threatSearch } from './threat-search.mjs';
+import { threatDocs, threatSearch, deepSearch } from './threat-search.mjs';
 
 const text = 'x'.repeat(400);
 const read = async u => (/blocked/.test(u) ? { ok: false, kind: 'blocked' } : { ok: true, title: 'T', text });
@@ -28,4 +28,13 @@ test('a failed search adds nothing and says why', async () => {
   const d = await threatSearch({ search: async () => ({ error: 'no key' }), prompt: '', since: '2026-11-25', today: '2026-12-03', log: m => notes.push(m) });
   assert.deepEqual(d, []);
   assert.match(notes[0], /no key/);
+});
+
+test('deep search: one search per topic, dated pages since the date given, no page twice', async () => {
+  const jobs = [];
+  const search = async req => { jobs.push(req.job); return { json: { pages: [page({ url: 'https://eprint.iacr.org/2026/9', date: '2026-08-01' }), page({ url: 'https://x.example.org/' + jobs.length, date: '2026-07-01' })] }, searches: 2 }; };
+  const d = await deepSearch({ search, prompt: 'p', topics: [{ section: 'trends', find: 'a' }, { section: 'plan', find: 'b' }], since: '2026-07-16', today: '2026-12-04', seen: [], have: [], read });
+  assert.deepEqual(jobs, ['deep search (trends)', 'deep search (plan)']);
+  assert.deepEqual(d.map(x => x.url), ['https://eprint.iacr.org/2026/9']);
+  assert.equal(d[0].date, '2026-08-01'); assert.match(d[0].from, /deep search, trends/);
 });

@@ -62,3 +62,9 @@
 24. **Web search quotes are often paraphrases** (3 Dec 2026). Most held Readiness sentences failed only because the
     quote was not copied exactly from the page. A cheap second call that looks for the exact words on the page the
     script already read recovers them, and the same checks then apply.
+25. **A class name can already be taken** (4 Dec 2026). The new footer used `.vfoot`, which the vendor panel already
+    used, so every vendor panel's foot would have become the version line (caught before release). Grep `index.html` and `app.js` for a
+    class before using it.
+26. **Draw SVG to the width it is shown at** (4 Dec 2026). A fixed viewBox shrinks text to nothing on the folded
+    Fold; the timeline reads its container's width, switches to short labels under 600 px, and the test checks every
+    label's box sits inside the picture on every device and scenario.

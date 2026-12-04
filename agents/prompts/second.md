@@ -8,4 +8,6 @@ Answer:
 - in_scope: true if the item bears on Q-Day (rule 1), false otherwise.
 - supported: true if the excerpt supports the title and summary as written.
 - direction: your own view: closer, further or none.
+- point_ok: true if a data point was put forward and the excerpt states that number of qubits for that year and
+  that purpose (needed to break the named target, or actually shown on a machine, not planned); false otherwise.
 - reason: one sentence.

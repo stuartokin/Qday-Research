@@ -1,6 +1,24 @@
 # Changelog
 
-Newest first. The live page shows its version in the reference pane ("Version 3.5").
+Newest first. The live page shows its version in the reference pane ("Version 3.5"). The rebuild (`/next/`) shows "Version 4.0.x" at the foot of every tab and in the change log (`appVersion` in `data/text.json`; bump it on every release).
+
+## 2026-12-04 — Version 4.0.0 of the rebuild (`/next/`; live page unchanged, still 3.5)
+- Clocks: a timeline answers the question first ("Most likely Q-Day: Jan 2038, 2.0 years after the NCSC deadline"):
+  axis from today, Today and NCSC lines, the estimate range, the Q-Day marker (slides from the original date if the
+  clock has moved), the headroom bar, and your Mosca answer drawn as a bar from today (red past Q-Day). It plays a
+  three-second animation on a first visit or when the clock has moved since your last visit, a short one on an
+  ordinary refresh, none if you ask your device for less motion; "Replay" plays it again.
+- Mosca's test: a button under the timeline ("Is your data already at risk?"), glowing once on a first visit, and a
+  tour step.
+- Version and footer: "Version 4.0.0 · updated weekly, last run <date> · written in a personal capacity …" on every
+  tab; the change log opens with the version. "How this works" is in the ⋮ menu.
+- Trends: new qubit data points from the weekly run (number in the checked quote, second AI agrees) drawn as
+  diamonds on the chart; "What's changed" lists the weekly run's new evidence first, newest first.
+- Plan: "Deadline changes since 16 Jul 2026", from the weekly run's deadline evidence.
+- Deep search (mode `deep`, by hand): one web search per topic in `agents/deep.json` since a date, read with the same
+  checks, then Stack, the clock and the takeaways redone; capped by its budget and the month's cap.
+- Tests: tablet (820×1180), Fold folded (344×882) and Fold open (884×1104) added to every page check; the clock's
+  labels must sit inside the timeline on every device and scenario, with and without reduced motion.
 
 ## 2026-12-03 — rebuild: sources on every tab, Readiness, threats, takeaways (live page unchanged, still 3.5)
 - Checked-source badges and links on Plan, sizes, Trends, Threats and Learn, and a row of checked sources under

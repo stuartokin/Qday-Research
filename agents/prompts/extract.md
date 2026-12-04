@@ -25,3 +25,8 @@ For each item:
   Otherwise none.
 - meaning: if it is a threat, one plain sentence on what it means for Q-Day and for anyone planning their migration
   (an opinion: say what it does not show as well). Otherwise empty.
+- point: a data point for the Trends chart, only when the quote itself states it. series: qubits-required (an
+  estimate of the physical qubits needed to break RSA-2048 or 256-bit elliptic curves; target rsa-2048 or ecc-256) or
+  qubits-built (physical qubits a machine has actually shown, not a plan or roadmap; target other). year: the year the
+  estimate was published or the machine shown, YYYY. qubits: the number exactly as the quote writes it (e.g. "1
+  million", "1,121"). Otherwise series none, target other, and year and qubits empty.
