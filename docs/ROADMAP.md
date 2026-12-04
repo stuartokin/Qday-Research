@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: **5.2.0** (Clocks tidied, persona check, side panel, Threats layout, page text size) and **5.3.0**
+  (guided demo with browser voice; hub card video re-recorded from it).
 - 2026-12-04: Version 4.0.2: PDFs dated from their address; points in words; cat/logical points marked. Second deep run
   (£3.15): 12 new items, first Trends point (Alice & Bob, cat qubits), three Plan deadlines, clock moved to Dec 2037.
 - 2026-12-04: Version 4.0.1: dates as "8 Jan 2034" everywhere; deep search fixed (page dates, 10 searches, 12
@@ -48,9 +50,6 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Stage 2 (next):** in-app narrated demo (`startDemo`): switches tabs, highlights, captions, browser voice
-  (British where available), back/forward/pause/mute/speed, live numbers; keep `QDayIntro.mp4` ("Play intro");
-  record it silently for the hub card.
 - **Stage 3:** new NVD/CISA records with CVSS ≥ 9 or in KEV kept permanently, "new" ring for 30 days, "New this
   month" switch and year range; real attacks from the threat search as diamonds (impact = AI opinion); score age on
   each vendor and a one-off re-score of all 40 (both AIs, about £3–5); weekly share image.

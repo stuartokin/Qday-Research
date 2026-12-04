@@ -1,0 +1,71 @@
+// The guided demo (5.3): opens each tab, highlights a part of the page and says a sentence in the browser's own
+// voice (British where available), with captions. Back, play/pause, next, mute, speed and step progress.
+// The words are in data/demo.json; numbers come from the live page when the demo runs. Nothing is recorded.
+(function(){
+  if(!window.demo||!demo.steps)return;
+  const U=demo.ui,S=demo.steps,KEY='qday_demo';
+  const ux=(k,o)=>o?String(U[k]||'').replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m):(U[k]||'');
+  let pref={mute:false,rate:1};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref));}catch(e){}};
+  const SY=('speechSynthesis' in window)?window.speechSynthesis:null;
+  let i=0,on=false,paused=false,timer=null,safety=null,raf=0,voice=null,box=null,ring=null,utt=null;
+
+  function pickVoice(){if(!SY)return null;const v=SY.getVoices()||[];
+    return v.find(x=>/en[-_]GB/i.test(x.lang)&&/natural|neural|google/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+  if(SY){voice=pickVoice();try{SY.addEventListener('voiceschanged',()=>{voice=pickVoice();});}catch(e){}}
+
+  // live values for the sentences
+  function vals(){const yr=(qTarget-nTarget)/864e5/365.25,nd=nTarget.getUTCFullYear()+nTarget.getUTCMonth()/12;
+    const pn=typeof probAt==='function'?probAt(nd):null,cr=typeof crossover==='function'?Math.round(crossover(model.targets.rsa.floor)):NaN;
+    return{qday:fmtYM(clockNow.likely),earliest:fmtYM(clockNow.earliest),latest:fmtYM(clockNow.latest),ncsc:fmt(nTarget),
+      head:(yr>=0?'':'minus ')+Math.abs(yr).toFixed(1),pNcsc:pn!=null?Math.round(pn):'–',cross:isFinite(cr)?cr:'–',
+      nPlans:(window.gantt||[]).length,nFlaws:(window.vulns||[]).length,nVend:(window.vendors||[]).length};}
+  const say=k=>String(S[k].t).replace(/\{(\w+)\}/g,(m,x)=>{const v=vals();return v[x]!=null?v[x]:m;});
+
+  function build(){box=document.createElement('div');box.id='demoBar';box.className='demobar';box.setAttribute('role','region');box.setAttribute('aria-label',ux('title'));
+    box.innerHTML=`<div class="dmtop"><b>${escH(ux('title'))}</b><span class="dmstep" id="dmStep"></span><div class="dmdots" id="dmDots">${S.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${escH(ux('step',{i:k+1,n:S.length}))}"></button>`).join('')}</div>`+
+      `<button type="button" class="dmx" data-a="close" aria-label="${escH(ux('close'))}">×</button></div>`+
+      `<p class="dmcap" id="dmCap" aria-live="polite"></p>`+
+      `<div class="dmctl"><button type="button" data-a="back">‹ ${escH(ux('back'))}</button><button type="button" data-a="play" id="dmPlay"></button><button type="button" data-a="next">${escH(ux('next'))} ›</button>`+
+      `<button type="button" data-a="mute" id="dmMute"></button><label class="dmsp">${escH(ux('speed'))} <select id="dmRate">${(U.speeds||[]).map(([v,l])=>`<option value="${escH(v)}">${escH(l)}</option>`).join('')}</select></label></div>`+
+      (SY?'':`<p class="dmnote">${escH(ux('noVoice'))}</p>`);
+    document.body.appendChild(box);
+    ring=document.createElement('div');ring.className='demoring';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
+    box.addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d){go(+d.dataset.k);return;}const b=e.target.closest('[data-a]');if(!b)return;
+      const a=b.dataset.a;if(a==='close')stopDemo();else if(a==='back')go(Math.max(0,i-1));else if(a==='next')go(i+1);
+      else if(a==='play'){paused?resume():pause();}else if(a==='mute'){pref.mute=!pref.mute;save();if(pref.mute&&SY)SY.cancel();labels();if(!paused)go(i,true);}});
+    $('dmRate').addEventListener('change',e=>{pref.rate=+e.target.value||1;save();if(!paused)go(i,true);});}
+  function labels(){$('dmPlay').textContent=paused?'▶ '+ux('play'):'❚❚ '+ux('pause');$('dmMute').textContent=pref.mute?ux('unmute'):ux('mute');
+    $('dmMute').setAttribute('aria-pressed',String(pref.mute));$('dmRate').value=String(pref.rate);}
+  function place(){const s=S[i];if(!on||!s)return;const t=target(s);if(t){const r=t.getBoundingClientRect(),p=6;
+      Object.assign(ring.style,{left:(r.left-p)+'px',top:(r.top-p)+'px',width:(r.width+2*p)+'px',height:(r.height+2*p)+'px',opacity:r.width?1:0});}
+    else ring.style.opacity=0;raf=requestAnimationFrame(place);}
+  function target(s){const q=String(s.el||'').split(',').map(x=>x.trim());for(const x of q){const e=document.querySelector(x);if(e&&e.getBoundingClientRect().width)return e;}return null;}
+  function clear(){clearTimeout(timer);clearTimeout(safety);if(SY){try{SY.cancel();}catch(e){}}utt=null;}
+  function go(k,again){clear();if(k>=S.length){end();return;}i=k;const s=S[i];
+    if(typeof curView==='function'&&curView()!==s.tab)showView(s.tab);
+    // let the tab draw, then bring the part into view under the header
+    setTimeout(()=>{const t=target(s);if(t){const y=t.getBoundingClientRect().top+scrollY-Math.max(70,(innerHeight-t.getBoundingClientRect().height)/3);
+      scrollTo({top:Math.max(0,y),behavior:reduceMotion()?'auto':'smooth'});}},again?0:220);
+    const txt=say(i);$('dmCap').textContent=txt;$('dmStep').textContent=ux('step',{i:i+1,n:S.length});
+    box.querySelectorAll('#dmDots button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);});
+    labels();if(paused)return;speak(txt);}
+  function speak(txt){const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
+    const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
+    if(SY&&!pref.mute){try{utt=new SpeechSynthesisUtterance(txt);if(voice){utt.voice=voice;utt.lang=voice.lang;}else utt.lang='en-GB';utt.rate=pref.rate;
+        const me=utt;utt.onend=()=>{if(utt===me)nxt();};utt.onerror=()=>{if(utt===me){utt=null;timer=setTimeout(nxt,ms);}};SY.speak(utt);
+        safety=setTimeout(()=>{if(utt===me)nxt();},ms*2+4000);return;}catch(e){}}
+    timer=setTimeout(nxt,ms);}
+  function pause(){paused=true;clear();labels();}
+  function resume(){paused=false;labels();go(i,true);}
+  function end(){clear();paused=true;labels();$('dmCap').textContent=ux('end');ring.style.opacity=0;}
+  function keys(e){if(!on)return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+    if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,i-1));}
+    else if(e.key===' '&&e.target.closest&&e.target.closest('#demoBar')==null){e.preventDefault();paused?resume():pause();}else if(e.key==='Escape')stopDemo();}
+  window.startDemo=function(from){if(!box)build();on=true;paused=false;box.hidden=false;ring.hidden=false;document.body.classList.add('demoing');
+    document.addEventListener('keydown',keys);cancelAnimationFrame(raf);raf=requestAnimationFrame(place);go(from||0);};
+  window.stopDemo=function(){on=false;clear();cancelAnimationFrame(raf);if(box)box.hidden=true;if(ring)ring.hidden=true;document.body.classList.remove('demoing');document.removeEventListener('keydown',keys);};
+  window.demoState=()=>({on,paused,i,n:S.length,cap:box?$('dmCap').textContent:'',mute:pref.mute,rate:pref.rate,voice:voice?voice.name:null});
+  // the ⋮ menu's "Take the tour" starts the demo
+  const _hm=window.hmenuAct;window.hmenuAct=function(a){if(a==='tour'){const m=$('hmenu');m.hidden=true;$('menuBtn').setAttribute('aria-expanded','false');startDemo();return;}return _hm.apply(this,arguments);};
+})();

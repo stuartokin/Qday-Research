@@ -102,3 +102,6 @@
 40. **Keep a "nothing lost" check honest when wording changes on purpose** (4 Dec 2026). Showing Q-Day as a month
     made the v3 comparison fail on "1 Jan 2038". The check allows exactly that pattern (the same date without the
     day) rather than being loosened in general.
+41. **Test the path a returning visitor takes, not only the first visit** (4 Dec 2026). Making the welcome card
+    first-visit-only removed the only call that started the clock animation for people who had seen it, leaving an
+    empty timeline. Found by recording the demo; the rig now reloads as a returning visitor and checks the timeline.

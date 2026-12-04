@@ -3,6 +3,16 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.3.0: a guided demo inside the page
+- **Guided demo** (Watch the demo on the welcome card, or "Take the tour" in the ⋮ menu) replaces the demo video:
+  thirteen steps in the order of the old video (Clocks, the chance chart, Trends, Stack, Plan, Threats, Readiness,
+  Your Exposure). It opens each tab, rings the part it is talking about and says a sentence in the browser's own
+  voice (British where available), with captions. Back, Pause/Play, Next, Mute, Speed (0.75× to 1.5×), step dots to
+  jump; arrow keys, space and Esc. The numbers it says are read from the page at the time. Words in
+  `data/demo.json`; player in `demo.js`. The conference intro ("Play intro") is unchanged.
+- **Fixed:** a returning visitor (no welcome card) got an empty timeline and no clock animation; both now play on load.
+- Hub card: its demo video and preview are a silent recording of the guided demo.
+
 ## 2026-12-04 — Version 5.2.0: tidier Clocks, fuller check by persona, a side panel you can move
 - **Welcome.** A slim card (title, one line, Start and Watch the demo), shown on the first visit only (still in the
   ⋮ menu); the clock animation now plays when it closes, so it is no longer missed.

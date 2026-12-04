@@ -10,6 +10,10 @@
    "file": "exposure.json"
   },
   {
+   "name": "demo",
+   "file": "demo.json"
+  },
+  {
    "name": "model",
    "file": "model.json"
   },

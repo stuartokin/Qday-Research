@@ -1155,4 +1155,4 @@ requestAnimationFrame(fitDigits);addEventListener('resize',fitDigits);addEventLi
 setInterval(()=>document.querySelectorAll('.node .days').forEach(x=>{const i=+x.dataset.i;x.textContent=daysTo(model.ncsc[i].date).toLocaleString('en-GB')+' days left';}),6e4);
 if(_tab&&document.getElementById('view-'+_tab))showView(_tab);
 _navReady=true;
-try{if(!localStorage.getItem('qday_welcomed'))showWelcome();}catch(e){showWelcome();}   // first visit only (Stuart, 4 Dec 2026); the ⋮ menu brings it back
+try{if(!localStorage.getItem('qday_welcomed'))showWelcome();else if(curView()==='clocks')setTimeout(()=>playClock(),300);}catch(e){showWelcome();}   // first visit only (Stuart, 4 Dec 2026); the ⋮ menu brings it back

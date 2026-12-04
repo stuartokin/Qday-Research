@@ -49,7 +49,7 @@ function fromHtml(file) {
   return [...snippets(text, 'index.html'), ...snippets(labels, 'index.html label')];
 }
 
-const now = [...fromJs(path.join(ROOT, 'app.js')), ...fromJs(path.join(ROOT, 'dash.js')), ...fromJs(path.join(ROOT, 'exposure.js')), ...fromHtml(path.join(ROOT, 'index.html'))];
+const now = [...fromJs(path.join(ROOT, 'app.js')), ...fromJs(path.join(ROOT, 'dash.js')), ...fromJs(path.join(ROOT, 'exposure.js')), ...fromJs(path.join(ROOT, 'demo.js')), ...fromHtml(path.join(ROOT, 'index.html'))];
 if (process.argv.includes('--update')) {
   const old = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')).figures : null;
   const added = old ? now.filter(x => !old.includes(x)) : [];

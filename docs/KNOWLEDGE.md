@@ -109,6 +109,16 @@ The AIs are asked for the same format (RULES.md rule 11).
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
 
+### Guided demo (version 5.3.0) — `demo.js`, `data/demo.json`
+- Loaded after `exposure.js`. `startDemo(from)`, `stopDemo()`, `demoState()`. Each step: `tab`, `el` (CSS
+  selectors, first visible wins), `t` (sentence; `{qday}`, `{earliest}`, `{latest}`, `{ncsc}`, `{head}`, `{pNcsc}`,
+  `{cross}`, `{nPlans}`, `{nFlaws}`, `{nVend}` filled by `vals()` from the live page).
+- Voice: `speechSynthesis`, an en-GB voice if the browser has one; the next step follows the end of speech (with a
+  safety timer), or a timer by word count when muted or with no voice. Mute and speed kept in localStorage `qday_demo`.
+- The highlight is `.demoring` (fixed, follows the element every frame); the bar is `#demoBar`.
+- The hub card's video: record with Playwright (`recordVideo`, 1600×900, muted, speed 1.25), then in the hub
+  `bash tools/make_media.sh qday-research <recording.webm> "3.5:200" 48 8`.
+
 ### Version 5.2.0 changes
 - **Clocks** (`dashClocks` in `dash.js`): no tiles; `#dSumLine` under the timeline; `dProb` (chance by year from
   `data/gri-curve.json`, `probAt` interpolates straight between survey years) and `dClockHist`. `heroBuild` moves

@@ -342,6 +342,21 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'page', 'A+ enlarges the whole page and is remembered; A resets', v52.zoom === '1.1' && v52.fsStored === '1.1' && v52.zoomOff === '', JSON.stringify([v52.zoom, v52.fsStored, v52.zoomOff]));
     T(dev.name, 'page', 'the tab is called "Your Exposure"; the welcome is remembered after closing', v52.tab === 'Your Exposure' && v52.welcomed, JSON.stringify([v52.tab, v52.welcomed]));
     T(dev.name, 'vendors', 'sectors resting on one view are marked and ranked last', v52.lowLast, JSON.stringify([v52.lowSec, v52.lowLast]));
+    // 5.3: the guided demo (voice muted in the rig) walks the tabs with live numbers; back, next, pause, close
+    const dm = await page.evaluate(async () => { const w = ms => new Promise(f => setTimeout(f, ms)); const r = {};
+      localStorage.setItem('qday_demo', JSON.stringify({ mute: true, rate: 1 })); startDemo(); await w(300);
+      r.cap0 = demoState().cap; r.tab0 = curView(); r.ring = getComputedStyle(document.querySelector('.demoring')).opacity;
+      document.querySelector('#demoBar [data-a="next"]').click(); await w(50); r.i1 = demoState().i;
+      document.querySelector('#demoBar [data-a="play"]').click(); r.paused = demoState().paused;
+      startDemo(5); await w(250); r.tab5 = curView(); r.cap5 = demoState().cap;
+      document.querySelector('#demoBar [data-a="back"]').click(); r.i4 = demoState().i;
+      document.querySelector('#demoBar [data-a="close"]').click(); r.closed = document.getElementById('demoBar').hidden && !demoState().on;
+      localStorage.removeItem('qday_demo'); showView('clocks'); return r; });
+    T(dev.name, 'demo', 'guided demo: live date in the caption, tabs follow, next/back/pause/close work', /[A-Z][a-z]{2} \d{4}/.test(dm.cap0) && dm.tab0 === 'clocks' && dm.i1 === 1 && dm.paused && dm.tab5 === 'trends' && /meet around \d{4}/.test(dm.cap5) && dm.i4 === 4 && dm.closed, JSON.stringify(dm).slice(0, 200));
+    // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
+    await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);
+    const ret = await page.evaluate(() => ({ welcome: document.getElementById('welcome').classList.contains('open'), tl: document.getElementById('qtlSvg').childElementCount }));
+    T(dev.name, 'clocks', 'returning visitor: no welcome card, the timeline is drawn', !ret.welcome && ret.tl > 10, JSON.stringify(ret));
     // every dated chart runs at least to the current year and shows a Today line (they follow the date, not the code)
     const today = await page.evaluate(() => { const out = {}; [['trends','chartCollapse'],['trends','chartOutlook'],['plan','chartGantt'],['threats','chartVuln']].forEach(([v, id]) => { showView(v); const s = document.getElementById(id); out[id] = { x1: +(s && s.dataset.x1), line: !!(s && s.querySelector('line.today')), lab: [...(s ? s.querySelectorAll('text.ai5') : [])].some(t => t.textContent.includes(String(new Date().getUTCFullYear()))) }; }); return out; });
     for (const [id, o] of Object.entries(today)) T(dev.name, 'charts', `${id} runs to the current year with a Today line`, o.x1 > new Date().getUTCFullYear() && o.line && o.lab, JSON.stringify(o));

@@ -19,7 +19,7 @@ archived at `/v3/`; `/next/` forwards to `/`. Still open from the plan: retiring
   `tests/`: `node --test *.test.mjs`, `figures.js` ("no figures in code"; ratchet) and `smoke.js`.
   Docs: `docs/KNOWLEDGE.md`, `docs/LESSONS.md`, `docs/ROADMAP.md`, `CHANGELOG.md`.
 - Keep facts sourced and dated; the hub promises every claim carries its source and date.
-- The page shows "Version 5.0.x" (`appVersion` in `data/text.json`) at the foot of every tab. Bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
+- The page shows "Version 5.0.x" (`appVersion` in `data/text.json`) at the foot of every tab. Bump it on every release. `QDayIntro.mp4` is the conference intro (⋮ → Play intro); the demo is the guided demo in the page (`demo.js`, words in `data/demo.json`). `QDayDemo.mp4` is the old video, no longer shown.
 
 ## Claims and sources
 

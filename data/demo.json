@@ -1,0 +1,33 @@
+{
+ "_readme": "The in-app narrated demo (demo.js). Each step opens a tab, highlights a part of the page and says a sentence. Words in {braces} are filled from the live page at the time (see vals in demo.js). Voice: the browser's own (speechSynthesis), British where available. Order follows the earlier demo video.",
+ "ui": {
+  "title": "Guided demo",
+  "back": "Back",
+  "next": "Next",
+  "pause": "Pause",
+  "play": "Play",
+  "mute": "Mute",
+  "unmute": "Sound on",
+  "speed": "Speed",
+  "close": "Close the demo",
+  "step": "{i} of {n}",
+  "speeds": [["0.75", "0.75×"], ["1", "1×"], ["1.25", "1.25×"], ["1.5", "1.5×"]],
+  "noVoice": "This browser has no voice: captions only.",
+  "end": "Demo finished. Replay it from the ⋮ menu."
+ },
+ "steps": [
+  {"tab": "clocks", "el": ".clocks", "t": "This is the Q-Day Observatory. The left clock counts down to the most likely date a quantum computer could break today's encryption: {qday}. The right clock counts down to the NCSC's deadline for finishing the move to post-quantum cryptography: {ncsc}."},
+  {"tab": "clocks", "el": "#buffer", "t": "The gap between the two is the headroom: {head} years today. If Q-Day were to come first, it would turn red."},
+  {"tab": "clocks", "el": "#scenario", "t": "These buttons switch between the earliest, most likely and latest estimates, from {earliest} to {latest}. The estimate is AI opinion from checked sources, not a forecast."},
+  {"tab": "clocks", "el": "#qTimeline", "t": "The timeline puts the dates side by side, and the line below it says how the estimate has moved since the first one."},
+  {"tab": "clocks", "el": "#dProb", "t": "Experts surveyed by the Global Risk Institute put the chance of Q-Day by the NCSC deadline at about {pNcsc} percent."},
+  {"tab": "trends", "el": "#chartCollapse", "t": "Trends shows why. The qubits needed to break RSA keep falling, while the machines being built keep growing. On current roadmaps they meet around {cross}."},
+  {"tab": "stack", "el": "#view-stack .chart, #dash-stack", "t": "Stack breaks a quantum computer into its layers and shows how ready each one is. Both AIs give their view, labelled as opinion."},
+  {"tab": "plan", "el": "#raceSvg", "t": "Plan races each country's migration deadlines against Q-Day. {nPlans} national plans are tracked, each with its source."},
+  {"tab": "threats", "el": "#chartVuln", "t": "Threats maps {nFlaws} serious flaws in today's encryption and the attacks that used them. New records from the US vulnerability database and CISA are added every week. Tap any point for the details."},
+  {"tab": "vendors", "el": "#chartVendors", "t": "Readiness scores {nVend} suppliers, and organisations by sector, on their public post-quantum plans."},
+  {"tab": "exposure", "el": "#expQuick", "t": "Your Exposure applies the Mosca test to your own data. If its shelf-life plus your migration time is longer than the time to Q-Day, you are already exposed."},
+  {"tab": "exposure", "el": "#expFull", "t": "The fuller check asks questions for your role, then gives your deadline and five things to do first. Your answers stay on your device."},
+  {"tab": "clocks", "el": ".clocks", "t": "Everything here updates every week from checked sources, each with its source and date. Thanks for watching."}
+ ]
+}
