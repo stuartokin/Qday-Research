@@ -1,0 +1,862 @@
+{
+ "_readme": "Vendor re-scores by two AIs (scripts/rescore.mjs): old and new scores, each AI's scores and reasons, and the parts they disagreed on (kept at the old score).",
+ "history": [
+  {
+   "key": "vendor:Cloudflare",
+   "date": "2026-12-04",
+   "old": [
+    30,
+    18,
+    16,
+    15,
+    15
+   ],
+   "new": [
+    30,
+    18,
+    16,
+    15,
+    15
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     30,
+     18,
+     16,
+     15,
+     15
+    ],
+    "why": [
+     "Checked: over two-thirds of browser traffic to Cloudflare's network uses post-quantum encryption, most products support post-quantum key agreement, and ML-DSA is now available on origin connections, which is on by default at scale.",
+     "Checked: public developer documentation covers post-quantum migration of edge-to-origin TLS; the agreed verdict notes a dated target of fully post-quantum by 2027, though that is a plan.",
+     "Earlier summary: it cleanly retired the pre-standard Kyber draft but must still accept legacy TLS from old origins and clients; the checked sentences say nothing more on this, so the earlier score stands.",
+     "Earlier summary: a dedicated research team, the CIRCL open-source library and active IETF standards work; nothing checked contradicts this.",
+     "Checked: post-quantum key agreement and ML-DSA authentication to customer origins help customers move their own connections, and the earlier summary notes it terminates TLS for a large share of the web."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     30,
+     18,
+     16,
+     15,
+     15
+    ],
+    "why": [
+     "checked: \"Today, over two-thirds of browser traffic to Cloudflare's network is protected with post-quantum encryption, and most of our products support post-quantum key agreement,\" and for origins \"Cloudflare supports both post-quantum key agreement (X25519MLKEM768) and post-quantum signatures (ML-DSA via Authenticated Origin Pulls and Custom Origin Trust Store) on this connection.\"",
+     "checked: public docs and blog cover origin-side PQC enablement—\"Cloudflare supports both post-quantum key agreement (X25519MLKEM768) and post-quantum signatures (ML-DSA via Authenticated Origin Pulls and Custom Origin Trust Store) on this connection\" and \"our Authenticated Origin Pulls and Custom Origin Trust Store products now support post-quantum (PQ) authentication via Module-Lattice-Based Digital Signature Algorithm (ML-DSA) signatures\".",
+     "earlier summary: deprecated the pre-standard Kyber draft and maintains crypto agility across services.",
+     "earlier summary: dedicated PQC research effort, the CIRCL open-source library, and active IETF standards work.",
+     "checked: \"most of our products support post-quantum key agreement\" and \"our Authenticated Origin Pulls and Custom Origin Trust Store products now support post-quantum (PQ) authentication via Module-Lattice-Based Digital Signature Algorithm (ML-DSA) signatures\", enabling customers and partners to adopt PQC."
+    ]
+   }
+  },
+  {
+   "key": "vendor:AWS",
+   "date": "2026-12-04",
+   "old": [
+    28,
+    18,
+    16,
+    13,
+    15
+   ],
+   "new": [
+    28,
+    18,
+    16,
+    13,
+    15
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     27,
+     17,
+     16,
+     13,
+     14
+    ],
+    "why": [
+     "Checked: KMS supports ML-DSA signing and AWS endpoints support hybrid ML-KEM TLS with minimal latency impact in production; the agreed verdict says a significant majority of API endpoints support it, though not yet all.",
+     "Checked: AWS publishes a migration page with a shared-responsibility model telling customers to update client components to ML-KEM versions; dated roadmap detail rests on the earlier summary.",
+     "Earlier summary: crypto agility through AWS-LC and s2n-tls and FIPS 140-3 validation work, with endpoint coverage still rolling out; ML-DSA modules submitted but not yet shown as validated per the agreed verdict.",
+     "Earlier summary: staff co-authored NIST submissions and workshop papers, and AWS-LC was the first library with ML-KEM in a FIPS 140-3 validation per the agreed verdict.",
+     "Earlier summary: the open-source AWS-LC and s2n-tls libraries and PQC in widely used cloud services help others migrate, with customer client updates still needed (checked)."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     28,
+     18,
+     16,
+     13,
+     15
+    ],
+    "why": [
+     "checked: \"(KMS) supports ML-DSA key pair generation and signatures using standard AWS SDKs or the encryption SDK\" and \"we've observed minimal latency impact in production environments.\"",
+     "checked: \"You are responsible for updating your client-side components to versions that support ML-KEM.\"",
+     "checked: \"(KMS) supports ML-DSA key pair generation and signatures using standard AWS SDKs or the encryption SDK\" (evidence of crypto agility).",
+     "checked: \"we've observed minimal latency impact in production environments\"; earlier summary (unconfirmed): \"Staff co-authored NIST submissions and NIST-workshop papers.\"",
+     "checked: \"(KMS) supports ML-DSA key pair generation and signatures using standard AWS SDKs or the encryption SDK\"; earlier summary (unconfirmed): \"AWS-LC crypto library, s2n-tls.\""
+    ]
+   }
+  },
+  {
+   "key": "vendor:IBM",
+   "date": "2026-12-04",
+   "old": [
+    27,
+    17,
+    15,
+    15,
+    13
+   ],
+   "new": [
+    27,
+    14,
+    15,
+    15,
+    13
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     22,
+     15,
+     14,
+     15,
+     13
+    ],
+    "why": [
+     "Checked: Key Protect offers post-quantum and hybrid TLS modes, but only for Linux clients at present, so availability is limited. The earlier summary's z16 Dilithium-signed firmware is unchecked, so the score sits between opt-in and the earlier 27.",
+     "Checked: IBM Cloud documentation says TLS key agreement in Key Protect and Cloud Internet Services is in scope for migration. No dated customer roadmap is checked, so the score leans on the earlier summary and sits a little below its 17.",
+     "Earlier summary: Guardium Quantum Safe finds a customer's cryptography, which supports crypto agility, but a large legacy estate must keep classical cryptography for decades. Nothing checked here, so the earlier score is kept with a slight trim.",
+     "Earlier summary: IBM researchers co-developed ML-KEM, ML-DSA and FN-DSA. This is unchecked, but nothing contradicts it, so the earlier full score stands.",
+     "Earlier summary: quantum-safe APIs through Crypto Express hardware security modules, cloud services and consulting help others move, though there is less open-source tooling. Nothing checked here, so the earlier score is kept."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     15,
+     12,
+     15,
+     15,
+     13
+    ],
+    "why": [
+     "checked: \"Key Protect supports two modes that protect your keys during a TLS connection: post-quantum Mode and Hybrid mode.\" shows PQC and hybrid TLS available (opt-in) in a live IBM Cloud service.",
+     "checked: IBM Cloud PQC docs for CIS and Key Protect state \"In this model, a TLS session establishes keys using:\" and \"Key Protect supports two modes...\", providing guidance for migrating TLS key agreement and enabling modes.",
+     "earlier summary: Guardium discovers cryptographic inventory and z16/z17 use quantum‑safe signing, indicating crypto‑agility and hygiene practices.",
+     "earlier summary: IBM researchers co‑developed ML‑KEM and ML‑DSA, contributed to SLH‑DSA and FN‑DSA, and shipped PQC in hardware early.",
+     "earlier summary: IBM’s hardware, cloud services and consulting (Guardium Quantum Safe, Cloud, Crypto Express) help others adopt PQC."
+    ]
+   },
+   "disagreed": [
+    0
+   ]
+  },
+  {
+   "key": "vendor:Microsoft",
+   "date": "2026-12-04",
+   "old": [
+    26,
+    17,
+    12,
+    14,
+    13
+   ],
+   "new": [
+    24,
+    17,
+    12,
+    14,
+    13
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     22,
+     17,
+     12,
+     14,
+     13
+    ],
+    "why": [
+     "Checked: ML-KEM and ML-DSA are generally available in Windows Server 2025, Windows 11 (24H2, 25H2) and .NET 10, but as APIs developers must choose to use rather than on by default, so this sits below the earlier 26.",
+     "Earlier summary: a public quantum-safe programme targets completion by 2033; this is unchecked, so the earlier score stands.",
+     "Earlier summary: there is a large legacy surface (old TLS, NTLM, 3DES-era protocols) and key-management lessons from Storm-0558; this is unchecked, so the earlier score stands.",
+     "Earlier summary: Microsoft Research has a long post-quantum record, including FrodoKEM, and SymCrypt added ML-KEM and XMSS; this is unchecked, so the earlier score stands.",
+     "Checked: post-quantum algorithms in the CNG, certificate and cryptographic messaging functions give a very large developer base something to build on, which supports the earlier score."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     26,
+     17,
+     12,
+     14,
+     13
+    ],
+    "why": [
+     "checked: \"Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10\" and \"Most recently we’ve made ML-KEM ... and ML-DSA ... available\" show PQC shipped at OS/.NET scale, though defaults are not stated.",
+     "earlier summary: Microsoft has public plans and timelines for a quantum-safe programme and standards-aligned rollout, so we keep a high guidance score.",
+     "earlier summary: a large backwards-compatibility surface implies deprecation and agility challenges, keeping hygiene moderate.",
+     "earlier summary: Microsoft Research has a long PQC track record (e.g., schemes like FrodoKEM), supporting a strong research score.",
+     "checked: GA PQC in Windows/ .NET and that \"we’ve made ML-KEM ... and ML-DSA ... available\" enables developers and partners to adopt PQC across the ecosystem."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Thales",
+   "date": "2026-12-04",
+   "old": [
+    26,
+    16,
+    15,
+    10,
+    14
+   ],
+   "new": [
+    22,
+    16,
+    15,
+    10,
+    14
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     23,
+     15,
+     15,
+     10,
+     14
+    ],
+    "why": [
+     "Checked: ML-DSA and ML-KEM ship in Luna HSM firmware 7.9.0 or newer, but they come as an upgrade customers must apply rather than on by default; the earlier summary also lists PQC in High Speed Encryptors.",
+     "Earlier summary only: it points to product-level guidance and FIPS 140-3 validation in progress, with no dated customer roadmap checked, so this stays close to the earlier score.",
+     "Earlier summary only: it mentions in-field FPGA upgrades and earlier LMS-HSS support as signs of crypto agility, so the earlier score is kept.",
+     "Earlier summary only: research is applied and at whitepaper level rather than primary cryptography, so the earlier score is kept.",
+     "Earlier summary only: it cites a large validated HSM partner ecosystem and co-founding the Quantum-Safe 360 Alliance; checked: HSMs that others build on carry ML-KEM and ML-DSA."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     20,
+     16,
+     15,
+     10,
+     14
+    ],
+    "why": [
+     "checked: \"ML-DSA and ML-KEM algorithms are available using Luna HSM Firmware 7.9.0 or newer, fully compliant with FIPS standards\" — PQC is available in shipping Luna HSM firmware as an upgrade (in use), not shown as on-by-default.",
+     "earlier summary: Thales outlines PQC across Luna HSMs, High Speed Encryptors and CipherTrust, implying customer migration planning and guidance (no newer checked guidance cited).",
+     "earlier summary: Luna 7.9’s native PQC with clonable/backupable/HA keys and FIPS 140-3 validation (including PQC) in progress indicate crypto agility and hygiene.",
+     "earlier summary: contributions are applied/whitepaper-level and standards-tracking rather than primary cryptography.",
+     "earlier summary: a large validated partner ecosystem and co-founding the Quantum-Safe 360 Alliance show support for others’ migration."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Palo Alto Networks",
+   "date": "2026-12-04",
+   "old": [
+    22,
+    16,
+    13,
+    8,
+    10
+   ],
+   "new": [
+    22,
+    16,
+    13,
+    8,
+    10
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     22,
+     15,
+     12,
+     7,
+     10
+    ],
+    "why": [
+     "Checked: PAN-OS firewalls support ML-KEM and Kyber key exchange in decryption profiles, RFC 8784 post-quantum pre-shared keys since PAN-OS 11.1, and quantum-safe cipher translation in 12.1 or later; these appear to be configured features rather than on by default.",
+     "Checked: detailed, current admin documentation on quantum-safe security exists, but no dated customer roadmap is shown, so I lean on the earlier summary.",
+     "No checked sentence covers retiring weak cryptography; the earlier summary notes a record of severe product vulnerabilities, so I keep close to the earlier score.",
+     "Earlier summary: primary research contribution is limited; no checked evidence of its own research or standards work.",
+     "Checked: cipher translation upgrades legacy systems that cannot be changed, which helps others move; the earlier summary also mentions multi-KEM IKEv2 interoperability and QKD integration."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     22,
+     16,
+     13,
+     8,
+     10
+    ],
+    "why": [
+     "checked: PAN-OS adds Quantum-Safe Cipher Translation to re-encrypt traffic with ML-KEM, PAN-OS 12.1+ NGFWs act as inline proxies upgrading sessions, PQC-Standard enables ML-KEM/Kyber KEMs, and PAN-OS 11.1 added RFC 8784 PQ PSK for VPN.",
+     "checked: Public Quantum-Safe Security admin and concepts docs describe cipher translation and how PAN-OS 12.1+ inline proxies upgrade sessions to quantum-safe key exchange.",
+     "checked: RFC 8784 PQ PSK support and Cipher Translation to ML-KEM show crypto agility for legacy systems; no checked evidence of formal deprecation of weak ciphers.",
+     "earlier summary: primary research contribution is limited.",
+     "checked: Inline NGFW proxies that re-encrypt to ML-KEM at the network edge help organisations migrate without changing legacy apps, supporting the wider ecosystem."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Cisco",
+   "date": "2026-12-04",
+   "old": [
+    16,
+    16,
+    12,
+    10,
+    10
+   ],
+   "new": [
+    17,
+    16,
+    12,
+    10,
+    10
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     17,
+     16,
+     12,
+     10,
+     10
+    ],
+    "why": [
+     "Checked: Cisco says it delivers hybrid PQC based on RFC 9370 with ML-KEM-768/1024 in one handshake, and the agreed stage is 'in use'. The earlier summary suggests native ML-KEM on firewalls was still only targeted, so this is available but not on by default at scale.",
+     "Earlier summary: a public trust-centre PQC roadmap and a Secure Firewall PQC roadmap. The checked firewall roadmap blog supports this but gives no dated detail, so I keep the earlier score.",
+     "Earlier summary: LMS-signed images and transitional PPKs show some agility, but the large legacy installed base keeps deprecated protocols alive; nothing checked changes this.",
+     "Earlier summary: Cisco engineers co-authored key IETF post-quantum and hash-signature RFCs; this is unconfirmed by the checked sentences, so I keep the earlier score.",
+     "Checked: hybrid PQC built on the standard RFC 9370 supports interoperability. The earlier summary covers broad network products others build on, so I keep the earlier score."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     16,
+     16,
+     12,
+     10,
+     10
+    ],
+    "why": [
+     "checked: \"Cisco delivers hybrid PQC based on RFC 9370, combining classical key exchange (such as Diffie-Hellman / ECDH) with post-quantum KEMs (ML-KEM-768/1024) in a single handshake (Figure 3).\"",
+     "earlier summary",
+     "earlier summary",
+     "earlier summary",
+     "earlier summary"
+    ]
+   }
+  },
+  {
+   "key": "vendor:Nvidia",
+   "date": "2026-12-04",
+   "old": [
+    14,
+    8,
+    8,
+    12,
+    12
+   ],
+   "new": [
+    14,
+    8,
+    8,
+    12,
+    12
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     14,
+     7,
+     8,
+     12,
+     12
+    ],
+    "why": [
+     "Checked: cuPQC delivers GPU-accelerated ML-KEM-512/768/1024 and ML-DSA-44/65/87 for developers, but it is an opt-in SDK and there is no evidence of post-quantum algorithms on by default in Nvidia's own products.",
+     "Earlier summary: migration guidance is thin; the checked sentences give no dated plan or customer roadmap, so the score stays near the earlier figure.",
+     "Earlier summary: little evidence of post-quantum signing across its own firmware and drivers, and a 2022 theft of code-signing certificates points to weak key management; nothing checked changes this.",
+     "Checked: Nvidia implements NIST-standardised ML-KEM and ML-DSA in cuPQC; the earlier summary also notes cuPQC was integrated into Open Quantum Safe in Jan 2025, though that part is not checked.",
+     "Checked: cuPQC lets developers accelerate classical and post-quantum cryptography across Nvidia GPU architectures, a tool others build on; the earlier summary's Open Quantum Safe link supports this but is not checked."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     14,
+     8,
+     8,
+     12,
+     12
+    ],
+    "why": [
+     "checked: Developers can build and accelerate a broad range of cryptographic systems across NVIDIA GPU architectures, from classical public-key cryptography and post-quantum schemes to zero-knowledge proofs and fully homomorphic encryption; checked: The cuPQC-PK library delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87 with exceptional performance across diverse workloads, from low-latency single operations to high-throughput batch processing; earlier summary: cuPQC is an accelerator for others’ migration rather than a migrated NVIDIA product line.",
+     "earlier summary: thin public migration guidance and roadmaps for customers.",
+     "earlier summary: limited public evidence of crypto agility across NVIDIA’s own fleets and an incident where stolen code-signing certificates were used to sign malware.",
+     "earlier summary: research and open-source contributions via cuPQC/OQS; checked: The cuPQC-PK library delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87.",
+     "checked: Developers can build and accelerate a broad range of cryptographic systems across NVIDIA GPU architectures, from classical public-key cryptography and post-quantum schemes to zero-knowledge proofs and fully homomorphic encryption; checked: The cuPQC-PK library delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87; earlier summary: this supports others’ migration and interoperability."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Juniper Networks",
+   "date": "2026-12-04",
+   "old": [
+    14,
+    12,
+    8,
+    8,
+    8
+   ],
+   "new": [
+    15,
+    12,
+    9,
+    8,
+    8
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     15,
+     12,
+     9,
+     8,
+     8
+    ],
+    "why": [
+     "Checked: Junos OS and Junos OS Evolved software images are signed with ML-DSA-87, a real post-quantum use in shipping products. The quantum-safe IPsec claim is a pre-shared-key method, not ML-KEM, and is backed only by the earlier summary, so this sits at opt-in or limited level.",
+     "Earlier summary: there is an official VPN user guide for quantum-safe IPsec. Nothing checked shows a dated migration roadmap, so the earlier score stands.",
+     "Checked: ML-DSA-87 image signing strengthens software supply-chain integrity. The earlier summary notes the 2015 ScreenOS Dual_EC incident, which is unverified, so the score rises only slightly from the earlier one.",
+     "Earlier summary: there is no evidence of Juniper's own post-quantum research or standards work, so the earlier score stands.",
+     "Earlier summary: the quantum-safe IPsec support helps customers' networks, but nothing checked shows partner or interoperability work, so the earlier score stands."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     14,
+     12,
+     8,
+     8,
+     8
+    ],
+    "why": [
+     "checked: Junos docs include \"ML-DSA-87 PQC algorithm for digital signatures\" and confirm \"Junos® operating system (Junos OS) and Junos® OS Evolved are operating systems (OS) for Juniper Networks devices\"; earlier summary: Junos/SRX VPNs document quantum‑safe IPsec using PPKs.",
+     "earlier summary: transitional VPN guidance for quantum‑safe IPsec is documented, but no verified customer‑facing GA of native PQC yet.",
+     "checked: Junos documentation references \"ML-DSA-87 PQC algorithm for digital signatures\"; earlier summary (unconfirmed): a past ScreenOS backdoor incident tempers confidence.",
+     "earlier summary: some PQC‑related work is noted, with nothing checked this run to lift it.",
+     "earlier summary: partner/customer enablement around VPN transitions is indicated; nothing new checked this run."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Fortinet",
+   "date": "2026-12-04",
+   "old": [
+    12,
+    10,
+    10,
+    6,
+    8
+   ],
+   "new": [
+    15,
+    10,
+    10,
+    6,
+    8
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     14,
+     10,
+     10,
+     6,
+     8
+    ],
+    "why": [
+     "Checked: FortiOS 7.6 adds PQC for IPsec key exchange and Agentless VPN, which looks available but configurable rather than on by default, so a little above the earlier 12.",
+     "Earlier summary: public PQC guidance is thinner than peers', and the checked sentences add no dated customer roadmap, so the earlier score is kept.",
+     "Earlier summary: repeatedly exploited product flaws temper the hygiene view, and nothing checked addresses retiring weak cryptography, so the earlier score is kept.",
+     "Earlier summary: little sign of its own PQC research or standards work, and the checked sentences show product features only.",
+     "Earlier summary: QKD key retrieval through a standard ETSI API and PQC in widely deployed firewalls give moderate ecosystem help, unconfirmed beyond the checked product pages."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     15,
+     10,
+     10,
+     6,
+     8
+    ],
+    "why": [
+     "checked: \"IPsec key exchange now supports Post-Quantum Cryptography (PQC) to enhance security with algorithms that protect against quantum computer attacks.\" and \"FortiOS now supports Post-Quantum Cryptography (PQC) for Agentless VPN\" — PQC is available in shipping VPN features, likely opt-in.",
+     "earlier summary: Moving, but publicly thinner than its firewall peers on shipped FIPS-203 detail and PQC guidance.",
+     "earlier summary: its history of repeatedly exploited product flaws (again independent of PQC) tempers the hygiene view.",
+     "earlier summary: 7.6-era releases add PQC/hybrid key exchange options for IPsec.",
+     "checked: \"FortiOS now supports Post-Quantum Cryptography (PQC) for Agentless VPN\" — support in a TLS-based VPN aids interoperability for others."
+    ]
+   }
+  },
+  {
+   "key": "vendor:OpenSSL",
+   "date": "2026-12-04",
+   "old": [
+    28,
+    14,
+    12,
+    10,
+    15
+   ],
+   "new": [
+    28,
+    14,
+    13,
+    11,
+    15
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     27,
+     13,
+     13,
+     11,
+     15
+    ],
+    "why": [
+     "Checked: OpenSSL 3.5 supports ML-KEM, ML-DSA and SLH-DSA, and a FIPS 140-3 validated provider includes them; the claim that hybrid key exchange is on by default comes only from the unchecked earlier summary, so the score stays near the earlier one.",
+     "Earlier summary: the checked sentences say nothing on customer migration guidance, and the summary notes limited migration-programme guidance, so the earlier score is kept roughly.",
+     "Checked: the FIPS 140-3 validation of provider version 3.5.9 shows the library is kept current and validated; the summary's note on past vulnerabilities argues for caution, so the score is close to the earlier one.",
+     "Checked: native ML-KEM, ML-DSA and SLH-DSA implementations in an open-source library are a direct open-source contribution; the earlier summary supports a similar score.",
+     "Checked: the open-source library and a validated FIPS provider with post-quantum algorithms are things others build on; the earlier summary calls it the default stack for much of the Internet."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     28,
+     14,
+     12,
+     10,
+     15
+    ],
+    "why": [
+     "Checked: \"Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)\" in OpenSSL 3.5 and \"The OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation\"; earlier summary notes default hybrid TLS in 3.5 (not checked).",
+     "Earlier summary: OpenSSL provides limited migration‑programme guidance as a project rather than a vendor (not checked).",
+     "Earlier summary: legacy security issues suggest caution on hygiene, with no specific deprecation evidence provided here (not checked).",
+     "Checked: \"Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)\" evidences engineering delivery, with no evidence here of OpenSSL‑led PQC research or standards leadership; earlier summary aligns with an implementation focus (not checked).",
+     "Checked: adding \"Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)\" in OpenSSL helps downstream adopters; earlier summary describes it as the default TLS/crypto stack for much of the Internet (not checked)."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Signal",
+   "date": "2026-12-04",
+   "old": [
+    26,
+    8,
+    16,
+    14,
+    12
+   ],
+   "new": [
+    26,
+    8,
+    16,
+    14,
+    12
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     26,
+     8,
+     16,
+     14,
+     12
+    ],
+    "why": [
+     "Checked: Signal announced SPQR, a post-quantum ratchet mixed with the Double Ratchet to form the Triple Ratchet; the earlier summary adds hybrid ML-KEM session setup (PQXDH) for all users, so it stays near the earlier score.",
+     "Earlier summary: little customer migration guidance beyond its published protocol designs, which is not its role; no checked sentence adds dated plans.",
+     "Checked: the Triple Ratchet keeps the elliptic-curve Double Ratchet and adds a post-quantum layer, a hybrid that shows crypto agility; the rest rests on the earlier summary.",
+     "Checked: Signal designed and announced the Sparse Post Quantum Ratchet itself; the earlier summary notes its designs are published openly and analysed by outside cryptographers.",
+     "Earlier summary: the Signal Protocol underlies other messaging services' encryption, so its post-quantum work spreads widely; no checked sentence covers partners."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     26,
+     8,
+     16,
+     14,
+     12
+    ],
+    "why": [
+     "checked: Signal announced a post‑quantum ratchet (SPQR) and that it is mixed with the Double Ratchet as a Triple Ratchet; earlier summary: PQXDH added hybrid ML‑KEM to session setup to counter harvest‑now‑decrypt‑later in Signal Messenger.",
+     "earlier summary: minimal public migration guidance and a narrow product surface.",
+     "earlier summary: updates like PQXDH and SPQR show crypto agility in the Signal Protocol, with little legacy crypto to retire.",
+     "checked: Signal announced SPQR and its integration into a Triple Ratchet for the Signal Protocol; earlier summary: designs are published openly for external scrutiny.",
+     "earlier summary: the Signal Protocol underpins other messengers, so PQC work aids the wider ecosystem."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Red Hat",
+   "date": "2026-12-04",
+   "old": [
+    22,
+    17,
+    13,
+    9,
+    13
+   ],
+   "new": [
+    23,
+    17,
+    13,
+    9,
+    13
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     23,
+     17,
+     13,
+     9,
+     13
+    ],
+    "why": [
+     "Checked: RHEL 10 shipped ML-KEM, ML-DSA and SLH-DSA in OpenSSL and NSS in May 2025, and RHEL 10.1 signs RPM packages with ML-DSA; the earlier summary says PQC is in the default crypto policy but signatures are still Tech Preview, so this is just under on-by-default at scale.",
+     "Earlier summary: candid, detailed interoperability documentation including known gaps; the checked sentences do not cover guidance, so the earlier score is kept.",
+     "Earlier summary: crypto policies and staged rollout suggest good agility; the checked sentences say nothing on retiring weak crypto, so the earlier score is kept.",
+     "Earlier summary: upstream work on OpenSSL, NSS and the kernel; the checked sentences show product support but not research, so the earlier score is kept.",
+     "Checked: PQC support in core libraries used across the distribution, which others build on; the earlier summary adds OpenShift and upstream contributions, so the earlier score is kept."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     22,
+     17,
+     13,
+     9,
+     13
+    ],
+    "why": [
+     "checked: \"With RHEL 10.1, we became the first major distribution to start signing our RPM packages with post-quantum keys (ML-DSA).\"",
+     "earlier summary: Red Hat provides candid, dated guidance and interoperability notes for the enterprise Linux migration path, including limits and staging.",
+     "checked: \"Red Hat has been laying the groundwork for the post-quantum transition for years, highlighted by the first practical steps towards PQC shipping in Red Hat Enterprise Linux 10 (RHEL) in May 2025. This included support for ML-KEM , ML-DSA , and SLH-DSA in core libraries like OpenSSL and Network Security Services (NSS).\"",
+     "earlier summary: upstream OpenSSL/NSS/kernel work and standards-aligned contributions indicate active PQC research and participation.",
+     "earlier summary: products and tooling (RHEL/OpenShift/UBI/Trusted Artifact Signer) and interoperability help partners and users adopt PQC."
+    ]
+   }
+  },
+  {
+   "key": "vendor:DigiCert",
+   "date": "2026-12-04",
+   "old": [
+    20,
+    16,
+    14,
+    8,
+    12
+   ],
+   "new": [
+    19,
+    16,
+    14,
+    8,
+    12
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     18,
+     15,
+     14,
+     8,
+     12
+    ],
+    "why": [
+     "Checked: Private CA and Trust Lifecycle Manager issue and manage private ML-DSA certificates in use today, but public ML-DSA certificates are only planned and OCSP is not yet supported, so adoption is available but limited.",
+     "Checked: a public migration plan blog states public ML-DSA certificates will follow once standards permit, and the docs carry a PQC planning page; no dated milestones are shown, so this stays near the earlier score.",
+     "Checked: the docs openly state the CRL and OCSP limits for ML-DSA and SLH-DSA; otherwise this rests on the earlier summary for agility and certificate lifecycle work.",
+     "Earlier summary: PQC Labs offers composite and FN-DSA experimentation, which is applied rather than primary research; nothing checked adds to it.",
+     "Earlier summary: as a certificate authority, its PQC PKI tooling is something others build on; the checked Trust Lifecycle Manager issuance supports this."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     20,
+     16,
+     14,
+     8,
+     12
+    ],
+    "why": [
+     "checked: \"DigiCert® Private CA supports PQC certificate issuance for private-trust use cases\" and \"Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm\"; public issuance awaits standards (\"DigiCert plans to offer public ML-DSA certificates as soon as standards permit deployment\").",
+     "checked: DigiCert gives customers plans and how to proceed (\"DigiCert® Private CA supports PQC certificate issuance for private-trust use cases\", \"Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm\", and \"DigiCert plans to offer public ML-DSA certificates as soon as standards permit deployment\").",
+     "checked: revocation support and gaps are stated (\"CRL support. ML-DSA and SLH-DSA certificates fully support certificate revocation list (CRL) checking. OCSP support. ML-DSA and SLH-DSA certificates do not yet support online certificate status protocol (OCSP) checking\") and private-trust PQC issuance shows agility (\"DigiCert® Private CA supports PQC certificate issuance for private-trust use cases\"); earlier summary for the rest.",
+     "earlier summary: applied PQC work via PQC Labs and private-PKI features; no checked research items provided in the evidence.",
+     "checked: DigiCert enables others to adopt PQC by offering issuance and management tools (\"DigiCert® Private CA supports PQC certificate issuance for private-trust use cases\" and \"Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm\")."
+    ]
+   }
+  },
+  {
+   "key": "vendor:Keyfactor",
+   "date": "2026-12-04",
+   "old": [
+    24,
+    16,
+    14,
+    8,
+    10
+   ],
+   "new": [
+    23,
+    16,
+    14,
+    9,
+    11
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     22,
+     15,
+     14,
+     9,
+     12
+    ],
+    "why": [
+     "Checked: EJBCA issues post-quantum signed certificates and supports composite classical plus ML-DSA keys, but customers must choose to set up a PQC CA, so it is available rather than on by default; the earlier summary adds SignServer ML-DSA/SLH-DSA signing.",
+     "Checked sentences say little on dated customer plans beyond Command inventory as 'the critical first step in the PQC transition', so this leans on the earlier summary's documentation of what is not ready yet.",
+     "No checked sentence covers retiring weak cryptography; the earlier summary's crypto agility via hybrid and composite certificates and HSM support supports keeping close to the earlier score.",
+     "Earlier summary: Bouncy Castle stewardship and IETF interoperability work count, while primary cryptographic research is limited.",
+     "Checked: composite certificates and Command inventory help customers move; the earlier summary adds Bouncy Castle across Java/C#, HSM partners and a free PQC Lab."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     24,
+     16,
+     14,
+     8,
+     10
+    ],
+    "why": [
+     "checked: EJBCA issues post-quantum-signed certificates — \"All certificates signed by a post-quantum CA will naturally use post-quantum signatures, regardless of whether the client keys are RSA, ECDSA, EdDSA, or one of the post-quantum algorithms\".",
+     "checked: migration help via visibility — \"Command will enable customers to inventory all PQC certificates, the critical first step in the PQC transition.\"",
+     "checked: crypto agility and hybrid support — \"EJBCA supports the use of composite keys, which combine a classical cryptographic key (RSA, ECDSA, or EdDSA) with a post-quantum key (ML-DSA-44, ML-DSA-65, or ML-DSA-87).\"",
+     "earlier summary: \"Deduction: primary cryptographic research is limited; strength is engineering and stewardship.\"",
+     "earlier summary: \"Bouncy Castle carries the standardised algorithms across the Java/C# ecosystem.\""
+    ]
+   }
+  },
+  {
+   "key": "vendor:Utimaco",
+   "date": "2026-12-04",
+   "old": [
+    24,
+    12,
+    14,
+    6,
+    10
+   ],
+   "new": [
+    18,
+    12,
+    14,
+    6,
+    11
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     20,
+     10,
+     14,
+     6,
+     11
+    ],
+    "why": [
+     "Checked: ML-KEM and ML-DSA are available as the Quantum Protect in-field upgrade for the u.trust GP HSM Se-Series, launched 2 Apr 2025, but it is an opt-in add-on package, so this sits a little below the earlier score.",
+     "Checked sentences show product pages and a launch press release but no dated customer roadmap; the earlier summary also gives no dated plan, so this stays near the earlier score.",
+     "Checked: the HSMs are 'designed with crypto-agility in mind' and are field-upgradable with ML-KEM, ML-DSA, LMS, HSS, XMSS and XMSS-MT; this matches the earlier score.",
+     "Checked sentences say nothing of own research or standards work; the earlier summary mentions CAVP certification but no research, so the earlier score is kept.",
+     "Checked: a free, fully functional PQC simulator helps others test; the earlier summary (unconfirmed) adds support for EJBCA PQC certificate issuance, so this is slightly above the earlier score."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     15,
+     4,
+     14,
+     0,
+     10
+    ],
+    "why": [
+     "checked: \"Designed with crypto-agility in mind, the HSMs are in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT.\" and \"Quantum Protect is available as seamless in-field upgrade for the u.trust General Purpose HSM Se-Series – no HSM exchange needed.\"",
+     "checked: \"AACHEN, Germany – April 2, 2025 – Utimaco, a leading global provider of IT security solutions, today announced the launch of Quantum Protect, the Post Quantum Cryptography application package for its u.trust General Purpose HSM (Hardware Security Modules) Se-Series.\" and \"Quantum Protect is available as seamless in-field upgrade...\", but no dated migration roadmap or customer guidance is shown in the checked pages.",
+     "checked: \"Designed with crypto-agility in mind, the HSMs are in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT.\" supports crypto agility for phasing in stronger algorithms.",
+     "checked: \"today announced the launch of Quantum Protect, the Post Quantum Cryptography application package for its u.trust General Purpose HSM (Hardware Security Modules) Se-Series.\" shows product launch, but no PQC research or standards contributions are evidenced in the checked sources.",
+     "checked: \"Designed with crypto-agility in mind, the HSMs are in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA...\" and \"Quantum Protect is available as seamless in-field upgrade...\" indicate HSM platforms that partners and customers can build on for PQC."
+    ]
+   },
+   "disagreed": [
+    1,
+    3
+   ]
+  },
+  {
+   "key": "vendor:Check Point",
+   "date": "2026-12-04",
+   "old": [
+    20,
+    14,
+    12,
+    6,
+    8
+   ],
+   "new": [
+    19,
+    14,
+    12,
+    6,
+    8
+   ],
+   "claude-opus-5-5": {
+    "scores": [
+     18,
+     14,
+     12,
+     6,
+     8
+    ],
+    "why": [
+     "Checked: R82 ships hybrid ML-KEM IKEv2 key exchange for site-to-site VPNs, but quantum-safe TLS inspection from R82.10 is still in early availability and remote access VPNs remain classical, so I sit slightly below the earlier 20.",
+     "Checked: the vendor publishes a capabilities and road-ahead page with release-specific availability; the earlier summary gives no stronger dated customer plan, so I keep the earlier score.",
+     "Earlier summary: the checked sentences say little on retiring weak cryptography or crypto agility beyond the hybrid design, so I keep the earlier score.",
+     "Earlier summary: it notes limited primary research and the checked sentences add nothing, so I keep the earlier score.",
+     "Checked: inspecting quantum-safe TLS (early availability) helps customers' PQC traffic pass through gateways; the earlier summary adds hybrid interop via RFC 9242/9370 (unconfirmed), so I keep the earlier score."
+    ]
+   },
+   "gpt-5-2025-08-07": {
+    "scores": [
+     20,
+     14,
+     12,
+     6,
+     8
+    ],
+    "why": [
+     "checked: site-to-site VPNs from R82 deliver post-quantum hybrid IKEv2 key exchange combining classical Diffie-Hellman with ML-KEM, and Quantum-Safe TLS and HTTPS inspection is from R82.10 and currently in Early Availability, so PQC is in products but not broadly default",
+     "checked: the “current capabilities and the road ahead” page names R82 for QSKE and “from R82.10 (Currently in Early Availability)” for Quantum-Safe TLS/HTTPS inspection, offering some public guidance but not a full dated roadmap",
+     "checked: adopting hybrid IKEv2 demonstrates crypto agility in VPNs, but the page does not set out wider deprecation practices or certificate/lifecycle guidance",
+     "earlier summary: limited primary research or standards contributions are evident",
+     "earlier summary and checked: enabling HTTPS inspection of quantum-safe TLS helps customers operate during migration, but there is little shown on partners or interoperability programs"
+    ]
+   }
+  }
+ ]
+}

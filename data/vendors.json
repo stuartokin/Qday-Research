@@ -30,7 +30,13 @@
     "PQC to origins",
     "https://blog.cloudflare.com/post-quantum-to-origins/"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "AWS",
@@ -63,14 +69,20 @@
     "NIST workshop paper (AWS-LC ML-KEM)",
     "https://csrc.nist.gov/csrc/media/Events/2025/workshop-on-guidance-for-kems/documents/papers/building-post-quantum-cloud-services-paper.pdf"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "IBM",
   "sec": "ent",
   "s": [
    27,
-   17,
+   14,
    15,
    15,
    13
@@ -92,6 +104,15 @@
     "IBM Quantum Safe portfolio",
     "https://www.ibm.com/quantum/quantum-safe"
    ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands.",
+  "scoreSplit": [
+   0
   ]
  },
  {
@@ -123,7 +144,7 @@
   "n": "Microsoft",
   "sec": "cloud",
   "s": [
-   26,
+   24,
    17,
    12,
    14,
@@ -142,13 +163,19 @@
     "SymCrypt adds ML-KEM/XMSS",
     "https://thehackernews.com/2024/09/google-chrome-switches-to-ml-kem-for.html"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Thales",
   "sec": "hsm",
   "s": [
-   26,
+   22,
    16,
    15,
    10,
@@ -171,7 +198,13 @@
     "PQ crypto-agility (HSE)",
     "https://cpl.thalesgroup.com/encryption/post-quantum-crypto-agility"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Apple",
@@ -225,7 +258,13 @@
     "Quantum security concepts (docs)",
     "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-security-concepts"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Entrust",
@@ -256,7 +295,7 @@
   "n": "Cisco",
   "sec": "net",
   "s": [
-   16,
+   17,
    16,
    12,
    10,
@@ -275,7 +314,13 @@
     "Secure Firewall PQC roadmap",
     "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Nvidia",
@@ -300,15 +345,21 @@
     "2022 stolen signing certificates",
     "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Juniper Networks",
   "sec": "net",
   "s": [
-   14,
+   15,
    12,
-   8,
+   9,
    8,
    8
   ],
@@ -321,13 +372,19 @@
     "Junos quantum-safe IPsec VPN docs",
     "https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/quantum-safe-ipsec-vpn.html"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Fortinet",
   "sec": "net",
   "s": [
-   12,
+   15,
    10,
    10,
    6,
@@ -342,7 +399,13 @@
     "FortiOS 7.4.2 QKD key retrieval (docs)",
     "https://docs.fortinet.com/document/fortigate/7.4.2/new-features/620668/ipsec-key-retrieval-with-a-qkd-system-using-the-etsi-standardized-api"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Honeywell",
@@ -450,8 +513,8 @@
   "s": [
    28,
    14,
-   12,
-   10,
+   13,
+   11,
    15
   ],
   "conf": "High",
@@ -467,7 +530,13 @@
     "OQS provider notes on 3.5 native PQC",
     "https://github.com/open-quantum-safe/oqs-provider"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Signal",
@@ -496,13 +565,19 @@
     "Independent analysis (PQShield)",
     "https://pqshield.com/diving-into-signals-new-pq-protocol/"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Red Hat",
   "sec": "ent",
   "s": [
-   22,
+   23,
    17,
    13,
    9,
@@ -529,13 +604,19 @@
     "Red Hat PQ strategy in production",
     "https://www.redhat.com/en/blog/building-levee-why-red-hats-post-quantum-strategy-already-production"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "DigiCert",
   "sec": "hsm",
   "s": [
-   20,
+   19,
    16,
    14,
    8,
@@ -554,7 +635,13 @@
     "DigiCert PQC solutions overview",
     "https://docs.digicert.com/en/platform-overview/digicert-solutions-for-post-quantum-computing.html"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Oracle",
@@ -735,11 +822,11 @@
   "n": "Keyfactor",
   "sec": "hsm",
   "s": [
-   24,
+   23,
    16,
    14,
-   8,
-   10
+   9,
+   11
   ],
   "conf": "High",
   "prod": "EJBCA (CA/PKI), SignServer, Keyfactor Command; steward of the Bouncy Castle crypto libraries",
@@ -758,17 +845,23 @@
     "EJBCA 9.4 quantum-safe HSM support",
     "https://www.keyfactor.com/blog/whats-new-in-keyfactor-ejbca-9-4-quantum-safe-planet-scale-appliance-ready/"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Utimaco",
   "sec": "hsm",
   "s": [
-   24,
+   18,
    12,
    14,
    6,
-   10
+   11
   ],
   "conf": "Medium",
   "prod": "u.trust General Purpose HSMs, SecurityServer firmware, payment HSMs",
@@ -783,13 +876,23 @@
     "HSM PQC validation status (industry)",
     "https://www.encryptionconsulting.com/pqc-cert-with-quantum-safe-hsm/"
    ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands.",
+  "scoreSplit": [
+   1,
+   3
   ]
  },
  {
   "n": "Check Point",
   "sec": "net",
   "s": [
-   20,
+   19,
    14,
    12,
    6,
@@ -808,7 +911,13 @@
     "Community detail on R82 ML-KEM scope",
     "https://community.checkpoint.com/t5/General-Topics/Post-Quantum-Cryptography-PQC/td-p/262581"
    ]
-  ]
+  ],
+  "scored": "2026-12-04",
+  "scoredBy": [
+   "claude-opus-5-5",
+   "gpt-5-2025-08-07"
+  ],
+  "scoreLabel": "AI opinion, not checked by a person: two AIs scored this separately from checked evidence; where they differ by much, the earlier score stands."
  },
  {
   "n": "Zscaler",

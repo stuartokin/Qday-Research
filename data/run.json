@@ -3,6 +3,314 @@
  "runs": [
   {
    "date": "2026-12-04",
+   "job": "rescore",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5",
+    "gpt-5"
+   ],
+   "costGBP": 0.7234,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Re-score: 17 vendors, 0 waiting; cost £0.72 (budget £1.00)."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2605,
+     "out": 340,
+     "costGBP": 0.0138
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1578,
+     "out": 4764,
+     "costGBP": 0.0397
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2481,
+     "out": 374,
+     "costGBP": 0.0139
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1524,
+     "out": 4187,
+     "costGBP": 0.035
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2372,
+     "out": 418,
+     "costGBP": 0.0143
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1426,
+     "out": 2791,
+     "costGBP": 0.0238
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2620,
+     "out": 604,
+     "costGBP": 0.018
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1584,
+     "out": 2428,
+     "costGBP": 0.021
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2204,
+     "out": 339,
+     "costGBP": 0.0125
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1335,
+     "out": 2761,
+     "costGBP": 0.0234
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2650,
+     "out": 333,
+     "costGBP": 0.0138
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1618,
+     "out": 1784,
+     "costGBP": 0.0159
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2367,
+     "out": 381,
+     "costGBP": 0.0137
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1438,
+     "out": 2589,
+     "costGBP": 0.0222
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2333,
+     "out": 389,
+     "costGBP": 0.0137
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1414,
+     "out": 4444,
+     "costGBP": 0.037
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2249,
+     "out": 649,
+     "costGBP": 0.0176
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1371,
+     "out": 3285,
+     "costGBP": 0.0277
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2289,
+     "out": 297,
+     "costGBP": 0.0121
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1401,
+     "out": 4492,
+     "costGBP": 0.0373
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2330,
+     "out": 371,
+     "costGBP": 0.0134
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1439,
+     "out": 4062,
+     "costGBP": 0.0339
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2287,
+     "out": 346,
+     "costGBP": 0.0129
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1373,
+     "out": 2789,
+     "costGBP": 0.0237
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2431,
+     "out": 363,
+     "costGBP": 0.0136
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1481,
+     "out": 3509,
+     "costGBP": 0.0296
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2632,
+     "out": 340,
+     "costGBP": 0.0139
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1601,
+     "out": 3928,
+     "costGBP": 0.033
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2663,
+     "out": 346,
+     "costGBP": 0.0141
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1642,
+     "out": 3256,
+     "costGBP": 0.0277
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2524,
+     "out": 364,
+     "costGBP": 0.0139
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1526,
+     "out": 4274,
+     "costGBP": 0.0357
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "rescore",
+     "in": 2719,
+     "out": 352,
+     "costGBP": 0.0143
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "rescore",
+     "in": 1626,
+     "out": 2000,
+     "costGBP": 0.0176
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "readiness",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [],
+   "costGBP": 0,
+   "monthGBP": null,
+   "capGBP": 4,
+   "notes": [
+    "Readiness: 0 done, 0 sentences held back, 0 waiting; cost £0.00 (budget £4.00)."
+   ],
+   "calls": []
+  },
+  {
+   "date": "2026-12-04",
    "job": "readiness",
    "read": 0,
    "signals": 0,
