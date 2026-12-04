@@ -49,7 +49,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style])').forEach(x => x.remove());
+  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style]), #chartVuln text, #chartGantt text, #chartCollapse text, #chartOutlook text').forEach(x => x.remove());
   // dates are written "8 Jan 2034" on the new page; the live page's dates are compared after the same tidy-up
   return niceDateStr(c.innerText).replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
@@ -250,6 +250,15 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'new evidence', 'evidence dated only by its month shows the month', extra.when === 'Nov 2026', extra.when);
     await page.evaluate(() => { setTarget('ecc'); drawCollapse(); });
     T(dev.name, 'new evidence', 'ECC target: only the built point', await page.evaluate(() => document.querySelectorAll('#chartCollapse rect.ai5').length) === 1);
+    // Plan, top: plain sentence, layers that open, one race row per country, chips that switch the card
+    const pt = await page.evaluate(() => { showView('plan'); const r = { head: document.querySelector('#planPlain .phead')?.textContent || '', rows: document.querySelectorAll('#raceSvg g.rrow').length, tiles: document.querySelectorAll('#planTiles .ptile').length };
+      const lb = document.querySelector('#planPlain .lb'); lb.click(); r.open = !document.getElementById('planLEx').hidden; lb.click(); r.closed = document.getElementById('planLEx').hidden;
+      raceSel('EU'); r.card = document.querySelector('#raceCard b')?.textContent || ''; raceSel('UK'); return r; });
+    T(dev.name, 'plan', 'plain sentence, key numbers and one race row per country', /quantum-safe/.test(pt.head) && pt.tiles === 4 && pt.rows >= 5, JSON.stringify(pt).slice(0, 120));
+    T(dev.name, 'plan', 'Explain it opens and closes; a country chip switches the card', pt.open && pt.closed && /European Union/.test(pt.card), pt.card);
+    // every dated chart runs at least to the current year and shows a Today line (they follow the date, not the code)
+    const today = await page.evaluate(() => { const out = {}; [['trends','chartCollapse'],['trends','chartOutlook'],['plan','chartGantt'],['threats','chartVuln']].forEach(([v, id]) => { showView(v); const s = document.getElementById(id); out[id] = { x1: +(s && s.dataset.x1), line: !!(s && s.querySelector('line.today')), lab: [...(s ? s.querySelectorAll('text.ai5') : [])].some(t => t.textContent.includes(String(new Date().getUTCFullYear()))) }; }); return out; });
+    for (const [id, o] of Object.entries(today)) T(dev.name, 'charts', `${id} runs to the current year with a Today line`, o.x1 > new Date().getUTCFullYear() && o.line && o.lab, JSON.stringify(o));
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     T(dev.name, 'new evidence', 'not wider than the screen', wide <= 1, `${wide}px`);
     T(dev.name, 'new evidence', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));

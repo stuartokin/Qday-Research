@@ -90,6 +90,19 @@ MutationObserver). It leaves alone `q`, `blockquote`, `a`, `code` and `[data-ver
 and source titles stay exactly as published. Model names such as gpt-5-2025-08-07 are not dates and are untouched.
 The AIs are asked for the same format (RULES.md rule 11).
 
+### Plain English first, then layers (4 Dec 2026, version 4.1.0)
+- Pattern Stuart approved: key numbers, one plain sentence, then two buttons, "Explain it" and "Tech details"
+  (`layerBox` / `layerToggle` in `next/app.js`). All the old detail stays underneath. New blocks carry class `ai5`
+  so the compare-with-live test skips them. Every word is in `data/text.json` (keys `plan*`, `rg*_<code>`, `is*`).
+- Plan top (`buildPlanTop`, `buildRace`, `drawRace`, `raceCard`): tiles and sentence from the UK row of
+  `data/gantt.json` and the live clock; the race has one row per `gantt.json` row, so a new country there gets a chip,
+  a row and a card (give it `rgName_`, `rgPlainName_` and `rgExplain_` strings).
+- Clocks ends with "In short" (`buildInShort`): Q-Day from the clock, crossover year from the Trends roadmap,
+  UK deadline and plan year, number of flaws on the Threats chart.
+- Dates on charts: `NOW_Y` (today as a fractional year), `QWIN` (clock earliest, latest, likely), `yearTicks`,
+  `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
+  the current year with a Today line.
+
 ### The deep search (mode `deep`, by hand)
 
 `node scripts/weekly.mjs --deep --budget=5 [--since=YYYY-MM-DD]`, or the workflow's mode `deep` with its budget

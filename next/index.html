@@ -391,7 +391,7 @@ body.noscroll{overflow:hidden}
   .welcome li{break-inside:avoid;margin-bottom:10px}
 }
 @media(max-width:660px){.clocks{grid-template-columns:1fr}.buffer{order:3;flex-direction:row;justify-content:center;gap:13px;min-width:0}.buffer .big{margin:0}.arrowrow{transform:rotate(90deg)}}
-@media(max-width:380px){.counter{gap:4px}.unit{padding:7px 2px}.wordmark span{display:none}.tab{min-width:50px;padding:7px 6px}.tab .lbl2{display:none}.std .row b{min-width:100%}}
+@media(max-width:380px){.counter{gap:4px}.unit{padding:7px 2px}.wordmark span{display:none}.tab{min-width:50px;padding:7px 6px}.tab .lbl2{display:none}.std .row{flex-wrap:wrap;gap:2px 10px}.std .row b{min-width:100%}.std .row span{min-width:0}}
 @media(max-height:540px) and (orientation:landscape){h1{font-size:clamp(18px,3.4vw,26px)}}
 .assess{border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--panel2));padding:clamp(15px,2.4vw,22px);margin-top:12px}
 .assess h3{margin:0 0 3px;font-size:16px}
@@ -717,6 +717,57 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 @media (max-width:560px){.tfi{grid-template-columns:1fr}.tfi .tk,.tfi time{white-space:normal}}
 .chksum{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line2);border-radius:8px}
 .chksum h3{margin:0 0 6px;font-size:14px}.chksum ul{margin:4px 0 0 18px;padding:0}
+
+/* ===== Plan, top: key numbers, plain sentence with layers, deadlines by country (v4.1) ===== */
+.ptop{margin:6px 0 18px}
+.pstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.ptile{border:1px solid var(--line2);border-radius:14px;padding:11px 13px;background:var(--panel);min-width:0}
+.ptile .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.ptile .v{font-family:var(--disp);font-size:28px;font-weight:700;line-height:1.15;margin-top:3px;color:var(--defence-2)}
+.ptile .v.thr{color:var(--threat-2)}.ptile .s{font-size:12px;color:var(--muted);margin-top:2px}
+.pgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:start}
+.pgrid>*,.pcard{min-width:0}
+.pcard{border:1px solid var(--line2);border-radius:16px;padding:14px 16px;background:var(--panel)}
+.pcard .plab{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.phead{font-size:20px;line-height:1.42;margin:4px 0 8px;color:var(--ink)}
+.phead em{font-style:normal;color:var(--defence-2);font-weight:600}.phead strong{color:var(--threat-2)}
+.ptrack{position:relative;height:56px;margin:14px 6px 4px}
+.ptrack .rail{position:absolute;left:0;right:0;top:27px;height:4px;border-radius:4px;background:var(--line2)}
+.ptrack .mk{position:absolute;top:0;height:56px;width:0;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.ptrack .mk i{position:absolute;top:23px;left:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2.5px solid var(--defence)}
+.ptrack .mk span{position:absolute;top:2px;left:0;transform:translateX(-50%)}.ptrack .mk.lo span{top:40px}
+.ptrack .mk.t i{border-color:var(--ink);background:var(--ink)}.ptrack .mk.t{color:var(--ink);font-weight:700}
+.ptrack .mk.q i{border-color:var(--threat);background:var(--threat)}.ptrack .mk.q{color:var(--threat-2);font-weight:700}
+.ptrack .mk.f i{background:var(--defence)}.ptrack .mk.f{color:var(--defence-2);font-weight:700}
+.ptrack .mk.edge-l span{transform:translateX(-6px)}.ptrack .mk.edge-r span{transform:translateX(calc(-100% + 6px))}
+.layers{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lb{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;min-height:38px}
+.lb .n{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--line2);color:var(--ink);font-family:var(--mono);font-size:10.5px;font-weight:700}
+.lb[aria-pressed="true"]{border-color:var(--defence);color:var(--ink);background:rgba(70,212,196,.1)}.lb[aria-pressed="true"] .n{background:var(--defence);color:var(--bg)}
+.lpanel{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink)}
+.lpanel p{margin:0 0 8px}.lpanel p:last-child{margin-bottom:0}.lpanel .tk{font-family:var(--mono);color:var(--defence-2);font-weight:700}
+.lpanel .chkm{display:inline-block;margin-left:4px;font-size:11.5px}.lpanel a{color:var(--defence-2)}
+.cchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-bottom:6px;scrollbar-width:none}.cchips::-webkit-scrollbar{display:none}
+.cc{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:36px}
+.cc i{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--line2);color:var(--ink)}
+.cc[aria-pressed="true"]{border-color:var(--defence);color:var(--ink);background:rgba(70,212,196,.1)}.cc.more{border-style:dashed;color:var(--faint)}
+.prace svg{display:block;width:100%;height:auto}.prace .rrow{cursor:pointer}
+.rleg{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin:4px 0 10px}
+.rleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.rleg .m{border:2px solid var(--defence)}.rleg .p{border:2px solid var(--faint)}.rleg .f{background:var(--defence)}.rleg .q{border-radius:3px;background:rgba(255,158,61,.35)}
+.ccard{border:1px solid rgba(70,212,196,.4);border-radius:14px;padding:12px 14px;background:rgba(70,212,196,.05)}
+.ccard .f2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ccard .f2 i{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--defence);color:var(--bg)}
+.cplain{font-size:16.5px;line-height:1.45;margin:8px 0 2px}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}}
+@media (max-width:640px){.pstrip{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ptile{scroll-snap-align:start}.phead{font-size:18px}.pcard{padding:12px 13px}}
+@media (max-width:360px){.ptile .v{font-size:24px}.phead{font-size:17px}.ptrack .mk{font-size:9.5px}.lb{font-size:12px;padding:7px 9px}}
+.inshort{margin:18px 0 6px}
+.inshort .isr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.inshort .isr:first-of-type{border-top:0}
+.inshort .big{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(70,212,196,.1);color:var(--defence-2)}
+.inshort .big svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inshort .big.thr{background:rgba(255,158,61,.12);color:var(--threat-2)}
+.inshort .t{flex:1;min-width:0;font-size:15px;line-height:1.45}.inshort .t b{color:var(--ink)}
+.inshort .go{flex:none;font:inherit;font-size:12.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--defence-2);cursor:pointer;min-height:36px}
 </style>
 </head>
 <body>
@@ -867,6 +918,8 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       </div>
     </div>
 
+    <div class="ai5 pcard inshort" id="inShort"></div>
+
     <p class="minifoot verfoot"></p>
   </section>
 
@@ -928,6 +981,14 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       <button class="ibtn" aria-expanded="false" data-target="dPlan" onclick="toggle(this)" aria-label="About"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".7" fill="currentColor" stroke="none"/></svg></button>
     </div>
     <p class="vdesc" id="dPlan" hidden>Every regulator's milestones against the expert Q-Day window, how global deadlines compare, the UK NCSC plan, and the size cost of the new algorithms. Counters are live; tap any heading to minimise a section.</p>
+
+    <div class="ai5 ptop" id="planTop">
+      <div class="pstrip" id="planTiles"></div>
+      <div class="pgrid">
+        <div class="pcard" id="planPlain"></div>
+        <div class="pcard" id="planRace"></div>
+      </div>
+    </div>
 
     <div class="planall"><button class="disc" id="planAllBtn" onclick="planAll()"><svg class="ic" viewBox="0 0 24 24"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg><span>Collapse all</span></button></div>
 

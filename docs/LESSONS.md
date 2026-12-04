@@ -73,3 +73,8 @@
     page usually states its own date (meta tags, structured data, arXiv's "Submitted on"); read it there.
 28. **Let the browser's British dates go** (4 Dec 2026). `toLocaleDateString('en-GB', {month:'short'})` writes
     "Sept"; Stuart wants "Sep". Format dates by hand (`next/dates.js`).
+29. **A chart's "now" must come from the clock, not the code** (4 Dec 2026). Threats stopped at 2025 and Plan's "now"
+    sat at 2026 because the years were typed in. Use `NOW_Y` and `QWIN` (from `clock.json`) and test that every dated
+    chart reaches the current year. The compare-with-live test now skips those charts' axis text.
+30. **Place marker dots absolutely** (4 Dec 2026). On the Plan track, dots with a label above and dots with a label
+    below sat at different heights because the label pushed the dot down. Position the dot and the label separately.

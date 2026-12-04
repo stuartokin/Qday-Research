@@ -2,6 +2,19 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5"). The rebuild (`/next/`) shows "Version 4.0.x" at the foot of every tab and in the change log (`appVersion` in `data/text.json`; bump it on every release).
 
+## 2026-12-04 — Version 4.1.0 (`/next/`)
+- Plan opens with the answer: four key numbers (NCSC deadline with days left, plan and priority dates, most likely
+  Q-Day), one plain sentence with a track from today to Q-Day, then two layers, "Explain it" and "Tech details".
+  Nothing was removed: the full milestones, regulations, NCSC plan and sizes are still below.
+- Deadlines by country: chips (All, UK, US, EU, Australia, NIST) and a race chart, one row per country from today to
+  its finish, milestones (passed ones grey), and the Q-Day range from the live clock. A country card gives its steps
+  in one line, with its own Explain it and Tech details. Countries come from `data/gantt.json`.
+- Charts follow today's date and the live clock: Threats, Plan, Trends and outlook charts run to at least the
+  current year with a "Today · Dec 2026" line; the Q-Day bands are the clock's earliest to latest, not fixed years.
+- Clocks ends with "In short": one line each for Q-Day, the qubit trend, the deadlines and threats, with a button to
+  each tab.
+- Folded Fold: the "What you migrate to" rows no longer push the page wider than the screen.
+
 ## 2026-12-04 — Version 4.0.2 (`/next/`)
 - Pages with no date of their own (PDFs) are dated from their web address (/2026-08/ gives Aug 2026, shown as a month).
 - Trends points may be written in words ("one million").

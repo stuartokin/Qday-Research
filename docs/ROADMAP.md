@@ -41,8 +41,11 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- Run the deep search once (mode `deep`, budget about £5, since 16 Jul 2026) and look at what it fills: Trends
-  points, Plan deadlines, Threats, Stack, takeaways.
+- **UI, plain English first (approved 4 Dec 2026):** Plan done in 4.1.0 and "In short" on Clocks. Same pattern
+  still to do on Trends, Stack, Threats, Readiness and Learn: a key-number strip, one plain sentence, then
+  "Explain it" and "Tech details" (no AI assistant: Stuart, 4 Dec 2026). Tool labels keep their names.
+- New countries in the race: the weekly run's deadline signals are listed under Global Deadlines; adding a row
+  to `data/gantt.json` adds a chip and a race row.
 - Watch Monday 7 Dec: the first takeaways, threat search and Readiness week; read `data/held.json` for what the
   checks stopped.
 - Google and others with nothing passing in Readiness: look at why (held reasons in `data/readiness.json`).

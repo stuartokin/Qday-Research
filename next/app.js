@@ -17,6 +17,16 @@ const nowYear=()=>new Date().getFullYear();
    positions[0] is the original (v3.5); the weekly run adds a position each Monday (scripts/clock.mjs). */
 const clockNow=clock.positions[clock.positions.length-1],clockFirst=clock.positions[0];
 const AXES={fast:'earliest',weighted:'likely',cautious:'latest'};
+/* Charts follow today's date and the live clock: nothing about "now" or the Q-Day window is fixed in the code. */
+const NOW_Y=(()=>{const d=new Date();return d.getUTCFullYear()+(d.getUTCMonth()+(d.getUTCDate()-1)/31)/12;})();
+const ymY=s=>{const[y,m]=String(s).split('-');return +y+((+m||1)-1)/12;};
+const QWIN={lo:ymY(clockNow.earliest),hi:ymY(clockNow.latest)+1/12,likely:ymY(clockNow.likely)};
+// round year ticks every `step` years inside the range (the Today line names the current month and year)
+function yearTicks(x0,x1,step){const a=[];for(let t=Math.ceil(x0/step)*step;t<=x1+1e-9;t+=step)a.push(t);return a;}
+// a dashed Today line with the month and year, kept inside the chart
+function todayLine(svg,px,top,bot,W,col){const x=px(NOW_Y),lab=fillTX('todayLab',{d:fmtMonth(Date.now())});
+  svg.appendChild(el('line',{x1:x,y1:top,x2:x,y2:bot,stroke:col,'stroke-width':1.2,'stroke-dasharray':'3 3',opacity:.8,class:'today ai5'}));
+  svg.appendChild(el('text',{x,y:top-4,'text-anchor':x>W-60?'end':x<60?'start':'middle',fill:col,'font-family':'monospace','font-size':8.5,'font-weight':600,class:'ai5'},lab));}
 model.scenarios=Object.fromEntries(Object.entries(AXES).map(([k,a])=>[k,{label:clockNow.labels[k],year:+clockNow[a].slice(0,4),date:clockNow[a]+'-01T00:00:00Z',text:clockNow.text[k]}]));
 const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?escH(u):'#';
@@ -144,7 +154,7 @@ function showView(v,fromPop){
   if(v==='clocks'&&!$('welcome').classList.contains('open'))setTimeout(()=>playClock(),60);
   if(v==='trends'&&!charted){drawCollapse();drawOutlook();charted=true;}
   if(v==='threats'&&!threatsCharted){drawThreatFeed();drawVulnCluster();threatsCharted=true;}
-  if(v==='plan'&&!planCharted){drawSizes();drawGantt();planCharted=true;}
+  if(v==='plan'&&!planCharted){drawSizes();drawGantt();buildPlanTop();planCharted=true;}
   if(v==='vendors'&&!vendCharted){drawVendors();drawOrgs();vendCharted=true;}
   if(v==='learn'&&!learnCharted){drawEcc();buildSizeBars();drawConst();drawCycle();drawMgmt();learnCharted=true;}
   if(v==='clocks')requestAnimationFrame(fitDigits);
@@ -160,7 +170,7 @@ function readURL(){try{const p=new URLSearchParams(location.search);if(p.get('th
 const sunI='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const moonI='<svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
 function paintTheme(){const light=document.documentElement.dataset.theme==='light';$('themeBtn').innerHTML=light?sunI:moonI;$('themeBtn').title=light?'Switch to dark':'Switch to light';}
-function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';paintTheme();if(charted){drawCollapse();drawOutlook();}if(threatsCharted){drawVulnCluster();}if(planCharted){drawSizes();drawGantt();}if(vendCharted){drawVendors();drawOrgs();}if(learnCharted){drawEcc();drawConst();drawCycle();_mgSel=null;drawMgmt();}syncURL();}
+function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';paintTheme();if(charted){drawCollapse();drawOutlook();}if(threatsCharted){drawVulnCluster();}if(planCharted){drawSizes();drawGantt();drawRace();}if(vendCharted){drawVendors();drawOrgs();}if(learnCharted){drawEcc();drawConst();drawCycle();_mgSel=null;drawMgmt();}syncURL();}
 
 /* ============================ COUNTDOWN ============================ */
 function parts(ms){ms=Math.max(0,ms);return{d:Math.floor(ms/864e5),h:Math.floor(ms%864e5/36e5),m:Math.floor(ms%36e5/6e4),s:Math.floor(ms%6e4/1e3)};}
@@ -417,14 +427,15 @@ function drawVulnCluster(){
   const W=540,H=340,L=42,R=18,T=18,B=52;
   const _minY=Math.min.apply(null,vulns.map(v=>v.year).concat(attacks.map(a=>a.year)));
   const _maxY=Math.max.apply(null,vulns.map(v=>v.year).concat(attacks.map(a=>a.year)));
-  const x0=_minY-1,x1=Math.max(2025,_maxY),y0=3,y1=10.6;
+  const x0=_minY-1,x1=Math.max(_maxY,Math.floor(NOW_Y))+1,y0=3,y1=10.6;
   const wide=(typeof innerWidth==='number')&&innerWidth>=1200;_wideT=wide;
   const ink=cssvar('--ink')||'#e8f1ef';
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=v=>T+(y1-v)/(y1-y0)*(H-T-B);
   const cF=cssvar('--faint'),bg=cssvar('--bg'),alert=cssvar('--alert');
   for(let v=4;v<=10;v++){const y=py(v);svg.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'rgba(160,200,195,.08)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:y+3.5,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':9},v));}
-  (function(){const t0=x0+((x0%2)?1:0),a=[];for(let t=t0;t<=x1-1;t+=2)a.push(t);return a;})().forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+18,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},t)));
+  yearTicks(x0,x1-.5,2).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+18,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},t)));
   svg.appendChild(el('text',{x:L-34,y:T-5,fill:cF,'font-family':'monospace','font-size':9},'severity'));
+  svg.dataset.x1=x1;todayLine(svg,px,T+8,H-B,W,cssvar('--defence-2'));
   // vulnerabilities: circles sized by CVSS
   const byYear={};vulns.forEach(v=>{(byYear[v.year]=byYear[v.year]||[]).push(v);});
   vulns.forEach(v=>{
@@ -587,17 +598,16 @@ function vendorCSV(){
 }
 function drawGantt(){
   const svg=$('chartGantt');if(!svg)return;svg.innerHTML='';srcRow('chartGantt',gantt.flatMap(g=>g.marks).map(m=>claimOf(m)));
-  const W=540,L=66,R=16,T=16,B=30,rowH=34,x0=2024,x1=2042;
+  const W=540,L=66,R=16,T=16,B=30,rowH=34,x0=Math.min(Math.floor(NOW_Y),...gantt.map(g=>g.start)),x1=Math.max(Math.ceil(QWIN.hi),...gantt.map(g=>g.end))+1;svg.dataset.x1=x1;
   const H=T+B+gantt.length*rowH;svg.setAttribute('viewBox','0 0 '+W+' '+H);
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R);
   const cF=cssvar('--faint'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cInk=cssvar('--ink'),bg=cssvar('--bg');
-  // Q-Day window band 2036-2041
-  svg.appendChild(el('rect',{x:px(2036),y:T,width:px(2041)-px(2036),height:H-T-B,fill:'rgba(255,158,61,.10)',stroke:'rgba(255,158,61,.3)','stroke-width':1,style:'pointer-events:none'}));
-  svg.appendChild(el('text',{x:(px(2036)+px(2041))/2,y:H-B+16,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':8.5},'Q-Day'));
+  // Q-Day window band: earliest to latest on the live clock
+  svg.appendChild(el('rect',{x:px(QWIN.lo),y:T,width:px(QWIN.hi)-px(QWIN.lo),height:H-T-B,fill:'rgba(255,158,61,.10)',stroke:'rgba(255,158,61,.3)','stroke-width':1,style:'pointer-events:none'}));
+  svg.appendChild(el('text',{x:(px(QWIN.lo)+px(QWIN.hi))/2,y:H-B+16,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':8.5},'Q-Day'));
   // today line
-  svg.appendChild(el('line',{x1:px(2026),y1:T,x2:px(2026),y2:H-B,stroke:cD2,'stroke-width':1,'stroke-dasharray':'3 3',opacity:.6}));
-  svg.appendChild(el('text',{x:px(2026),y:T-4,'text-anchor':'middle',fill:cD2,'font-family':'monospace','font-size':8},'now'));
-  [2024,2028,2032,2036,2040].forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+16,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},t)));
+  todayLine(svg,px,T,H-B,W,cD2);
+  yearTicks(x0,x1,4).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+16,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},t)));
   gantt.forEach((g,i)=>{
     const y=T+i*rowH+rowH/2;
     svg.appendChild(el('text',{x:L-8,y:y-1,'text-anchor':'end',fill:cInk,'font-family':'monospace','font-size':10,'font-weight':700},g.region));
@@ -693,12 +703,14 @@ function drawCollapse(){
   const cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cInk=cssvar('--ink'),cF=cssvar('--faint');
   const optY=Math.min(...vend.map(v=>v.y)),conY=Math.max(...vend.map(v=>v.y));
   // scenario window band
-  svg.appendChild(el('rect',{x:px(2036),y:T,width:px(2041)-px(2036),height:H-T-B,fill:'rgba(255,158,61,.08)',stroke:'rgba(255,158,61,.25)','stroke-width':1}));
-  svg.appendChild(el('text',{x:(px(2036)+px(2041))/2,y:T-7,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':9.5,'font-weight':600},'scenario window'));
+  svg.dataset.x1=x1;
+  svg.appendChild(el('rect',{x:px(QWIN.lo),y:T,width:px(QWIN.hi)-px(QWIN.lo),height:H-T-B,fill:'rgba(255,158,61,.08)',stroke:'rgba(255,158,61,.25)','stroke-width':1}));
+  svg.appendChild(el('text',{x:(px(QWIN.lo)+px(QWIN.hi))/2,y:T-7,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':9.5,'font-weight':600},'scenario window'));
   // gridlines
   const lab={0:'1',3:TX('axis1K'),6:TX('axis1M'),9:'1B'};
   for(let ex=yBot;ex<=yTop;ex++){const y=py(ex);svg.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'rgba(160,200,195,.09)','stroke-width':1}));if(lab[ex]!=null)svg.appendChild(el('text',{x:L-7,y:y+3.5,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':10},lab[ex]));}
-  [2015,2020,2025,2030,2035,2040].filter(t=>t<=x1).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+19,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':10},t)));
+  todayLine(svg,px,T+12,H-B,W,cD2);
+  yearTicks(x0+2,x1-1,5).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+19,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':10},t)));
   function poly(pts,color,dashed){let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+px(p.x)+' '+py(log(p.y))+' ';});const at={d,fill:'none',stroke:color,'stroke-width':2.3,'stroke-linejoin':'round','stroke-linecap':'round'};if(dashed)at['stroke-dasharray']='5 4';svg.appendChild(el('path',at));}
   // required descent + floor
   poly(req,cT,false);
@@ -737,11 +749,12 @@ function drawCollapse(){
 }
 function drawOutlook(){
   const svg=$('chartOutlook');svg.innerHTML='';srcRow('chartOutlook',[...outlook,...griCurve].map(o=>claimOf(o)));
-  const W=540,H=330,L=44,R=20,T=20,B=54,x0=2022,x1=2045;
+  const W=540,H=330,L=44,R=20,T=20,B=54,x0=Math.min(Math.floor(NOW_Y),...outlook.map(o=>+o.yr),...griCurve.map(g=>g.y))-3,x1=Math.max(Math.ceil(NOW_Y)+10,...outlook.map(o=>+o.yr),...griCurve.map(g=>g.y))+2;svg.dataset.x1=x1;
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=v=>T+(100-v)/100*(H-T-B);
   const cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cInk=cssvar('--ink'),cF=cssvar('--faint');
   for(let v=0;v<=100;v+=25){const y=py(v);svg.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'rgba(160,200,195,.09)','stroke-width':1}));svg.appendChild(el('text',{x:L-8,y:y+3.5,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':10},v+'%'));}
-  [2025,2030,2035,2040,2044].forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+19,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':10},t)));
+  todayLine(svg,px,T,H-B,W,cD2);
+  yearTicks(x0+1,x1-1,5).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+19,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':10},t)));
   // 10-yr range bars
   outlook.forEach(o=>{const cx=px(+o.yr),yt=py(o.hi),h=py(o.lo)-py(o.hi);svg.appendChild(el('rect',{x:cx-9,y:yt,width:18,height:h,rx:4,fill:cT}));svg.appendChild(el('text',{x:cx,y:yt-6,'text-anchor':'middle',fill:cInk,'font-family':'monospace','font-size':10,'font-weight':600},o.lo+'\u2013'+o.hi));svg.appendChild(el('text',{x:cx,y:H-B+33,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},o.yr));});
   // cumulative curve
@@ -749,6 +762,100 @@ function drawOutlook(){
   svg.appendChild(el('path',{d,fill:'none',stroke:cD,'stroke-width':2.3,'stroke-linejoin':'round'}));
   svg.appendChild(el('line',{x1:L,y1:py(50),x2:W-R,y2:py(50),stroke:cD2,'stroke-width':1,'stroke-dasharray':'2 4',opacity:.5}));
   griCurve.forEach(g=>{addPt(svg,px(g.y),py(g.p),3.2,cD2,'<b>'+g.p+'% by '+g.y+TX('griTipHead')+chkTip(g));svg.appendChild(el('text',{x:px(g.y),y:py(g.p)-9,'text-anchor':'middle',fill:cD2,'font-family':'monospace','font-size':9},g.p+'%'));});
+}
+
+
+/* ============================ PLAN, TOP: plain sentence first, then layers (v4.1) ============================
+   Everything comes from data/gantt.json (one row per country or body), the live clock and data/text.json. */
+let _raceSel='UK';
+const rgName=c=>TX('rgName_'+c)||c;
+const chkInline=o=>chkTip(o).replace(/^<br>/,'');
+function layerBox(id,explain,tech){
+  return `<div class="layers" role="group"><button class="lb" aria-pressed="false" aria-controls="${id}Ex" onclick="layerToggle(this)"><span class="n">1</span>${escH(TX('layerExplain'))}</button>`+
+    `<button class="lb" aria-pressed="false" aria-controls="${id}Tech" onclick="layerToggle(this)"><span class="n">2</span>${escH(TX('layerTech'))}</button></div>`+
+    `<div class="lpanel" id="${id}Ex" hidden>${explain}</div><div class="lpanel" id="${id}Tech" hidden>${tech}</div>`;}
+function layerToggle(b){const on=b.getAttribute('aria-pressed')!=='true';
+  b.parentNode.querySelectorAll('.lb').forEach(x=>{x.setAttribute('aria-pressed',String(x===b&&on));const p=$(x.getAttribute('aria-controls'));if(p)p.hidden=!(x===b&&on);});}
+function techList(g){return g.marks.map(m=>`<p><span class="tk">${m.y}</span> · <b>${escH(m.l)}.</b> ${escH(m.d||'')} ${chkInline(m)}</p>`).join('')+
+  (g.url?`<p><a href="${safeUrl(g.url)}" target="_blank" rel="noopener">${escH(TX('openSource'))}: ${escH(g.body)} ↗</a></p>`:'');}
+function buildPlanTop(){
+  const box=$('planTop');if(!box||!gantt.length)return;
+  const uk=gantt.find(g=>g.region==='UK')||gantt[0],end=uk.end,days=Math.max(0,Math.ceil((nTarget-Date.now())/864e5));
+  const marks=uk.marks.filter(m=>m.y<end);
+  // 1. key numbers
+  $('planTiles').innerHTML=
+    `<div class="ptile"><div class="k">${escH(fillTX('tileDeadline',{body:uk.body}))}</div><div class="v">${end}</div><div class="s">${escH(fillTX('tileDaysLeft',{n:days.toLocaleString('en-GB')}))}</div></div>`+
+    marks.slice(0,2).map(m=>`<div class="ptile"><div class="k">${escH(m.l)}</div><div class="v">${m.y}</div><div class="s">${escH(uk.body)}</div></div>`).join('')+
+    `<div class="ptile"><div class="k">${escH(TX('tileQday'))}</div><div class="v thr">${escH(fmtYM(clockNow.likely))}</div><div class="s">${escH(fillTX('tileQdaySub',{d:fmt(clockNow.date)}))}</div></div>`;
+  // 2. the plain sentence, a track from today to Q-Day, then the layers
+  const n=Math.round(QWIN.likely-(end+1)),nm=TX('rgPlainName_'+uk.region)||uk.region;
+  const head=n>=1?fillTX('planHeadline',{name:escH(nm),end,n,years:TX(n===1?'yearOne':'yearMany')}):fillTX('planHeadlineLate',{name:escH(nm),end,q:escH(fmtYM(clockNow.likely))});
+  const a=NOW_Y,b=QWIN.likely+.3,pc=y=>Math.max(0,Math.min(100,(y-a)/(b-a)*100));
+  const pts=[{x:pc(a),c:'t',t:TX('trackToday')}].concat(uk.marks.map((m,i)=>({x:pc(m.y),c:(m.y===end?'f ':'')+(i%2?'':'lo'),t:(m.y===end?'':'')+m.y}))).concat([{x:pc(QWIN.likely),c:'q',t:TX('trackQday')}]);
+  const mk=p=>`<div class="mk ${p.c}${p.x<8?' edge-l':p.x>92?' edge-r':''}" style="left:${p.x.toFixed(1)}%"><i></i><span>${escH(p.t)}</span></div>`;
+  $('planPlain').innerHTML=`<div class="plab"><span>${escH(TX('planPlainLab'))}</span><span>${escH(uk.body)}</span></div>`+
+    `<p class="phead">${head}</p><div class="ptrack" aria-hidden="true"><div class="rail"></div>${pts.map(mk).join('')}</div>`+
+    layerBox('planL',`<p>${escH(TX('planExplain'))}</p><p>${escH(fillTX('planSteps',{body:uk.body,steps:uk.marks.map(m=>fillTX('countryBy',{l:m.l.toLowerCase(),y:m.y})).join(', ')}))}</p>`,
+      techList(uk)+`<p>${escH(TX('planTechMore'))}</p>`);
+  buildRace();
+}
+function buildRace(){
+  const box=$('planRace');if(!box)return;
+  const fresh=newSignals(s=>s.kind==='deadline'&&s.date>=TX('newSince')).length;
+  const chip=(c,lab)=>`<button class="cc" aria-pressed="${_raceSel===c}" onclick="raceSel('${escH(c)}')">${c==='all'?'':`<i>${escH(c)}</i>`}${escH(lab)}</button>`;
+  box.innerHTML=`<div class="plab"><span>${escH(TX('raceLab'))}</span></div><div class="cchips">${chip('all',TX('chipAll'))}${gantt.map(g=>chip(g.region,rgName(g.region))).join('')}`+
+    `<button class="cc more" onclick="var e=$('planNew');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})">${escH(fresh?fillTX('chipMore',{n:fresh}):TX('chipMoreNone'))}</button></div>`+
+    `<div class="prace" id="raceSvg"></div><div class="rleg"><span><i class="m"></i>${escH(TX('legMilestone'))}</span><span><i class="p"></i>${escH(TX('legPast'))}</span><span><i class="f"></i>${escH(TX('legFinish'))}</span><span><i class="q"></i>${escH(TX('legQday'))}</span></div><div class="ccard" id="raceCard"></div>`;
+  drawRace();raceCard();
+}
+function raceSel(c){_raceSel=c;document.querySelectorAll('#planRace .cc:not(.more)').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+c+"'"))));drawRace();raceCard();}
+function raceCard(){
+  const box=$('raceCard');if(!box)return;const g=gantt.find(x=>x.region===_raceSel);
+  if(!g){const ends=gantt.map(x=>x.end),cnt={};ends.forEach(e=>cnt[e]=(cnt[e]||0)+1);const mode=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a-b)[0];
+    const first=gantt.slice().sort((a,b)=>a.end-b.end)[0];
+    box.innerHTML=`<p class="cplain">${fillTX('raceAll',{end:mode,first:escH(rgName(first.region)),firstEnd:first.end})}</p>`;return;}
+  const plain=g.marks.map((m,i)=>fillTX('countryBy',{l:i?m.l.toLowerCase():m.l,y:m.y})).join(', ')+'.';
+  box.innerHTML=`<div class="f2"><i>${escH(g.region)}</i><b>${escH(rgName(g.region))} · ${escH(g.body)}</b></div><p class="cplain">${escH(plain)}</p>`+
+    layerBox('raceL',`<p>${escH(TX('rgExplain_'+g.region)||'')}</p>`,techList(g));
+}
+function drawRace(){
+  const box=$('raceSvg');if(!box)return;box.innerHTML='';
+  const W=Math.max(280,Math.floor(box.clientWidth||320)),narrow=W<480;
+  const L=narrow?48:128,R=36,T=24,RH=narrow?34:38,H=T+gantt.length*RH+22;
+  const x0=Math.min(Math.floor(NOW_Y),...gantt.flatMap(g=>g.marks.map(m=>m.y)))-.3,x1=Math.max(QWIN.hi,...gantt.map(g=>g.end))+.4;
+  const px=y=>L+(y-x0)/(x1-x0)*(W-L-R);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':TX('raceLab')});box.appendChild(svg);
+  const cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cInk=cssvar('--ink'),cF=cssvar('--faint'),cM=cssvar('--muted'),bg=cssvar('--bg');
+  svg.appendChild(el('rect',{x:px(QWIN.lo),y:T-8,width:px(QWIN.hi)-px(QWIN.lo),height:H-T-14,rx:8,fill:'rgba(255,158,61,.13)',stroke:'rgba(255,158,61,.35)'}));
+  const ql=px(QWIN.likely);svg.appendChild(el('line',{x1:ql,x2:ql,y1:T-12,y2:H-22,stroke:cT,'stroke-width':2}));
+  svg.appendChild(el('text',{x:ql,y:T-14,'text-anchor':'middle',fill:cT2,'font-size':10.5,'font-weight':700,'font-family':'monospace'},TX('trackQday')));
+  const tx=px(NOW_Y);svg.appendChild(el('line',{x1:tx,x2:tx,y1:T-12,y2:H-22,stroke:cInk,'stroke-dasharray':'3 3',class:'today'}));
+  svg.appendChild(el('text',{x:tx+3,y:T-14,fill:cInk,'font-size':10.5,'font-family':'monospace'},TX('trackToday')));
+  yearTicks(Math.ceil(x0),Math.floor(x1),narrow?4:2).forEach(y=>svg.appendChild(el('text',{x:px(y),y:H-6,'text-anchor':'middle',fill:cF,'font-size':10,'font-family':'monospace'},y)));
+  gantt.forEach((g,i)=>{const y=T+i*RH+RH/2,sel=g.region===_raceSel,grp=el('g',{class:'rrow'});
+    grp.appendChild(el('rect',{x:2,y:y-RH/2+2,width:W-4,height:RH-4,rx:8,fill:sel?'rgba(70,212,196,.06)':'transparent',stroke:sel?'rgba(70,212,196,.5)':'none'}));
+    grp.appendChild(el('text',{x:8,y:y+4,fill:sel?cInk:cM,'font-size':12,'font-weight':700,'font-family':'monospace'},g.region));
+    if(!narrow)grp.appendChild(el('text',{x:44,y:y+4,fill:cM,'font-size':11},g.body.length>13?g.body.slice(0,12)+'…':g.body));
+    const s=Math.max(NOW_Y,x0);if(g.end>s)grp.appendChild(el('rect',{x:px(s),y:y-5,width:px(g.end)-px(s),height:10,rx:5,fill:cD,opacity:sel||_raceSel==='all'?.9:.45}));
+    g.marks.filter(m=>m.y<g.end).forEach(m=>grp.appendChild(el('circle',{cx:px(m.y),cy:y,r:5.5,fill:bg,stroke:m.y+1<=NOW_Y?cF:cD,'stroke-width':2.5})));
+    grp.appendChild(el('circle',{cx:px(g.end),cy:y,r:7,fill:cD}));
+    grp.appendChild(el('text',{x:px(g.end)+10,y:y+4,fill:sel?cD2:cM,'font-size':11,'font-weight':700,'font-family':'monospace'},g.end));
+    grp.addEventListener('click',()=>raceSel(g.region));svg.appendChild(grp);});
+}
+let _raceRz=null;addEventListener('resize',()=>{clearTimeout(_raceRz);_raceRz=setTimeout(()=>{if(planCharted)drawRace();},150);});
+
+
+/* "In short", the end of the Clocks tab: one plain line per tab, each from the live data */
+function buildInShort(){
+  const box=$('inShort');if(!box)return;
+  const ic={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trend:'<polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',threat:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'};
+  const uk=gantt.find(g=>g.region==='UK')||gantt[0],xr=Math.round(crossover(model.targets.rsa.floor)),nv=(vulns||[]).length;
+  const rows=[['clock',true,fillTX('isClock',{likely:escH(fmtYM(clockNow.likely)),early:escH(fmtYM(clockNow.earliest))}),'clocks'],
+    isFinite(xr)?['trend',false,fillTX('isTrend',{y:xr}),'trends']:null,
+    uk?['plan',false,fillTX('isPlan',{end:uk.end,plan:(uk.marks[0]||{}).y}),'plan']:null,
+    nv?['threat',true,fillTX('isThreat',{n:nv}),'threats']:null].filter(Boolean);
+  box.innerHTML=`<div class="plab"><span>${escH(TX('isLab'))}</span></div>`+rows.map(([k,t,txt,v])=>`<div class="isr"><div class="big${t?' thr':''}"><svg viewBox="0 0 24 24">${ic[k]}</svg></div><div class="t">${txt}</div>`+
+    (v==='clocks'?'':`<button class="go" onclick="showView('${v}');scrollTo({top:0,behavior:'smooth'})">${escH(TX('tab_'+v)||v)} →</button>`)+`</div>`).join('');
 }
 
 /* ============================ TARGET TOGGLE ============================ */
@@ -1014,7 +1121,7 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
   svg.appendChild(el('text',{x:cx,y:cy+8,fill:mut,'font-family':'monospace','font-size':7.2,'text-anchor':'middle',style:'pointer-events:none'},'= go round again'));
 }
 
-mergeNewVulns();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
+mergeNewVulns();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildInShort();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
 // Every date on the page reads "8 Jan 2034" or "Jan 2034", whoever wrote it (quotes and source titles stay exact)
 niceDates(document.body);
