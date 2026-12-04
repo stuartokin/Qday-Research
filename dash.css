@@ -215,6 +215,9 @@
   .clocks.hero .buffer{padding:18px}
   .clocks.hero .buffer .big{font-size:clamp(30px,2.6vw,44px)}
 }
+/* 5.9.1: between phone and desktop the two clocks sit side by side and the headroom goes full width below them
+   (three columns squeezed the clock cards to a word a line on tablets and small laptops) */
+@media(min-width:661px) and (max-width:1199px){.clocks.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.clocks.hero .buffer{grid-column:1/-1;order:3}}
 @media(max-width:660px){.clocks.hero .buffer{order:0;flex-wrap:wrap}.clocks.hero .hgauge,.clocks.hero .hgk{flex-basis:100%}}
 
 /* ---------- interactive charts (5.1) ---------- */

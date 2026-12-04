@@ -3,6 +3,22 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.9.1: clocks on tablets
+- **Clock cards no longer squeezed** on screens 661–1199 px wide (tablets, an iPad held sideways, small laptop
+  windows): the two clocks sit side by side and the headroom box goes full width below them. Before, three columns
+  squeezed the clock cards to a word a line. New rig check: "clock cards are not squeezed" on every device.
+
+## 2026-12-04 — Version 5.9.0: claims reworded to say no more than their sources
+- Claims whose sources support only part of them can be **rewritten sentence by sentence**, each sentence with its
+  own checked quote (`scripts/reword.mjs`, weekly-run mode `reword`, by hand). The script checks every quote, figure
+  and versioned name word for word; OpenAI checks each sentence and whether the result misleads; a claim either
+  passes or is left as it was. Log in `data/reword.json` (before, after, what was left out).
+- The source panel shows the quote for each sentence ("Reworded on … to say no more than its sources").
+- The weekly source check re-checks every sentence's quote.
+- First run (4 Dec): 73 claims reworded, 19 left as they were, £5.87; stopped at the monthly cap. Its page tests then
+  failed (they expected the old wording), so a no-cost **restore** mode was added to publish a failed run's kept data
+  after the tests pass.
+
 ## 2026-12-04 — Version 5.8.0: after the expert review (a calmer clock, two Threats stories, Mosca headroom, a Readiness gate)
 - **A calmer clock.** Q-Day dates are shown to the quarter (Q4 2037), not the month, everywhere on the page, the
   header chip, the demo, Your exposure and the weekly share image. The weekly run now reconsiders the clock **once a

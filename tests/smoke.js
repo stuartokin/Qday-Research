@@ -111,6 +111,9 @@ const tabText = page => page.evaluate(() => {
       await page.evaluate(() => showView('clocks'));
       const verdict = await page.evaluate(() => { const x = document.getElementById('mX'); x.value = 20; x.dispatchEvent(new Event('input')); return document.getElementById('mVerdict').textContent.trim(); });
       T(dev.name, p, 'Mosca test answers', verdict.length > 3, verdict);
+      // 5.9.1: the clock cards are never squeezed to a word a line (tablets and small laptops, 4 Dec 2026)
+      if (p === '/') { const cw = await page.evaluate(() => { const h = document.querySelector('.clocks.hero'), c = h && h.querySelector('.cl'); return h && c ? c.getBoundingClientRect().width / h.getBoundingClientRect().width : 1; });
+        T(dev.name, p, 'clock cards are not squeezed', cw >= 0.3, `${Math.round(cw * 100)}% of the row`); }
       T(dev.name, p, 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
