@@ -105,3 +105,9 @@
 41. **Test the path a returning visitor takes, not only the first visit** (4 Dec 2026). Making the welcome card
     first-visit-only removed the only call that started the clock animation for people who had seen it, leaving an
     empty timeline. Found by recording the demo; the rig now reloads as a returning visitor and checks the timeline.
+42. **A test that reloads the page inherits the tab it was left on** (4 Dec 2026). New checks that ended on
+    Readiness made the "returning visitor" check (which reloads) fail on two devices: the address keeps the tab.
+    Each block of checks now goes back to Clocks before it ends.
+43. **Keep two AIs' scores only where they agree** (4 Dec 2026). The vendor re-score averages a part only when both
+    AIs are within a fifth of its maximum; otherwise the old score stays and the panel says which part was
+    disputed. A single model's number would move the grid on one opinion.

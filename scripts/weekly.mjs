@@ -23,13 +23,26 @@ const P = (...a) => path.join(ROOT, ...a);
 const readJson = (f, dflt) => (fs.existsSync(P(f)) ? JSON.parse(fs.readFileSync(P(f), 'utf8')) : dflt);
 // Cryptographic threats (plan §5 Threats): an item may also be one of these; the page's Threats timeline lists them
 export const THREATS = ['none', 'quantum-cryptanalysis', 'pqc-attack', 'classical-break', 'hndl', 'warning'];
+// A real attack (not research) from a primary source becomes a diamond on the Threats chart, its impact rated by
+// the AI that read it (labelled AI opinion). Primary: an official site, a paper, or the company's own page.
+export const ATTACK_THREATS = ['classical-break', 'hndl'];
+export const LABEL_IMPACT = 'Impact 1 to 10: AI opinion from the source, not checked by a person';
+export function primarySource(d, official = []) {
+  const h = (() => { try { return new URL(d.url).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+  return /\((official|paper|company)\)$/.test(d.from || '') || /^official page/.test(d.from || '') ||
+    /(^|\.)(arxiv\.org|eprint\.iacr\.org)$/.test(h) || official.some(r => new RegExp(r, 'i').test(h));
+}
+export function attackOf(it, d, official = []) {
+  if (!ATTACK_THREATS.includes(it.threat) || it.incident !== true || !Number.isFinite(+it.impact) || !primarySource(d, official)) return null;
+  return { impact: Math.max(1, Math.min(10, Math.round(+it.impact))), label: LABEL_IMPACT };
+}
 const LABEL_SIGNAL = 'Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person';
 
 // ---- the fixed shapes the AIs must answer in --------------------------------------------------------------
 const str = { type: 'string' };
 const obj = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 export const SCHEMA = {
-  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str }, threat: { type: 'string', enum: THREATS }, meaning: str,
+  extract: obj({ items: { type: 'array', items: obj({ doc: str, title: str, summary: str, direction: { type: 'string', enum: DIRECTIONS }, kind: { type: 'string', enum: KINDS }, quote: str, figures: { type: 'array', items: str }, why: str, about: { type: 'array', items: str }, threat: { type: 'string', enum: THREATS }, meaning: str, incident: { type: 'boolean' }, impact: { type: 'integer' },
     point: obj({ series: { type: 'string', enum: SERIES }, target: { type: 'string', enum: TARGETS }, year: str, qubits: str }) }) } }),
   second: obj({ in_scope: { type: 'boolean' }, supported: { type: 'boolean' }, direction: { type: 'string', enum: DIRECTIONS }, point_ok: { type: 'boolean' }, reason: str }),
   clock: obj({ earliest: str, likely: str, latest: str, why: obj({ earliest: str, likely: str, latest: str }), reasoning: str, signals: { type: 'array', items: str } }),
@@ -113,7 +126,7 @@ export async function collect({ sources, watch, since, log = console.log }) {
 }
 
 // ---- the week's work, given documents and an `ask` function (tests pass a fake one) ------------------------
-export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log = console.log }) {
+export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, official = [], log = console.log }) {
   const day = today.toISOString().slice(0, 10);
   const byId = new Map(docs.map(d => [d.id, d]));
   const topics = data.items.map(i => i.id);
@@ -161,6 +174,7 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
       source: { url: d.url, title: d.title, publisher: d.from || host(d.url), date: d.date, quote: it.quote },
       about: (it.about || []).filter(a => topics.includes(a)),
       ...(it.threat && it.threat !== 'none' ? { threat: it.threat, meaning: it.meaning || '', meaningLabel: `What this means for Q-Day: AI opinion (${by}), not checked by a person` } : {}),
+      ...(attackOf(it, d, official) ? { attack: attackOf(it, d, official) } : {}),
       by, second: { model: r.model, direction: o.direction, reason: o.reason },
       ...(agree ? {} : { disputed: `${by} says ${it.direction}; ${r.model} says ${o.direction}` }),
       ...(point && o.point_ok ? { point } : {}),
@@ -270,7 +284,7 @@ async function main() {
   } catch (e) { if (!(e instanceof CapReached)) throw e; threatNotes.push(`Threat search skipped: ${e.message}`); }
   let res, stopped = null;
   try {
-    res = await runWeek({ docs, data, ask, prompts: loadPrompts(), today });
+    res = await runWeek({ docs, data, ask, prompts: loadPrompts(), today, official: sources.officialHosts || [] });
   } catch (e) {
     if (!(e instanceof CapReached)) throw e;
     stopped = e.message;

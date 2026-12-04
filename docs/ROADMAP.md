@@ -3,6 +3,9 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: **5.4.0** (Stage 3): serious flaws kept for good with a "new" ring; New this month and year filters;
+  reported attacks from the weekly reading; tap a point for the panel; score age and the vendor re-score; weekly
+  share image.
 - 2026-12-04: **5.2.0** (Clocks tidied, persona check, side panel, Threats layout, page text size) and **5.3.0**
   (guided demo with browser voice; hub card video re-recorded from it).
 - 2026-12-04: Version 4.0.2: PDFs dated from their address; points in words; cat/logical points marked. Second deep run
@@ -50,19 +53,16 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Stage 3:** new NVD/CISA records with CVSS ≥ 9 or in KEV kept permanently, "new" ring for 30 days, "New this
-  month" switch and year range; real attacks from the threat search as diamonds (impact = AI opinion); score age on
-  each vendor and a one-off re-score of all 40 (both AIs, about £3–5); weekly share image.
-- **Stage 4 (blocked on network access):** Canada, Germany, France, Japan, Singapore and India in Plan; "promised vs
+- **Stage 4 (through the weekly run, Stuart 4 Dec 2026):** Canada, Germany, France, Japan, Singapore and India in Plan; "promised vs
   delivered" (IBM, Google, Quantinuum); PQC share of web traffic (Cloudflare). Leads gathered 4 Dec 2026 but no quote
-  could be checked: this cloud session cannot reach the official sites. Either allow those hosts for the session or
-  let the weekly run (GitHub Actions, which can reach them) fetch and check them.
+  could be checked: this cloud session cannot reach the official sites. The weekly run (GitHub Actions, which can reach them)
+  fetches and checks them.
 - **UI, pictures first:** done in 4.2.0 for Clocks, Trends, Stack, Plan, Threats and Readiness (Stuart, 4 Dec 2026:
   "go for it all in one go"). Still to do: Learn; a "what if" slider on Trends; Explain it / Tech details layers on
   the other tabs' key numbers; the Clocks counters could become a compact strip.
 - New countries in the race: the weekly run's deadline signals are listed under Global Deadlines; adding a row
   to `data/gantt.json` adds a chip and a race row.
-- Watch Monday 7 Dec: the first takeaways, threat search and Readiness week; read `data/held.json` for what the
+- Watch Monday 7 Dec: the first reported attacks (diamonds) and five weekly re-scores; the first takeaways, threat search and Readiness week; read `data/held.json` for what the
   checks stopped.
 - Google and others with nothing passing in Readiness: look at why (held reasons in `data/readiness.json`).
 - Watch the first scheduled Monday runs (`data/run.json`, the run summary): what is read, held, verdicts, cost.
@@ -77,6 +77,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-04 (Stuart): go ahead with Stage 3; Stage 4 through the weekly run. One-off re-score of all vendors capped
+  at £5.
 - 2026-12-04 (Stuart): do all of stages 1–4 and suggestions 1–10; keep the conference intro video; browser voice is
   fine for the demo. Welcome on first visit only; new flaws kept when CVSS ≥ 9 or in CISA KEV.
 - 2026-12-04 (Stuart): dates always "8 Jan 2034" or "Jan 2034". Fix the deep search and run it again (about

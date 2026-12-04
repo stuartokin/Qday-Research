@@ -67,13 +67,18 @@ export function kevPicks(kev, cfg, since) {
   return (kev.vulnerabilities || []).filter(v => v.dateAdded >= since &&
     ((v.cwes || []).some(c => cfg.cwes[c]) || re.test(`${v.vulnerabilityName} ${v.shortDescription}`)));
 }
-// Add the new ones, keep a year, newest first (pure; tested)
+// Kept for good: scored at least foreverScore, or in CISA's exploited list (pure; tested)
+export const forever = (v, cfg) => !!cfg.keepForever && (!!v.kev || (v.cvss != null && v.cvss >= (cfg.foreverScore ?? 9)));
+// Add the new ones, newest first. Those kept for good stay; the rest drop off after keepDays, at most maxItems of
+// them (pure; tested)
 export function merge(old, found, today, cfg) {
   const by = new Map(old.map(v => [v.cve, v]));
   for (const v of found) by.set(v.cve, { ...by.get(v.cve), ...v, found: by.get(v.cve)?.found || today });
   const keepFrom = new Date(Date.parse(today) - cfg.keepDays * 864e5).toISOString().slice(0, 10);
-  return [...by.values()].filter(v => (v.kevAdded || v.date) >= keepFrom)
-    .sort((a, b) => (b.kevAdded || b.date).localeCompare(a.kevAdded || a.date)).slice(0, cfg.maxItems);
+  const newest = (a, b) => (b.kevAdded || b.date).localeCompare(a.kevAdded || a.date);
+  const all = [...by.values()], keep = all.filter(v => forever(v, cfg)).map(v => ({ ...v, kept: true }));
+  const rest = all.filter(v => !forever(v, cfg) && (v.kevAdded || v.date) >= keepFrom).sort(newest).slice(0, cfg.maxItems);
+  return [...keep, ...rest].sort(newest);
 }
 
 async function getJson(url) {
@@ -121,6 +126,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { items: [] };
   // Not a single source could be read: keep last week's list as it is
   if (log.every(l => /failed/.test(l))) { console.log('Nothing could be read; vulns-new.json left as it was.'); process.exit(0); }
-  const out = { _readme: 'New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept 90 days (scripts/vulns-new.mjs, no AI). desc is the official record\'s own words.', updated: today, showDays: cfg.showDays, items: merge(old.items, found, today, cfg) };
+  const out = { _readme: 'New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV (scripts/vulns-new.mjs, no AI). Kept for good when scored at least foreverScore or in KEV (kept: true); others for keepDays. desc is the official record\'s own words.', updated: today, showDays: cfg.showDays, items: merge(old.items, found, today, cfg) };
   fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
 }

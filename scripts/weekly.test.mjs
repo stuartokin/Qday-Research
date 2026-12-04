@@ -106,3 +106,14 @@ test('a Trends data point is kept when its number is in the quote and the second
   assert.equal(r.signals.length, 1); assert.equal(r.signals[0].point, undefined);   // number not in the quote
   assert.ok(r.notes.some(n => /data point: 2 not in the quote/.test(n)));
 });
+
+test('a real attack from a primary source becomes a diamond with an AI-rated impact; research or press does not', async () => {
+  const { attackOf, primarySource } = await import('./weekly.mjs');
+  const it = { threat: 'classical-break', incident: true, impact: 8.4 };
+  assert.deepEqual(attackOf(it, { url: 'https://www.cisa.gov/x', from: 'threat search (official)' }).impact, 8);
+  assert.equal(attackOf(it, { url: 'https://news.example.com/x', from: 'The Quantum Insider' }), null);
+  assert.equal(attackOf({ ...it, incident: false }, { url: 'https://www.cisa.gov/x', from: 'threat search (official)' }), null);
+  assert.equal(attackOf({ ...it, threat: 'pqc-attack' }, { url: 'https://arxiv.org/abs/1', from: 'arXiv' }), null);
+  assert.ok(primarySource({ url: 'https://www.ncsc.gov.uk/news/x', from: 'NCSC news' }, ['ncsc\\.gov\\.uk']));
+  assert.equal(attackOf({ ...it, impact: 99 }, { url: 'https://eprint.iacr.org/2026/1', from: 'IACR ePrint' }).impact, 10);
+});

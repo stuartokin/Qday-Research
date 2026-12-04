@@ -109,6 +109,29 @@ The AIs are asked for the same format (RULES.md rule 11).
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
 
+### Version 5.4.0: flaws kept, filters, reported attacks, score age, share image
+- **Flaws** (`scripts/vulns-new.mjs`): `forever(v,cfg)` = KEV or CVSS ≥ `foreverScore`; `merge` keeps those
+  (`kept: true`), others drop after `keepDays`/`maxItems`. On the page (`mergeNewVulns`) every record is `isRec`,
+  `isNew` when found within `showDays`; new ones get a dashed `.newring` on the landscape and a "New" label.
+- **Filters** (`#thCtl`, built in `dashThreats`): `thF = {newOnly, from}` and `thOk(x)` in app.js; the landscape,
+  `drawThYear`, `buildVulns` and `buildAttacks` all use them. The landscape's first year is `svg.dataset.x0`.
+- **Reported attacks** (`scripts/weekly.mjs`): the extract schema has `incident` and `impact`; `attackOf(item, doc,
+  official)` gives `{impact, label}` when the threat is `classical-break` or `hndl`, it is an incident and the source
+  is primary (`primarySource`). The page's `mergeNewAttacks` turns such signals into attacks (`rep: true`, card
+  `atkRepCard`).
+- **Point → panel:** dash.js overrides `focusThreatCard` to open the side panel; "Show its card below" calls the
+  original.
+- **Score age and re-score** (`scripts/rescore.mjs`, prompt `agents/prompts/rescore.md`, budget `rescore` in
+  `agents/models.json`): evidence = the vendor's checked Readiness sentences, agreed stage and verdict. `combine`
+  averages each part where the AIs are within `ceil(max × 0.2)`, else keeps the old part (`scoreSplit`). Writes
+  `s`, `scored`, `scoredBy`, `scoreLabel` to `data/vendors.json`, history to `data/scores.json`. Vendors not yet
+  re-scored show "from the original July 2026 review" (`scoredOrig`). Page: `vendAge(v)`; grid `.hage`.
+- **Share image** (`scripts/share-image.mjs`, no AI, `@resvg/resvg-js`, DejaVu fonts): `data/share.svg` and
+  `data/share.png`, words from `text.json` (`share*`). `index.html` has og:image and twitter:image pointing at it,
+  and the ⋮ menu links to it.
+- Workflow modes: `rescore` (Readiness at 80% of the budget, then `rescore.mjs --all --max=60` at 20%); the full run
+  re-scores five vendors and makes the image.
+
 ### Guided demo (version 5.3.0) — `demo.js`, `data/demo.json`
 - Loaded after `exposure.js`. `startDemo(from)`, `stopDemo()`, `demoState()`. Each step: `tab`, `el` (CSS
   selectors, first visible wins), `t` (sentence; `{qday}`, `{earliest}`, `{latest}`, `{ncsc}`, `{head}`, `{pNcsc}`,

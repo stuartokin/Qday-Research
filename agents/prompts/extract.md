@@ -23,6 +23,12 @@ For each item:
   break of today's cryptography, certificates or keys that shows how slow migration is), hndl (evidence of data being
   harvested now to decrypt later), warning (a government or standards body telling organisations to move faster).
   Otherwise none.
+- incident: true only if the item reports a real attack that happened to real organisations or people (keys,
+  certificates or encrypted data actually stolen, forged or broken in the wild, or data harvested to decrypt later),
+  not research, a proof of concept or a warning. Otherwise false.
+- impact: if incident is true, how serious the attack was, 1 to 10 (10 = national-scale, many victims or critical
+  services; 1 = a single small victim), judged only from what the document says; this is shown as your opinion.
+  Otherwise 0.
 - meaning: if it is a threat, one plain sentence on what it means for Q-Day and for anyone planning their migration
   (an opinion: say what it does not show as well). Otherwise empty.
 - point: a data point for the Trends chart, only when the quote itself states it. series: qubits-required (an

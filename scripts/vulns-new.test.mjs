@@ -47,3 +47,13 @@ test('merge keeps the first date found, a year at most, newest first', () => {
   assert.deepEqual(m.map(v => v.cve), ['Z', 'Y']);
   assert.equal(m[1].found, '2026-11-02'); assert.equal(m[1].cvss, 8); assert.equal(m[0].found, '2026-12-03');
 });
+
+test('merge keeps CVSS 9+ and KEV records for good; others drop off after keepDays', () => {
+  const c = { ...cfg, keepForever: true, foreverScore: 9, keepDays: 90, maxItems: 60 };
+  const old = [{ cve: 'OLD9', date: '2024-01-01', cvss: 9.8 }, { cve: 'OLDKEV', date: '2024-02-01', cvss: 7, kev: true, kevAdded: '2024-02-03' }, { cve: 'OLD7', date: '2024-03-01', cvss: 7.5 }];
+  const m = merge(old, [{ cve: 'NEW', date: '2026-12-01', cvss: 9.1 }], '2026-12-03', c);
+  assert.deepEqual(m.map(v => v.cve), ['NEW', 'OLDKEV', 'OLD9']);
+  assert.ok(m.every(v => v.kept));
+  // switched off: the old 90-day rule
+  assert.deepEqual(merge(old, [], '2026-12-03', { ...c, keepForever: false }).map(v => v.cve), []);
+});

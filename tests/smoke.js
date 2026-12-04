@@ -154,13 +154,21 @@ const tabText = page => page.evaluate(() => {
     const th = await page.evaluate(() => { showView('threats'); const b = document.getElementById('threatFeed'); b.querySelectorAll('.tfi').forEach(r => r.click());   // one line each: a tap opens the detail
       return { text: b.innerText, imgs: b.querySelectorAll('img').length, rpt: [...b.querySelectorAll('a.rpt')].map(a => a.href) }; });
     T('moved', '/', 'Threats timeline lists the threat with its AI line, labelled', /Attack on post-quantum algorithms/.test(th.text) && /TEST meaning/.test(th.text) && /AI opinion/.test(th.text), th.text.slice(0, 200));
-    T('moved', '/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 1 && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
+    T('moved', '/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 2 && th.rpt.every(u => /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(u)) && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
     const tk = await page.evaluate(() => { showView('trends'); const b = document.querySelector('#view-trends .aitk'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, links: b.querySelectorAll('sup a').length, others: document.querySelectorAll('.aitk').length } : null; });
     T('moved', '/', 'this week\'s takeaway at the top of the tab, cited, labelled with both models, escaped', !!tk && /TEST takeaway sentence/.test(tk.text) && /AI-written TEST label/.test(tk.text) && /test-model-b/.test(tk.text) && tk.links === 1 && tk.imgs === 0 && tk.others === 1, JSON.stringify(tk).slice(0, 200));
     const how = await page.evaluate(() => { open_('menu'); const m = document.getElementById('paneBody').textContent; open_('methodology'); const t = document.getElementById('paneBody').textContent; close_(); return { menu: /How this works/.test(m), pane: /How this works/.test(t) && /Every week/.test(t) && /Methodology/.test(t) }; });
     T('moved', '/', '"How this works" in the menu and at the top of the methodology pane', how.menu && how.pane, JSON.stringify(how));
     const nv = await page.evaluate(() => { const c = document.querySelector('#vulnList .vuln[data-k="CVE-2026-99999"]'); return { card: c ? c.textContent : null, html: c ? c.innerHTML : '', unscored: !!document.querySelector('#vulnList .vuln[data-k="CVE-2026-99998"]') }; });
     T('moved', '/', 'new vulnerabilities from NVD/KEV listed, marked new, escaped; unscored ones left off', !!nv.card && /exploited \(CISA KEV\)/.test(nv.card) && !/<img|<script/i.test(nv.html) && !nv.unscored, JSON.stringify(nv).slice(0, 200));
+    // 5.4: serious records stay for good (not marked new once old); reported attacks become diamonds with a checked quote, escaped
+    const s3 = await page.evaluate(() => { showView('threats'); const old = document.querySelector('#vulnList .vuln[data-k="CVE-2024-99997"]'); const nw = document.querySelector('#vulnList .vuln[data-k="CVE-2026-99999"]');
+      const a = [...document.querySelectorAll('#attackList .atk')].find(c => /TEST attack/.test(c.textContent));
+      const dots = document.querySelectorAll('#chartVuln .newring').length;
+      return { old: old ? old.textContent : null, oldNew: old ? !!old.querySelector('.vnew:not(.old)') : null, nwNew: nw ? !!nw.querySelector('.vnew:not(.old)') : null,
+        atk: a ? a.textContent : null, atkImgs: a ? a.querySelectorAll('img').length + [...a.querySelectorAll('b')].filter(b => b.textContent === 'x').length : -1, rings: dots }; });
+    T('moved', '/', 'CVSS 9+ records stay for good, marked new only in their first month', !!s3.old && s3.oldNew === false && s3.nwNew === true && s3.rings > 0, JSON.stringify(s3).slice(0, 200));
+    T('moved', '/', 'a reported attack shows its quote, source and AI-opinion impact, escaped', !!s3.atk && /TEST attack quote <b>x<\/b>/.test(s3.atk) && /TEST agency/.test(s3.atk) && /AI opinion/.test(s3.atk) && s3.atkImgs === 0, JSON.stringify(s3.atk).slice(0, 200));
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
     T('moved', '/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
     T('moved', '/', 'vendor verdict escaped', !!vv && vv.imgs === 0);
@@ -353,6 +361,19 @@ const tabText = page => page.evaluate(() => {
       document.querySelector('#demoBar [data-a="close"]').click(); r.closed = document.getElementById('demoBar').hidden && !demoState().on;
       localStorage.removeItem('qday_demo'); showView('clocks'); return r; });
     T(dev.name, 'demo', 'guided demo: live date in the caption, tabs follow, next/back/pause/close work', /[A-Z][a-z]{2} \d{4}/.test(dm.cap0) && dm.tab0 === 'clocks' && dm.i1 === 1 && dm.paused && dm.tab5 === 'trends' && /meet around \d{4}/.test(dm.cap5) && dm.i4 === 4 && dm.closed, JSON.stringify(dm).slice(0, 200));
+    // 5.4: New this month and year range filter the landscape, flaws and cards; a point opens the side panel; score age; this week's image
+    const v54 = await page.evaluate(async () => { const r = {}; showView('threats'); const n = () => [document.querySelectorAll('#chartVuln .vhit, #chartVuln circle, #chartVuln path').length, document.querySelectorAll('#vulnList .vuln').length];
+      const all = n(); r.x0all = +document.getElementById('chartVuln').dataset.x0;
+      document.querySelector('#thCtl button[data-y="5"]')?.click(); r.x05 = +document.getElementById('chartVuln').dataset.x0; r.five = n();
+      document.querySelector('#thCtl button[data-y="0"]')?.click(); document.querySelector('#thCtl button[data-th="new"]')?.click(); r.newOnly = n(); r.pressed = document.querySelector('#thCtl button[data-th="new"]')?.getAttribute('aria-pressed');
+      document.querySelector('#thCtl button[data-th="new"]')?.click(); r.back = n(); r.all = all;
+      focusThreatCard('v', vulns[0].cve); const D = document.getElementById('ddrawer'); r.panel = D && !D.hidden; r.cardBtn = !!(D && D.querySelector('.dcardbtn')); dDrawerClose();
+      showView('vendors'); showVendInfo(vendors[0].n); r.age = (document.querySelector('#vendInfo .vscored') || {}).textContent || ''; r.hage = document.querySelectorAll('#dHeat .hage').length;
+      const m = document.querySelector('#hmenu a.mshareimg'); r.img = m ? m.getAttribute('href') : ''; r.og = (document.querySelector('meta[property="og:image"]') || {}).content || ''; showView('clocks'); return r; });
+    T(dev.name, 'threats', 'year buttons narrow the landscape; New this month narrows chart and list; both undo', v54.x05 > v54.x0all && v54.five[1] < v54.all[1] && v54.newOnly[1] < v54.all[1] && v54.pressed === 'true' && v54.back[1] === v54.all[1], JSON.stringify(v54).slice(0, 220));
+    T(dev.name, 'threats', 'tapping a point opens the side panel, with a button to its card', v54.panel && v54.cardBtn, JSON.stringify([v54.panel, v54.cardBtn]));
+    T(dev.name, 'vendors', 'each vendor shows when it was scored, in the panel and the grid', /Scored/i.test(v54.age) && v54.hage > 0, JSON.stringify([v54.age, v54.hage]));
+    T(dev.name, 'page', "this week's image is in the menu and is the link preview", /data\/share\.png$/.test(v54.img) && /data\/share\.png$/.test(v54.og), JSON.stringify([v54.img, v54.og]));
     // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
     await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);
     const ret = await page.evaluate(() => ({ welcome: document.getElementById('welcome').classList.contains('open'), tl: document.getElementById('qtlSvg').childElementCount }));

@@ -21,6 +21,31 @@
    "threat": "pqc-attack",
    "meaning": "TEST meaning <img src=x onerror=alert(1)>",
    "meaningLabel": "What this means for Q-Day: AI opinion (test-model-a), not checked by a person"
+  },
+  {
+   "id": "sig-test-atk",
+   "date": "2026-12-02",
+   "direction": "closer",
+   "title": "TEST attack <img src=x onerror=alert(1)>",
+   "summary": "TEST attack summary",
+   "source": {
+    "url": "https://example.gov/advisory",
+    "title": "TEST advisory",
+    "publisher": "TEST agency",
+    "date": "2026-12-02",
+    "quote": "TEST attack quote <b>x</b>"
+   },
+   "about": [],
+   "by": "test",
+   "checked": "2026-12-02",
+   "label": "AI, unverified (test)",
+   "threat": "classical-break",
+   "meaning": "TEST attack meaning",
+   "meaningLabel": "What this means for Q-Day: AI opinion (test-model-a), not checked by a person",
+   "attack": {
+    "impact": 8,
+    "label": "AI opinion (test-model-a)"
+   }
   }
  ]
 }

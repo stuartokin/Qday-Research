@@ -66,6 +66,11 @@
   "shareOfBudget": 0.85,
   "_note": "The Readiness pass (scripts/readiness.mjs): Claude (the search model above) with web search writes each vendor's and organisation's products and PQC progress as single sentences from its own or official pages; the script checks every quote and figure (a cheap second call looks for the exact words when a quote was not copied exactly); OpenAI must agree a new stage. perWeek entities a week in the weekly run (never done first, then oldest; each at most every everyDays), up to weeklyBudgetGBP; mode 'readiness' runs more by hand. The first trial (3 Dec 2026) cost about £0.19 an entity, so all 55 cost about £10: every 90 days keeps it near £3.50 a month."
  },
+ "rescore": {
+  "perWeek": 5,
+  "weeklyBudgetGBP": 0.5,
+  "_note": "Vendor re-scores (scripts/rescore.mjs): Claude and OpenAI each score a vendor's five parts from its checked Readiness sentences; within 20% of a part's maximum they are averaged, otherwise the old score stands. Each week the vendors whose Readiness was rewritten since they were last scored, up to perWeek; mode 'rescore' by hand does more (one-off re-score of all 40, 4 Dec 2026). About £0.02 a vendor."
+ },
  "threats": {
   "maxUses": 5,
   "maxTokens": 4000,

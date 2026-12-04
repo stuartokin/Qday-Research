@@ -179,6 +179,14 @@ function dashThreats(){
   const land=$('chartVuln')&&$('chartVuln').closest('.chart'),dt=$('dash-threats');if(land&&dt&&land.nextElementSibling!==dt)dt.before(land);
   if(land&&!$('dThYear')){const f=$('catFilter');const w=document.createElement('div');w.className='dstrip';
     w.innerHTML=`<div class="dsh"><b>${escH(TX('dThYearTitle'))}</b><span>${escH(TX('dThYearSub'))}</span></div><div id="dThYear"></div>`;$('chartVuln').after(w);}
+  // filters for the landscape, the strip and the cards: new this month, and a year range
+  const cf=$('catFilter');if(cf&&!$('thCtl')){const d=document.createElement('div');d.id='thCtl';d.className='thctl';
+    d.innerHTML=`<span>${escH(TX('thFilterLbl'))}</span><button type="button" class="catchip" data-th="new" aria-pressed="false">${escH(TX('thNewOnly'))}</button>`+
+      [[0,'thYearsAll'],[10,'thYears10'],[5,'thYears5']].map(([n,k])=>`<button type="button" class="catchip thy" data-y="${n}" aria-pressed="${n===0}">${escH(TX(k))}</button>`).join('')+`<small>${escH(TX('thNewRing'))}</small>`;
+    cf.after(d);d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.th==='new'){thF.newOnly=!thF.newOnly;b.setAttribute('aria-pressed',String(thF.newOnly));}
+      else{const n=+b.dataset.y;thF.from=n?new Date().getUTCFullYear()-n+1:0;d.querySelectorAll('.thy').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}
+      drawVulnCluster();buildVulns();buildAttacks();});}
   const m=$('dThMonth');if(m&&!m.parentElement.querySelector('.dnote'))m.insertAdjacentHTML('afterend',`<p class="dnote">${escH(TX('dThMonthNote'))}</p>`);
   drawThMonth();drawThYear();
 }
@@ -190,9 +198,9 @@ function drawThMonth(){
 }
 function drawThYear(){
   const box=$('dThYear'),cv=$('chartVuln');if(!box||!cv)return;
-  const V=(window.vulns||[]).filter(v=>!catOff[v.cat]),A=(window.vulns||[]).concat(window.attacks||[]),c=DASH_C();
+  const V=(window.vulns||[]).filter(v=>!catOff[v.cat]&&(typeof thOk!=='function'||thOk(v))),A=(window.vulns||[]).concat(window.attacks||[]),c=DASH_C();
   // the same year axis as the landscape above (see drawVulnCluster in app.js)
-  const x0=Math.min(...A.map(v=>v.year))-1,x1=+cv.dataset.x1||new Date().getUTCFullYear()+1,W=540,H=78,L=42,R=18,T=6,B=18;
+  const x0=+cv.dataset.x0||Math.min(...A.map(v=>v.year))-1,x1=+cv.dataset.x1||new Date().getUTCFullYear()+1,W=540,H=78,L=42,R=18,T=6,B=18;
   const s=dSvg('dThYear',W,H,TX('dThYearTitle'));if(!s)return;const cw=cv.getBoundingClientRect().width;if(cw>50){s.style.maxWidth=cw+'px';s.style.maxHeight='none';s.style.margin='0 auto';}
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),bw=Math.max(4,(W-L-R)/(x1-x0)*.62),cy=new Date().getUTCFullYear();
   const by={};V.forEach(v=>{(by[v.year]=by[v.year]||[]).push(v);});const mx=Math.max(1,...Object.values(by).map(a=>a.length));
@@ -238,7 +246,7 @@ function drawHeat(){
   const labs=sublabels.map(x=>String(x).replace(/\s*\/\s*\d+$/,'')),show=_heatAll?V:V.slice(0,12),c=DASH_C();
   const sec=k=>(vendSectors[k]||{}).color||c.faint;
   box.innerHTML=`<div class="hgrid" style="--hc:${labs.length}"><div class="hh"></div>${labs.map((l,i)=>`<button type="button" class="hh hs" data-c="${i}" aria-pressed="${_heatSort===i}">${escH(l)}</button>`).join('')}<button type="button" class="hh hs" data-c="-1" aria-pressed="${_heatSort<0}">${escH(TX('dHeatTotal'))}</button>`+
-    show.map(v=>`<div class="hn"><i style="background:${sec(v.sec)}"></i>${escH(v.n)}</div>`+(v.s||[]).map((x,i)=>{const f=x/(submax[i]||1);
+    show.map(v=>`<div class="hn" title="${escH(fillTX('scoredAt',{d:fmtYM(v.scored||TX('scoredOrig'))}))}"><i style="background:${sec(v.sec)}"></i>${escH(v.n)}<small class="hage">${escH(fmtYM(v.scored||TX('scoredOrig')))}</small></div>`+(v.s||[]).map((x,i)=>{const f=x/(submax[i]||1);
       const hue=Math.round(18+Math.max(0,Math.min(1,(f-.35)/.65))*154);return `<div class="hc" style="--f:${f.toFixed(2)};--h:${hue};--a:${(.28+f*.5).toFixed(2)}" title="${escH(v.n)} · ${escH(labs[i])}: ${x}/${submax[i]}"><span>${x}</span></div>`;}).join('')+
       `<div class="ht"><b>${v.tot}</b><span class="hb"><i style="width:${v.tot}%"></i></span></div>`).join('')+`</div>`+
     (V.length>12?`<button class="disc hmore" onclick="_heatAll=!_heatAll;drawHeat()">${escH(_heatAll?TX('dHeatLess'):dTX('dHeatMore',{n:V.length}))}</button>`:'')+
@@ -484,6 +492,16 @@ function pageFsApply(){let z=1;try{z=+localStorage.getItem('qday_fs')||1;}catch(
 function pageFs(d){let z=1;try{z=+localStorage.getItem('qday_fs')||1;}catch(e){}z=d===0?1:Math.round(Math.min(1.4,Math.max(.85,z+d*.1))*100)/100;
   try{localStorage.setItem('qday_fs',String(z));}catch(e){}pageFsApply();dispatchEvent(new Event('resize'));}
 pageFsApply();
+// Tapping a point on the Threats chart opens it in the side panel; "Show its card" goes to the card below
+let _ptCard=null;
+function dShowCard(){const c=_ptCard;if(c){dDrawerClose();_ftc(c[0],c[1]);}}
+const _ftc=window.focusThreatCard;
+window.focusThreatCard=function(kind,key){const x=kind==='v'?vulns.find(v=>v.cve===key):attacks.find(a=>a.name===key);if(!x)return _ftc(kind,key);_ptCard=[kind,key];
+  const btn=`<button type="button" class="disc dcardbtn" onclick="dShowCard()">${escH(TX('drwCard'))}</button>`;
+  if(kind==='v'){const m=catMeta[x.cat]||{};dDrawer(x.name.replace(/<[^>]+>/g,''),[{k:x.cat,lab:m.label,col:m.color,items:[{date:String(x.date||x.year),badge:m.label,col:m.color,title:`${x.cve}${x.cvss!=null?' · CVSS '+x.cvss:''}`,
+    text:String(x.desc||x.affects||'').replace(/<[^>]+>/g,''),url:x.url,src:x.src||'NVD',extra:btn}]}],x.isNew?TX(x.kev?'vulnNewKev':'vulnNew'):x.isRec?TX(x.kev?'vulnRecKev':'vulnRec'):String(x.year));}
+  else{const m=akMeta[x.akind]||{};dDrawer(x.name.replace(/<[^>]+>/g,''),[{k:x.akind,lab:m.label,col:m.color,items:[{date:String(x.date||x.year),badge:m.label,col:m.color,title:fillTX(x.rep?'atkImpactAi':'atkImpactEd',{n:x.impactScore}),
+    text:String(x.rep?x.method:(x.method||'')).replace(/<[^>]+>/g,''),url:x.url,src:String(x.src||'').replace(/<[^>]+>/g,''),extra:btn}]}],String(x.year));}};
 /* ---------- start, and keep in step with the theme ---------- */
 function dashAll(){
   [heroBuild,()=>heroUpdate(false),dashWeek,buildChip,()=>buildTicker(((document.querySelector('.view.active')||{}).id||'view-clocks').slice(5)),dashClocks,heroOrder,dashMotion,dashTrends,dashStack,dashThreats,dashFeed,dashReady,dashSectors,dashLog].forEach(f=>{try{f();}catch(e){console.error('dash',f.name,e);}});

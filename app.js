@@ -427,7 +427,7 @@ function drawVulnCluster(){
   const W=540,H=340,L=42,R=18,T=18,B=52;
   const _minY=Math.min.apply(null,vulns.map(v=>v.year).concat(attacks.map(a=>a.year)));
   const _maxY=Math.max.apply(null,vulns.map(v=>v.year).concat(attacks.map(a=>a.year)));
-  const x0=_minY-1,x1=Math.max(_maxY,Math.floor(NOW_Y))+1,y0=3,y1=10.6;
+  const x0=thF.from?Math.max(_minY-1,thF.from-1):_minY-1,x1=Math.max(_maxY,Math.floor(NOW_Y))+1,y0=3,y1=10.6;
   const wide=(typeof innerWidth==='number')&&innerWidth>=1200;_wideT=wide;
   const ink=cssvar('--ink')||'#e8f1ef';
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=v=>T+(y1-v)/(y1-y0)*(H-T-B);
@@ -435,15 +435,16 @@ function drawVulnCluster(){
   for(let v=4;v<=10;v++){const y=py(v);svg.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'rgba(160,200,195,.08)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:y+3.5,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':9},v));}
   yearTicks(x0,x1-.5,2).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+18,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},t)));
   svg.appendChild(el('text',{x:L-34,y:T-5,fill:cF,'font-family':'monospace','font-size':9},'severity'));
-  svg.dataset.x1=x1;todayLine(svg,px,T+8,H-B,W,cssvar('--defence-2'));
+  svg.dataset.x1=x1;svg.dataset.x0=x0;todayLine(svg,px,T+8,H-B,W,cssvar('--defence-2'));
   // vulnerabilities: circles sized by CVSS
-  const byYear={};vulns.filter(v=>!v.isNew).forEach(v=>{(byYear[v.year]=byYear[v.year]||[]).push(v);});
+  const byYear={};vulns.filter(v=>!catOff[v.cat]&&thOk(v)).forEach(v=>{(byYear[v.year]=byYear[v.year]||[]).push(v);});
   vulns.forEach(v=>{
-    if(catOff[v.cat]||v.isNew)return;   // new records from NVD and CISA are one bubble beside Today (below)
+    if(catOff[v.cat]||!thOk(v))return;   // records from NVD and CISA are ordinary points, ringed while new
     const grp=byYear[v.year],idx=grp.indexOf(v),n=grp.length,jx=(n>1?(idx-(n-1)/2)*8:0);
     const cx=px(v.year)+jx,cy=py(v.cvss),col=catMeta[v.cat].color,r=Math.max(3,3+(v.cvss-5)*0.9);
     svg.appendChild(el('circle',{cx,cy,r:r+4,fill:col,opacity:.13}));
-    const c=el('circle',{cx,cy,r,fill:col,stroke:bg,'stroke-width':1.5,class:'pt',style:'cursor:pointer;pointer-events:all'});
+    if(v.isNew)svg.appendChild(el('circle',{cx,cy,r:r+5,fill:'none',stroke:ink,'stroke-width':1.6,'stroke-dasharray':'3 2',class:'newring',style:'pointer-events:none'}));
+    const c=el('circle',{cx,cy,r,fill:col,stroke:bg,'stroke-width':1.5,class:'pt'+(v.isRec?' rec':''),style:'cursor:pointer;pointer-events:all'});
     let tip='<b>'+v.name+'</b><br>'+v.cve+' \u00b7 '+v.year+'<br>CVSS '+v.cvss+(v.cvssNote?'*':'')+' \u00b7 '+catMeta[v.cat].label;
     if(wide)tip+='<br><span style="opacity:.85">'+v.affects+'</span><br><span style="opacity:.6">double-tap \u2192 full card</span>';
     c.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});c.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});c.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});tapOpen(c,e=>showTip(svg,e,tip),e=>{hideTip();focusThreatCard('v',v.cve);});
@@ -451,16 +452,6 @@ function drawVulnCluster(){
     svg.appendChild(c);
     if(wide)svg.appendChild(el('text',{x:cx,y:cy-r-4,fill:ink,'font-family':'monospace','font-size':6.8,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none','data-p':v.cvss},v.name.length>15?v.name.slice(0,14)+'\u2026':v.name));
   });
-  {const nv=vulns.filter(v=>v.isNew&&!catOff[v.cat]);
-   if(nv.length){const bx=px(Math.min(NOW_Y,x1)-.42),avg=nv.reduce((a,v)=>a+v.cvss,0)/nv.length,by=py(Math.max(y0+.6,Math.min(y1-.8,avg))),rb=Math.min(17,8+nv.length*.8),wt=cssvar('--ink');
-    const tip=`<b>${escH(fillTX('vulnBubbleTip',{n:nv.length}))}</b><br>`+nv.slice().sort((a,b)=>b.cvss-a.cvss).slice(0,8).map(v=>`${v.cve} · CVSS ${v.cvss}${v.kev?' · KEV':''}`).join('<br>')+(nv.length>8?'<br>…':'')+`<br><span style="opacity:.6">${escH(TX('vulnBubbleTap'))}</span>`;
-    svg.appendChild(el('circle',{cx:bx,cy:by,r:rb+6,fill:wt,opacity:.12,class:'ai5'}));
-    const b=el('circle',{cx:bx,cy:by,r:rb,fill:wt,stroke:bg,'stroke-width':1.5,class:'pt ai5',style:'cursor:pointer;pointer-events:all'});
-    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});b.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});b.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});
-    const go=()=>{hideTip();const c=document.querySelector('#vulnList .vuln.ai5');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});};
-    tapOpen(b,e=>showTip(svg,e,tip),go);kbd(b,fillTX('vulnBubbleTip',{n:nv.length}),e=>showTip(svg,e,tip));b.addEventListener('blur',hideTip);svg.appendChild(b);
-    svg.appendChild(el('text',{x:bx,y:by+3.5,'text-anchor':'middle',fill:bg,'font-family':'monospace','font-size':9.5,'font-weight':800,class:'ai5',style:'pointer-events:none'},'+'+nv.length));
-    svg.appendChild(el('text',{x:bx,y:by+rb+11,'text-anchor':'end',fill:wt,'font-family':'monospace','font-size':7,'font-weight':700,class:'ai5',style:'pointer-events:none','data-p':99},fillTX('vulnBubbleLab',{n:nv.length})));}}
   // attacks: diamonds sized by impact
   if(!volOff){
     const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -477,15 +468,15 @@ function drawVulnCluster(){
     });
   }
   {
-    const byYa={};attacks.forEach(a=>{(byYa[a.year]=byYa[a.year]||[]).push(a);});
+    const byYa={};attacks.filter(a=>!atkOff[a.akind]&&thOk(a)).forEach(a=>{(byYa[a.year]=byYa[a.year]||[]).push(a);});
     attacks.forEach(a=>{
-      if(atkOff[a.akind])return;
+      if(atkOff[a.akind]||!thOk(a))return;
       const grp=byYa[a.year],idx=grp.indexOf(a),n=grp.length,jx=(n>1?(idx-(n-1)/2)*10:0)+6;
       const cx=px(a.year)+jx,cy=py(a.impactScore),s=Math.max(4,4+(a.impactScore-6)*1.3);
       const dia=(S)=>`${cx} ${cy-S} ${cx+S} ${cy} ${cx} ${cy+S} ${cx-S} ${cy}`;
-      const akc=akMeta[a.akind].color;svg.appendChild(el('polygon',{points:dia(s+4),fill:akc,opacity:.14}));
+      const akc=akMeta[a.akind].color;svg.appendChild(el('polygon',{points:dia(s+4),fill:akc,opacity:.14}));if(a.isNew)svg.appendChild(el('polygon',{points:dia(s+6),fill:'none',stroke:ink,'stroke-width':1.6,'stroke-dasharray':'3 2',class:'newring',style:'pointer-events:none'}));
       const d=el('polygon',{points:dia(s),fill:akc,stroke:bg,'stroke-width':1.5,class:'pt',style:'cursor:pointer;pointer-events:all'});
-      let tip='<b>'+a.name+'</b><br>'+a.year+' \u00b7 '+a.attribution+'<br>impact '+a.impactScore.toFixed(1)+'/10 (editorial)';
+      let tip='<b>'+a.name+'</b><br>'+a.year+' \u00b7 '+(a.rep?a.brand:a.attribution)+'<br>'+escH(fillTX(a.rep?'atkImpactAi':'atkImpactEd',{n:a.impactScore.toFixed(1)}));
       if(wide)tip+='<br><span style="opacity:.85">'+a.brand+'</span><br><span style="opacity:.6">double-tap \u2192 full card</span>';
       d.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});d.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});d.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});tapOpen(d,e=>showTip(svg,e,tip),e=>{hideTip();focusThreatCard('a',a.name);});
       kbd(d,a.name+', '+a.year+', impact '+a.impactScore.toFixed(1),e=>showTip(svg,e,tip));d.addEventListener('blur',hideTip);
@@ -495,10 +486,12 @@ function drawVulnCluster(){
   }
 }
 function buildVulns(){
-  $('vulnList').innerHTML=vulns.filter(v=>!catOff[v.cat]).map(v=>{const col=catMeta[v.cat].color;return `<div class="vuln${v.isNew?' ai5':''}" role="button" tabindex="0" aria-expanded="false" data-k="${v.cve}" style="border-left-color:${col}" onclick="cardTog(this)" onkeydown="cardKey(event,this)"><div class="vtop"><span class="vname">${v.name}${v.isNew?` <span class="vnew">${escH(TX(v.kev?'vulnNewKev':'vulnNew'))}</span>`:''}</span><span class="sev ${sevClass(v.cvss)}">${v.cvss}</span></div><div class="cve">${v.cve} · ${v.year}</div><div class="cat" style="color:${col}">${catMeta[v.cat].label}</div><div class="more-btn">Tap for detail &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="vmore"><div class="vaff">Affects: ${v.affects}</div>${v.isNew?'':chk('vulns.json',`[${vulns.indexOf(v)}].affects`)}<div class="vdesc2">${v.desc}</div>${v.isNew?chkOf(v,'desc'):chk('vulns.json',`[${vulns.indexOf(v)}].desc`)}${v.fix?`<div class="vfix"><span class="fixlbl">✓ Fix / mitigation</span>${v.fix}</div>`:''}<a class="srclink" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${v.src} ↗</a>${v.cvssNote?`<div class="vhint">${v.cvssNote}</div>`:''}<button class="backg" onclick="backToGraph(event)">↑ Back to graph</button></div></div>`;}).join('');
+  $('vulnList').innerHTML=vulns.filter(v=>!catOff[v.cat]&&thOk(v)).map(v=>{const col=catMeta[v.cat].color;return `<div class="vuln${v.isRec?' ai5':''}" role="button" tabindex="0" aria-expanded="false" data-k="${v.cve}" style="border-left-color:${col}" onclick="cardTog(this)" onkeydown="cardKey(event,this)"><div class="vtop"><span class="vname">${v.name}${v.isRec?` <span class="vnew${v.isNew?'':' old'}">${escH(TX(v.isNew?(v.kev?'vulnNewKev':'vulnNew'):(v.kev?'vulnRecKev':'vulnRec')))}</span>`:''}</span><span class="sev ${sevClass(v.cvss)}">${v.cvss}</span></div><div class="cve">${v.cve} · ${v.year}</div><div class="cat" style="color:${col}">${catMeta[v.cat].label}</div><div class="more-btn">Tap for detail &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="vmore"><div class="vaff">Affects: ${v.affects}</div>${v.isRec?'':chk('vulns.json',`[${vulns.indexOf(v)}].affects`)}<div class="vdesc2">${v.desc}</div>${v.isNew?chkOf(v,'desc'):chk('vulns.json',`[${vulns.indexOf(v)}].desc`)}${v.fix?`<div class="vfix"><span class="fixlbl">✓ Fix / mitigation</span>${v.fix}</div>`:''}<a class="srclink" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${v.src} ↗</a>${v.cvssNote?`<div class="vhint">${v.cvssNote}</div>`:''}<button class="backg" onclick="backToGraph(event)">↑ Back to graph</button></div></div>`;}).join('');
 }
+function atkRepCard(a){return `<div class="atk ai5" role="button" tabindex="0" aria-expanded="false" data-k="${a.name}" onclick="cardTog(this)" onkeydown="cardKey(event,this)"><div class="atop"><span class="aname">${a.name}${a.isNew?` <span class="vnew">${escH(TX('atkNew'))}</span>`:''}</span><span class="ayear">${a.year}</span></div><span class="atype">${a.type}</span><div class="arow"><b>${escH(TX('atkSourceLbl'))}</b> ${a.brand}</div><div class="arow"><b>${escH(TX('atkImpactLbl'))}</b> ${escH(fillTX('atkImpactAi',{n:a.impactScore}))}</div>`+
+  `<div class="more-btn">${escH(TX('atkMore'))}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="amore"><div class="arow">${a.method}</div><blockquote class="aquote">“${a.quote}”</blockquote>${a.impact?`<div class="arow"><b>${escH(TX('atkMeansLbl'))}</b> ${a.impact}</div>`:''}<p class="cnote">${a.impLabel}</p><a class="srclink" href="${a.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${a.src} ↗</a><button class="backg" onclick="backToGraph(event)">↑ Back to graph</button></div></div>`;}
 function buildAttacks(){
-  $('attackList').innerHTML=attacks.filter(a=>!atkOff[a.akind]).map(a=>`<div class="atk" role="button" tabindex="0" aria-expanded="false" data-k="${a.name}" onclick="cardTog(this)" onkeydown="cardKey(event,this)"><div class="atop"><span class="aname">${a.name}</span><span class="ayear">${a.year}</span></div><span class="atype">${a.type}</span><div class="arow"><b>Target:</b> ${a.brand}</div><div class="arow"><b>Attribution:</b> ${a.attribution}</div><div class="more-btn">Tap for method, impact &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="amore"><div class="arow"><b>Method:</b> ${a.method}</div>${chk('attacks.json',`[${attacks.indexOf(a)}].method`)}<div class="arow"><b>Impact:</b> ${a.impact}</div>${chk('attacks.json',`[${attacks.indexOf(a)}].impact`)}<div class="arow prevent"><b>✓ Prevented by:</b> ${a.prevented}</div><a class="srclink" href="${a.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${a.src} ↗</a><button class="backg" onclick="backToGraph(event)">↑ Back to graph</button></div></div>`).join('');
+  $('attackList').innerHTML=attacks.filter(a=>!atkOff[a.akind]&&thOk(a)).map(a=>a.rep?atkRepCard(a):`<div class="atk" role="button" tabindex="0" aria-expanded="false" data-k="${a.name}" onclick="cardTog(this)" onkeydown="cardKey(event,this)"><div class="atop"><span class="aname">${a.name}</span><span class="ayear">${a.year}</span></div><span class="atype">${a.type}</span><div class="arow"><b>Target:</b> ${a.brand}</div><div class="arow"><b>Attribution:</b> ${a.attribution}</div><div class="more-btn">Tap for method, impact &amp; source<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="amore"><div class="arow"><b>Method:</b> ${a.method}</div>${chk('attacks.json',`[${attacks.indexOf(a)}].method`)}<div class="arow"><b>Impact:</b> ${a.impact}</div>${chk('attacks.json',`[${attacks.indexOf(a)}].impact`)}<div class="arow prevent"><b>✓ Prevented by:</b> ${a.prevented}</div><a class="srclink" href="${a.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkIcon}${a.src} ↗</a><button class="backg" onclick="backToGraph(event)">↑ Back to graph</button></div></div>`).join('');
 }
 function drawSizes(){
   const svg=$('chartSizes');if(!svg)return;svg.innerHTML='';srcRow('chartSizes',sizes.map(d=>claimOf(d,'bytes')));
@@ -527,9 +520,16 @@ function showSizeInfo(name,e){
 }
 // New vulnerabilities found by the weekly check (data/vulns-new.json, from NVD and CISA KEV; their words are the
 // official records', so they are escaped here). Only scored ones go on the chart.
+// Threats chart filters (5.4): only what is new this month, and from a year onwards; the strip and cards follow
+let thF={newOnly:false,from:0};const thOk=x=>(!thF.newOnly||!!x.isNew)&&(!thF.from||x.year>=thF.from);
+// Real attacks found by the weekly run (signals with an attack: a primary source, impact rated by AI) join the diamonds
+function mergeNewAttacks(){const sg=window.signals&&signals.signals;if(!sg||!window.attacks)return;const from=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  sg.filter(g=>g.attack&&g.source&&!attacks.some(a=>a.sig===g.id)).forEach(g=>attacks.push({sig:g.id,rep:true,akind:g.threat==='hndl'?'hndl':'crypto',name:escH(g.title),year:+String(g.date).slice(0,4),date:g.date,
+    impactScore:+g.attack.impact,impLabel:escH(g.attack.label||''),type:escH(TX('atkReported')),brand:escH(g.source.publisher||''),attribution:escH(TX('atkSeeSource')),method:escH(g.summary||''),impact:escH(g.meaning||''),
+    quote:escH(g.source.quote||''),url:safeUrl(g.source.url),src:escH(g.source.title||g.source.publisher||''),isNew:String(g.date)>=from}));}
 function mergeNewVulns(){const n=window.vulnsNew&&vulnsNew.items;if(!n||!window.vulns)return;
   const from=new Date(Date.now()-(vulnsNew.showDays||30)*864e5).toISOString().slice(0,10);
-  n.filter(v=>v.cvss!=null&&catMeta[v.cat]&&(v.found||v.date)>=from&&!vulns.some(x=>x.cve===v.cve)).forEach(v=>{const o={...v,name:escH(v.name),affects:escH(v.affects),desc:escH(v.desc),fix:escH(v.fix||''),src:escH(v.src),url:safeUrl(v.url),cve:escH(v.cve),isNew:true};
+  n.filter(v=>v.cvss!=null&&catMeta[v.cat]&&!vulns.some(x=>x.cve===v.cve)).forEach(v=>{const o={...v,isRec:true,isNew:(v.found||v.date)>=from,name:escH(v.name),affects:escH(v.affects),desc:escH(v.desc),fix:escH(v.fix||''),src:escH(v.src),url:safeUrl(v.url),cve:escH(v.cve)};
     if(v._c)Object.defineProperty(o,'_c',{value:v._c});vulns.push(o);});}
 function buildVendFilter(){$('vendFilter').innerHTML=Object.entries(vendSectors).map(([k,m])=>`<button class="catchip" data-c="v_${k}" aria-pressed="true" title="Tap to show/hide" onclick="toggleVend('${k}')"><span class="dot" style="background:${m.color}"></span>${m.label}</button>`).join('');}
 function toggleVend(k){vendOff[k]=!vendOff[k];const b=document.querySelector('.catchip[data-c="v_'+k+'"]');if(b){b.classList.toggle('off',vendOff[k]);b.setAttribute('aria-pressed',String(!vendOff[k]));}drawVendors();const vi=$('vendInfo');if(vi)vi.hidden=true;}
@@ -582,6 +582,9 @@ function drawVendors(){
   });
   svg.appendChild(el('text',{x:11,y:(T+H-B)/2,fill:mut,'font-family':'monospace','font-size':7.5,'text-anchor':'middle',transform:'rotate(-90 11 '+((T+H-B)/2)+')',style:'pointer-events:none;letter-spacing:.14em'},'CAPABILITY SCORE'));
 }
+// How old a vendor's score is: re-scored by two AIs (scripts/rescore.mjs) or from the original July 2026 review
+function vendAge(v){const d=v.scored||TX('scoredOrig');const parts=(v.scoreSplit||[]).map(i=>sublabels[i]).filter(Boolean).map(x=>String(x).replace(/ \/\d+$/,''));
+  return `<div class="vscored">${escH(fillTX('scoredAt',{d:fmtYM(d)}))} · ${escH(TX(v.scored?'scoredAi':'scoredOld'))}${parts.length?' · '+escH(fillTX('scoreSplitNote',{p:parts.join(', ')})):''}</div>`;}
 function showVendInfo(name){
   const v=vendors.find(x=>x.n===name);if(!v)return;const box=$('vendInfo');if(!box)return;
   const col=vendSectors[v.sec].color;
@@ -591,7 +594,7 @@ function showVendInfo(name){
   const evd=v.ev.map(e=>`<a class="srclink" href="${e[1]}" target="_blank" rel="noopener">${linkIcon}${e[0]} \u2197</a>`).join('');
   box.innerHTML=`<button class="cox" onclick="closeCallout('vendInfo')" aria-label="Close">\u00d7</button>
   <div class="siname">${v.n} <span class="sistd" style="border-color:${col};color:${col}">${vendSectors[v.sec].label}</span> <span class="sibytes">${v.score}/100 \u00b7 ${v.tier}</span></div>
-  <div class="vsub">${bars}</div>
+  <div class="vsub">${bars}</div>${vendAge(v)}
   <div class="silbl">Rationale (AI analysis \u2014 unverified)</div><div class="sitext">${v.why}</div>
   ${readyBlock('vendor',v.n,vOrig)||vOrig}
   <div class="silbl">Evidence \u00b7 confidence: ${v.conf}</div><div class="vevd">${evd}</div>
@@ -1135,7 +1138,7 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
   svg.appendChild(el('text',{x:cx,y:cy+8,fill:mut,'font-family':'monospace','font-size':7.2,'text-anchor':'middle',style:'pointer-events:none'},'= go round again'));
 }
 
-mergeNewVulns();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildInShort();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
+mergeNewVulns();mergeNewAttacks();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildInShort();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
 // Every date on the page reads "8 Jan 2034" or "Jan 2034", whoever wrote it (quotes and source titles stay exact)
 niceDates(document.body);

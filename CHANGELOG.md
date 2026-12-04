@@ -3,6 +3,26 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.4.0: the weekly run keeps more, finds attacks, re-scores vendors, makes a share image
+- **Serious flaws stay.** New NVD and CISA records with a CVSS score of 9 or more, or on CISA's exploited list
+  (KEV), are kept for good (`keepForever`, `foreverScore` in `agents/vulns.json`); others still drop after their
+  time. On the landscape every kept record is a point; a dashed ring marks the ones from the last 30 days. The "+N"
+  bubble is gone.
+- **Threats filters.** Under the category chips: *New this month*, and *All years / Last 10 years / Last 5 years*.
+  They apply to the landscape, the flaws strip and the cards below.
+- **Real attacks from the weekly reading.** A threat item about an attack actually carried out (classical breaks,
+  harvest-now), from an official, paper or company source with a checked quote, becomes a diamond on the landscape
+  and a card ("Reported attack"), with its quote, source and an impact out of 10 labelled AI opinion.
+- **Tap a point:** opens the side panel with the item; "Show its card below" goes to the card.
+- **Score age.** Each vendor says when it was scored ("scored Jul 2026 · from the original July review", or
+  "· re-scored by Claude and OpenAI"), in its panel and in the grid. New `scripts/rescore.mjs`: both AIs score the
+  five parts from the vendor's checked sentences; where they agree (within a fifth of the part) the average is
+  used, otherwise the old part is kept and named. Weekly: five vendors, about £0.50 at most. By hand: mode
+  `rescore` (Readiness first, then all vendors with checked sentences).
+- **This week's image** (`data/share.png`, 1200×627, made each week without AI by `scripts/share-image.mjs`): the
+  Q-Day estimate, the NCSC deadline and the headroom. In the ⋮ menu ("This week's image (for LinkedIn)") and used
+  as the link preview on LinkedIn and elsewhere.
+
 ## 2026-12-04 — Version 5.3.0: a guided demo inside the page
 - **Guided demo** (Watch the demo on the welcome card, or "Take the tour" in the ⋮ menu) replaces the demo video:
   thirteen steps in the order of the old video (Clocks, the chance chart, Trends, Stack, Plan, Threats, Readiness,
