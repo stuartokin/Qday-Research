@@ -78,3 +78,7 @@
     chart reaches the current year. The compare-with-live test now skips those charts' axis text.
 30. **Place marker dots absolutely** (4 Dec 2026). On the Plan track, dots with a label above and dots with a label
     below sat at different heights because the label pushed the dot down. Position the dot and the label separately.
+31. **A fixed viewBox chart grows with the screen** (4 Dec 2026). On a 1908px window a 540-wide chart was drawn at
+    nearly three times size: huge labels, little information. Cap the drawing's width on big screens, or draw wider.
+32. **Rearrange with CSS grid, not by moving elements** (4 Dec 2026). The compare-with-live test reads the page's
+    words in order; `grid-auto-flow: dense` puts two blocks side by side without changing that order.

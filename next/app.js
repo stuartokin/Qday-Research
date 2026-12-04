@@ -105,7 +105,7 @@ function stackView(name){const h=window.stackViews&&stackViews.history;if(!h||!h
   return `<div class="ai5"><div class="lbl two">AI view, ${escH(fmt(last.date))}</div>${views.map(({m,c})=>`<div class="aig"><span class="aim">${escH(m.model)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,c.gauge))}%"></i></span><b>${c.gauge}</b></div><div class="detail">${escH(c.why)}${c.held?' <i>(this week\'s view was held back by the checks; last view shown)</i>':''}</div>`).join('')}<small class="ailab">${escH(last.label)}${h.length>1?' Earlier: '+escH(past):''}</small>${reportLink('Stack: '+name)}</div>`;}
 const THR={'quantum-cryptanalysis':'Quantum cryptanalysis','pqc-attack':'Attack on post-quantum algorithms','classical-break':'Real-world break','hndl':'Harvest now, decrypt later','warning':'Official warning'};
 function drawThreatFeed(){const box=$('threatFeed');if(!box)return;const t=(window.signals&&signals.signals||[]).filter(g=>g.threat).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  box.innerHTML=`<h3>Latest cryptographic threats</h3><p class="csub">${escH(TX('threatFeedSub'))}</p>`+(t.length?t.slice(0,20).map(g=>`<div class="tfi"><time>${sigDate(g)}</time><span class="tk">${escH(THR[g.threat]||g.threat)}</span><div><b>${escH(g.title)}</b> ${escH(g.summary||'')}<div class="tmean"><b>What this means for Q-Day:</b> ${escH(g.meaning||'')} <small class="ailab">${escH(g.meaningLabel||'')}</small></div><a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a> ${reportLink(g.title,g.source&&g.source.url)}</div></div>`).join(''):`<p class="tnone">${escH(TX('threatFeedNone'))}</p>`);}
+  box.innerHTML=`<h3>Latest cryptographic threats</h3><p class="csub">${escH(TX('threatFeedSub'))}</p>`+(t.length?t.slice(0,20).map(g=>`<div class="tfi tfi-${escH(g.threat)}"><time>${sigDate(g)}</time><span class="tk">${escH(THR[g.threat]||g.threat)}</span><div><b class="tti">${escH(g.title)}</b><div class="tdet"> ${escH(g.summary||'')}<div class="tmean"><b>What this means for Q-Day:</b> ${escH(g.meaning||'')} <small class="ailab">${escH(g.meaningLabel||'')}</small></div><a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a> ${reportLink(g.title,g.source&&g.source.url)}</div></div></div>`).join(''):`<p class="tnone">${escH(TX('threatFeedNone'))}</p>`);}
 function signalRow(g){return `<div class="sigrow"><span class="sigdir sig-${escH(g.direction)}">${escH(DIR[g.direction]||g.direction)}</span><time>${sigDate(g)}</time><span><b>${escH(g.title)}</b> ${escH(g.summary||'')} <a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a><em class="siglab">${escH(g.label||'')}</em></span></div>`;}
 function buildMotion(){
   const box=$('motion');if(!box)return;
@@ -409,7 +409,7 @@ function buildNodes(){$('nodes').innerHTML=model.ncsc.map((n,i)=>`<div class="no
 function buildRegs(){$('regs').innerHTML=model.regulations.map(r=>`<div class="regcard"><div class="rtop"><span class="flag">${r.region}</span><span class="rbody">${r.body}</span></div>${r.milestones.map(m=>`<div class="milestone"><b>${m[0]}</b><span>${m[1]}${chkMini(m)}</span></div>`).join('')}${r.href?`<a class="srclink" href="${r.href}" target="_blank" rel="noopener">${linkIcon}${r.srcLabel} ↗</a>`:`<div class="rsrc">${r.srcLabel}</div>`}</div>`).join('');}
 // New evidence from the weekly run, newest first (signals.json), as log items with their source
 const newSignals=f=>(window.signals&&signals.signals||[]).filter(f||(()=>true)).slice().sort((a,b)=>b.date.localeCompare(a.date));
-const sigItem=s=>`<div class="logitem new"><time>${sigDate(s)}</time><span><em class="newtag">${escH(TX('newChangeTag'))}</em> ${escH(s.title)}. ${escH(s.summary||'')} <a class="srclink" href="${escH(s.source.url)}" target="_blank" rel="noopener">${escH(s.source.publisher||s.source.title)} ↗</a></span></div>`;
+const sigItem=s=>`<div class="logitem new"><time>${sigDate(s)}</time><span><em class="newtag">${escH(TX('newChangeTag'))}</em> <b class="ltt">${escH(s.title)}.</b><span class="ldet"> ${escH(s.summary||'')} <a class="srclink" href="${escH(s.source.url)}" target="_blank" rel="noopener">${escH(s.source.publisher||s.source.title)} ↗</a></span></span></div>`;
 function buildPlanNew(){const b=$('planNew');if(!b)return;const since=TX('newSince'),list=newSignals(s=>s.kind==='deadline'&&s.date>=since);
   b.innerHTML=`<h4>${escH(fillTX('planNewHead',{d:fmt(since)}))}</h4>`+(list.length?`<p class="pn-sub">${escH(TX('planNewSub'))}</p>`+list.map(sigItem).join(''):`<p>${escH(TX('planNewNone'))}</p>`);}
 function buildChangelog(){buildPlanNew();const fresh=newSignals(s=>['estimate','hardware','survey','attack'].includes(s.kind));
@@ -437,9 +437,9 @@ function drawVulnCluster(){
   svg.appendChild(el('text',{x:L-34,y:T-5,fill:cF,'font-family':'monospace','font-size':9},'severity'));
   svg.dataset.x1=x1;todayLine(svg,px,T+8,H-B,W,cssvar('--defence-2'));
   // vulnerabilities: circles sized by CVSS
-  const byYear={};vulns.forEach(v=>{(byYear[v.year]=byYear[v.year]||[]).push(v);});
+  const byYear={};vulns.filter(v=>!v.isNew).forEach(v=>{(byYear[v.year]=byYear[v.year]||[]).push(v);});
   vulns.forEach(v=>{
-    if(catOff[v.cat])return;
+    if(catOff[v.cat]||v.isNew)return;   // new records from NVD and CISA are one bubble beside Today (below)
     const grp=byYear[v.year],idx=grp.indexOf(v),n=grp.length,jx=(n>1?(idx-(n-1)/2)*8:0);
     const cx=px(v.year)+jx,cy=py(v.cvss),col=catMeta[v.cat].color,r=Math.max(3,3+(v.cvss-5)*0.9);
     svg.appendChild(el('circle',{cx,cy,r:r+4,fill:col,opacity:.13}));
@@ -449,8 +449,18 @@ function drawVulnCluster(){
     c.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});c.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});c.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});tapOpen(c,e=>showTip(svg,e,tip),e=>{hideTip();focusThreatCard('v',v.cve);});
     kbd(c,v.name+', '+v.cve+', CVSS '+v.cvss,e=>showTip(svg,e,tip));c.addEventListener('blur',hideTip);
     svg.appendChild(c);
-    if(wide)svg.appendChild(el('text',{x:cx,y:cy-r-4,fill:ink,'font-family':'monospace','font-size':6.8,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none'},v.name.length>15?v.name.slice(0,14)+'\u2026':v.name));
+    if(wide)svg.appendChild(el('text',{x:cx,y:cy-r-4,fill:ink,'font-family':'monospace','font-size':6.8,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none','data-p':v.cvss},v.name.length>15?v.name.slice(0,14)+'\u2026':v.name));
   });
+  {const nv=vulns.filter(v=>v.isNew&&!catOff[v.cat]);
+   if(nv.length){const bx=px(Math.min(NOW_Y,x1)-.42),avg=nv.reduce((a,v)=>a+v.cvss,0)/nv.length,by=py(Math.max(y0+.6,Math.min(y1-.8,avg))),rb=Math.min(17,8+nv.length*.8),wt=cssvar('--ink');
+    const tip=`<b>${escH(fillTX('vulnBubbleTip',{n:nv.length}))}</b><br>`+nv.slice().sort((a,b)=>b.cvss-a.cvss).slice(0,8).map(v=>`${v.cve} · CVSS ${v.cvss}${v.kev?' · KEV':''}`).join('<br>')+(nv.length>8?'<br>…':'')+`<br><span style="opacity:.6">${escH(TX('vulnBubbleTap'))}</span>`;
+    svg.appendChild(el('circle',{cx:bx,cy:by,r:rb+6,fill:wt,opacity:.12,class:'ai5'}));
+    const b=el('circle',{cx:bx,cy:by,r:rb,fill:wt,stroke:bg,'stroke-width':1.5,class:'pt ai5',style:'cursor:pointer;pointer-events:all'});
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});b.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});b.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});
+    const go=()=>{hideTip();const c=document.querySelector('#vulnList .vuln.ai5');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});};
+    tapOpen(b,e=>showTip(svg,e,tip),go);kbd(b,fillTX('vulnBubbleTip',{n:nv.length}),e=>showTip(svg,e,tip));b.addEventListener('blur',hideTip);svg.appendChild(b);
+    svg.appendChild(el('text',{x:bx,y:by+3.5,'text-anchor':'middle',fill:bg,'font-family':'monospace','font-size':9.5,'font-weight':800,class:'ai5',style:'pointer-events:none'},'+'+nv.length));
+    svg.appendChild(el('text',{x:bx,y:by+rb+11,'text-anchor':'end',fill:wt,'font-family':'monospace','font-size':7,'font-weight':700,class:'ai5',style:'pointer-events:none','data-p':99},fillTX('vulnBubbleLab',{n:nv.length})));}}
   // attacks: diamonds sized by impact
   if(!volOff){
     const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -480,7 +490,7 @@ function drawVulnCluster(){
       d.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});d.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});d.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});tapOpen(d,e=>showTip(svg,e,tip),e=>{hideTip();focusThreatCard('a',a.name);});
       kbd(d,a.name+', '+a.year+', impact '+a.impactScore.toFixed(1),e=>showTip(svg,e,tip));d.addEventListener('blur',hideTip);
       svg.appendChild(d);
-      if(wide)svg.appendChild(el('text',{x:cx,y:(idx%2?cy+s+11:cy-s-6),fill:akc,'font-family':'monospace','font-size':6.8,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none'},a.name.length>15?a.name.slice(0,14)+'\u2026':a.name));
+      if(wide)svg.appendChild(el('text',{x:cx,y:(idx%2?cy+s+11:cy-s-6),fill:akc,'font-family':'monospace','font-size':6.8,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none','data-p':a.impactScore+.5},a.name.length>15?a.name.slice(0,14)+'\u2026':a.name));
     });
   }
 }
@@ -741,7 +751,7 @@ function drawCollapse(){
     const tip=`<b>${p.year}: ${escH(p.as)}</b><br>${escH(s.title)}${kind!=='physical'?`<br><b>${escH(TX(kind==='cat'?'catQubitNote':'logicalQubitNote'))}</b>`:''}<br><i>${escH(TX('newPointTip'))}</i><br>${escH(s.source.publisher||'')} ${sigDate(s)}`;
     svg.appendChild(el('rect',{x:x-5,y:y-5,width:10,height:10,transform:`rotate(45 ${x} ${y})`,fill:'none',stroke:col,'stroke-width':1.6,class:'ai5',...(kind!=='physical'?{'stroke-dasharray':'2 2'}:{})}));
     addPt(svg,x,y,3,col,tip);});
-  if(np.length)svg.appendChild(el('text',{x:L+2,y:H-6,fill:cF,'font-family':'monospace','font-size':9,class:'ai5'},fillTX('newPointsNote',{d:fmt(since)})));
+  {let n=svg.parentNode.querySelector('.cnote');if(!n){n=document.createElement('p');n.className='ai5 cnote';svg.after(n);}n.hidden=!np.length;n.textContent=np.length?fillTX('newPointsNote',{d:fmt(since)}):'';}   // under the chart, so it wraps on narrow screens
   // labels
   svg.appendChild(el('text',{x:px(req[0].x)+3,y:py(log(req[0].y))-8,fill:cT2,'font-family':'monospace','font-size':10,'font-weight':600},'required'));
   svg.appendChild(el('text',{x:px(rep[0].x)+3,y:py(log(rep[0].y))+14,fill:cD2,'font-family':'monospace','font-size':10,'font-weight':600},'built'));
@@ -785,7 +795,7 @@ function buildPlanTop(){
   // 1. key numbers
   $('planTiles').innerHTML=
     `<div class="ptile"><div class="k">${escH(fillTX('tileDeadline',{body:uk.body}))}</div><div class="v">${end}</div><div class="s">${escH(fillTX('tileDaysLeft',{n:days.toLocaleString('en-GB')}))}</div></div>`+
-    marks.slice(0,2).map(m=>`<div class="ptile"><div class="k">${escH(m.l)}</div><div class="v">${m.y}</div><div class="s">${escH(uk.body)}</div></div>`).join('')+
+    marks.slice(0,1).map(m=>`<div class="ptile"><div class="k">${escH(m.l)}</div><div class="v">${m.y}</div><div class="s">${escH(uk.body)}</div></div>`).join('')+
     `<div class="ptile"><div class="k">${escH(TX('tileQday'))}</div><div class="v thr">${escH(fmtYM(clockNow.likely))}</div><div class="s">${escH(fillTX('tileQdaySub',{d:fmt(clockNow.date)}))}</div></div>`;
   // 2. the plain sentence, a track from today to Q-Day, then the layers
   const n=Math.round(QWIN.likely-(end+1)),nm=TX('rgPlainName_'+uk.region)||uk.region;

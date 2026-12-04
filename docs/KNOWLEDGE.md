@@ -103,6 +103,17 @@ The AIs are asked for the same format (RULES.md rule 11).
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
 
+### The dashboard layer (4 Dec 2026, version 4.2.0) — `next/dash.js`, `next/dash.css`
+- Loaded by the loader in `next/index.html` after `app.js` (same `?v=` version). It adds, never removes: each tab gets
+  `#dash-<tab>` (class `ai5`) with key numbers (`dTiles`) and chart cards (`dCard` + a `draw…` function). It wraps
+  `drawVulnCluster` (label declutter), `drawThreatFeed` (compact rows), `buildMotion` (reasoning button),
+  `buildChangelog` (compact rows) and `toggleTheme` (redraws its charts).
+- Layout tiers in `dash.css`: below 1200px one column and the bottom tab bar; from 1200px a left rail
+  (`--rail`) and wider `--appw`; Threats and Readiness become two-column grids with `grid-auto-flow: dense`, so
+  the DOM order (and the compare-with-live test) is unchanged. `.chart svg` is capped in size on big screens.
+- Style rule (from the energy board): a headline or key numbers first, a chart, then detail behind a tap. Keep it.
+- Words: keys starting `d…`, `kind_…`, `week…` in `data/text.json`. Tests: `smoke.js` "dash" checks.
+
 ### The deep search (mode `deep`, by hand)
 
 `node scripts/weekly.mjs --deep --budget=5 [--since=YYYY-MM-DD]`, or the workflow's mode `deep` with its budget

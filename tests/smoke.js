@@ -126,7 +126,8 @@ const tabText = page => page.evaluate(() => {
     await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function');
     await page.evaluate(() => closeWelcome());
-    const m = await page.evaluate(() => { const b = document.getElementById('motion'); return { text: b.innerText, html: b.innerHTML, label: document.getElementById('qScenarioLabel').textContent, links: [...b.querySelectorAll('a')].map(a => a.getAttribute('href')) }; });
+    const m = await page.evaluate(() => { const b = document.getElementById('motion'); const rb = b.querySelector('.mopsbtn'); if (rb) rb.click();   // the reasoning sits behind a button
+      return { text: b.innerText, html: b.innerHTML, label: document.getElementById('qScenarioLabel').textContent, links: [...b.querySelectorAll('a')].map(a => a.getAttribute('href')) }; });
     T('moved', '/next/', 'motion says how far and which way', /6 months earlier than the original/.test(m.text), m.text.slice(0, 160));
     T('moved', '/next/', 'AI opinions shown with the label and both models', m.text.includes('AI opinion, not a forecast') && m.text.includes('test-model-a') && m.text.includes('test-model-b'));
     T('moved', '/next/', 'clock counts to the latest position', m.label === 'Most likely', m.label);
@@ -147,7 +148,8 @@ const tabText = page => page.evaluate(() => {
     const sp = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
     T('moved', '/next/', 'Sources pane explains the checks', /How the sources are checked/.test(sp) && /claims:/.test(sp), sp.slice(0, 120));
     // Step 5: threats timeline, vendor verdict with history and "under review", Stack views; all escaped and labelled
-    const th = await page.evaluate(() => { showView('threats'); const b = document.getElementById('threatFeed'); return { text: b.innerText, imgs: b.querySelectorAll('img').length, rpt: [...b.querySelectorAll('a.rpt')].map(a => a.href) }; });
+    const th = await page.evaluate(() => { showView('threats'); const b = document.getElementById('threatFeed'); b.querySelectorAll('.tfi').forEach(r => r.click());   // one line each: a tap opens the detail
+      return { text: b.innerText, imgs: b.querySelectorAll('img').length, rpt: [...b.querySelectorAll('a.rpt')].map(a => a.href) }; });
     T('moved', '/next/', 'Threats timeline lists the threat with its AI line, labelled', /Attack on post-quantum algorithms/.test(th.text) && /TEST meaning/.test(th.text) && /AI opinion/.test(th.text), th.text.slice(0, 200));
     T('moved', '/next/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 1 && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
     const tk = await page.evaluate(() => { showView('trends'); const b = document.querySelector('#view-trends .aitk'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, links: b.querySelectorAll('sup a').length, others: document.querySelectorAll('.aitk').length } : null; });
@@ -254,8 +256,20 @@ const tabText = page => page.evaluate(() => {
     const pt = await page.evaluate(() => { showView('plan'); const r = { head: document.querySelector('#planPlain .phead')?.textContent || '', rows: document.querySelectorAll('#raceSvg g.rrow').length, tiles: document.querySelectorAll('#planTiles .ptile').length };
       const lb = document.querySelector('#planPlain .lb'); lb.click(); r.open = !document.getElementById('planLEx').hidden; lb.click(); r.closed = document.getElementById('planLEx').hidden;
       raceSel('EU'); r.card = document.querySelector('#raceCard b')?.textContent || ''; raceSel('UK'); return r; });
-    T(dev.name, 'plan', 'plain sentence, key numbers and one race row per country', /quantum-safe/.test(pt.head) && pt.tiles === 4 && pt.rows >= 5, JSON.stringify(pt).slice(0, 120));
+    T(dev.name, 'plan', 'plain sentence, key numbers and one race row per country', /quantum-safe/.test(pt.head) && pt.tiles === 3 && pt.rows >= 5, JSON.stringify(pt).slice(0, 120));
     T(dev.name, 'plan', 'Explain it opens and closes; a country chip switches the card', pt.open && pt.closed && /European Union/.test(pt.card), pt.card);
+    // Dashboard layer (dash.js): key numbers and drawn charts on each tab, "This week" as one sentence, compact feed, rail on wide screens
+    const dsh = await page.evaluate(() => { const r = {}; ['clocks','trends','stack','threats','vendors'].forEach(t => { showView(t); const d = document.getElementById('dash-' + t);
+        r[t] = d ? { tiles: d.querySelectorAll('.dtile').length, svgs: [...d.querySelectorAll('svg')].filter(s => s.childElementCount > 3).length, heat: d.querySelectorAll('.hc').length } : null; });
+      showView('trends'); const wk = document.querySelector('#view-trends .aitk'); const btn = wk && wk.querySelector('.tkmore'); const shut = wk && getComputedStyle(wk.querySelector('p')).display === 'none';
+      btn && btn.click(); const open = wk && getComputedStyle(wk.querySelector('p')).display !== 'none'; btn && btn.click();
+      showView('threats'); const row = document.querySelector('#threatFeed .tfi'); const det = row && row.querySelector('.tdet'); const hid = det ? getComputedStyle(det).display === 'none' : null; row && row.click(); const shown = det && getComputedStyle(det).display !== 'none'; row && row.click();
+      const tb = document.querySelector('.tabbar').getBoundingClientRect();
+      showView('clocks'); return { r, shut, open, hid, shown, rail: tb.height > tb.width, w: innerWidth }; });
+    T(dev.name, 'dash', 'every tab opens with key numbers and drawn charts', ['clocks','trends','threats','vendors'].every(t => dsh.r[t] && dsh.r[t].tiles === 4) && dsh.r.clocks.svgs === 3 && dsh.r.threats.svgs === 2 && dsh.r.stack.svgs === 1 && dsh.r.vendors.heat > 0, JSON.stringify(dsh.r));
+    T(dev.name, 'dash', '"This week" shows one sentence and opens to the full text', dsh.shut && dsh.open, JSON.stringify([dsh.shut, dsh.open]));
+    T(dev.name, 'dash', 'threat feed: one line each, a tap opens the detail', dsh.hid === null || (dsh.hid && dsh.shown), JSON.stringify([dsh.hid, dsh.shown]));
+    T(dev.name, 'dash', 'tabs are a rail on the left from laptop width, a bar below on smaller screens', dsh.rail === (dsh.w >= 1200), JSON.stringify([dsh.rail, dsh.w]));
     // every dated chart runs at least to the current year and shows a Today line (they follow the date, not the code)
     const today = await page.evaluate(() => { const out = {}; [['trends','chartCollapse'],['trends','chartOutlook'],['plan','chartGantt'],['threats','chartVuln']].forEach(([v, id]) => { showView(v); const s = document.getElementById(id); out[id] = { x1: +(s && s.dataset.x1), line: !!(s && s.querySelector('line.today')), lab: [...(s ? s.querySelectorAll('text.ai5') : [])].some(t => t.textContent.includes(String(new Date().getUTCFullYear()))) }; }); return out; });
     for (const [id, o] of Object.entries(today)) T(dev.name, 'charts', `${id} runs to the current year with a Today line`, o.x1 > new Date().getUTCFullYear() && o.line && o.lab, JSON.stringify(o));

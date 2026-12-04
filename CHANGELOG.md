@@ -2,6 +2,25 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5"). The rebuild (`/next/`) shows "Version 4.0.x" at the foot of every tab and in the change log (`appVersion` in `data/text.json`; bump it on every release).
 
+## 2026-12-04 — Version 4.2.0 (`/next/`): pictures first
+- Layouts per screen: phones and tablets keep one column with the tab bar below; from laptop width (1200px) the
+  tabs become a rail on the left and the page widens (to about 1,580px on large monitors). Threats puts the landscape
+  chart and the feed side by side; Readiness puts its two rankings side by side. Old fixed-size charts no longer
+  blow up on big screens.
+- "This week" on every tab: one sentence, then "Read all" for the full checked text.
+- Clocks: four key numbers (Q-Day, headroom, how far the estimate has moved, evidence this month) and three charts:
+  how the estimate has moved, evidence by month (closer / no change / disputed), and what the evidence is about.
+  The two AIs' reasoning sits behind "Why the AIs placed it here".
+- Trends: four key numbers (qubits needed, largest machine, the gap, when the lines meet). "What's changed" shows one
+  line per item; a tap opens it.
+- Stack: one sentence (weakest and strongest layer) and a bar per layer, with each AI's view marked.
+- Plan: three key numbers; the deadline race is the main picture with the plain sentence beside it.
+- Threats: four key numbers, threat reports by month, serious flaws by year; the landscape chart shows the new NVD
+  and CISA records as one "+N" bubble beside Today and hides labels that would overlap; the feed is one line per
+  report, tap to open.
+- Readiness: four key numbers and a heat grid of every vendor's five scores (orange low, teal full marks).
+- Code: `next/dash.js` and `next/dash.css`, loaded after the page; every word in `data/text.json`.
+
 ## 2026-12-04 — Version 4.1.0 (`/next/`)
 - Plan opens with the answer: four key numbers (NCSC deadline with days left, plan and priority dates, most likely
   Q-Day), one plain sentence with a track from today to Q-Day, then two layers, "Explain it" and "Tech details".
