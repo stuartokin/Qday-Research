@@ -90,3 +90,10 @@
 35. **Switch over by moving files, then forward the old address** (4 Dec 2026). `/next/` became `/` with `git mv`;
     `next/index.html` is now a redirect that keeps `?tab=`; the old page lives on at `/v3/` (asset paths fixed with
     `../`, not `<base>`, which would have broken its `#` links). The compare test now checks `/` against `/v3/`.
+36. **Check a shared helper against every container it is used in** (4 Dec 2026). The dashboard cards' tooltips
+    called the page's `showTip`, which only knew `.chart` boxes, so every hover threw and nothing showed; no test
+    hovered. `dShowTip` finds `.dcard` too, and the 5.1 checks open a chart's items.
+37. **Compare content as a set once the layout moves on** (4 Dec 2026). Moving the Mosca test to its own tab broke
+    the word-for-word tab comparison with v3. The check now asks that every piece of v3's text is still somewhere.
+38. **Redraw a chart when its tab comes back** (4 Dec 2026). The timeline was redrawn while Clocks was hidden (the
+    Mosca sliders moved to another tab) and measured 0 wide; it is now redrawn on return to Clocks.

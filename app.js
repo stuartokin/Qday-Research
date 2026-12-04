@@ -281,7 +281,7 @@ function drawTimeline(mode){   // mode: 'full' | 'short' | undefined (no animati
 }
 function playClock(force){
   if(curView()!=='clocks'&&!force)return;
-  let mode='short';try{const seen=localStorage.getItem('qday_seen');if(force||!seen||seen!==clockNow.date)mode='full';localStorage.setItem('qday_seen',clockNow.date);}catch(e){mode='full';}
+  const mode='full';try{localStorage.setItem('qday_seen',clockNow.date);}catch(e){}   // the full opening animation on every visit (Stuart, 4 Dec 2026)
   if(tlShown&&!force)return;tlShown=true;
   drawTimeline(mode);
   if(mode==='full'&&!force&&!moscaSet()&&!reduceMotion()){const c=$('moscaCta');if(c)setTimeout(()=>{c.classList.add('glow');setTimeout(()=>c.classList.remove('glow'),2600);},3600);}

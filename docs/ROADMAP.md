@@ -7,6 +7,10 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   (£3.15): 12 new items, first Trends point (Alice & Bob, cat qubits), three Plan deadlines, clock moved to Dec 2037.
 - 2026-12-04: Version 4.0.1: dates as "8 Jan 2034" everywhere; deep search fixed (page dates, 10 searches, 12
   topics) and run again; Stack bracketed ids accepted.
+- 2026-12-04: **Version 5.1.0:** clocks first with rings, gauge and an opening animation on every visit;
+  interactive charts with a side panel; new tab Your exposure (quick and fuller checks). Decisions (Stuart, 4 Dec
+  2026): layout A, animate every visit, tab named "Your exposure", both checks, Learn into the menu on phones.
+- Next: new demo video once Stuart is happy with the look.
 - 2026-12-04: **Version 5.0.0 — switchover (plan step 7).** The rebuild is the main page; `/next/` forwards;
   v3.5 archived at `/v3/`. Ticker, header Q-Day chip, Plan per country, Readiness by sector. Hub: Q-Day is the
   lead card, badges removed.

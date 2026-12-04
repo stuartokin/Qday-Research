@@ -6,6 +6,10 @@
    "file": "ncsc-deadline.json"
   },
   {
+   "name": "exposure",
+   "file": "exposure.json"
+  },
+  {
    "name": "model",
    "file": "model.json"
   },

@@ -3,6 +3,24 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.1.0: clocks first, charts you can open, Your exposure
+- **Clocks.** The two clocks come first and larger, each with a ring showing how much of the time since the first
+  post-quantum standards (13 Aug 2024) has gone and the years left; a headroom gauge sits between them (teal when
+  defence is ahead, red if Q-Day would come first). On every visit the clocks rise in, the digits and rings count
+  up, the gauge grows and the timeline plays; a scenario change replays it briefly. Still for reduced motion.
+  Order: clocks, scenario buttons, timeline, then the key numbers and charts.
+- **Charts.** Every bar chart: hover or tap a column for its breakdown; tap it (or Enter) for the items behind it,
+  with sources, in a side panel (a sheet on phones), filtered by series. Legend entries switch series on and off;
+  6 or 12 months (threats and evidence), all years or the last 10 (flaws). Bars grow in when first seen. The donut
+  filters "Evidence by month" and highlights matching ticker items. The vendor grid sorts by any column; a sector
+  bar opens its example organisations. Fixed: tooltips on the dashboard charts never appeared.
+- **Your exposure** (new tab): the quick check (the Mosca test and the persona questionnaire, moved from Clocks)
+  and a fuller check of eight questions with a result: exposure level, the Mosca sum against Q-Day, your own
+  deadline (your plan's, or earlier if your data's shelf-life demands it), your sector's score, your suppliers'
+  scores, and five actions. Answers stay in the browser; print or PDF, copy, apply X and Y, clear. Wording,
+  questions and scoring in `data/exposure.json`. On phones Learn moves into the ⋮ menu.
+- Tests: the comparison with the archived page now checks that nothing from it is lost (blocks may move tabs).
+
 ## 2026-12-04 — Version 5.0.0: the rebuild is the main page
 - **Switchover.** The rebuilt page (was `/next/`) is now the main page; `/next/` forwards to it, keeping the tab.
   The old v3.5 page moved to `/v3/` with an "Archived" banner. Restore point before this change: f4df2a6.

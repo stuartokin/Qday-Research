@@ -1,0 +1,76 @@
+{
+ "_readme": "The 'Your exposure' tab (exposure.js). Questions, scoring, levels and actions for the fuller check. w = how much an answer adds to exposure; x = years the data must stay secret (Mosca X); y = years to migrate (Mosca Y). Answers stay on the reader's device. Steps follow the NCSC's three phases (discovery and planning by 2028, highest-priority migration by 2031, complete by 2035).",
+ "ui": {
+  "title": "Your exposure",
+  "intro": "Two checks: a quick one (the Mosca test, ten seconds) and a fuller one (eight questions, about two minutes). Your answers stay on this device; nothing is sent anywhere.",
+  "quickTitle": "Quick check: the Mosca test",
+  "quickSub": "If your data's shelf-life (X) plus your migration time (Y) is longer than the time to Q-Day (Z), you are already exposed.",
+  "fullTitle": "Fuller check",
+  "fullSub": "Eight questions. Tap one answer per question; your result builds as you go.",
+  "progress": "{n} of {all} answered",
+  "resultTitle": "Your result",
+  "resultWait": "Answer the questions to see your result.",
+  "level": "Exposure: {l}",
+  "mosca": "Your data must stay secret for about {x} years and moving to new encryption would take about {y}: {sum} years in all. Q-Day is most likely in about {z} years ({q}).",
+  "moscaBad": "That is {n} years too late: data you send today could be read before its secrets expire.",
+  "moscaOk": "That leaves about {n} years in hand, if you start on time.",
+  "deadline": "Your deadline: finish moving your most sensitive systems by {y}.",
+  "deadlineWhy": "{plan} sets {end}; your data's shelf-life means it must be protected {x} years before Q-Day ({q}).",
+  "deadlinePast": "Your deadline has already passed: data that must stay secret for {x} years would need protecting by {safe} to beat Q-Day ({q}). Protect it now, starting with hybrid post-quantum key exchange.",
+  "deadlinePlan": "That is your plan's own deadline ({plan}).",
+  "sector": "{s}: public readiness signal {m} out of 100 (middle of {n}).",
+  "sectorNone": "Your sector is not scored yet.",
+  "vendorsTitle": "Suppliers you rely on (optional)",
+  "vendorsSub": "Pick the ones you use to see their readiness score, based on public documentation.",
+  "vendorsAvg": "Your suppliers: average {n} out of 100; lowest {low} ({lowN}).",
+  "actionsTitle": "Five things to do first",
+  "apply": "Use these as X and Y in the quick check",
+  "applied": "Applied: X = {x}, Y = {y}.",
+  "print": "Print or save as PDF",
+  "copy": "Copy result as text",
+  "copied": "Copied",
+  "clear": "Clear my answers",
+  "private": "Stored only in this browser. Clear it at any time.",
+  "foot": "A self-assessment prompt, not an audit or professional advice. Scores for sectors and suppliers come from public documentation and are AI-assisted.",
+  "cta": "Is your data already at risk? Check your exposure →"
+ },
+ "questions": [
+  {"id": "sector", "q": "Which sector are you in?", "opts": [
+   {"v": "fin", "l": "Banking & payments"}, {"v": "tel", "l": "Telecoms"}, {"v": "def", "l": "Defence & government"},
+   {"v": "hea", "l": "Healthcare"}, {"v": "egy", "l": "Energy & utilities"}, {"v": "oth", "l": "Other"}]},
+  {"id": "country", "q": "Whose migration plan applies to you?", "opts": [
+   {"v": "UK", "l": "UK (NCSC)"}, {"v": "US", "l": "US (CNSA 2.0 / NSM-10)"}, {"v": "EU", "l": "EU roadmap"},
+   {"v": "AU", "l": "Australia (ASD)"}, {"v": "NIST", "l": "Elsewhere (NIST standards)"}]},
+  {"id": "life", "q": "How long must your most sensitive data stay secret?", "opts": [
+   {"v": "a", "l": "Under 2 years", "x": 1, "w": 0}, {"v": "b", "l": "2 to 5 years", "x": 4, "w": 1},
+   {"v": "c", "l": "5 to 10 years", "x": 8, "w": 2}, {"v": "d", "l": "10 to 25 years", "x": 15, "w": 3},
+   {"v": "e", "l": "More than 25 years", "x": 30, "w": 4}]},
+  {"id": "hndl", "q": "Could someone be recording your encrypted traffic or backups today, to read later?", "help": "\"Harvest now, decrypt later\": data stolen today and unlocked once a quantum computer exists.", "opts": [
+   {"v": "a", "l": "Unlikely", "w": 0}, {"v": "b", "l": "Possibly", "w": 1}, {"v": "c", "l": "Likely: we are a high-value target", "w": 2}]},
+  {"id": "inv", "q": "Do you know where you use public-key cryptography?", "help": "A cryptographic inventory: which systems, certificates, protocols and libraries use RSA or elliptic curves.", "opts": [
+   {"v": "a", "l": "Yes, a complete inventory we keep up to date", "w": 0}, {"v": "b", "l": "Partly", "w": 1}, {"v": "c", "l": "No", "w": 2}]},
+  {"id": "agile", "q": "How long would it take to change an algorithm across your systems?", "opts": [
+   {"v": "a", "l": "Weeks", "y": 2, "w": 0}, {"v": "b", "l": "Months", "y": 4, "w": 1},
+   {"v": "c", "l": "Years", "y": 7, "w": 2}, {"v": "d", "l": "Don't know", "y": 8, "w": 2}]},
+  {"id": "vendors", "q": "Have your key suppliers published post-quantum plans?", "opts": [
+   {"v": "a", "l": "Most have", "w": 0}, {"v": "b", "l": "Some have", "w": 1}, {"v": "c", "l": "Few, or we don't know", "w": 2}]},
+  {"id": "plan", "q": "Do you have a funded post-quantum migration plan with an owner?", "opts": [
+   {"v": "a", "l": "Yes", "w": 0}, {"v": "b", "l": "Being drafted", "w": 1}, {"v": "c", "l": "No", "w": 2}]}
+ ],
+ "levels": [
+  {"max": 3, "l": "Low", "cls": "ok", "t": "You are in good shape. Keep the inventory current and follow your plan's milestones."},
+  {"max": 7, "l": "Moderate", "cls": "mid", "t": "Some gaps. Close them before your plan's discovery deadline."},
+  {"max": 11, "l": "High", "cls": "bad", "t": "Act this year: your data or your timeline leaves little room."},
+  {"max": 99, "l": "Severe", "cls": "bad", "t": "Act now: data you hold today is likely already exposed to harvest-now, decrypt-later."}
+ ],
+ "actions": [
+  {"when": {"plan": ["b", "c"]}, "p": 1, "step": "Plan", "t": "Name an owner and fund a post-quantum migration programme; agree the milestones with your board."},
+  {"when": {"inv": ["b", "c"]}, "p": 2, "step": "Discover", "t": "Build a cryptographic inventory: every system, certificate, protocol and library that uses RSA or elliptic curves."},
+  {"when": {"hndl": ["b", "c"], "life": ["c", "d", "e"]}, "p": 3, "step": "Prioritise", "t": "Protect long-lived secrets first: move the links that carry them to hybrid post-quantum key exchange (ML-KEM with today's algorithm)."},
+  {"when": {"vendors": ["b", "c"]}, "p": 4, "step": "Suppliers", "t": "Ask key suppliers for their post-quantum roadmap and dates, and write them into contracts and renewals."},
+  {"when": {"agile": ["b", "c", "d"]}, "p": 5, "step": "Agility", "t": "Make cryptography swappable: central libraries and configuration, not algorithms hard-coded in each application."},
+  {"when": {"life": ["d", "e"]}, "p": 6, "step": "Data", "t": "Review data retention: delete what you no longer need, so less is exposed when Q-Day arrives."},
+  {"when": {}, "p": 7, "step": "Test", "t": "Test post-quantum algorithms (ML-KEM, ML-DSA) in a pilot: performance, message sizes and older devices."},
+  {"when": {}, "p": 8, "step": "Watch", "t": "Track your plan's milestones and this site's Q-Day estimate; revisit this check every six months."}
+ ]
+}

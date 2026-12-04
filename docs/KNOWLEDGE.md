@@ -109,6 +109,22 @@ The AIs are asked for the same format (RULES.md rule 11).
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
 
+### Clocks hero, interactive charts, Your exposure (version 5.1.0)
+- **Clocks hero** (`heroBuild`, `heroOrder`, `heroUpdate` in `dash.js`): moves `.clocks` (and the scenario
+  buttons) to the top, wraps each clock's tag/sub/date in `.clhead` with a `.cring` (SVG ring: share of time gone
+  from `ringStart` in text.json to that clock's date; years left inside), adds `.hgauge` to `#buffer` (±5 years).
+  `drawTimeline` is wrapped: any animated draw animates the rings, digits and gauge too; `playClock` now always
+  plays the full animation (every visit). `setScenario` is wrapped to replay the short one.
+- **Bar charts** use `dBars(o)` (groups × series, `recs(group, series)` gives the records, `item(rec)` maps one to a
+  panel row). State per chart in `_dst` (hidden series, range). Column hit areas carry the tooltip (`dTipOn`:
+  mouse hover / click acts; touch first tap tip, second tap acts), keyboard (`dKey`: Enter, arrows) and open
+  `dDrawer(title, groups, sub)` — one side panel `#ddrawer` for every chart. `dGrow` animates `.dbar`/`.dbarh`/
+  `.dseg` once per card when it scrolls into view. Donut → `evKind(k)` filters Evidence by month and the ticker.
+- **Your exposure** (`exposure.js`, loaded after `dash.js`; data `data/exposure.json`): moves `#moscaBox` into
+  `#expQuick`; renders the questions into `#expQs`, suppliers into `#expVend`, result into `#expRes`; answers in
+  `localStorage.qday_exposure`. `goMosca` now opens this tab. Personal deadline = min(plan deadline, Q-Day year − X).
+  `showView` is wrapped to redraw the Clocks timeline on return. Learn: `.mlearn` menu item, tab hidden under 700px.
+
 ### Ticker, header chip, Plan by country, sectors (version 5.0.0) — `dash.js`
 - **Ticker** (`buildTicker`, `#ticker`, first child of `.appmain`): items from `takeaways.tabs[tab].sentences`
   (kind "This week", first cited source) and the newest signals mapped to a tab by kind (`TK_TAB`: attack→threats,

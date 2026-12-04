@@ -1099,6 +1099,15 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     </div>
 </section>
 
+  <section class="view" id="view-exposure">
+    <div class="vhead"><span class="lab" id="expTitle">Your exposure</span></div>
+    <p class="vdesc" id="expIntro"></p>
+    <div class="expgrid">
+      <div class="pcard expcard" id="expQuick"><h3 id="expQuickTitle"></h3><p class="csub" id="expQuickSub"></p></div>
+      <div class="pcard expcard" id="expFull"></div>
+    </div>
+  </section>
+
   <section class="view" id="view-learn">
     <div class="vhead"><span class="lab">How the Cryptography Works — and What Replaces It</span></div>
     <p class="vdesc">A journey in eight steps — open each in turn (or jump around): why it matters, how today’s locks work, how they’re managed, why quantum changes everything, and what comes next. Two ideas protect almost everything online — RSA and elliptic curves. Both rest on maths that is easy in one direction and (classically) hopeless in reverse. Shor’s algorithm reverses both. Here’s how they work, in plain English and in the maths, and what the new NIST FIPS standards replace them with.</p>
@@ -1205,6 +1214,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
   <button class="tab" data-v="plan" onclick="showView('plan')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><span class="lbl2">Plan</span></button>
   <button class="tab" data-v="threats" onclick="showView('threats')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><line x1="12" y1="9" x2="12" y2="12.5"/><circle cx="12" cy="15.4" r=".5" fill="currentColor" stroke="none"/></svg><span class="lbl2">Threats</span></button>
   <button class="tab" data-v="vendors" onclick="showView('vendors')"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2.4"/></svg><span class="lbl2">Readiness</span></button>
+  <button class="tab" data-v="exposure" onclick="showView('exposure')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg><span class="lbl2">Exposure</span></button>
   <button class="tab" data-v="learn" onclick="showView('learn')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg><span class="lbl2">Learn</span></button>
 </div></nav>
 
@@ -1276,7 +1286,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     // Sentences with figures live in data/text.json: fill every element marked data-t before the page starts
     document.querySelectorAll('[data-t]').forEach(e => { const t = window.TEXT && TEXT.html && TEXT.html[e.dataset.t]; if (t) e.innerHTML = t.html; });
     const ver = (window.TEXT && TEXT.strings && TEXT.strings.appVersion) || ''; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'dash.css?v=' + ver; document.head.appendChild(css);
-    const s = document.createElement('script'); s.src = 'app.js?v=' + ((window.TEXT && TEXT.strings && TEXT.strings.appVersion) || document.documentElement.dataset.ver || ''); s.onload = () => { const d = document.createElement('script'); d.src = 'dash.js?v=' + s.src.split('?v=')[1]; document.body.appendChild(d); }; document.body.appendChild(s);   // the dashboard layer after the page; the version in the address: never an old cached copy
+    const s = document.createElement('script'); s.src = 'app.js?v=' + ((window.TEXT && TEXT.strings && TEXT.strings.appVersion) || document.documentElement.dataset.ver || ''); s.onload = () => { const d = document.createElement('script'); d.src = 'dash.js?v=' + s.src.split('?v=')[1]; d.onload = () => { const x = document.createElement('script'); x.src = 'exposure.js?v=' + s.src.split('?v=')[1]; document.body.appendChild(x); }; document.body.appendChild(d); }; document.body.appendChild(s);   // the dashboard layer after the page; the version in the address: never an old cached copy
   } catch (e) {
     const b = document.createElement('p'); b.className = 'loadfail'; b.setAttribute('role', 'alert');
     b.textContent = 'The data for this page did not load. Please refresh; if it keeps happening, the page is being updated.';

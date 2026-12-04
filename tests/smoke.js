@@ -23,12 +23,12 @@ const DEVICES = [
   { name: 'fold-shut', viewport: { width: 344, height: 882 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 },
   { name: 'fold-open', viewport: { width: 884, height: 1104 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
 ];
-const TABS = ['clocks', 'trends', 'stack', 'plan', 'threats', 'vendors', 'learn'];
+const TABS = ['clocks', 'trends', 'stack', 'plan', 'threats', 'vendors', 'exposure', 'learn'];
 // What must have been drawn on each tab (element id → at least this many children)
 const DRAWN = {
   clocks: { scenario: 2, motion: 2 }, trends: { chartCollapse: 5, chartOutlook: 5, changelog: 3 }, stack: { stack: 4 },
   plan: { chartGantt: 5, regs: 3, nodes: 2, chartSizes: 3 }, threats: { chartVuln: 5, vulnList: 5, attackList: 5 },
-  vendors: { chartVendors: 5, chartOrgs: 5 }, learn: {},
+  vendors: { chartVendors: 5, chartOrgs: 5 }, exposure: { expQs: 8 }, learn: {},
 };
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.mp4': 'video/mp4', '.css': 'text/css' };
@@ -50,8 +50,10 @@ const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
   c.querySelectorAll('.chart:has(#chartOrgs), #view-vendors .vhead .lab, .counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style]), #chartVuln text, #chartGantt text, #chartCollapse text, #chartOutlook text').forEach(x => x.remove());
-  // dates are written "8 Jan 2034" on the new page; the live page's dates are compared after the same tidy-up
-  return niceDateStr(c.innerText).replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
+  // the words as pieces (text nodes), so a block that moved to another tab is still found
+  const out = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const t = niceDateStr(n.nodeValue).replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim(); if (t) out.push(t); }
+  return out;
 });
 
 (async () => {
@@ -81,6 +83,7 @@ const tabText = page => page.evaluate(() => {
       if ((await page.evaluate(() => typeof window.niceDateStr)) !== 'function') await page.addScriptTag({ path: path.join(ROOT, 'dates.js') });
       T(dev.name, p, 'page starts', await page.evaluate(() => typeof window.showView === 'function'));
       for (const t of TABS) {
+        if (p === '/v3/' && t === 'exposure') continue;
         await page.evaluate(t => showView(t), t); await page.waitForTimeout(500);
         const counts = await page.evaluate(ids => Object.fromEntries(Object.keys(ids).map(id => [id, (document.getElementById(id) || { childElementCount: -1 }).childElementCount])), DRAWN[t]);
         const short = Object.entries(DRAWN[t]).filter(([id, n]) => counts[id] < n && !(p === '/v3/' && counts[id] === -1));   // new parts exist only in the new page
@@ -282,6 +285,39 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'header', 'Q-Day chip shows the date (and headroom from tablet up); its panel has the answer', dsh.chipVis && /Q-Day \w{3} \d{4}/.test(dsh.chipTxt) && (dsh.w < 700 || /headroom/.test(dsh.chipTxt)) && /NCSC deadline/.test(dsh.popTxt) && /Estimates, not predictions/.test(dsh.popTxt), dsh.chipTxt + ' | ' + dsh.popTxt.slice(0, 80));
     T(dev.name, 'dash', 'threat feed: one line each, a tap opens the detail', dsh.hid === null || (dsh.hid && dsh.shown), JSON.stringify([dsh.hid, dsh.shown]));
     T(dev.name, 'dash', 'tabs are a rail on the left from laptop width, a bar below on smaller screens', dsh.rail === (dsh.w >= 1200), JSON.stringify([dsh.rail, dsh.w]));
+    // 5.1: the clocks come first with rings and a headroom gauge; charts open their items; Your exposure works
+    const v51 = await page.evaluate(async () => { const r = {}; showView('clocks'); const v = document.getElementById('view-clocks');
+      const cl = v.querySelector('.clocks'), tl = document.getElementById('qTimeline');
+      r.order = !!(cl.compareDocumentPosition(tl) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(tl.compareDocumentPosition(document.getElementById('dash-clocks')) & Node.DOCUMENT_POSITION_FOLLOWING);
+      r.rings = [...v.querySelectorAll('.cring .rf')].filter(c => +c.getAttribute('stroke-dashoffset') < +c.getAttribute('stroke-dasharray')).length;
+      r.ringTxt = [...v.querySelectorAll('.cring .crt b')].map(b => b.textContent);
+      r.gauge = parseFloat(v.querySelector('.hgauge .hp').style.width) || 0;
+      showView('threats'); const hit = [...document.querySelectorAll('#dThYear .dhit')].find(h => /: [1-9]/.test(h.getAttribute('aria-label')));
+      hit && hit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); const D = () => document.getElementById('ddrawer');
+      r.drawer = D() && !D().hidden ? D().querySelectorAll('.ditem').length : 0; r.drawerLinks = D() ? D().querySelectorAll('.ditem b').length : 0; dDrawerClose();
+      const before = document.querySelectorAll('#dThYear .dbar').length; const lb = document.querySelector('#dThYear .dlegb button'); lb && lb.click();
+      r.toggled = document.querySelectorAll('#dThYear .dbar').length < before; document.querySelector('#dThYear .dlegb button[aria-pressed="false"]')?.click();
+      document.querySelector('#dThMonth .dctl button[data-r="12"]')?.click(); r.range12 = document.querySelectorAll('#dThMonth .dhit').length; document.querySelector('#dThMonth .dctl button[data-r="6"]')?.click();
+      showView('vendors'); document.querySelectorAll('#dHeat .hs')[0]?.click(); const first = document.querySelector('#dHeat .hc span')?.textContent; const col = [...document.querySelectorAll('#dHeat .hgrid')][0];
+      r.sorted = !!first; document.querySelector('#dHeat .hs[data-c="-1"]')?.click();
+      document.querySelector('#chartOrgs .secbar')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); r.sector = D() && !D().hidden ? D().querySelectorAll('.ditem').length : 0; dDrawerClose();
+      showView('clocks'); goMosca(); r.mosca = curView() === 'exposure' && !!document.querySelector('#expQuick #moscaForm');
+      const pick = (q, i) => document.querySelectorAll(`#expQs .eq[data-q="${q}"] .eopt`)[i].click();
+      pick('sector', 0); pick('country', 0); pick('life', 1); pick('agile', 0); pick('plan', 2); pick('inv', 2);
+      r.res = document.getElementById('expRes').innerText; r.stored = !!localStorage.getItem('qday_exposure');
+      document.querySelector('#expRes button[data-act="apply"]').click(); r.x = +document.getElementById('mX').value; r.y = +document.getElementById('mY').value;
+      document.querySelector('#expRes button[data-act="clear"]').click(); r.cleared = /Answer the questions/.test(document.getElementById('expRes').innerText);
+      r.learnTab = getComputedStyle(document.querySelector('.tab[data-v="learn"]')).display !== 'none'; r.learnMenu = getComputedStyle(document.querySelector('#hmenu .mlearn')).display !== 'none';
+      showView('clocks'); await new Promise(f => setTimeout(f, 120)); r.tlW = document.getElementById('qtlSvg').getBoundingClientRect().width; r.boxW = tl.getBoundingClientRect().width; return r; });
+    T(dev.name, 'clocks', 'the clocks come first, then the timeline, then the key numbers', v51.order, JSON.stringify(v51.order));
+    T(dev.name, 'clocks', 'each clock has a ring and years left; the headroom gauge is filled', v51.rings === 2 && v51.ringTxt.every(t => /^\d+\.\d$/.test(t)) && v51.gauge > 0, JSON.stringify([v51.rings, v51.ringTxt, v51.gauge]));
+    T(dev.name, 'charts', 'a bar opens its items (with sources) in the side panel', v51.drawer > 0 && v51.drawerLinks > 0, JSON.stringify([v51.drawer, v51.drawerLinks]));
+    T(dev.name, 'charts', 'legend switches a series off; range shows twelve months', v51.toggled && v51.range12 === 12, JSON.stringify([v51.toggled, v51.range12]));
+    T(dev.name, 'charts', 'vendor grid sorts by a column; a sector opens its examples', v51.sorted && v51.sector > 0, JSON.stringify([v51.sorted, v51.sector]));
+    T(dev.name, 'exposure', 'the Mosca test lives on Your exposure; the button goes there', v51.mosca);
+    T(dev.name, 'exposure', 'fuller check: result, deadline, actions; stored; applies X and Y; clears', /Exposure: /.test(v51.res) && /deadline/i.test(v51.res) && /Five things/i.test(v51.res) && v51.stored && v51.x === 4 && v51.y === 3 && v51.cleared, v51.res.slice(0, 120) + JSON.stringify([v51.x, v51.y, v51.cleared]));
+    T(dev.name, 'exposure', 'Learn is a tab from tablet up and in the menu on phones', v51.learnTab === (dev.viewport.width >= 700) && v51.learnMenu === (dev.viewport.width < 700), JSON.stringify([v51.learnTab, v51.learnMenu]));
+    T(dev.name, 'clocks', 'the timeline is drawn at full width after coming back to Clocks', Math.abs(v51.tlW - v51.boxW) < 60, JSON.stringify([v51.tlW, v51.boxW]));
     // every dated chart runs at least to the current year and shows a Today line (they follow the date, not the code)
     const today = await page.evaluate(() => { const out = {}; [['trends','chartCollapse'],['trends','chartOutlook'],['plan','chartGantt'],['threats','chartVuln']].forEach(([v, id]) => { showView(v); const s = document.getElementById(id); out[id] = { x1: +(s && s.dataset.x1), line: !!(s && s.querySelector('line.today')), lab: [...(s ? s.querySelectorAll('text.ai5') : [])].some(t => t.textContent.includes(String(new Date().getUTCFullYear()))) }; }); return out; });
     for (const [id, o] of Object.entries(today)) T(dev.name, 'charts', `${id} runs to the current year with a Today line`, o.x1 > new Date().getUTCFullYear() && o.line && o.lab, JSON.stringify(o));
@@ -323,10 +359,17 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'removed', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  if (COMPARE) for (const [k, v] of Object.entries(texts)) {
-    const [a, b] = [v['/v3/'], v['/']];
-    let i = 0; while (i < a.length && a[i] === b[i]) i++;
-    T(k.split(' ')[0], 'compare', `${k.split(' ')[1]} reads the same as the live page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`);
+  // Nothing from the archived v3.5 page is lost: every piece of its words is somewhere on the new page (any tab;
+  // blocks have moved, e.g. the Mosca test to Your exposure). The panes must still read exactly the same.
+  if (COMPARE) for (const dev of DEVICES) {
+    const all = Object.entries(texts).filter(([k]) => k.startsWith(dev.name + ' ') && !k.includes('pane:')).map(([, v]) => (v['/'] || []).join(' ')).join(' ');
+    for (const [k, v] of Object.entries(texts).filter(([k]) => k.startsWith(dev.name + ' '))) {
+      if (k.includes('pane:')) { const [a, b] = [v['/v3/'], v['/']]; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+        T(dev.name, 'compare', `${k.split(' ')[1]} reads the same as the archived page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`); continue; }
+      if (!v['/v3/']) continue;
+      const lost = v['/v3/'].filter(t => !all.includes(t));
+      T(dev.name, 'compare', `${k.split(' ')[1]}: nothing from the archived page is lost`, lost.length === 0, lost.slice(0, 3).join(' | '));
+    }
   }
   // switchover: the old preview address forwards to the main page, keeping the tab in the address
   if (!ONLY) { const ctx = await browser.newContext(); const page = await ctx.newPage(); await page.goto(base + '/next/?tab=plan'); await page.waitForURL(u => !/\/next\//.test(u.pathname), { timeout: 5000 }).catch(() => {});
