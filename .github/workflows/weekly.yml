@@ -156,6 +156,9 @@ jobs:
           cp data/run.json /tmp/run.json
           cp -r /tmp/restored/. data/
           cp /tmp/run.json data/run.json
+          git diff --stat data/ || true
+          git diff -U0 data/vulns.json | head -80 || true
+          node -e "const r=require('./data/reword.json');console.log('reworded:',r.changes.map(c=>c.id).join(' '))" || true
       - name: Read, ask the AIs, check (first, so the catch-up jobs below can never use up its share of the cap)
         if: env.MODE != 'restore' && env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search' && env.MODE != 'readiness' && env.MODE != 'rescore' && env.MODE != 'research' && env.MODE != 'reword'
         env:
