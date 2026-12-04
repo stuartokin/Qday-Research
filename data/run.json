@@ -9,6 +9,43 @@
    "held": 0,
    "clockMoved": false,
    "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+   ],
+   "costGBP": 0.1119,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Research: 1 tasks; cost £0.11 (budget £1.00)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "research-search",
+     "in": 45344,
+     "out": 1002,
+     "searches": 3,
+     "costGBP": 0.1046
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 2240,
+     "out": 9,
+     "costGBP": 0.0073
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "research",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
     "claude-opus-5-5",
     "gpt-5",
     "claude-sonnet-5-5"
