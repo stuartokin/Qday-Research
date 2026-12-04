@@ -115,6 +115,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   optimised for laptop, phone, tablet and the Fold.
 - 2026-12-03 (Stuart): raise the monthly cap to £35 and finish Readiness now; back to £10 at switchover.
 - 2026-12-04 (Stuart): raise the monthly cap to £45.
+- 2026-12-04 (Stuart): raise the cap to £60 for December (the reword run used up £45).
   Clocks proofs approved.
 - 2026-12-03 (Stuart): spend about £6 to finish the source search now; happy to go over budget while building.
   Monthly cap raised to £20 (`agents/models.json`); set it back to £10 at switchover.
@@ -130,7 +131,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - **Quantum Observatory retirement (asked 4 Dec 2026):** replace its page with one pointing here, remove its hub
   card, archive the repo (read-only)? Waiting on Stuart.
 - **Cost cap:** the plan said back to £10 at switchover; Stuart raised it to £45 on 4 Dec 2026 while building.
-  Kept at £45 until he says otherwise.
+  Raised to £60 for December the same day; set it back to £10 in January unless he says otherwise.
 - **Sector trends:** need the weekly run to re-score sectors over time (no history yet).
 - UI proofs sent 4 Dec 2026 (Plan tab mock-up on five screens): plain sentence → Explain it → Tech details → Ask AI;
   tab names unchanged (Stuart). Earlier proposals: a plain sentence per section with details behind ⓘ, different layouts per

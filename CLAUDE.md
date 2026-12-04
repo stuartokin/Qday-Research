@@ -52,7 +52,7 @@ sentence by sentence, each sentence with its own checked quote (script) and a se
 `.github/workflows/weekly.yml` runs on Mondays (05:17 UTC): it reads papers, news and official pages, Claude finds
 evidence with quotes, `scripts/verify.mjs` checks every quote and figure word for word against the source, OpenAI gives
 a second opinion, both give a view of the clock (reviewed once every 28 days; preprints alone move it 3 months at most), and the results are committed to `data/` (only `data/` may change).
-Cost is estimated and capped at £10 a month (`agents/models.json`; raised to £45 while Stuart is building, from 4 Dec 2026). Switch off: `"paused": true` in `automation.json`
+Cost is estimated and capped at £10 a month (`agents/models.json`; raised to £60 for December 2026 while Stuart is building; back to £10 in January unless he says otherwise). Switch off: `"paused": true` in `automation.json`
 here or the master in stuartokin.github.io. Models, prices, sources and prompts live in `agents/`, never in code.
 How it works: `docs/KNOWLEDGE.md`, "The weekly run".
 
