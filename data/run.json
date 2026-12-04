@@ -12,6 +12,138 @@
     "claude-opus-5-5",
     "gpt-5"
    ],
+   "costGBP": 0.2515,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Research: 1 tasks; cost £0.25 (budget £1.00)."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 7441,
+     "out": 499,
+     "costGBP": 0.0318
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1505,
+     "out": 1190,
+     "costGBP": 0.011
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 7031,
+     "out": 459,
+     "costGBP": 0.0298
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1526,
+     "out": 1133,
+     "costGBP": 0.0106
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 7052,
+     "out": 486,
+     "costGBP": 0.0303
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1399,
+     "out": 657,
+     "costGBP": 0.0067
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 6601,
+     "out": 483,
+     "costGBP": 0.0289
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1284,
+     "out": 320,
+     "costGBP": 0.0038
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 6854,
+     "out": 414,
+     "costGBP": 0.0286
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1297,
+     "out": 488,
+     "costGBP": 0.0052
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 6901,
+     "out": 402,
+     "costGBP": 0.0285
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1519,
+     "out": 1820,
+     "costGBP": 0.0161
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 4014,
+     "out": 70,
+     "costGBP": 0.014
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1305,
+     "out": 621,
+     "costGBP": 0.0063
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "research",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5",
+    "gpt-5"
+   ],
    "costGBP": 0.258,
    "monthGBP": null,
    "capGBP": 1,

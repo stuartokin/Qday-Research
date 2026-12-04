@@ -625,6 +625,30 @@
    "company": "FBI IC3",
    "items": [
     {
+     "year": 2025,
+     "count": 3611,
+     "quote": "Ransomware 3,611 3,156 2,825",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "year": 2024,
+     "count": 3156,
+     "quote": "Ransomware 3,156 2,825 2,385",
+     "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
      "year": 2023,
      "count": 2825,
      "quote": "In 2023, the IC3 received 2,825 complaints identified as ransomware with adjusted losses of more than $59.6 million.",
@@ -661,6 +685,18 @@
      ]
     },
     {
+     "year": 2020,
+     "count": 2474,
+     "quote": "Ransomware 2,474 2,047 1,493",
+     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
      "year": 2019,
      "count": 2047,
      "quote": "In 2019, the IC3 received 2,047 complaints identified as ransomware with adjusted losses of over $8.9 million.",
@@ -677,20 +713,11 @@
     {
      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
      "item": {
-      "year": 2025,
-      "count": 3611,
-      "quote": "Ransomware 3,611 3,156 2,825"
-     },
-     "reason": "year 2025 not in the quote or the page date"
-    },
-    {
-     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
-     "item": {
       "year": 2024,
       "count": 3156,
       "quote": "Ransomware 3,611 3,156 2,825"
      },
-     "reason": "year 2024 not in the quote or the page date"
+     "reason": "year 2024 not in the quote, the page date or its address"
     },
     {
      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
@@ -699,16 +726,7 @@
       "count": 2825,
       "quote": "Ransomware 3,611 3,156 2,825"
      },
-     "reason": "year 2023 not in the quote or the page date"
-    },
-    {
-     "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
-     "item": {
-      "year": 2024,
-      "count": 3156,
-      "quote": "Ransomware 3,156 2,825 2,385"
-     },
-     "reason": "year 2024 not in the quote or the page date"
+     "reason": "year 2023 not in the quote, the page date or its address"
     },
     {
      "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
@@ -717,7 +735,7 @@
       "count": 2825,
       "quote": "Ransomware 3,156 2,825 2,385"
      },
-     "reason": "year 2023 not in the quote or the page date"
+     "reason": "year 2023 not in the quote, the page date or its address"
     },
     {
      "url": "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
@@ -726,7 +744,7 @@
       "count": 2385,
       "quote": "Ransomware 3,156 2,825 2,385"
      },
-     "reason": "year 2022 not in the quote or the page date"
+     "reason": "year 2022 not in the quote, the page date or its address"
     },
     {
      "url": "https://ic3.gov/annualreport/reports/2023_ic3report.pdf",
@@ -785,20 +803,11 @@
     {
      "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
      "item": {
-      "year": 2020,
-      "count": 2474,
-      "quote": "Ransomware 2,474 2,047 1,493"
-     },
-     "reason": "year 2020 not in the quote or the page date"
-    },
-    {
-     "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
-     "item": {
       "year": 2019,
       "count": 2047,
       "quote": "Ransomware 2,474 2,047 1,493"
      },
-     "reason": "year 2019 not in the quote or the page date"
+     "reason": "year 2019 not in the quote, the page date or its address"
     },
     {
      "url": "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
@@ -807,7 +816,7 @@
       "count": 1493,
       "quote": "Ransomware 2,474 2,047 1,493"
      },
-     "reason": "year 2018 not in the quote or the page date"
+     "reason": "year 2018 not in the quote, the page date or its address"
     }
    ],
    "tried": [
