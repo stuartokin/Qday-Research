@@ -123,6 +123,31 @@ The AIs are asked for the same format (RULES.md rule 11).
   (only when `research.tasks` has data); `rsItem` builds the side-panel items.
 - Mode `research` in the workflow runs every task (`--all`) at the budget given; the full run does those due.
 
+### Version 5.9.0: the rewording pass — `scripts/reword.mjs`, mode `reword`
+- **Why:** most "partly checked" claims say more than their sources (extra detail, our own judging words, several
+  facts or papers in one claim). Searching for more quotes did not help (4 Dec 2026), so the claims are rewritten to
+  say no more than their sources.
+- **Which:** fact claims that are `partial` or `quote-missing` and whose words can be written back
+  (`editable(c, data)`): plain string fields (vendors `prod`/`crypto`, orgs `what`, attacks `method`/`impact`, vulns
+  `affects`/`desc`, evidence `claim`, deadlines `what`, model `ncsc[].info`, const/cycle/mg-fw `d`, rec-topics `t`,
+  plain `text.json` strings), regulation milestones and gantt marks after their fixed start (`"2030: "`). Page HTML in
+  `text.json`, Stack components, sizes and Trends points are not (23 claims). Order: `ORDER` (vendors first).
+- **How:** Claude (effort `reword.effort` in `agents/models.json`, four claims a call) gets each claim and passages of
+  its own sources (`passages` from claims-backfill) and returns sentences ("parts"), each with a source number and
+  an exact quote, plus what it left out. `checkRewrite` (the script): quote on the whole page word for word, every
+  figure and every name or version containing a digit in the sentence also in its quote, no markup, not much longer
+  than the original, a fixed start's figures in some quote. Then OpenAI (`agents/prompts/reword-check.md`) judges
+  each sentence against its quote and whether the whole misleads against the original. Any failure: one more try with
+  the reasons; a second failure leaves the claim as it was (listed in `data/reword.json` `notDone`).
+- **Writing back:** `apply` writes the new words into the data file (each file keeps its indentation), the register
+  is rebuilt, and `attach` gives the claim `parts` (text, url, title, quote, quoteBy, status, checked), `partsHash`
+  and `reworded`. `claimStatus` treats a claim whose parts are all confirmed for its present words (`partsHash ===
+  textHash`) as confirmed. `sources-check.mjs` re-checks every part's quote weekly (temporary failures keep the last
+  good result, as for sources). `data/reword.json` keeps before, after, left out and the parts, newest first.
+- **Page:** `chk()` shows each part's quote and link ("each sentence against its own source"), and "Reworded on …";
+  `bestSrc` returns the first part for tips.
+- **Cost:** about £0.02–0.04 a claim. Run by hand: mode `reword`, budget, optional `only` = data files.
+
 ### Version 5.8.0: after the expert review
 - **Clock cadence** (`scripts/clock.mjs`, `scripts/weekly.mjs` step 4): `reviewDue(positions, today, rules)` says
   whether `rules.minDaysBetweenReviews` (28) have passed since the last `kind: 'ai'` position; if not, the run notes

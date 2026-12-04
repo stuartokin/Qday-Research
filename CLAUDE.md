@@ -44,6 +44,8 @@ official sources only; a change needs both AIs), Stack gauges (`data/stack.json`
 CISA KEV, no AI; settings `agents/vulns.json`), `scripts/takeaways.mjs` ("This week" per tab; `agents/takeaways.json`), `scripts/rescore.mjs` (vendor scores by both AIs, agreed parts only; mode `rescore` by hand), `scripts/share-image.mjs` (weekly LinkedIn image, no AI), `scripts/research.mjs` (Stage 4: other countries' official milestones, promised vs delivered, post-quantum traffic; tasks in `agents/research.json`, mode `research` by hand).
 All AI text is labelled, checked by script (quotes word for word, figures in the quotes) and second-opinioned.
 Deep search (mode `deep`, by hand, `agents/deep.json`): one web search per topic since a date, through the same checks.
+Rewording (mode `reword`, by hand, `scripts/reword.mjs`, 5.9.0): claims that say more than their sources are rewritten
+sentence by sentence, each sentence with its own checked quote (script) and a second AI's agreement; log in `data/reword.json`.
 
 ## Automation: the weekly run
 

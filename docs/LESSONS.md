@@ -148,4 +148,7 @@
     page timed out (504); both turned confirmed claims into withdrawn ones and hid them. Temporary failures now keep
     the last good result for 28 days. Also: more AI quote-searching does not lift "partly checked" claims; they say
     more than their sources, so reword them or find better sources.
+56. **When a claim says more than its source, fix the claim, not the search** (4 Dec 2026). Rewrite it sentence by
+    sentence, each sentence with its own quote, and let a script and a second AI check each one; keep the old words
+    in a log so nothing is lost silently.
 
