@@ -70,8 +70,8 @@ test('searchAll asks in batches and leaves claims for next time when the budget 
   assert.ok(claims.every(c => c.status === 'withdrawn'));
 });
 
-test('the page hides withdrawn claims: blank fields, drop list items, cut words (next/withdraw.js)', () => {
-  const ctx = {}; vm.runInNewContext(fs.readFileSync(new URL('../next/withdraw.js', import.meta.url), 'utf8'), ctx);
+test('the page hides withdrawn claims: blank fields, drop list items, cut words (withdraw.js)', () => {
+  const ctx = {}; vm.runInNewContext(fs.readFileSync(new URL('../withdraw.js', import.meta.url), 'utf8'), ctx);
   const data = {
     'vendors.json': [{ n: 'A', prod: 'p', crypto: 'c' }],
     'collapse.json': { required: [{ x: 1 }, { x: 2 }, { x: 3 }] },

@@ -7,6 +7,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   (£3.15): 12 new items, first Trends point (Alice & Bob, cat qubits), three Plan deadlines, clock moved to Dec 2037.
 - 2026-12-04: Version 4.0.1: dates as "8 Jan 2034" everywhere; deep search fixed (page dates, 10 searches, 12
   topics) and run again; Stack bracketed ids accepted.
+- 2026-12-04: **Version 5.0.0 — switchover (plan step 7).** The rebuild is the main page; `/next/` forwards;
+  v3.5 archived at `/v3/`. Ticker, header Q-Day chip, Plan per country, Readiness by sector. Hub: Q-Day is the
+  lead card, badges removed.
 - 2026-12-04: Version 4.0.0 of `/next/`: Clocks timeline with animation and Mosca on it; version footer; "How this
   works" in the menu; Trends new points and "What's changed" from the weekly run; Plan "Deadline changes since July";
   deep search mode; tablet and Fold in the page tests.
@@ -79,7 +82,12 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- **LinkedIn link (4 Dec 2026):** link the preview (`/next/`) or switch over first (plan step 7)?
+- **LinkedIn link:** done by switching over; link https://stuartokin.github.io/Qday-Research/.
+- **Quantum Observatory retirement (asked 4 Dec 2026):** replace its page with one pointing here, remove its hub
+  card, archive the repo (read-only)? Waiting on Stuart.
+- **Cost cap:** the plan said back to £10 at switchover; Stuart raised it to £45 on 4 Dec 2026 while building.
+  Kept at £45 until he says otherwise.
+- **Sector trends:** need the weekly run to re-score sectors over time (no history yet).
 - UI proofs sent 4 Dec 2026 (Plan tab mock-up on five screens): plain sentence → Explain it → Tech details → Ask AI;
   tab names unchanged (Stuart). Earlier proposals: a plain sentence per section with details behind ⓘ, different layouts per
   device, and every chart's years following today's date (the Threats chart stops at an earlier year).

@@ -1,9 +1,9 @@
-// Smoke test: loads the page (and, while the rebuild is in progress, compares /next/ with the live page)
+// Smoke test: loads the page (and compares / with the archived v3.5 page at /v3/)
 // on a laptop and a phone. Checks: no script errors, never wider than the screen, every tab draws,
 // the Mosca test answers, and (compare mode) every tab shows the same words as the original.
 //
-//   node tests/smoke.js                  test / and /next/, and compare them
-//   node tests/smoke.js --only=/next/    test one path
+//   node tests/smoke.js                  test /v3/ and /, and compare them
+//   node tests/smoke.js --only=/        test one path
 //
 // Needs Playwright (in CI: npm i playwright; in a cloud session: NODE_PATH=$(npm root -g)).
 const { chromium } = require('playwright');
@@ -12,10 +12,10 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
 const ONLY = arg('only');
-// '/next/' is compared with the live page using the ORIGINAL clock (so the comparison still proves that moving the
-// data out changed nothing); '/next/?live' is the same page on the real data the weekly run writes.
-const PATHS = ONLY ? [ONLY] : ['/', '/next/', '/next/?live'];
-const COMPARE = PATHS.includes('/') && PATHS.includes('/next/');
+// '/' is compared with the live page using the ORIGINAL clock (so the comparison still proves that moving the
+// data out changed nothing); '/?live' is the same page on the real data the weekly run writes.
+const PATHS = ONLY ? [ONLY] : ['/v3/', '/', '/?live'];
+const COMPARE = PATHS.includes('/v3/') && PATHS.includes('/');
 const DEVICES = [
   { name: 'laptop', viewport: { width: 1440, height: 900 } },
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -66,7 +66,7 @@ const tabText = page => page.evaluate(() => {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       page.on('console', m => { if (m.type() === 'error' && !/favicon|\.mp4/.test(m.text())) errors.push(m.text()); });
-      if (COMPARE && p === '/next/') {
+      if (COMPARE && p === '/') {
         const clk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'clock.json'), 'utf8')); clk.positions = clk.positions.slice(0, 1);
         await page.route('**/data/clock.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(clk) }));
         await page.route('**/data/signals.json', r => r.fulfill({ contentType: 'application/json', body: '{"signals":[]}' }));
@@ -78,17 +78,17 @@ const tabText = page => page.evaluate(() => {
       await page.goto(base + p); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(600);
       await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
-      if ((await page.evaluate(() => typeof window.niceDateStr)) !== 'function') await page.addScriptTag({ path: path.join(ROOT, 'next', 'dates.js') });
+      if ((await page.evaluate(() => typeof window.niceDateStr)) !== 'function') await page.addScriptTag({ path: path.join(ROOT, 'dates.js') });
       T(dev.name, p, 'page starts', await page.evaluate(() => typeof window.showView === 'function'));
       for (const t of TABS) {
         await page.evaluate(t => showView(t), t); await page.waitForTimeout(500);
         const counts = await page.evaluate(ids => Object.fromEntries(Object.keys(ids).map(id => [id, (document.getElementById(id) || { childElementCount: -1 }).childElementCount])), DRAWN[t]);
-        const short = Object.entries(DRAWN[t]).filter(([id, n]) => counts[id] < n && !(p === '/' && counts[id] === -1));   // new parts exist only in /next/
+        const short = Object.entries(DRAWN[t]).filter(([id, n]) => counts[id] < n && !(p === '/v3/' && counts[id] === -1));   // new parts exist only in the new page
         T(dev.name, p, `${t} draws`, short.length === 0, JSON.stringify(counts));
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         T(dev.name, p, `${t} not wider than the screen`, wide <= 1, `${wide}px`);
         (texts[`${dev.name} ${t}`] ||= {})[p] = await tabText(page);
-        if (p !== '/') {   // every date reads "8 Jan 2034" or "Jan 2034" (quotes, source titles and model names stay exact)
+        if (p !== '/v3/') {   // every date reads "8 Jan 2034" or "Jan 2034" (quotes, source titles and model names stay exact)
           const odd = await page.evaluate(() => { const out = [], w = document.createTreeWalker(document.querySelector('.view.active'), NodeFilter.SHOW_TEXT);
             const r = /\b\d{4}-\d{2}(-\d{2})?\b|\bSept\b|\b(January|February|March|April|June|July|August|September|October|November|December)\s+(\d{1,2},\s*)?\d{4}/;
             for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('q,blockquote,a,code,script,style')) continue;
@@ -110,7 +110,7 @@ const tabText = page => page.evaluate(() => {
     }
   }
   // The clock after it has moved (made-up data): motion, labels, signals, Mosca notice, escaping.
-  if (PATHS.includes('/next/')) {
+  if (PATHS.includes('/')) {
     const ctx = await browser.newContext({ viewport: DEVICES[0].viewport });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -124,63 +124,63 @@ const tabText = page => page.evaluate(() => {
     await page.route('**/data/takeaways.json', r => r.fulfill({ path: path.join(__dirname, 'fixtures', 'takeaways-moved.json') }));
     // a reader who last saw the original, with answers that flip when Q-Day moves earlier
     await page.addInitScript(() => localStorage.setItem('qday_mosca', JSON.stringify({ '7,5,weighted': { pos: '2026-07-16', exposed: false } })));
-    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function');
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.showView === 'function');
     await page.evaluate(() => closeWelcome());
     const m = await page.evaluate(() => { const b = document.getElementById('motion'); const rb = b.querySelector('.mopsbtn'); if (rb) rb.click();   // the reasoning sits behind a button
       return { text: b.innerText, html: b.innerHTML, label: document.getElementById('qScenarioLabel').textContent, links: [...b.querySelectorAll('a')].map(a => a.getAttribute('href')) }; });
-    T('moved', '/next/', 'motion says how far and which way', /6 months earlier than the original/.test(m.text), m.text.slice(0, 160));
-    T('moved', '/next/', 'AI opinions shown with the label and both models', m.text.includes('AI opinion, not a forecast') && m.text.includes('test-model-a') && m.text.includes('test-model-b'));
-    T('moved', '/next/', 'clock counts to the latest position', m.label === 'Most likely', m.label);
-    T('moved', '/next/', 'why it moved lists the signal', m.text.includes('TEST signal'));
-    T('moved', '/next/', 'AI text cannot add markup or script links', !/<script|<img/i.test(m.html) && !m.links.some(h => /^javascript:/i.test(h)), JSON.stringify(m.links));
+    T('moved', '/', 'motion says how far and which way', /6 months earlier than the original/.test(m.text), m.text.slice(0, 160));
+    T('moved', '/', 'AI opinions shown with the label and both models', m.text.includes('AI opinion, not a forecast') && m.text.includes('test-model-a') && m.text.includes('test-model-b'));
+    T('moved', '/', 'clock counts to the latest position', m.label === 'Most likely', m.label);
+    T('moved', '/', 'why it moved lists the signal', m.text.includes('TEST signal'));
+    T('moved', '/', 'AI text cannot add markup or script links', !/<script|<img/i.test(m.html) && !m.links.some(h => /^javascript:/i.test(h)), JSON.stringify(m.links));
     const mv = await page.evaluate(() => { const x = document.getElementById('mX'), y = document.getElementById('mY'); x.value = 7; y.value = 5; x.dispatchEvent(new Event('input')); const n = document.getElementById('moscaMoved'); return { hidden: n.hidden, text: n.textContent }; });
-    T('moved', '/next/', 'Mosca says the answer changed because Q-Day moved', !mv.hidden && mv.text.includes('Q-Day moved'), JSON.stringify(mv));
+    T('moved', '/', 'Mosca says the answer changed because Q-Day moved', !mv.hidden && mv.text.includes('Q-Day moved'), JSON.stringify(mv));
     // Source badges: a confirmed claim shows its checked quote (escaped); the Sources pane explains the checks
     const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'claims.json'), 'utf8'));
     const c0 = reg.claims.find(c => c.id === 'vendors.json:[0].crypto');
     c0.status = 'confirmed'; c0.sources = [{ ...c0.sources[0], status: 'confirmed', quote: 'TEST quote <img src=x onerror=alert(1)>', checked: '2026-12-04' }];
     await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
-    await page.goto(base + '/next/'); await page.waitForTimeout(800);
+    await page.goto(base + '/'); await page.waitForTimeout(800);
     await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('vendors'); showVendInfo(vendors[0].n); });
     const b = await page.evaluate(() => { const x = [...document.querySelectorAll('#vendInfo .chk-ok')].find(e => /TEST quote/.test(e.textContent)); return x ? { text: x.textContent, imgs: x.querySelectorAll('img').length } : null; });
-    T('moved', '/next/', 'a confirmed claim shows its checked quote', !!b && /TEST quote/.test(b.text), JSON.stringify(b));
-    T('moved', '/next/', 'quotes are escaped', !!b && b.imgs === 0);
+    T('moved', '/', 'a confirmed claim shows its checked quote', !!b && /TEST quote/.test(b.text), JSON.stringify(b));
+    T('moved', '/', 'quotes are escaped', !!b && b.imgs === 0);
     const sp = await page.evaluate(() => { open_('sources'); const t = document.getElementById('paneBody').textContent; close_(); return t; });
-    T('moved', '/next/', 'Sources pane explains the checks', /How the sources are checked/.test(sp) && /claims:/.test(sp), sp.slice(0, 120));
+    T('moved', '/', 'Sources pane explains the checks', /How the sources are checked/.test(sp) && /claims:/.test(sp), sp.slice(0, 120));
     // Step 5: threats timeline, vendor verdict with history and "under review", Stack views; all escaped and labelled
     const th = await page.evaluate(() => { showView('threats'); const b = document.getElementById('threatFeed'); b.querySelectorAll('.tfi').forEach(r => r.click());   // one line each: a tap opens the detail
       return { text: b.innerText, imgs: b.querySelectorAll('img').length, rpt: [...b.querySelectorAll('a.rpt')].map(a => a.href) }; });
-    T('moved', '/next/', 'Threats timeline lists the threat with its AI line, labelled', /Attack on post-quantum algorithms/.test(th.text) && /TEST meaning/.test(th.text) && /AI opinion/.test(th.text), th.text.slice(0, 200));
-    T('moved', '/next/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 1 && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
+    T('moved', '/', 'Threats timeline lists the threat with its AI line, labelled', /Attack on post-quantum algorithms/.test(th.text) && /TEST meaning/.test(th.text) && /AI opinion/.test(th.text), th.text.slice(0, 200));
+    T('moved', '/', 'Threats: AI text escaped; "Report an error" opens a GitHub issue', th.imgs === 0 && th.rpt.length === 1 && /github\.com\/stuartokin\/Qday-Research\/issues\/new\?title=/.test(th.rpt[0]), JSON.stringify(th.rpt));
     const tk = await page.evaluate(() => { showView('trends'); const b = document.querySelector('#view-trends .aitk'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, links: b.querySelectorAll('sup a').length, others: document.querySelectorAll('.aitk').length } : null; });
-    T('moved', '/next/', 'this week\'s takeaway at the top of the tab, cited, labelled with both models, escaped', !!tk && /TEST takeaway sentence/.test(tk.text) && /AI-written TEST label/.test(tk.text) && /test-model-b/.test(tk.text) && tk.links === 1 && tk.imgs === 0 && tk.others === 1, JSON.stringify(tk).slice(0, 200));
+    T('moved', '/', 'this week\'s takeaway at the top of the tab, cited, labelled with both models, escaped', !!tk && /TEST takeaway sentence/.test(tk.text) && /AI-written TEST label/.test(tk.text) && /test-model-b/.test(tk.text) && tk.links === 1 && tk.imgs === 0 && tk.others === 1, JSON.stringify(tk).slice(0, 200));
     const how = await page.evaluate(() => { open_('menu'); const m = document.getElementById('paneBody').textContent; open_('methodology'); const t = document.getElementById('paneBody').textContent; close_(); return { menu: /How this works/.test(m), pane: /How this works/.test(t) && /Every week/.test(t) && /Methodology/.test(t) }; });
-    T('moved', '/next/', '"How this works" in the menu and at the top of the methodology pane', how.menu && how.pane, JSON.stringify(how));
+    T('moved', '/', '"How this works" in the menu and at the top of the methodology pane', how.menu && how.pane, JSON.stringify(how));
     const nv = await page.evaluate(() => { const c = document.querySelector('#vulnList .vuln[data-k="CVE-2026-99999"]'); return { card: c ? c.textContent : null, html: c ? c.innerHTML : '', unscored: !!document.querySelector('#vulnList .vuln[data-k="CVE-2026-99998"]') }; });
-    T('moved', '/next/', 'new vulnerabilities from NVD/KEV listed, marked new, escaped; unscored ones left off', !!nv.card && /exploited \(CISA KEV\)/.test(nv.card) && !/<img|<script/i.test(nv.html) && !nv.unscored, JSON.stringify(nv).slice(0, 200));
+    T('moved', '/', 'new vulnerabilities from NVD/KEV listed, marked new, escaped; unscored ones left off', !!nv.card && /exploited \(CISA KEV\)/.test(nv.card) && !/<img|<script/i.test(nv.html) && !nv.unscored, JSON.stringify(nv).slice(0, 200));
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
-    T('moved', '/next/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
-    T('moved', '/next/', 'vendor verdict escaped', !!vv && vv.imgs === 0);
+    T('moved', '/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
+    T('moved', '/', 'vendor verdict escaped', !!vv && vv.imgs === 0);
     const rd = await page.evaluate(() => { const b = document.querySelector('#vendInfo .rblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, orig: !!b.querySelector('details.rorig'), links: b.querySelectorAll('.rlist a').length } : null; });
-    T('moved', '/next/', 'Readiness: checked sentences with their pages, stage, review note, label; original kept underneath', !!rd && /TEST product sentence/.test(rd.text) && /in use/.test(rd.text) && /TEST stage under review/.test(rd.text) && /AI-written TEST label/.test(rd.text) && rd.orig, JSON.stringify(rd).slice(0, 300));
-    T('moved', '/next/', 'Readiness text escaped', !!rd && rd.imgs === 0);
+    T('moved', '/', 'Readiness: checked sentences with their pages, stage, review note, label; original kept underneath', !!rd && /TEST product sentence/.test(rd.text) && /in use/.test(rd.text) && /TEST stage under review/.test(rd.text) && /AI-written TEST label/.test(rd.text) && rd.orig, JSON.stringify(rd).slice(0, 300));
+    T('moved', '/', 'Readiness text escaped', !!rd && rd.imgs === 0);
     const ov = await page.evaluate(() => { showOrgInfo(orgs[0].n); return (document.querySelector('#orgInfo .vblock') || {}).textContent || ''; });
-    T('moved', '/next/', 'organisation without a verdict says so', /Not judged by the weekly run yet/.test(ov), ov.slice(0, 80));
+    T('moved', '/', 'organisation without a verdict says so', /Not judged by the weekly run yet/.test(ov), ov.slice(0, 80));
     const sv = await page.evaluate(() => { showView('stack'); return document.getElementById('stack').textContent; });
-    T('moved', '/next/', 'Stack shows both AIs\' views, labelled', /test-model-a/.test(sv) && /TEST stack why/.test(sv) && /AI opinion/.test(sv), sv.slice(0, 120));
+    T('moved', '/', 'Stack shows both AIs\' views, labelled', /test-model-a/.test(sv) && /TEST stack why/.test(sv) && /AI opinion/.test(sv), sv.slice(0, 120));
     // Sources shown where the claims are: under the charts, on Plan milestones, in Learn
     const sr = await page.evaluate(() => { showView('trends'); const t = document.getElementById('chartCollapseSrc'); showView('plan'); const g = document.getElementById('chartGanttSrc');
       return { trends: t ? t.querySelectorAll('a').length : -1, gantt: g ? g.querySelectorAll('a').length : -1, regs: document.querySelectorAll('#regs .milestone .chkm').length, nodes: document.querySelectorAll('#nodes .chkm').length }; });
-    T('moved', '/next/', 'checked sources linked under the Trends and Plan charts, and on milestones', sr.trends > 0 && sr.gantt > 0 && sr.regs > 0 && sr.nodes > 0, JSON.stringify(sr));
-    T('moved', '/next/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
+    T('moved', '/', 'checked sources linked under the Trends and Plan charts, and on milestones', sr.trends > 0 && sr.gantt > 0 && sr.regs > 0 && sr.nodes > 0, JSON.stringify(sr));
+    T('moved', '/', 'no script errors or pop-ups', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
   // Step 5 parts on a phone, with long model names: never wider than the screen
-  if (PATHS.includes('/next/')) {
+  if (PATHS.includes('/')) {
     const ctx = await browser.newContext({ viewport: DEVICES[1].viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
     for (const [f, fx] of [['signals', 'signals-moved'], ['verdicts', 'verdicts-moved'], ['stack', 'stack-moved'], ['clock', 'clock-moved'], ['readiness', 'readiness-moved'], ['takeaways', 'takeaways-moved']]) await page.route(`**/data/${f}.json`, r => r.fulfill({ path: path.join(__dirname, 'fixtures', fx + '.json') }));
-    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function'); await page.evaluate(() => closeWelcome());
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.showView === 'function'); await page.evaluate(() => closeWelcome());
     for (const [t, act] of [['trends', ''], ['threats', ''], ['vendors', "showVendInfo('Cloudflare')"], ['stack', "document.querySelectorAll('#stack .comp').forEach(c => toggleCard(c))"]]) {
       await page.evaluate(([t, act]) => { showView(t); if (act) eval(act); }, [t, act]); await page.waitForTimeout(300);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -190,11 +190,11 @@ const tabText = page => page.evaluate(() => {
     await ctx.close();
   }
   // The clock timeline: drawn, every label inside the picture, the Mosca bar, no motion when the reader asks for none
-  if (PATHS.includes('/next/')) for (const dev of DEVICES) for (const motion of ['no-preference', 'reduce']) {
+  if (PATHS.includes('/')) for (const dev of DEVICES) for (const motion of ['no-preference', 'reduce']) {
     const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1, reducedMotion: motion });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(600); await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
     const tag = motion === 'reduce' ? 'clock, reduced motion' : 'clock';
     if (motion === 'reduce') {
@@ -226,7 +226,7 @@ const tabText = page => page.evaluate(() => {
     await ctx.close();
   }
   // New evidence from the weekly run (made-up): Trends points and log, the Plan's deadline list, escaping
-  if (PATHS.includes('/next/')) for (const dev of [DEVICES[0], DEVICES[3]]) {
+  if (PATHS.includes('/')) for (const dev of [DEVICES[0], DEVICES[3]]) {
     const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1 });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -237,7 +237,7 @@ const tabText = page => page.evaluate(() => {
       { id: 's3', date: '2026-11-01', dateApprox: 'month', direction: 'none', kind: 'deadline', title: 'A new deadline', summary: 's', source: src(3) },
     ];
     await page.route('**/data/signals.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ signals: sig }) }));
-    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(600); await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); showView('trends'); });
     await page.waitForTimeout(300);
     const r = await page.evaluate(() => ({ pts: document.querySelectorAll('#chartCollapse rect.ai5').length, log: document.querySelectorAll('#changelog .logitem.new').length,
@@ -291,7 +291,7 @@ const tabText = page => page.evaluate(() => {
     await ctx.close();
   }
   // Every claim without a confirmed or partly confirmed source removed at once: the page must still work
-  if (PATHS.includes('/next/')) for (const dev of DEVICES) {
+  if (PATHS.includes('/')) for (const dev of DEVICES) {
     const ctx = await browser.newContext({ viewport: dev.viewport, isMobile: dev.isMobile, hasTouch: dev.hasTouch, deviceScaleFactor: dev.deviceScaleFactor || 1 });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -300,7 +300,7 @@ const tabText = page => page.evaluate(() => {
     const loaded = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'manifest.json'), 'utf8')).files.map(f => f.file));
     const n = reg.claims.filter(c => c.status === 'withdrawn' && loaded.has(c.file)).length;   // the rest are for the weekly run only
     await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
-    await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(600); await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
     const hidden = await page.evaluate(() => (window.WITHDRAWN || []).length);
     T(dev.name, 'removed', `the ${n} unconfirmed claims are hidden`, hidden === n, `${hidden} hidden`);
@@ -324,10 +324,15 @@ const tabText = page => page.evaluate(() => {
     await ctx.close();
   }
   if (COMPARE) for (const [k, v] of Object.entries(texts)) {
-    const [a, b] = [v['/'], v['/next/']];
+    const [a, b] = [v['/v3/'], v['/']];
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
     T(k.split(' ')[0], 'compare', `${k.split(' ')[1]} reads the same as the live page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`);
   }
+  // switchover: the old preview address forwards to the main page, keeping the tab in the address
+  if (!ONLY) { const ctx = await browser.newContext(); const page = await ctx.newPage(); await page.goto(base + '/next/?tab=plan'); await page.waitForURL(u => !/\/next\//.test(u.pathname), { timeout: 5000 }).catch(() => {});
+    const u = new URL(page.url()); T('laptop', 'moved', '/next/ forwards to the main page, keeping the tab', u.pathname === '/' && u.searchParams.get('tab') === 'plan', page.url());
+    await page.goto(base + '/v3/'); T('laptop', 'moved', '/v3/ keeps the old page, marked archived', /Archived: version 3\.5/.test(await page.textContent('body')));
+    await ctx.close(); }
   await browser.close(); srv.close();
   console.log(`${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

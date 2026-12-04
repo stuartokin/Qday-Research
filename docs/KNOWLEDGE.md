@@ -11,7 +11,13 @@ components), **Plan** (regulator milestones, global deadlines, NCSC plan, NIST s
 **Learn** (eight interactive steps). A ⋮ menu opens drawer panes: tour, intro video, share, copy link, glossary,
 change log, author, reference and sources (methodology, estimate, evidence, HNDL, vendor methodology).
 
-## Two versions side by side (until switchover)
+## The page and the archive (switchover 4 Dec 2026, version 5.0.0)
+
+The rebuild is now the main page (files at the root: `index.html`, `app.js`, `dash.js`, `dash.css`, `dates.js`,
+`withdraw.js`). `next/index.html` only forwards to `../`, keeping `?tab=`. The old v3.5 page is at `v3/index.html`
+with an Archived banner. The table below is the history of how the two ran side by side; read `next/x` as `x`.
+
+### Before switchover: two versions side by side
 
 | Path | What | Files |
 |---|---|---|
@@ -102,6 +108,20 @@ The AIs are asked for the same format (RULES.md rule 11).
 - Dates on charts: `NOW_Y` (today as a fractional year), `QWIN` (clock earliest, latest, likely), `yearTicks`,
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
+
+### Ticker, header chip, Plan by country, sectors (version 5.0.0) — `dash.js`
+- **Ticker** (`buildTicker`, `#ticker`, first child of `.appmain`): items from `takeaways.tabs[tab].sentences`
+  (kind "This week", first cited source) and the newest signals mapped to a tab by kind (`TK_TAB`: attack→threats,
+  deadline→plan, the rest→trends; Clocks shows all). Badges `tkKind_*`, NEW within 7 days. CSS marquee (the list
+  twice, `translateX(-50%)`, speed from width); `.still` (no animation, swipe/scroll) under 700px or reduced motion.
+  `showView` is wrapped to rebuild it. The per-tab `.aitk` is hidden until "Read all" (`.tkshow`).
+- **Header chip** (`buildChip`, `#qChip`, `#qPop`): rebuilt whenever `buildAnswer` runs (scenario changes); the
+  panel copies `#qAnswer`'s HTML. `#qAnswer` and the lede are hidden on Clocks but kept (tests read them); from
+  1200px `.htag` holds the title and `.hero-head` is hidden.
+- **Plan** (`planPlain` in `app.js`): everything follows `_raceSel` (a region or `all`); `raceSel` redraws both.
+- **Sectors** (`drawSectors`, replaces `drawOrgs`; `showOrgExample` replaces `showOrgInfo`): sector bar = median of
+  `orgs.json` scores in the sector, line = range; examples list under the chart. The compare test skips this card
+  and the Readiness heading, which were redesigned on purpose.
 
 ### The dashboard layer (4 Dec 2026, version 4.2.0) — `next/dash.js`, `next/dash.css`
 - Loaded by the loader in `next/index.html` after `app.js` (same `?v=` version). It adds, never removes: each tab gets
@@ -274,4 +294,4 @@ the original clock; `/next/?live` on the real data; a made-up moved clock), `fig
 
 GitHub Pages from `main`, repo root, at `https://horizonqltd.com/Qday-Research/` (capital letters matter: Pages
 addresses are case-sensitive). `.nojekyll` so files are served as they are. Videos `QDayDemo.mp4`,
-`QDayIntro.mp4` sit at the root; `/next/` points to them with `../`.
+`QDayIntro.mp4` sit at the root; `/v3/` points to them with `../`.

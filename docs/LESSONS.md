@@ -82,3 +82,11 @@
     nearly three times size: huge labels, little information. Cap the drawing's width on big screens, or draw wider.
 32. **Rearrange with CSS grid, not by moving elements** (4 Dec 2026). The compare-with-live test reads the page's
     words in order; `grid-auto-flow: dense` puts two blocks side by side without changing that order.
+33. **A later stylesheet beats an earlier media query** (4 Dec 2026). `dash.css` loads after the page's own styles,
+    so its unconditional two-column Plan grid overrode the page's "one column under 900px" and squeezed the Fold.
+    Put layout overrides in the later file inside the same media range.
+34. **Top-level `let` is not on `window`** (4 Dec 2026). `window.clockNow` was undefined although `clockNow` worked in
+    every script; the header chip silently didn't draw. Test with `typeof name`, not `window.name`.
+35. **Switch over by moving files, then forward the old address** (4 Dec 2026). `/next/` became `/` with `git mv`;
+    `next/index.html` is now a redirect that keeps `?tab=`; the old page lives on at `/v3/` (asset paths fixed with
+    `../`, not `<base>`, which would have broken its `#` links). The compare test now checks `/` against `/v3/`.

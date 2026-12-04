@@ -1144,7 +1144,7 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
 function setFooters(last){const v=TX('appVersion'),d=last?fmt(last):'';
   document.querySelectorAll('.verfoot').forEach(x=>x.textContent=fillTX(d?'footVersion':'footVersionNoRun',{v,d}));}
 setFooters(null);
-fetch((document.documentElement.dataset.data||'../data/')+'run.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const r=(j.runs||[])[0];if(r&&r.date)setFooters(r.date);}).catch(()=>{});
+fetch((document.documentElement.dataset.data||'data/')+'run.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const r=(j.runs||[])[0];if(r&&r.date)setFooters(r.date);}).catch(()=>{});
 if($('howMenuLbl'))$('howMenuLbl').textContent=TX('howItWorksLink');
 if(panes.applog&&TX('applogVersion')){const al=panes.applog;panes.applog=()=>al().replace('<div class="chglist">',fillTX('applogVersion',{v:TX('appVersion'),d:TX('appVersionDate')})+'<div class="chglist">');}
 [['qtlHead','tlHead'],['qReplay','tlReplay'],['moscaCta','moscaCta']].forEach(([i,k])=>{const e=$(i);if(e)e.textContent=TX(k);});

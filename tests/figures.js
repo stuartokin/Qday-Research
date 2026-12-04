@@ -1,5 +1,5 @@
 // "No figures in code" (Stuart, 3 Dec 2026): every number, year and date belongs in data/, with its source.
-// Scans the words in next/app.js (string and template text only, not code) and next/index.html (text and
+// Scans the words in app.js (string and template text only, not code) and index.html (text and
 // labels, not styles or icons) for figures: years, numbers with units, percentages, thousands.
 //
 // It is a ratchet while the rebuild is in progress: tests/figures-baseline.json lists the figures still in
@@ -49,7 +49,7 @@ function fromHtml(file) {
   return [...snippets(text, 'index.html'), ...snippets(labels, 'index.html label')];
 }
 
-const now = [...fromJs(path.join(ROOT, 'next', 'app.js')), ...fromJs(path.join(ROOT, 'next', 'dash.js')), ...fromHtml(path.join(ROOT, 'next', 'index.html'))];
+const now = [...fromJs(path.join(ROOT, 'app.js')), ...fromJs(path.join(ROOT, 'dash.js')), ...fromHtml(path.join(ROOT, 'index.html'))];
 if (process.argv.includes('--update')) {
   const old = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')).figures : null;
   const added = old ? now.filter(x => !old.includes(x)) : [];

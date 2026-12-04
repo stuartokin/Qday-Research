@@ -4,22 +4,22 @@ This repo is **Q-Day Observatory**: what breaking RSA and elliptic-curve cryptog
 Owner: Stuart Okin (GitHub `stuartokin`). Live: https://stuartokin.github.io/Qday-Research/ (GitHub Pages from `main`, no build step).
 It appears as a card on the hub, HorizonQ Observatories (https://stuartokin.github.io/).
 
-## Being rebuilt (from 3 Dec 2026)
+## Rebuilt (switched over 4 Dec 2026)
 
-Read **`docs/PLAN-REBUILD.md`** first: Q-Day Research is being rebuilt to update itself weekly from sourced
-evidence and labelled AI opinion (Claude and OpenAI), absorbing the Quantum Observatory, with nothing hard-coded.
-Stuart's decisions are in its §1. Build in `next/` until switchover.
+The rebuild described in **`docs/PLAN-REBUILD.md`** is now the main page (version 5.0.0): it updates itself weekly
+from sourced evidence and labelled AI opinion (Claude and OpenAI), with nothing hard-coded. The old v3.5 page is
+archived at `/v3/`; `/next/` forwards to `/`. Still open from the plan: retiring the Quantum Observatory (ask Stuart).
 
 ## How it is built
 
-- **Live (`/`)**: v3.5, one self-contained `index.html`. Leave it alone until switchover except for urgent fixes.
-- **Preview (`/next/`)**: `next/index.html` + `next/app.js`, data in `data/*.json` (loaded by name from
-  `data/manifest.json`). All new work goes here. How it fits together: `docs/KNOWLEDGE.md`.
+- **The page (`/`)**: `index.html` + `app.js` + `dash.js`/`dash.css` (dashboard layer: ticker, header chip, key
+  numbers, charts), data in `data/*.json` (loaded by name from `data/manifest.json`). How it fits together:
+  `docs/KNOWLEDGE.md`. **Archive (`/v3/`)**: the old self-contained v3.5 page; leave it alone.
 - **Tests** (run before every push): `cd scripts && npm ci && npm test` (the weekly run, stand-in AIs), then in
   `tests/`: `node --test *.test.mjs`, `figures.js` ("no figures in code"; ratchet) and `smoke.js`.
   Docs: `docs/KNOWLEDGE.md`, `docs/LESSONS.md`, `docs/ROADMAP.md`, `CHANGELOG.md`.
 - Keep facts sourced and dated; the hub promises every claim carries its source and date.
-- The live page shows its own version ("Version 3.5"); the rebuild shows "Version 4.0.x" (`appVersion` in `data/text.json`) at the foot of every tab. Bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
+- The page shows "Version 5.0.x" (`appVersion` in `data/text.json`) at the foot of every tab. Bump it on every release. `QDayIntro.mp4` and `QDayDemo.mp4` are its videos.
 
 ## Claims and sources
 
@@ -29,7 +29,7 @@ Every factual claim in `data/` is listed in `data/claims.json` with its sources,
 (Claude, checked word for word) run every week. No figures in code: sentences with figures live in `data/text.json`
 (`tests/figures.js` fails otherwise). Sites that refuse automated readers stay "blocked"; never route round them.
 Claims with no checked source are searched for (`scripts/source-search.mjs`, official sources first) and, failing
-that, **withdrawn**: hidden by `next/withdraw.js`, listed under Sources, searched again after 28 days.
+that, **withdrawn**: hidden by `withdraw.js`, listed under Sources, searched again after 28 days.
 
 ## AI opinions (step 5)
 

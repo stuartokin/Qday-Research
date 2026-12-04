@@ -1,6 +1,26 @@
 # Changelog
 
-Newest first. The live page shows its version in the reference pane ("Version 3.5"). The rebuild (`/next/`) shows "Version 4.0.x" at the foot of every tab and in the change log (`appVersion` in `data/text.json`; bump it on every release).
+Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
+`data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
+
+## 2026-12-04 — Version 5.0.0: the rebuild is the main page
+- **Switchover.** The rebuilt page (was `/next/`) is now the main page; `/next/` forwards to it, keeping the tab.
+  The old v3.5 page moved to `/v3/` with an "Archived" banner. Restore point before this change: f4df2a6.
+- **"This week" ticker** under the header on every tab: the week's AI summary sentences (with their sources) and the
+  newest checked evidence, each with a kind badge (Threat, Estimate, Deadline, Hardware, Survey, Research), NEW for
+  the last 7 days, source and date. It follows the tab, with an "All tabs" switch; tap opens the source (or the
+  tab); pauses on hover or focus and has a Pause button; still for reduced motion; a swipe strip on phones.
+  Labelled "AI summary of checked sources"; "Read all" opens the full This week text.
+- **Header chip** on every tab: "AI estimate · Q-Day Dec 2037 · +1.9 yrs headroom" ("Q-Day Dec 2037" on phones);
+  its ⓘ panel has the full answer, how it has moved, "Estimates, not predictions" and "How it works". On laptops
+  and larger the header also carries "Defences ready before Quantum breaks crypto" and Clocks starts with the timeline.
+- **Plan follows the country.** The sentence, track, three key numbers and the Explain/Tech layers change with the
+  country chip; "All" compares the plans (most finish by 2035; Australia earliest, 2030). The country card is merged
+  into the sentence card. Who must act, per country, is in `data/text.json` (`rgWho_*`).
+- **Readiness: Sectors, not named organisations.** Each sector gets a bar (the middle of its organisations' public
+  signal scores) with the range; organisations appear only as examples, with their public statements and links, no
+  score. The vendor ranking title adds "based on public documentation". Sector trends will show once the weekly
+  run re-scores them.
 
 ## 2026-12-04 — Version 4.2.0 (`/next/`): pictures first
 - Layouts per screen: phones and tablets keep one column with the tab bar below; from laptop width (1200px) the
