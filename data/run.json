@@ -6,6 +6,733 @@
    "job": "readiness",
    "read": 0,
    "signals": 0,
+   "held": 67,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "gpt-5",
+    "claude-opus-5-5"
+   ],
+   "costGBP": 5.9826,
+   "monthGBP": null,
+   "capGBP": 12,
+   "notes": [
+    "Readiness: 17 done, 67 sentences held back, 33 waiting; cost £5.98 (budget £12.00)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 49201,
+     "out": 1371,
+     "searches": 1,
+     "costGBP": 0.0977
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 861,
+     "out": 1154,
+     "costGBP": 0.0101
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 38798,
+     "out": 1214,
+     "searches": 1,
+     "costGBP": 0.0798
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 1188,
+     "out": 9,
+     "costGBP": 0.0039
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 50631,
+     "out": 1482,
+     "searches": 1,
+     "costGBP": 0.1009
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1153,
+     "out": 1868,
+     "costGBP": 0.0161
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 56926,
+     "out": 1938,
+     "searches": 5,
+     "costGBP": 0.1466
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 51249,
+     "out": 2018,
+     "searches": 4,
+     "costGBP": 0.1301
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 990,
+     "out": 1569,
+     "costGBP": 0.0135
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 26423,
+     "out": 797,
+     "searches": 1,
+     "costGBP": 0.0567
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2603,
+     "out": 103,
+     "costGBP": 0.01
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 958,
+     "out": 923,
+     "costGBP": 0.0083
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 59506,
+     "out": 1292,
+     "searches": 1,
+     "costGBP": 0.1135
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 935,
+     "out": 1338,
+     "costGBP": 0.0116
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 59060,
+     "out": 1758,
+     "searches": 1,
+     "costGBP": 0.1166
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2942,
+     "out": 273,
+     "costGBP": 0.0138
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2886,
+     "out": 288,
+     "costGBP": 0.0138
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 970,
+     "out": 1192,
+     "costGBP": 0.0105
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 35541,
+     "out": 730,
+     "searches": 5,
+     "costGBP": 0.1027
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 45335,
+     "out": 832,
+     "searches": 5,
+     "costGBP": 0.1192
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 44979,
+     "out": 956,
+     "searches": 5,
+     "costGBP": 0.1196
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 45236,
+     "out": 881,
+     "searches": 5,
+     "costGBP": 0.1194
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 113608,
+     "out": 2400,
+     "searches": 4,
+     "costGBP": 0.233
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 957,
+     "out": 1674,
+     "costGBP": 0.0143
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 30805,
+     "out": 1460,
+     "searches": 3,
+     "costGBP": 0.085
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 914,
+     "out": 1265,
+     "costGBP": 0.011
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 41390,
+     "out": 1384,
+     "searches": 2,
+     "costGBP": 0.0933
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2573,
+     "out": 184,
+     "costGBP": 0.0112
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2499,
+     "out": 134,
+     "costGBP": 0.0101
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1001,
+     "out": 1362,
+     "costGBP": 0.0119
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 38837,
+     "out": 1397,
+     "searches": 1,
+     "costGBP": 0.0813
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 1703,
+     "out": 94,
+     "costGBP": 0.007
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1119,
+     "out": 1294,
+     "costGBP": 0.0115
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 39699,
+     "out": 1300,
+     "searches": 1,
+     "costGBP": 0.0819
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 26987,
+     "out": 971,
+     "searches": 1,
+     "costGBP": 0.0589
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 48956,
+     "out": 1284,
+     "searches": 1,
+     "costGBP": 0.0966
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 38720,
+     "out": 1403,
+     "searches": 1,
+     "costGBP": 0.0812
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 45469,
+     "out": 962,
+     "searches": 5,
+     "costGBP": 0.1204
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 45855,
+     "out": 1081,
+     "searches": 5,
+     "costGBP": 0.122
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 45207,
+     "out": 949,
+     "searches": 5,
+     "costGBP": 0.1199
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 58653,
+     "out": 1974,
+     "searches": 3,
+     "costGBP": 0.1336
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1067,
+     "out": 2170,
+     "costGBP": 0.0184
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 46349,
+     "out": 2071,
+     "searches": 4,
+     "costGBP": 0.1227
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2407,
+     "out": 108,
+     "costGBP": 0.0094
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1072,
+     "out": 1988,
+     "costGBP": 0.017
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 26833,
+     "out": 888,
+     "searches": 1,
+     "costGBP": 0.058
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2677,
+     "out": 90,
+     "costGBP": 0.01
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2596,
+     "out": 137,
+     "costGBP": 0.0105
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1065,
+     "out": 2417,
+     "costGBP": 0.0204
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 26909,
+     "out": 985,
+     "searches": 1,
+     "costGBP": 0.0589
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 44739,
+     "out": 948,
+     "searches": 5,
+     "costGBP": 0.1192
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 44869,
+     "out": 868,
+     "searches": 5,
+     "costGBP": 0.1187
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 46435,
+     "out": 1149,
+     "searches": 5,
+     "costGBP": 0.1235
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 34609,
+     "out": 766,
+     "searches": 5,
+     "costGBP": 0.1015
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 45367,
+     "out": 844,
+     "searches": 5,
+     "costGBP": 0.1193
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 67064,
+     "out": 1305,
+     "searches": 5,
+     "costGBP": 0.1577
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 38703,
+     "out": 1549,
+     "searches": 1,
+     "costGBP": 0.0823
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 57309,
+     "out": 2008,
+     "searches": 2,
+     "costGBP": 0.1238
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 69632,
+     "out": 1214,
+     "searches": 5,
+     "costGBP": 0.1611
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 48449,
+     "out": 1505,
+     "searches": 4,
+     "costGBP": 0.1216
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1025,
+     "out": 1548,
+     "costGBP": 0.0134
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 59469,
+     "out": 1179,
+     "searches": 5,
+     "costGBP": 0.1446
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 35486,
+     "out": 774,
+     "searches": 5,
+     "costGBP": 0.103
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 54125,
+     "out": 1891,
+     "searches": 1,
+     "costGBP": 0.1097
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2258,
+     "out": 58,
+     "costGBP": 0.0082
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1344,
+     "out": 1092,
+     "costGBP": 0.0101
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 68467,
+     "out": 1472,
+     "searches": 5,
+     "costGBP": 0.1613
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 43971,
+     "out": 858,
+     "searches": 5,
+     "costGBP": 0.1172
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 62141,
+     "out": 1855,
+     "searches": 2,
+     "costGBP": 0.1303
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2103,
+     "out": 74,
+     "costGBP": 0.0079
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2178,
+     "out": 9,
+     "costGBP": 0.0071
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 2485,
+     "out": 65,
+     "costGBP": 0.009
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "readiness quotes",
+     "in": 1477,
+     "out": 89,
+     "costGBP": 0.0062
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 1151,
+     "out": 1254,
+     "costGBP": 0.0112
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 72887,
+     "out": 2001,
+     "searches": 5,
+     "costGBP": 0.1726
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 25980,
+     "out": 750,
+     "searches": 1,
+     "costGBP": 0.0556
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "readiness second opinion",
+     "in": 936,
+     "out": 594,
+     "costGBP": 0.0057
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 44931,
+     "out": 898,
+     "searches": 5,
+     "costGBP": 0.1191
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 34545,
+     "out": 646,
+     "searches": 5,
+     "costGBP": 0.1004
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 55617,
+     "out": 1934,
+     "searches": 5,
+     "costGBP": 0.1445
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 36904,
+     "out": 902,
+     "searches": 3,
+     "costGBP": 0.0903
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "readiness",
+     "in": 35339,
+     "out": 741,
+     "searches": 5,
+     "costGBP": 0.1025
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "job": "readiness",
+   "read": 0,
+   "signals": 0,
    "held": 13,
    "clockMoved": false,
    "models": [

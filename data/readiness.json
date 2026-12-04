@@ -218,9 +218,1586 @@
     "reason": "\"Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10\" and \"Most recently we’ve made ML-KEM (Module-Lattice Key Encapsulation Mechanism) and ML-DSA (Module-Lattice Digital Signature Algorithm) available\", indicating PQC is shipping in current Microsoft products rather than only being tested."
    },
    "underReview": null
+  },
+  {
+   "key": "vendor:Thales",
+   "kind": "vendor",
+   "name": "Thales",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Thales Luna HSMs offer ML-DSA and ML-KEM in firmware, as a firmware upgrade to existing Luna HSMs.",
+     "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
+     "title": "Post Quantum Algorithms - Thales Docs",
+     "quote": "ML-DSA and ML-KEM algorithms are available using Luna HSM Firmware 7.9.0 or newer, fully compliant with FIPS standards",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Thales documents ML-KEM and ML-DSA as available in released Luna HSM firmware 7.9.0 and newer, with hybrid ML-KEM added in software v7.9.1.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "Thales states: \"ML-DSA and ML-KEM algorithms are available using Luna HSM Firmware 7.9.0 or newer, fully compliant with FIPS standards\", indicating these PQC algorithms are in released HSM firmware rather than only being tested."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Thales documents ML-KEM and ML-DSA as available in released Luna HSM firmware 7.9.0 and newer, with hybrid ML-KEM added in software v7.9.1.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "Thales states: \"ML-DSA and ML-KEM algorithms are available using Luna HSM Firmware 7.9.0 or newer, fully compliant with FIPS standards\", indicating these PQC algorithms are in released HSM firmware rather than only being tested."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Apple",
+   "kind": "vendor",
+   "name": "Apple",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Palo Alto Networks",
+   "kind": "vendor",
+   "name": "Palo Alto Networks",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Its PAN-OS next-generation firewalls and VPNs rely on key exchange that post-quantum cryptography is meant to protect, and the Quantum-Safe Security app works at that layer.",
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-safe-security",
+     "title": "Quantum-Safe Security App",
+     "quote": "Cipher translation is the process of intercepting network traffic secured with classical encryption (like RSA or ECDHE) and re-encrypting it in real-time using quantum-safe algorithms (like ML-KEM) at the network edge.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "PAN-OS 12.1 or later can act as an inline proxy that upgrades sessions to quantum-safe key exchange, for legacy systems that cannot be changed.",
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-safe-security",
+     "title": "Quantum-Safe Security App",
+     "quote": "NGFWs running PAN-OS 12.1 or later versions act as the inline proxy, upgrading the security of sessions.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Its firewalls can use ML-KEM and Kyber key exchange in a decryption profile through Quantum-Safe Cipher Translation.",
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-security-concepts/support-for-quantum-features",
+     "title": "Support for Post-Quantum Features",
+     "quote": "PQC-Standard allows your NGFW to use ML-KEM and Kyber key exchange mechanisms (KEM) families.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "PAN-OS 11.1 released support for RFC 8784 post-quantum pre-shared keys for VPN.",
+     "url": "https://docs.paloaltonetworks.com/ngfw/new-features/by-version/panos/11-2",
+     "title": "New Features - PAN-OS - 11.2",
+     "quote": "If both the RFC 8784 post quantum pre-shared key (released with PAN-OS 11.1) and this new PQ Hybrid Key feature are enabled",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Its release notes and documentation describe post-quantum VPN key exchange released in PAN-OS 11.1 and 11.2, and cipher translation in PAN-OS 12.1.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "Docs show shipping features: “NGFWs running PAN-OS 12.1 or later versions act as the inline proxy, upgrading the security of sessions” and “Cipher translation is the process of intercepting network traffic secured with classical encryption (like RSA or ECDHE) and re-encrypting it in real-time using quantum-safe algorithms (like ML-KEM) at the network edge.” “PQC-Standard allows your NGFW to use ML-KEM and Kyber key exchange mechanisms (KEM) families” and “If both the RFC 8784 post quantum pre-shared key (released with PAN-OS 11.1) and this new PQ Hybrid Key feature are enabled” indicate PQC capabilities released in PAN-OS."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Its release notes and documentation describe post-quantum VPN key exchange released in PAN-OS 11.1 and 11.2, and cipher translation in PAN-OS 12.1.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "Docs show shipping features: “NGFWs running PAN-OS 12.1 or later versions act as the inline proxy, upgrading the security of sessions” and “Cipher translation is the process of intercepting network traffic secured with classical encryption (like RSA or ECDHE) and re-encrypting it in real-time using quantum-safe algorithms (like ML-KEM) at the network edge.” “PQC-Standard allows your NGFW to use ML-KEM and Kyber key exchange mechanisms (KEM) families” and “If both the RFC 8784 post quantum pre-shared key (released with PAN-OS 11.1) and this new PQ Hybrid Key feature are enabled” indicate PQC capabilities released in PAN-OS."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Entrust",
+   "kind": "vendor",
+   "name": "Entrust",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Cisco",
+   "kind": "vendor",
+   "name": "Cisco",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Cisco's Secure Firewall (FTD/ASA) offers IPsec and TLS VPNs that depend on public-key key exchange and are in scope for post-quantum migration.",
+     "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+     "title": "Preparing for Post-Quantum Cryptography: The Secure Firewall Roadmap",
+     "quote": "Today that job is done by algorithms like ECDH, which quantum computers will break.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Cisco says it delivers hybrid PQC based on RFC 9370, combining classical key exchange with ML-KEM-768 or ML-KEM-1024 in one handshake.",
+     "url": "https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint",
+     "title": "Safeguard Your WAN from Quantum Threats, Part 2: The CNSA 2.0 Blueprint",
+     "quote": "Cisco delivers hybrid PQC based on RFC 9370, combining classical key exchange (such as Diffie-Hellman / ECDH) with post-quantum KEMs (ML-KEM-768/1024) in a single handshake (Figure 3).",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Cisco's pages describe ML-KEM and ML-DSA in IOS XE 26.1 and 26.2 and PPKs on ASA since 9.18, while native firewall ML-KEM is still targeted for late 2026.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "Cisco states it “delivers hybrid PQC based on RFC 9370, combining classical key exchange (such as Diffie-Hellman / ECDH) with post-quantum KEMs (ML-KEM-768/1024) in a single handshake,” indicating PQC capabilities are delivered in product. It also notes current VPN key exchange uses “algorithms like ECDH, which quantum computers will break,” underscoring the migration scope."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Cisco's pages describe ML-KEM and ML-DSA in IOS XE 26.1 and 26.2 and PPKs on ASA since 9.18, while native firewall ML-KEM is still targeted for late 2026.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "Cisco states it “delivers hybrid PQC based on RFC 9370, combining classical key exchange (such as Diffie-Hellman / ECDH) with post-quantum KEMs (ML-KEM-768/1024) in a single handshake,” indicating PQC capabilities are delivered in product. It also notes current VPN key exchange uses “algorithms like ECDH, which quantum computers will break,” underscoring the migration scope."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Nvidia",
+   "kind": "vendor",
+   "name": "Nvidia",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "NVIDIA sells GPUs and software whose cryptographic workloads, classical public-key and post-quantum, can be accelerated through its cuPQC SDK.",
+     "url": "https://developer.nvidia.com/cupqc",
+     "title": "cuPQC",
+     "quote": "Developers can build and accelerate a broad range of cryptographic systems across NVIDIA GPU architectures, from classical public-key cryptography and post-quantum schemes to zero-knowledge proofs and fully homomorphic encryption.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "NVIDIA offers cuPQC, an SDK with GPU-accelerated ML-KEM-512/768/1024 and ML-DSA-44/65/87 for developers.",
+     "url": "https://developer.nvidia.com/cupqc",
+     "title": "cuPQC",
+     "quote": "The cuPQC-PK library delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87 with exceptional performance across diverse workloads, from low-latency single operations to high-throughput batch processing.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "NVIDIA's cuPQC SDK, with ML-KEM and ML-DSA implementations, is published for developers to use; its pages show no migration of other product lines.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "NVIDIA’s cuPQC-PK library “delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87.” The page says “Developers can build and accelerate a broad range of cryptographic systems across NVIDIA GPU architectures, from classical public-key cryptography and post-quantum schemes,” indicating PQC is available in an NVIDIA SDK product."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "NVIDIA's cuPQC SDK, with ML-KEM and ML-DSA implementations, is published for developers to use; its pages show no migration of other product lines.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "NVIDIA’s cuPQC-PK library “delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87.” The page says “Developers can build and accelerate a broad range of cryptographic systems across NVIDIA GPU architectures, from classical public-key cryptography and post-quantum schemes,” indicating PQC is available in an NVIDIA SDK product."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Juniper Networks",
+   "kind": "vendor",
+   "name": "Juniper Networks",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Junos OS and Junos OS Evolved run Juniper's network devices, and the VPN guide covers quantum-safe IPsec on SRX firewalls using post-quantum pre-shared keys.",
+     "url": "https://www.juniper.net/documentation/us/en/software/junos/pki/topics/concept/image-signing-pqc.html",
+     "title": "PQC Signatures for Software Images",
+     "quote": "Junos® operating system (Junos OS) and Junos® OS Evolved are operating systems (OS) for Juniper Networks devices.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Juniper signs Junos OS and Junos OS Evolved software images with the post-quantum ML-DSA-87 signature algorithm.",
+     "url": "https://www.juniper.net/documentation/us/en/software/junos/pki/topics/concept/image-signing-pqc.html",
+     "title": "PQC Signatures for Software Images",
+     "quote": "ML-DSA-87 PQC algorithm for digital signatures",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "underReview": "claude-sonnet-5-5 says in use; gpt-5-2025-08-07 says can't tell. No stage is shown until they agree."
+  },
+  {
+   "key": "vendor:Fortinet",
+   "kind": "vendor",
+   "name": "Fortinet",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "FortiOS on FortiGate firewalls and SD-WAN uses IPsec VPN, which relies on key exchange in scope for post-quantum migration.",
+     "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/229631/enhancing-security-with-post-quantum-cryptography-for-ipsec-key-exchange-7-6-1",
+     "title": "Enhancing security with Post-Quantum Cryptography for IPsec key exchange 7.6.1",
+     "quote": "IPsec key exchange now supports Post-Quantum Cryptography (PQC) to enhance security with algorithms that protect against quantum computer attacks.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "FortiOS also offers an agentless (SSL) VPN, which uses TLS key exchange groups.",
+     "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/43632/post-quantum-cryptography-for-agentless-vpn-7-6-5",
+     "title": "Post-Quantum Cryptography for Agentless VPN 7.6.5",
+     "quote": "FortiOS now supports Post-Quantum Cryptography (PQC) for Agentless VPN",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Fortinet's documentation shows hybrid ML-KEM key exchange for IPsec in FortiOS 7.6.1 and PQC options for Agentless VPN in 7.6.5, which customers can configure.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "Fortinet’s docs state “IPsec key exchange now supports Post-Quantum Cryptography (PQC) to enhance security with algorithms that protect against quantum computer attacks.” They also say “FortiOS now supports Post-Quantum Cryptography (PQC) for Agentless VPN,” indicating PQC features are present in current FortiOS releases."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Fortinet's documentation shows hybrid ML-KEM key exchange for IPsec in FortiOS 7.6.1 and PQC options for Agentless VPN in 7.6.5, which customers can configure.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "Fortinet’s docs state “IPsec key exchange now supports Post-Quantum Cryptography (PQC) to enhance security with algorithms that protect against quantum computer attacks.” They also say “FortiOS now supports Post-Quantum Cryptography (PQC) for Agentless VPN,” indicating PQC features are present in current FortiOS releases."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Honeywell",
+   "kind": "vendor",
+   "name": "Honeywell",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Siemens",
+   "kind": "vendor",
+   "name": "Siemens",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Schneider Electric",
+   "kind": "vendor",
+   "name": "Schneider Electric",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Rockwell Automation",
+   "kind": "vendor",
+   "name": "Rockwell Automation",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:OpenSSL",
+   "kind": "vendor",
+   "name": "OpenSSL",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "The OpenSSL library and toolkit provide TLS, certificates and signatures that rely on public-key cryptography, so they are in scope for post-quantum migration.",
+     "url": "https://openssl-library.org/news/openssl-3.5-notes/",
+     "title": "OpenSSL 3.5 Series Release Notes",
+     "quote": "Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "OpenSSL Corporation says the OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation, and that the validated module includes ML-KEM, ML-DSA and SLH-DSA.",
+     "url": "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
+     "title": "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included · OpenSSL Corporation",
+     "quote": "The OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "OpenSSL 3.5 ships ML-KEM, ML-DSA and SLH-DSA and offers hybrid X25519MLKEM768 by default, and its FIPS Provider 3.5.9 is reported as validated.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "The OpenSSL 3.5 notes list “Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)”. OpenSSL Corporation also states “The OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation.” Together this shows PQC support is available in released OpenSSL components."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "OpenSSL 3.5 ships ML-KEM, ML-DSA and SLH-DSA and offers hybrid X25519MLKEM768 by default, and its FIPS Provider 3.5.9 is reported as validated.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "The OpenSSL 3.5 notes list “Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)”. OpenSSL Corporation also states “The OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation.” Together this shows PQC support is available in released OpenSSL components."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Signal",
+   "kind": "vendor",
+   "name": "Signal",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Signal's messaging uses the Signal Protocol, whose key agreement and ongoing ratcheting rely on elliptic-curve cryptography and are in scope for post-quantum migration.",
+     "url": "https://signal.org/blog/spqr/",
+     "title": "Signal Protocol and Post-Quantum Ratchets",
+     "quote": "We mix the output of this new ratcheting protocol with Signal’s existing Double Ratchet, in a combination we refer to as the Triple Ratchet.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Signal announced the Sparse Post Quantum Ratchet (SPQR), which is mixed with the Double Ratchet to form the Triple Ratchet.",
+     "url": "https://signal.org/blog/spqr/",
+     "title": "Signal Protocol and Post-Quantum Ratchets",
+     "quote": "Today, we are happy to announce the next step in advancing quantum resistance for the Signal Protocol: an additional regularly advancing post-quantum ratchet called the Sparse Post Quantum Ratchet, or SPQR.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "underReview": "claude-sonnet-5-5 says in use; gpt-5-2025-08-07 says plan published. No stage is shown until they agree."
+  },
+  {
+   "key": "vendor:Red Hat",
+   "kind": "vendor",
+   "name": "Red Hat",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [],
+   "progress": [
+    {
+     "text": "With RHEL 10.1, Red Hat says it became the first major distribution to start signing its RPM packages with ML-DSA.",
+     "url": "https://www.redhat.com/en/blog/building-levee-why-red-hats-post-quantum-strategy-already-production",
+     "title": "Building the levee: Why Red Hat’s post-quantum strategy is already in production",
+     "quote": "With RHEL 10.1, we became the first major distribution to start signing our RPM packages with post-quantum keys (ML-DSA).",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "RHEL 10 shipped in May 2025 with ML-KEM, ML-DSA and SLH-DSA support in core libraries such as OpenSSL and NSS.",
+     "url": "https://www.redhat.com/en/blog/building-levee-why-red-hats-post-quantum-strategy-already-production",
+     "title": "Building the levee: Why Red Hat’s post-quantum strategy is already in production",
+     "quote": "Red Hat has been laying the groundwork for the post-quantum transition for years, highlighted by the first practical steps towards PQC shipping in Red Hat Enterprise Linux 10 (RHEL) in May 2025. This included support for ML-KEM , ML-DSA , and SLH-DSA in core libraries like OpenSSL and Network Security Services (NSS).",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Hybrid ML-KEM key exchange is on by default in the RHEL 10.1 and later DEFAULT crypto policy, and RPM packages are signed with ML-DSA.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "They state: \"With RHEL 10.1, we became the first major distribution to start signing our RPM packages with post-quantum keys (ML-DSA).\" RHEL 10 also shipped PQC support: \"This included support for ML-KEM , ML-DSA , and SLH-DSA in core libraries like OpenSSL and Network Security Services (NSS).\""
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Hybrid ML-KEM key exchange is on by default in the RHEL 10.1 and later DEFAULT crypto policy, and RPM packages are signed with ML-DSA.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "They state: \"With RHEL 10.1, we became the first major distribution to start signing our RPM packages with post-quantum keys (ML-DSA).\" RHEL 10 also shipped PQC support: \"This included support for ML-KEM , ML-DSA , and SLH-DSA in core libraries like OpenSSL and Network Security Services (NSS).\""
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:DigiCert",
+   "kind": "vendor",
+   "name": "DigiCert",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "DigiCert Private CA is its private certificate authority service, which issues certificates that rely on public-key cryptography.",
+     "url": "https://docs.digicert.com/en/trust-architecture-playbook/issuance-pillar/planning-for-post-quantum-cryptography.html",
+     "title": "Planning for post-quantum cryptography",
+     "quote": "DigiCert® Private CA supports PQC certificate issuance for private-trust use cases.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Trust Lifecycle Manager issues and manages private ML-DSA certificates from DigiCert Private CA.",
+     "url": "https://docs.digicert.com/en/trust-lifecycle-manager/enroll-and-manage-certificates/post-quantum-cryptography-pqc/issue-pqc-mldsa-dilithium-certificates.html",
+     "title": "Issue PQC ML-DSA certificates",
+     "quote": "Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "DigiCert plans to offer public ML-DSA certificates once standards permit deployment.",
+     "url": "https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan",
+     "title": "DigiCert’s 2029 post-quantum infrastructure migration plan",
+     "quote": "DigiCert plans to offer public ML-DSA certificates as soon as standards permit deployment.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "ML-DSA and SLH-DSA certificates support CRL checking but do not yet support OCSP checking.",
+     "url": "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
+     "title": "Use post-quantum cryptography",
+     "quote": "CRL support. ML-DSA and SLH-DSA certificates fully support certificate revocation list (CRL) checking. OCSP support. ML-DSA and SLH-DSA certificates do not yet support online certificate status protocol (OCSP) checking.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Its documentation says Private CA issues ML-DSA certificates today, though public CA certificates do not yet support PQC.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "\"DigiCert® Private CA supports PQC certificate issuance for private-trust use cases.\" and \"Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm\" show PQC certificates are available for private-trust use. Public issuance is only planned: \"DigiCert plans to offer public ML-DSA certificates as soon as standards permit deployment.\""
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Its documentation says Private CA issues ML-DSA certificates today, though public CA certificates do not yet support PQC.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "\"DigiCert® Private CA supports PQC certificate issuance for private-trust use cases.\" and \"Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm\" show PQC certificates are available for private-trust use. Public issuance is only planned: \"DigiCert plans to offer public ML-DSA certificates as soon as standards permit deployment.\""
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Oracle",
+   "kind": "vendor",
+   "name": "Oracle",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:F5",
+   "kind": "vendor",
+   "name": "F5",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:HashiCorp",
+   "kind": "vendor",
+   "name": "HashiCorp",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:SAP",
+   "kind": "vendor",
+   "name": "SAP",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:ABB",
+   "kind": "vendor",
+   "name": "ABB",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Hitachi Energy",
+   "kind": "vendor",
+   "name": "Hitachi Energy",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:GE Vernova",
+   "kind": "vendor",
+   "name": "GE Vernova",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Keyfactor",
+   "kind": "vendor",
+   "name": "Keyfactor",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Keyfactor's EJBCA is a certificate authority (PKI) that issues certificates using public-key cryptography, including post-quantum keys.",
+     "url": "https://docs.keyfactor.com/ejbca/latest/post-quantum-cryptography-keys-and-signatures",
+     "title": "Post-Quantum Cryptography Keys and Signatures",
+     "quote": "All certificates signed by a post-quantum CA will naturally use post-quantum signatures, regardless of whether the client keys are RSA, ECDSA, EdDSA, or one of the post-quantum algorithms.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Its SignServer product signs data and code, and Keyfactor Command inventories certificates.",
+     "url": "https://www.keyfactor.com/press-releases/keyfactor-expands-post-quantum-security-capabilities-across-its-leading-cryptographic-solutions-portfolio/",
+     "title": "Keyfactor Expands Post-Quantum Security Capabilities Across Its Leading Cryptographic Solutions Portfolio",
+     "quote": "Command will enable customers to inventory all PQC certificates, the critical first step in the PQC transition.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "EJBCA supports composite keys that combine a classical key (RSA, ECDSA or EdDSA) with an ML-DSA key.",
+     "url": "https://docs.keyfactor.com/ejbca/latest/post-quantum-cryptography-keys-and-signatures",
+     "title": "Post-Quantum Cryptography Keys and Signatures",
+     "quote": "EJBCA supports the use of composite keys, which combine a classical cryptographic key (RSA, ECDSA, or EdDSA) with a post-quantum key (ML-DSA-44, ML-DSA-65, or ML-DSA-87).",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "EJBCA and SignServer releases available to customers support ML-DSA and SLH-DSA, with HSM support for quantum-safe keys in EJBCA 9.4.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "The EJBCA product documentation states: \"EJBCA supports the use of composite keys, which combine a classical cryptographic key (RSA, ECDSA, or EdDSA) with a post-quantum key (ML-DSA-44, ML-DSA-65, or ML-DSA-87).\" It also says, \"All certificates signed by a post-quantum CA will naturally use post-quantum signatures,\" indicating PQC support is available in the product."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "EJBCA and SignServer releases available to customers support ML-DSA and SLH-DSA, with HSM support for quantum-safe keys in EJBCA 9.4.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "The EJBCA product documentation states: \"EJBCA supports the use of composite keys, which combine a classical cryptographic key (RSA, ECDSA, or EdDSA) with a post-quantum key (ML-DSA-44, ML-DSA-65, or ML-DSA-87).\" It also says, \"All certificates signed by a post-quantum CA will naturally use post-quantum signatures,\" indicating PQC support is available in the product."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Utimaco",
+   "kind": "vendor",
+   "name": "Utimaco",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "The u.trust General Purpose HSM Se-Series and CSe-Series are hardware security modules that can be upgraded with post-quantum algorithms.",
+     "url": "https://utimaco.com/data-protection/gp-hsm/utrust-general-purpose-hsm-cse-series",
+     "title": "u.trust General Purpose HSM CSe-Series",
+     "quote": "Designed with crypto-agility in mind, the HSMs are in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Quantum Protect adds ML-KEM and ML-DSA to the u.trust GP HSM Se-Series as an in-field upgrade, with no HSM exchange needed.",
+     "url": "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect",
+     "title": "Post Quantum Cryptography HSM Security",
+     "quote": "Quantum Protect is available as seamless in-field upgrade for the u.trust General Purpose HSM Se-Series – no HSM exchange needed.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Utimaco launched Quantum Protect on 2 April 2025 and offers a free, fully functional simulator of it.",
+     "url": "https://utimaco.com/news/press-releases/utimaco-launches-quantum-protect-solution-and-free-pqc-simulator",
+     "title": "Utimaco launches Quantum Protect solution and free PQC simulator",
+     "quote": "AACHEN, Germany – April 2, 2025 – Utimaco, a leading global provider of IT security solutions, today announced the launch of Quantum Protect, the Post Quantum Cryptography application package for its u.trust General Purpose HSM (Hardware Security Modules) Se-Series.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Quantum Protect, which adds ML-KEM and ML-DSA, is a launched product available as an in-field upgrade to the u.trust GP HSM Se-Series.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "Utimaco states its HSMs are \"in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT\" and that \"Quantum Protect is available as seamless in-field upgrade for the u.trust General Purpose HSM Se-Series – no HSM exchange needed.\" They also \"today announced the launch of Quantum Protect, the Post Quantum Cryptography application package for its u.trust General Purpose HSM (Hardware Security Modules) Se-Series,\" indicating a released, available product."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Quantum Protect, which adds ML-KEM and ML-DSA, is a launched product available as an in-field upgrade to the u.trust GP HSM Se-Series.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "Utimaco states its HSMs are \"in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT\" and that \"Quantum Protect is available as seamless in-field upgrade for the u.trust General Purpose HSM Se-Series – no HSM exchange needed.\" They also \"today announced the launch of Quantum Protect, the Post Quantum Cryptography application package for its u.trust General Purpose HSM (Hardware Security Modules) Se-Series,\" indicating a released, available product."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Check Point",
+   "kind": "vendor",
+   "name": "Check Point",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Check Point's site-to-site VPNs use IKEv2 key exchange, which is in scope for post-quantum migration, as is its TLS and HTTPS inspection.",
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "quote": "Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Check Point says quantum-safe TLS with HTTPS inspection is available from R82.10, currently in early availability.",
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "quote": "Quantum-Safe TLS and HTTPS Inspection – from R82.10 (Currently in Early Availability)",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Check Point delivers post-quantum hybrid key exchange in its R82 release, combining classical Diffie-Hellman with ML-KEM in IKEv2.",
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "quote": "Site-to-Site VPNs From R82 Check Point delivers Post-Quantum Hybrid Key Exchange in the R82 release . Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Hybrid IKEv2 key exchange with ML-KEM is delivered in the R82 release, per Check Point's own blog.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "“Site-to-Site VPNs From R82 Check Point delivers Post-Quantum Hybrid Key Exchange in the R82 release .” QSKE “implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM.” Their TLS/HTTPS support is “Quantum-Safe TLS and HTTPS Inspection – from R82.10 (Currently in Early Availability)”."
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Hybrid IKEv2 key exchange with ML-KEM is delivered in the R82 release, per Check Point's own blog.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "“Site-to-Site VPNs From R82 Check Point delivers Post-Quantum Hybrid Key Exchange in the R82 release .” QSKE “implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM.” Their TLS/HTTPS support is “Quantum-Safe TLS and HTTPS Inspection – from R82.10 (Currently in Early Availability)”."
+   },
+   "underReview": null
+  },
+  {
+   "key": "vendor:Zscaler",
+   "kind": "vendor",
+   "name": "Zscaler",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Mitsubishi Electric",
+   "kind": "vendor",
+   "name": "Mitsubishi Electric",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Yokogawa",
+   "kind": "vendor",
+   "name": "Yokogawa",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Emerson",
+   "kind": "vendor",
+   "name": "Emerson",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Baker Hughes",
+   "kind": "vendor",
+   "name": "Baker Hughes",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Vestas",
+   "kind": "vendor",
+   "name": "Vestas",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Nokia",
+   "kind": "vendor",
+   "name": "Nokia",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:Ericsson",
+   "kind": "vendor",
+   "name": "Ericsson",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "vendor:STMicroelectronics",
+   "kind": "vendor",
+   "name": "STMicroelectronics",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:JPMorgan Chase",
+   "kind": "org",
+   "name": "JPMorgan Chase",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:HSBC",
+   "kind": "org",
+   "name": "HSBC",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "HSBC offers tokenised physical gold to institutional investors on distributed ledger technology, and a HSBC Gold Token for retail investors in Hong Kong.",
+     "url": "https://www.business.hsbc.com/en-gb/insights/innovation/asset-tokenisation-in-the-quantum-age",
+     "title": "Asset tokenisation in the Quantum Age",
+     "quote": "The bank also launched the HSBC Gold Token for retail investors in Hong Kong SAR leveraging its Orion digital asset platform.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "HSBC says it has mobilised a Group-wide quantum threat programme to build the visibility, governance and agility needed to complete migration safely.",
+     "url": "https://www.hsbc.com/news-and-views/views/hsbc-views/increasing-focus-on-quantum-timelines-demands-a-disciplined-response",
+     "title": "Increasing focus on quantum timelines demands a disciplined response",
+     "quote": "We’ve mobilised a Group-wide quantum threat programme to build the visibility, governance and agility needed to complete migration safely",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "HSBC says it is working with Quantinuum to apply post-quantum cryptography to financial innovation, including the first application for tokenised physical gold.",
+     "url": "https://www.hsbc.com/who-we-are/hsbc-and-digital/hsbc-and-quantum",
+     "title": "HSBC and Quantum",
+     "quote": "We’re working with Quantinuum to apply quantum technologies and post-quantum cryptography to financial innovation, including the first application for tokenised physical gold.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "being tested",
+     "why": "HSBC's own pages describe a tokenised gold pilot with Quantinuum and a Group-wide quantum threat programme, but show no generally available PQC service or dated migration plan.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "being tested",
+      "reason": "HSBC says it is “working with Quantinuum to apply quantum technologies and post-quantum cryptography to financial innovation, including the first application for tokenised physical gold.” It also says “We’ve mobilised a Group-wide quantum threat programme to build the visibility, governance and agility needed to complete migration safely,” which indicates activity and testing rather than a generally available PQC service."
+     }
+    }
+   ],
+   "stage": "being tested",
+   "stageWhy": "HSBC's own pages describe a tokenised gold pilot with Quantinuum and a Group-wide quantum threat programme, but show no generally available PQC service or dated migration plan.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "being tested",
+    "reason": "HSBC says it is “working with Quantinuum to apply quantum technologies and post-quantum cryptography to financial innovation, including the first application for tokenised physical gold.” It also says “We’ve mobilised a Group-wide quantum threat programme to build the visibility, governance and agility needed to complete migration safely,” which indicates activity and testing rather than a generally available PQC service."
+   },
+   "underReview": null
+  },
+  {
+   "key": "org:Financial sector bodies (G7 · Europol · FS-ISAC)",
+   "kind": "org",
+   "name": "Financial sector bodies (G7 · Europol · FS-ISAC)",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:CLS & CHIPS (settlement)",
+   "kind": "org",
+   "name": "CLS & CHIPS (settlement)",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:Vodafone",
+   "kind": "org",
+   "name": "Vodafone",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Vodafone Secure Net, a customer smartphone security service, is one of its services where post-quantum cryptography has been tested.",
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-and-ibm-work-to-future-proof-smartphone-security-with-quantum-safe-cryptography",
+     "title": "Vodafone and IBM work to future-proof smartphone security with quantum-safe cryptography",
+     "quote": "In this feasibility test, Vodafone is using IBM Quantum Safe technology to implement new post-quantum cryptography standards to the existing encryption methods used by Vodafone Secure Net.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Its business VPN service, reached from smartphones, has also been used in a post-quantum test.",
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-tests-quantum-safe-business-network-upgraded-smartphones",
+     "title": "Vodafone tests Quantum-safe business network with upgraded smartphones",
+     "quote": "The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST).",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Vodafone says it is identifying where its cryptography may be vulnerable, defining supplier requirements and building the ability to update cryptography.",
+     "url": "https://www.vodafone.com/news/newsroom/technology/the-national-cyber-security-centre-and-vodafone-highlight-importance-of-collaboration-in-post-quantum-cryptography-migration",
+     "title": "The National Cyber Security Centre and Vodafone highlight the importance of collaboration in post-quantum cryptography migration",
+     "quote": "Vodafone is identifying where cryptography is potentially vulnerable to attack from quantum computers, defining supplier requirements and developing the ability to update cryptography when new threats emerge.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Vodafone and the NCSC hosted the first UK government and industry workshop on post-quantum cryptography migration.",
+     "url": "https://www.vodafone.com/news/newsroom/technology/the-national-cyber-security-centre-and-vodafone-highlight-importance-of-collaboration-in-post-quantum-cryptography-migration",
+     "title": "The National Cyber Security Centre and Vodafone highlight the importance of collaboration in post-quantum cryptography migration",
+     "quote": "Together with the National Cyber Advisory Board , NCSC and Vodafone hosted the first UK government and industry workshop focused on PQC migration.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Vodafone ran a feasibility test using IBM Quantum Safe technology to add NIST post-quantum standards to Vodafone Secure Net.",
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-and-ibm-work-to-future-proof-smartphone-security-with-quantum-safe-cryptography",
+     "title": "Vodafone and IBM work to future-proof smartphone security with quantum-safe cryptography",
+     "quote": "In this feasibility test, Vodafone is using IBM Quantum Safe technology to implement new post-quantum cryptography standards to the existing encryption methods used by Vodafone Secure Net.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "Vodafone tested a quantum-safe VPN on standard smartphones adapted with SandboxAQ using NIST algorithms.",
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-tests-quantum-safe-business-network-upgraded-smartphones",
+     "title": "Vodafone tests Quantum-safe business network with upgraded smartphones",
+     "quote": "The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST).",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "being tested",
+     "why": "Vodafone's pages describe feasibility tests and proofs of concept with IBM and SandboxAQ, and no generally available PQC service or dated plan.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "being tested",
+      "reason": "Vodafone reports PQC trials, not deployment: \"In this feasibility test, Vodafone is using IBM Quantum Safe technology to implement new post-quantum cryptography standards to the existing encryption methods used by Vodafone Secure Net.\" It also says, \"The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST).\""
+     }
+    }
+   ],
+   "stage": "being tested",
+   "stageWhy": "Vodafone's pages describe feasibility tests and proofs of concept with IBM and SandboxAQ, and no generally available PQC service or dated plan.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "being tested",
+    "reason": "Vodafone reports PQC trials, not deployment: \"In this feasibility test, Vodafone is using IBM Quantum Safe technology to implement new post-quantum cryptography standards to the existing encryption methods used by Vodafone Secure Net.\" It also says, \"The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST).\""
+   },
+   "underReview": null
+  },
+  {
+   "key": "org:SK Telecom",
+   "kind": "org",
+   "name": "SK Telecom",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:BT",
+   "kind": "org",
+   "name": "BT",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:Telefónica",
+   "kind": "org",
+   "name": "Telefónica",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [
+    {
+     "text": "Telefónica offers Quantum-Safe Networks, a solution to help companies protect critical communications and data from the quantum future.",
+     "url": "https://www.telefonica.com/en/sustainability-innovation/innovation/quantum-safe-networks/",
+     "title": "Quantum-Safe Networks - Telefónica",
+     "quote": "Within this context, Telefónica is presenting Quantum-Safe Networks , an innovative solution designed to help companies to protect their critical communications and data from today onwards and prepare them for the quantum future.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "progress": [
+    {
+     "text": "Telefónica says it is the first operator to launch commercial communications services protected by the new post-quantum cryptography standards.",
+     "url": "https://www.telefonica.com/en/communication-room/press-room/telefonica-leads-application-quantum-technologies-quantum-telco-proposal-mwc/",
+     "title": "Telefónica leads the application of quantum technologies with its 'Quantum Telco' proposal at MWC - Telefónica",
+     "quote": "Telef&oacute;nica is a leader in this type of solution and is positioned as the first operator to launch commercial communications services protected by the new post-quantum cryptography standards.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "It launched Interconexión CPDs, which it describes as Spain's first data-centre communications service secured with post-quantum cryptography.",
+     "url": "https://www.telefonica.com/en/communication-room/blog/quantum-act-turning-europes-strategy-growth-security/",
+     "title": "The Quantum Act: Turning Europe’s Strategy into Growth and Security - Telefónica",
+     "quote": "And Telef&oacute;nica has recently launched ‘Interconexi&oacute;n CPDs’, Spain’s first data-centre communications service secured with post-quantum cryptography and supporting quantum key distribution (QKD) technology.",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "With Halotech it launched an IoT solution using post-quantum encryption, with classical and post-quantum algorithms used together in a hybrid model.",
+     "url": "https://www.telefonica.com/en/communication-room/press-room/telefonica-halotech-integrate-post-quantum-encryption-iot-devices/",
+     "title": "Telefónica and Halotech integrate post-quantum encryption into IoT devices - Telefónica",
+     "quote": "In this way, all critical information is encrypted using classical and post-quantum algorithms.",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "stages": [
+    {
+     "date": "2026-12-03",
+     "stage": "in use",
+     "why": "Telefónica's own pages describe commercial services, including a data-centre interconnection service and an IoT service, as already launched with post-quantum cryptography.",
+     "by": "claude-sonnet-5-5",
+     "second": {
+      "model": "gpt-5-2025-08-07",
+      "stage": "in use",
+      "reason": "Telefónica states it is “positioned as the first operator to launch commercial communications services protected by the new post-quantum cryptography standards.” It also “has recently launched ‘Interconexión CPDs’, Spain’s first data-centre communications service secured with post-quantum cryptography and supporting quantum key distribution (QKD) technology.”"
+     }
+    }
+   ],
+   "stage": "in use",
+   "stageWhy": "Telefónica's own pages describe commercial services, including a data-centre interconnection service and an IoT service, as already launched with post-quantum cryptography.",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "stage": "in use",
+    "reason": "Telefónica states it is “positioned as the first operator to launch commercial communications services protected by the new post-quantum cryptography standards.” It also “has recently launched ‘Interconexión CPDs’, Spain’s first data-centre communications service secured with post-quantum cryptography and supporting quantum key distribution (QKD) technology.”"
+   },
+   "underReview": null
+  },
+  {
+   "key": "org:US national security systems (CNSA 2.0)",
+   "kind": "org",
+   "name": "US national security systems (CNSA 2.0)",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:NATO",
+   "kind": "org",
+   "name": "NATO",
+   "tried": "2026-12-03",
+   "date": "2026-12-03",
+   "by": "claude-sonnet-5-5",
+   "products": [],
+   "progress": [
+    {
+     "text": "NATO's Quantum Technologies Strategy lists transition of its cryptographic systems to quantum-safe cryptography as a desired end-state.",
+     "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/01/16/summary-of-natos-quantum-technologies-strategy",
+     "title": "Summary of NATO’s Quantum Technologies Strategy",
+     "quote": "NATO has transitioned its cryptographic systems to quantum-safe cryptography;",
+     "checked": "2026-12-03"
+    },
+    {
+     "text": "The strategy says Allies can support each other in developing and implementing post-quantum cryptography and quantum key distribution through NATO committees and bodies.",
+     "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/01/16/summary-of-natos-quantum-technologies-strategy",
+     "title": "Summary of NATO’s Quantum Technologies Strategy",
+     "quote": "Through NATO committees and bodies Allies can support each other, and the NATO Enterprise, in the development and implementation of post-quantum cryptography and quantum key distribution",
+     "checked": "2026-12-03"
+    }
+   ],
+   "label": "AI-written from its own or official pages, not checked by a person. Every sentence’s quote is checked word for word against the page by a script; a new stage needs two AIs to agree.",
+   "underReview": "claude-sonnet-5-5 says no public plan; gpt-5-2025-08-07 says plan published. No stage is shown until they agree."
+  },
+  {
+   "key": "org:Healthcare providers (sector view)",
+   "kind": "org",
+   "name": "Healthcare providers (sector view)",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:Energy & utility operators (sector view)",
+   "kind": "org",
+   "name": "Energy & utility operators (sector view)",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:Mastercard",
+   "kind": "org",
+   "name": "Mastercard",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:SWIFT",
+   "kind": "org",
+   "name": "SWIFT",
+   "tried": "2026-12-03"
+  },
+  {
+   "key": "org:LG Uplus",
+   "kind": "org",
+   "name": "LG Uplus",
+   "tried": "2026-12-03"
   }
  ],
  "held": [
+  {
+   "date": "2026-12-03",
+   "entity": "Thales",
+   "text": "Luna software v7.9.1 adds hybrid ML-KEM for post-quantum key exchange for NTLS, SSH and REST APIs, and firmware v7.9.2 is the next FIPS candidate with PQC.",
+   "url": "https://data-protection-updates.gemalto.com/2026/02/05/luna-hsm-v7-9-1-software-firmware-v7-9-2-and-uc-v10-9-2-now-available/",
+   "reason": "data-protection-updates.gemalto.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Thales",
+   "text": "Luna HSM firmware 7.9.0 added support for the post-quantum algorithms ML-KEM and ML-DSA.",
+   "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/firmware/7-9-0.htm",
+   "reason": "figures not in the quote: 7.9.0",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Apple",
+   "text": "Apple's iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26 networking APIs (URLSession, Network framework) use TLS, which relies on public-key cryptography.",
+   "url": "https://support.apple.com/en-ca/guide/security/secc7c82e533/web",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Apple",
+   "text": "Apple's CryptoKit framework added post-quantum support in iOS 26, offering ML-KEM 768 and ML-KEM 1024 for encryption.",
+   "url": "https://support.apple.com/en-ca/guide/security/secc7c82e533/web",
+   "reason": "figures not in the quote: 26",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Apple",
+   "text": "Apple enables quantum-secure TLS by default in iOS 26 and later for system services and apps using its URLSession and Network APIs.",
+   "url": "https://support.apple.com/en-ca/guide/security/secc7c82e533/web",
+   "reason": "figures not in the quote: 26",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Palo Alto Networks",
+   "text": "PAN-OS 11.2 added hybrid post-quantum key exchange for VPN, based on RFC 9242 and RFC 9370, allowing up to seven additional key exchange mechanisms.",
+   "url": "https://docs.paloaltonetworks.com/ngfw/new-features/by-version/panos/11-2",
+   "reason": "figures not in the quote: 11.2",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Entrust",
+   "text": "Entrust sells nShield 5 HSMs, whose firmware now carries post-quantum algorithms and which have been submitted for FIPS 140-3 Level 3 validation.",
+   "url": "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Entrust",
+   "text": "Entrust's nShield HSM firmware (v13.8.0), released on 22 August 2025, natively supports ML-DSA, ML-KEM and SLH-DSA.",
+   "url": "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Entrust",
+   "text": "On 10 September 2025 Entrust said NIST's CAVP had validated its nShield implementations of three standardised post-quantum algorithms.",
+   "url": "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Cisco",
+   "text": "Cisco IOS XE routers, including the 8000 Series Secure Routers, use IKEv2 IPsec connections between SD-WAN sites, which are in scope for PQC migration.",
+   "url": "https://www.cisco.com/c/en/products/collateral/networking/sdwan-routers/8000-secure-routers/8000-secure-router-pqc-faq.html",
+   "reason": "page could not be read (link-broken)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Cisco",
+   "text": "Cisco IOS XE 26.1 and 26.2 include NIST-standardised post-quantum algorithms, with ML-DSA added for PKI-based site-to-site VPNs in 26.2.",
+   "url": "https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint",
+   "reason": "figures not in the quote: 26.1",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Cisco",
+   "text": "For Secure Firewall, ML-KEM is targeted for FTD 10.5 and ASA 9.25 in late 2026, and ML-DSA and SLH-DSA for FTD and ASA 11.0 in 2027.",
+   "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+   "reason": "figures not in the quote: 10.5, 9.25, 2026",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Cisco",
+   "text": "RFC 8784 post-quantum pre-shared keys have been available on ASA since version 9.18.",
+   "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+   "reason": "figures not in the quote: 8784",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Juniper Networks",
+   "text": "Junos supports RFC 8784 post-quantum preshared keys in IKEv2 for IPsec VPNs.",
+   "url": "https://www.juniper.net/documentation/us/en/software/junos/pki/topics/concept/get-started-with-pqc.html",
+   "reason": "figures not in the quote: 2",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Fortinet",
+   "text": "FortiOS 7.6.5 adds post-quantum options for Agentless VPN, including pure ML-KEM and hybrid groups such as X25519-MLKEM768.",
+   "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/43632/post-quantum-cryptography-for-agentless-vpn-7-6-5",
+   "reason": "figures not in the quote: 7.6.5",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Fortinet",
+   "text": "FortiOS 7.6.5 FIPS mode adds known answer tests for ML-KEM, ML-DSA and SLH-DSA.",
+   "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/43632/post-quantum-cryptography-for-agentless-vpn-7-6-5",
+   "reason": "figures not in the quote: 7.6.5",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Fortinet",
+   "text": "FortiOS 7.6.1 supports hybrid post-quantum key exchange for IPsec under RFC 9370, with ML-KEM-512, ML-KEM-768 and ML-KEM-1024.",
+   "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/229631/enhancing-security-with-post-quantum-cryptography-for-ipsec-key-exchange-7-6-1",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "OpenSSL",
+   "text": "OpenSSL 3.5 and the OpenSSL Corporation announced that version 3.5.4 had been submitted for FIPS 140-3 validation.",
+   "url": "https://openssl-library.org/post/2025-10-09-ossl3.5.4-fips-submission/",
+   "reason": "figures not in the quote: 3.5",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "OpenSSL",
+   "text": "OpenSSL 3.5 changed its default TLS key shares to offer hybrid X25519MLKEM768 alongside X25519, so post-quantum key exchange is on by default.",
+   "url": "https://openssl-library.org/news/openssl-3.5-notes/",
+   "reason": "figures not in the quote: 3.5",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "OpenSSL",
+   "text": "OpenSSL 3.5, released in April 2025, added support for the PQC algorithms ML-KEM, ML-DSA and SLH-DSA.",
+   "url": "https://openssl-library.org/post/2025-04-08-openssl-35-final-release/",
+   "reason": "figures not in the quote: 3.5, 2025",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Signal",
+   "text": "Signal announced PQXDH, an upgrade to its X3DH key agreement that adds the CRYSTALS-Kyber post-quantum key encapsulation mechanism alongside X25519.",
+   "url": "https://signal.org/blog/pqxdh/",
+   "reason": "figures not in the quote: 3",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Red Hat",
+   "text": "Red Hat Enterprise Linux 10 and 9.x rely on public-key cryptography in TLS and SSH, which ML-KEM key exchange protects.",
+   "url": "https://www.redhat.com/en/blog/post-quantum-cryptography-red-hat-enterprise-linux-10",
+   "reason": "figures not in the quote: 10, 9",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Red Hat",
+   "text": "Red Hat says RHEL 10.1 and later enable and prefer post-quantum cryptography in the DEFAULT crypto policy, so TLS and SSH use post-quantum key exchange where available.",
+   "url": "https://www.redhat.com/en/blog/whats-new-post-quantum-cryptography-rhel-101",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "DigiCert",
+   "text": "DigiCert has published a 2029 post-quantum infrastructure migration plan, and says Private CA customers can issue ML-DSA certificates today.",
+   "url": "https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan",
+   "reason": "figures not in the quote: 2029",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "DigiCert",
+   "text": "Its private CA supports ML-KEM-512, ML-KEM-768 and ML-KEM-1024, but PQC is not supported through its public CAs.",
+   "url": "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
+   "reason": "figures not in the quote: 512, 768, 1024",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Oracle",
+   "text": "Oracle's Java Development Kit (JDK) is in scope, as it provides the public-key cryptography used by Java applications.",
+   "url": "https://blogs.oracle.com/security/post-quantum-cryptography",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Oracle",
+   "text": "Oracle says it is backporting ML-KEM and ML-DSA to older Java long-term support releases, after JDK 24 introduced both in March 2025.",
+   "url": "https://blogs.oracle.com/java/post-quantum-cryptography-in-long-term-support-jdk-releases",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Oracle",
+   "text": "For JDK 24, Oracle implemented ML-KEM (JEP 496) and ML-DSA (JEP 497).",
+   "url": "https://blogs.oracle.com/security/post-quantum-cryptography",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Oracle",
+   "text": "Oracle says its PQC capabilities will reach Oracle Jipher once they are FIPS validated, and it advises moving to TLS 1.3 first.",
+   "url": "https://blogs.oracle.com/security/post-quantum-cryptography",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "F5",
+   "text": "BIG-IP TMOS application delivery acts as a TLS server and client, so its TLS key exchange is in scope for post-quantum migration.",
+   "url": "https://my.f5.com/manage/s/article/K000149577",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "F5",
+   "text": "BIG-IP TMOS 21.1 or later supports the SecP256r1MLKEM768 and SecP384r1MLKEM1024 hybrid groups.",
+   "url": "https://my.f5.com/manage/s/article/K000149577",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "F5",
+   "text": "BIG-IP 17.5.1 added the X25519MLKEM768 hybrid key exchange for both client-side and server-side TLS.",
+   "url": "https://my.f5.com/manage/s/article/K000149577",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "HashiCorp",
+   "text": "Vault's transit secrets engine offers cryptography as a service, and it now includes post-quantum signature support.",
+   "url": "https://www.hashicorp.com/en/blog/start-planning-for-quantum-computing-cyberattacks-now",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "HashiCorp",
+   "text": "HashiCorp says Vault's transit secrets engine supports the post-quantum signature algorithms ML-DSA and SLH-DSA, plus hybrid signature algorithms.",
+   "url": "https://www.hashicorp.com/en/blog/preparing-for-the-post-quantum-era-discover-and-prioritize-now",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "HashiCorp",
+   "text": "Vault Enterprise 1.19 added experimental ML-DSA sign and verify support in the transit engine.",
+   "url": "https://www.hashicorp.com/en/blog/vault-enterprise-1-19-reduces-risk-encryption-updates-automated-root-rotation",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "SAP",
+   "text": "SAP's S/4HANA and ABAP environments use the SAP Cryptographic Library (CommonCryptoLib) for TLS connections.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/quantum-safe-by-default-how-sap-s-4hana-closes-the-door-on-harvest-now/ba-p/14498058",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "SAP",
+   "text": "SAP says post-quantum hybrid key exchange activates automatically for all TLS 1.3 connections in S/4HANA, using library version 8.6.2 or higher.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/quantum-safe-by-default-how-sap-s-4hana-closes-the-door-on-harvest-now/ba-p/14498058",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "SAP",
+   "text": "SAP Cryptographic Library 8.6 supports a hybrid X25519MLKEM768 key agreement for TLS 1.3 on SAP NetWeaver ABAP.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/new-version-8-6-of-the-sap-cryptographic-library-with-quantum-safe/ba-p/14280039",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "SAP",
+   "text": "The FIPS crypto kernel in the library holds a FIPS 140-3 certificate, NIST Certificate #5093.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/new-version-8-6-of-the-sap-cryptographic-library-with-quantum-safe/ba-p/14280039",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Keyfactor",
+   "text": "EJBCA 9.4, released in December 2025, added quantum-safe algorithm support across more HSM types.",
+   "url": "https://docs.keyfactor.com/container/9.5-7.6/ejbca/ejbca-9-4-release-notes",
+   "reason": "figures not in the quote: 9.4, 2025",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Keyfactor",
+   "text": "In April 2025 Keyfactor said SignServer 7.1 supports both ML-DSA and SLH-DSA.",
+   "url": "https://www.keyfactor.com/press-releases/keyfactor-expands-post-quantum-security-capabilities-across-its-leading-cryptographic-solutions-portfolio/",
+   "reason": "figures not in the quote: 2025",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Keyfactor",
+   "text": "In December 2024 Keyfactor released EJBCA 9.1, which supports ML-DSA for certificate generation.",
+   "url": "https://www.keyfactor.com/blog/entering-pqc-era-ejbca-signserver/",
+   "reason": "figures not in the quote: 2024, 9.1",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Utimaco",
+   "text": "Utimaco lists SLH-DSA (FIPS 205) as in progress for Quantum Protect, and says it is on the roadmap.",
+   "url": "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect",
+   "reason": "figures not in the quote: 205",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Zscaler",
+   "text": "Zscaler Internet Access (ZIA) is its cloud proxy that inspects TLS traffic, including sessions using post-quantum key exchange.",
+   "url": "https://www.zscaler.com/resources/solution-briefs/post-quantum-cryptography.pdf",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Zscaler",
+   "text": "Zscaler says ZIA supports hybrid PQC key exchange and inspects ML-KEM (FIPS 203) traffic in real time.",
+   "url": "https://www.zscaler.com/resources/solution-briefs/hcltech-zscaler-post-quantum-cryptography-services.pdf",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Zscaler",
+   "text": "Its solution brief describes inline TLS inspection with ML-KEM, auto-detecting ML-KEM groups alongside classical elliptic curves.",
+   "url": "https://www.zscaler.com/resources/solution-briefs/post-quantum-cryptography.pdf",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Ericsson",
+   "text": "Ericsson's 5G and 6G network equipment relies on public-key cryptography such as RSA and ECC, which it says post-quantum algorithms will replace.",
+   "url": "https://www.ericsson.com/en/security/quantum-safe-networks",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Ericsson",
+   "text": "Ericsson says it is targeting upcoming 5G releases and the move to 6G with NIST-approved PQC algorithms.",
+   "url": "https://www.ericsson.com/en/blog/2026/10/quantum-resistant-cryptography-singapore",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Ericsson",
+   "text": "Ericsson says it is very active in driving PQC migration in telecom and internet standards.",
+   "url": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/migrating-telecom-to-quantum-resistant-cryptography",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Ericsson",
+   "text": "Ericsson states that 3GPP will introduce post-quantum cryptography in the 5G era, as part of release 20.",
+   "url": "https://www.ericsson.com/en/security/quantum-safe-networks",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "STMicroelectronics",
+   "text": "ST lists the ST54M, which combines NFC with an embedded secure element and eSIM, as its secure chip for mobile, payment and transit devices.",
+   "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/security/quantum-ready-security.html",
+   "reason": "st.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "STMicroelectronics",
+   "text": "ST also lists STM32 microcontrollers and processors, with software libraries such as NesLib-PQML for secure microcontrollers.",
+   "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/security/quantum-ready-security.html",
+   "reason": "st.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "STMicroelectronics",
+   "text": "On 24 June 2026 ST introduced the ST54M, a secure mobile chip with a hardware accelerator for ML-KEM and ML-DSA.",
+   "url": "https://newsroom.st.com/media-center/press-item.html/p4784.html",
+   "reason": "newsroom.st.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "STMicroelectronics",
+   "text": "ST said Common Criteria 2022 EUCC and EMVCo certifications for the ST54M were targeted for July 2026.",
+   "url": "https://newsroom.st.com/media-center/press-item.html/p4784.html",
+   "reason": "newsroom.st.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "STMicroelectronics",
+   "text": "ST's quantum-ready page lists NesLib-PQML libraries with ML-KEM and ML-DSA for secure microcontrollers.",
+   "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/security/quantum-ready-security.html",
+   "reason": "st.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "STMicroelectronics",
+   "text": "ST's quantum-ready page describes Common Criteria-certified TPMs with firmware updates protected by an LMS post-quantum signature.",
+   "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/security/quantum-ready-security.html",
+   "reason": "st.com is neither its own site nor an official one",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "HSBC",
+   "text": "In September 2024 HSBC said it had trialled quantum-secure technology for buying and selling tokenised physical gold, a pilot with Quantinuum.",
+   "url": "https://www.hsbc.com/-/files/hsbc/media/media-release/2024/240917-hsbc-pilots-quantum-safe-technology-for-tokenised-gold.pdf?download=1",
+   "reason": "figures not in the quote: 2024",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Telefónica",
+   "text": "Its IoT connectivity service, run through the Kite platform, and its data-centre interconnection service both rely on public-key cryptography and now carry post-quantum protection.",
+   "url": "https://www.telefonica.com/en/communication-room/blog/quantum-act-turning-europes-strategy-growth-security/",
+   "reason": "quote not on the page word for word",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "US national security systems (CNSA 2.0)",
+   "text": "CNSA 2.0 applies to National Security Systems, including commercial products used in them, and sets which quantum-resistant algorithms they must use.",
+   "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "US national security systems (CNSA 2.0)",
+   "text": "NSA advised National Security Systems owners, operators and vendors to speed up their move to post-quantum cryptography immediately.",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "US national security systems (CNSA 2.0)",
+   "text": "NSA says it expects the move to quantum-resistant algorithms across National Security Systems to be complete by 2035, in line with NSM-10.",
+   "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "US national security systems (CNSA 2.0)",
+   "text": "NSA recommends adopting the CNSA 2.0 software- and firmware-signing algorithms now.",
+   "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Mastercard",
+   "text": "Mastercard published a white paper on preparing financial institutions for post-quantum cryptography, because bad actors can collect encrypted data today to decrypt later.",
+   "url": "https://www.mastercard.com/us/en/news-and-trends/Insights/2026/preparing-financial-services-for-a-post-quantum-world.html",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Mastercard",
+   "text": "Mastercard's R&D white paper on migrating to post-quantum cryptography gives guidance to financial institutions and covers post-quantum cryptography and quantum key distribution.",
+   "url": "https://www.mastercard.com/us/en/news-and-trends/Insights/2025/post-quantum-cryptography-white-paper.html",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "Mastercard",
+   "text": "The white paper notes Europol's Quantum Safe Financial Forum, created in 2024 to address the financial sector's move to post-quantum cryptography.",
+   "url": "https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/stories/2025/quantum-explainer-and-white-paper/Migration-to-post-quantum-cryptography-WhitePaper_2025.pdf",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "SWIFT",
+   "text": "Swift runs the SwiftNet messaging network and the Alliance product portfolio, which rely on public-key cryptography and are in scope for PQC migration.",
+   "url": "https://www.swift.com/interfaces-and-integration/release-79",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
+  {
+   "date": "2026-12-03",
+   "entity": "SWIFT",
+   "text": "Swift says Alliance Release 7.9 lays foundations for SwiftNet 8.0 and PQC readiness, with release 8.0 planned for end July 2027.",
+   "url": "https://www.swift.com/interfaces-and-integration/release-79",
+   "reason": "page could not be read (blocked)",
+   "by": "claude-sonnet-5-5"
+  },
   {
    "date": "2026-12-03",
    "entity": "Cloudflare",

@@ -15,16 +15,16 @@
   "assessment": "The site's own assessment (opinion)"
  },
  "counts": {
-  "confirmed": 74,
-  "partial": 262,
-  "quote-missing": 9,
+  "confirmed": 120,
+  "partial": 261,
+  "quote-missing": 8,
   "quote-not-found": 0,
   "blocked": 2,
   "not-text": 0,
   "link-broken": 0,
   "unchecked": 0,
   "no-source": 0,
-  "withdrawn": 72,
+  "withdrawn": 75,
   "site": 9,
   "assessment": 60
  },
@@ -1165,9 +1165,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2d3c9b4f49072b13",
+     "fingerprint": "a94661faa74cc446",
      "searched": "2026-12-03",
-     "searchedFingerprint": "2d3c9b4f49072b13"
+     "searchedFingerprint": "2d3c9b4f49072b13",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
@@ -1240,9 +1241,10 @@
       "3"
      ],
      "missingFigures": [],
-     "fingerprint": "2d3c9b4f49072b13",
+     "fingerprint": "a94661faa74cc446",
      "searched": "2026-12-03",
-     "searchedFingerprint": "2d3c9b4f49072b13"
+     "searchedFingerprint": "2d3c9b4f49072b13",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
@@ -1324,7 +1326,8 @@
      "missingFigures": [
       "360"
      ],
-     "fingerprint": "2d3c9b4f49072b13"
+     "fingerprint": "a94661faa74cc446",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
@@ -2155,7 +2158,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "f5b0baab56d05509",
+     "fingerprint": "9b53d03e58201800",
      "changed": "2026-12-03"
     }
    ],
@@ -2210,7 +2213,7 @@
      "missingFigures": [
       "2025"
      ],
-     "fingerprint": "f5b0baab56d05509",
+     "fingerprint": "9b53d03e58201800",
      "changed": "2026-12-03"
     },
     {
@@ -2324,7 +2327,7 @@
       "2022"
      ],
      "missingFigures": [],
-     "fingerprint": "f5b0baab56d05509",
+     "fingerprint": "9b53d03e58201800",
      "changed": "2026-12-03"
     }
    ],
@@ -2480,7 +2483,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "a08df5a84f37b727",
+     "fingerprint": "b7d4ec88b09f8225",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2524,7 +2527,7 @@
       "7.6"
      ],
      "missingFigures": [],
-     "fingerprint": "a08df5a84f37b727",
+     "fingerprint": "b7d4ec88b09f8225",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
@@ -2566,7 +2569,7 @@
      "missingFigures": [
       "203"
      ],
-     "fingerprint": "a08df5a84f37b727",
+     "fingerprint": "b7d4ec88b09f8225",
      "changed": "2026-12-03"
     }
    ],
@@ -2976,7 +2979,7 @@
      "quote": "End-to-end, open IoT software that connects building systems into one ecosystem",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "930cfb701d962683",
+     "fingerprint": "16756b6a6c188cd4",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -3363,7 +3366,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "a2bb9128b1c224ba",
+     "fingerprint": "2c65b621a46773e1",
      "searched": "2026-12-03",
      "searchedFingerprint": "9fea8412981baeb8",
      "quoteFound": "2026-12-03",
@@ -3428,7 +3431,7 @@
       "768"
      ],
      "missingFigures": [],
-     "fingerprint": "a2bb9128b1c224ba",
+     "fingerprint": "2c65b621a46773e1",
      "searched": "2026-12-03",
      "searchedFingerprint": "9fea8412981baeb8",
      "quoteFound": "2026-12-03",
@@ -3491,7 +3494,7 @@
      "missingFigures": [
       "3.0"
      ],
-     "fingerprint": "a2bb9128b1c224ba",
+     "fingerprint": "2c65b621a46773e1",
      "changed": "2026-12-03"
     },
     {
@@ -5574,7 +5577,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8297b43fecf9d23a",
+     "fingerprint": "033ac92361b03843",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
      "changed": "2026-12-03"
@@ -5646,14 +5649,15 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "confirmed",
-     "note": null,
+     "status": "partial",
+     "note": "Figures in the claim not found in the source: 7.1.",
      "foundFigures": [
-      "9.4",
+      "9.4"
+     ],
+     "missingFigures": [
       "7.1"
      ],
-     "missingFigures": [],
-     "fingerprint": "8297b43fecf9d23a",
+     "fingerprint": "033ac92361b03843",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
      "quoteFound": "2026-12-03",
@@ -5666,7 +5670,7 @@
      "crypto"
     ]
    },
-   "status": "confirmed"
+   "status": "partial"
   },
   {
    "id": "vendors.json:[28].why",
@@ -5716,7 +5720,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8297b43fecf9d23a",
+     "fingerprint": "033ac92361b03843",
      "changed": "2026-12-03"
     }
    ],
@@ -6243,7 +6247,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "ad20354a44f40fe2",
+     "fingerprint": "73af38ab6c55d0d8",
      "changed": "2026-12-03"
     },
     {
@@ -6355,7 +6359,7 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "ad20354a44f40fe2",
+     "fingerprint": "73af38ab6c55d0d8",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "201f8f12fdfb6301",
@@ -6413,7 +6417,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "ad20354a44f40fe2",
+     "fingerprint": "73af38ab6c55d0d8",
      "changed": "2026-12-03"
     },
     {
@@ -7164,7 +7168,7 @@
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "2aedfaba1337948c",
+     "fingerprint": "744718509b83eada",
      "searched": "2026-12-03",
      "searchedFingerprint": "2aedfaba1337948c",
      "changed": "2026-12-03"
@@ -7179,9 +7183,9 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "fingerprint": "553e6520f89cff67",
-     "status": "blocked",
+     "status": "partial",
      "checked": "2026-12-03",
-     "note": "the site showed a robot check or an empty page",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "5"
      ],
@@ -7216,7 +7220,7 @@
     ],
     "prompt": "94e034be95"
    },
-   "status": "withdrawn"
+   "status": "partial"
   },
   {
    "id": "vendors.json:[37].crypto",
@@ -7256,7 +7260,7 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "2aedfaba1337948c",
+     "fingerprint": "744718509b83eada",
      "searched": "2026-12-03",
      "searchedFingerprint": "80c50f961bcfcf26",
      "quoteFound": "2026-12-03",
@@ -7306,7 +7310,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2aedfaba1337948c",
+     "fingerprint": "744718509b83eada",
      "changed": "2026-12-03"
     }
    ],
@@ -7342,7 +7346,7 @@
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "2aedfaba1337948c",
+     "fingerprint": "744718509b83eada",
      "searched": "2026-12-03",
      "searchedFingerprint": "80c50f961bcfcf26",
      "quoteFound": "2026-12-03",
@@ -7401,7 +7405,7 @@
       "3"
      ],
      "missingFigures": [],
-     "fingerprint": "2aedfaba1337948c",
+     "fingerprint": "744718509b83eada",
      "searched": "2026-12-03",
      "searchedFingerprint": "80c50f961bcfcf26",
      "quoteFound": "2026-12-03",
@@ -7456,7 +7460,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2aedfaba1337948c",
+     "fingerprint": "744718509b83eada",
      "changed": "2026-12-03"
     },
     {
@@ -7827,8 +7831,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site answered 403",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 0 of 1.",
      "foundFigures": [],
      "missingFigures": [
       "2"
@@ -7877,8 +7881,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site answered 403",
+     "status": "quote-missing",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "a67d73df4e9ee677"
@@ -8493,7 +8497,7 @@
      "quote": "January 1, 2027: the procurement gate. All new acquisitions for NSS must support CNSA 2.0 algorithms, unless an exception is explicitly noted.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "4868e453cb11ca93",
+     "fingerprint": "980ea61cc6b9a98e",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "Figures in the claim not found in the source: 2035.",
@@ -8506,7 +8510,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "4868e453cb11ca93",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -8582,7 +8587,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "21f381dab1f90149",
+     "fingerprint": "15a1c9fa54b2cdb1",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa23a941b70e00ac",
      "changed": "2026-12-03"
@@ -8634,12 +8639,12 @@
      "date": null,
      "checked": "2026-12-03",
      "status": "quote-missing",
-     "note": "Figures found in the source: 1 of 1.",
-     "foundFigures": [
+     "note": "Figures found in the source: 0 of 1.",
+     "foundFigures": [],
+     "missingFigures": [
       "30"
      ],
-     "missingFigures": [],
-     "fingerprint": "21f381dab1f90149",
+     "fingerprint": "15a1c9fa54b2cdb1",
      "changed": "2026-12-03"
     },
     {
@@ -9052,20 +9057,20 @@
      "quote": "LG Uplus announced on Dec. 31 that its proposed post-quantum cryptography (PQC)-based SDN interface and its NTRU lattice-based digital signature scheme, known as SOLMAE, have been officially adopted as domestic standards by the Telecommunications Technology Association (TTA).",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "7d4e58157353a194",
+     "fingerprint": "1222d709321c926b",
      "status": "partial",
      "checked": "2026-12-03",
-     "note": "Figures in the claim not found in the source: 2025, 2026.",
-     "foundFigures": [
-      "300"
-     ],
+     "note": "Figures in the claim not found in the source: 300, 2025, 2026.",
+     "foundFigures": [],
      "missingFigures": [
+      "300",
       "2025",
       "2026"
      ],
      "searched": "2026-12-03",
      "searchedFingerprint": "7d4e58157353a194",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -9149,7 +9154,7 @@
       "2016"
      ],
      "missingFigures": [],
-     "fingerprint": "6d713ea341dbf87a",
+     "fingerprint": "17dabe7f8cf411c1",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9198,7 +9203,7 @@
      "missingFigures": [
       "25"
      ],
-     "fingerprint": "6d713ea341dbf87a",
+     "fingerprint": "17dabe7f8cf411c1",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9547,7 +9552,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "f5b0baab56d05509",
+     "fingerprint": "9b53d03e58201800",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -9592,7 +9597,7 @@
      "missingFigures": [
       "71000"
      ],
-     "fingerprint": "f5b0baab56d05509",
+     "fingerprint": "9b53d03e58201800",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -10155,7 +10160,7 @@
      "quote": "The US Department of Justice has recovered the majority of the $4.4 million ransom payment paid by Colonial Pipeline to the DarkSide ransomware operation. On May 7th, Colonial Pipeline suffered a DarkSide ransomware attack that forced them to shut down their fuel pipeline operation. This shutdown led to temporary gas shortages on the east coast as people began to rush to stock up on gasoline.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "5b71cefc92527f95",
+     "fingerprint": "7549ed6c0361c263",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -10178,7 +10183,7 @@
      "quote": "Fear of a gas shortage caused panic-buying and long lines at gas stations",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "7b5a72b251dc03e4",
+     "fingerprint": "65264f5031af832d",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
@@ -10354,8 +10359,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "blocked",
+     "note": "the site showed a robot check or an empty page",
      "foundFigures": [
       "70"
      ],
@@ -10378,7 +10383,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "partial"
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[11].impact",
@@ -10402,8 +10407,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "Figures in the claim not found in the source: 60, 800.",
+     "status": "blocked",
+     "note": "the site showed a robot check or an empty page",
      "foundFigures": [
       "1500"
      ],
@@ -10428,7 +10433,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "partial"
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[12].method",
@@ -10450,8 +10455,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "blocked",
+     "note": "the site showed a robot check or an empty page",
      "foundFigures": [
       "5"
      ],
@@ -10474,7 +10479,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "partial"
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[12].impact",
@@ -10496,8 +10501,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
+     "status": "blocked",
+     "note": "the site showed a robot check or an empty page",
      "foundFigures": [
       "11"
      ],
@@ -10520,7 +10525,7 @@
     "model": "claude-sonnet-5-5",
     "tried": []
    },
-   "status": "partial"
+   "status": "withdrawn"
   },
   {
    "id": "attacks.json:[13].method",
@@ -10771,7 +10776,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "9934de04b1894702",
+     "fingerprint": "023ae02a2e09cb9a",
      "searched": "2026-12-03",
      "searchedFingerprint": "9934de04b1894702",
      "changed": "2026-12-03"
@@ -10848,7 +10853,7 @@
       "100"
      ],
      "missingFigures": [],
-     "fingerprint": "9934de04b1894702",
+     "fingerprint": "023ae02a2e09cb9a",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10886,7 +10891,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "9934de04b1894702",
+     "fingerprint": "023ae02a2e09cb9a",
      "changed": "2026-12-03"
     },
     {
@@ -10955,7 +10960,7 @@
       "15"
      ],
      "missingFigures": [],
-     "fingerprint": "9934de04b1894702",
+     "fingerprint": "023ae02a2e09cb9a",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10993,7 +10998,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "78be3fc40d414075",
+     "fingerprint": "8ba28f8586cf70db",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -11037,7 +11042,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "78be3fc40d414075",
+     "fingerprint": "8ba28f8586cf70db",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -11075,7 +11080,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b5b443aae50bc282",
+     "fingerprint": "cbca977836f8d6bd",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -11119,7 +11124,7 @@
       "25",
       "1"
      ],
-     "fingerprint": "b5b443aae50bc282",
+     "fingerprint": "cbca977836f8d6bd",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -11156,7 +11161,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "9934de04b1894702",
+     "fingerprint": "023ae02a2e09cb9a",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -11204,7 +11209,7 @@
       "50"
      ],
      "missingFigures": [],
-     "fingerprint": "9934de04b1894702",
+     "fingerprint": "023ae02a2e09cb9a",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -11399,7 +11404,7 @@
      "quote": "The cyberattack occurred in April , forcing Co-op to shut down several IT systems to prevent the threat actors from further spreading to devices and ultimately deploying the DragonForce ransomware encryptor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "7c3b9dc12b3861d2",
+     "fingerprint": "9d54428a2b25f12a",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -11557,7 +11562,7 @@
      "quote": "Screenshots of what looked like the company’s internal systems were even posted on",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c41574856bbba633",
+     "fingerprint": "a5a39fbcd10c373e",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -11935,7 +11940,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "50cac621795bb8dd",
+     "fingerprint": "dab97f6e05dea2a4",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -11977,7 +11982,7 @@
      "missingFigures": [
       "750000"
      ],
-     "fingerprint": "50cac621795bb8dd",
+     "fingerprint": "dab97f6e05dea2a4",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -12246,7 +12251,7 @@
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "267aeff74411f49e",
+     "fingerprint": "e606b3cd8745e1b8",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12287,7 +12292,7 @@
       "4"
      ],
      "missingFigures": [],
-     "fingerprint": "267aeff74411f49e",
+     "fingerprint": "e606b3cd8745e1b8",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12556,7 +12561,7 @@
      "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b9860dad5ac3283c",
+     "fingerprint": "eb5119c5374e2003",
      "searched": "2026-12-03",
      "searchedFingerprint": "addd7a71341ab545",
      "changed": "2026-12-03"
@@ -12623,7 +12628,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b9860dad5ac3283c",
+     "fingerprint": "eb5119c5374e2003",
      "searched": "2026-12-03",
      "searchedFingerprint": "144ea4066343db35",
      "quoteFound": "2026-12-03",
@@ -12661,7 +12666,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "29716135efcf092e",
+     "fingerprint": "44c53db8313f063a",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12699,7 +12704,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "29716135efcf092e",
+     "fingerprint": "44c53db8313f063a",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12913,7 +12918,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "74ee2de25207a62c",
+     "fingerprint": "d003e666b81d8667",
      "changed": "2026-12-03"
     },
     {
@@ -12986,7 +12991,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "74ee2de25207a62c",
+     "fingerprint": "d003e666b81d8667",
      "changed": "2026-12-03"
     },
     {
@@ -13347,7 +13352,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "07a3dfe6f304af46",
+     "fingerprint": "adab65dcb9f29954",
      "changed": "2026-12-03"
     },
     {
@@ -13420,7 +13425,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "07a3dfe6f304af46",
+     "fingerprint": "adab65dcb9f29954",
      "changed": "2026-12-03"
     },
     {
@@ -14331,7 +14336,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14363,7 +14368,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14395,7 +14400,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14427,7 +14432,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14459,7 +14464,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14491,7 +14496,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14523,7 +14528,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14555,7 +14560,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14591,7 +14596,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [
@@ -14627,7 +14632,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [],
@@ -14666,7 +14671,7 @@
      "quoteBy": "claude-sonnet-5-5",
      "quoteFound": "2026-12-03",
      "date": null,
-     "checked": "2026-12-03",
+     "checked": "2026-12-04",
      "status": "confirmed",
      "note": null,
      "foundFigures": [
@@ -14682,6 +14687,1584 @@
     }
    ],
    "since": "2026-12-03",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[5].products[0]",
+   "file": "readiness.json",
+   "path": "entities[5].products[0]",
+   "label": "Thales: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Thales Luna HSMs offer ML-DSA and ML-KEM in firmware, as a firmware upgrade to existing Luna HSMs.",
+   "textHash": "6e328d15b0d5",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
+     "title": "Post Quantum Algorithms - Thales Docs",
+     "quote": "ML-DSA and ML-KEM algorithms are available using Luna HSM Firmware 7.9.0 or newer, fully compliant with FIPS standards",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "b5873a4afc83e659"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[7].products[0]",
+   "file": "readiness.json",
+   "path": "entities[7].products[0]",
+   "label": "Palo Alto Networks: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Its PAN-OS next-generation firewalls and VPNs rely on key exchange that post-quantum cryptography is meant to protect, and the Quantum-Safe Security app works at that layer.",
+   "textHash": "f7dd62e6c33d",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-safe-security",
+     "title": "Quantum-Safe Security App",
+     "quote": "Cipher translation is the process of intercepting network traffic secured with classical encryption (like RSA or ECDHE) and re-encrypting it in real-time using quantum-safe algorithms (like ML-KEM) at the network edge.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "3070abbcd68868f8"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[7].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[7].progress[0]",
+   "label": "Palo Alto Networks: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "PAN-OS 12.1 or later can act as an inline proxy that upgrades sessions to quantum-safe key exchange, for legacy systems that cannot be changed.",
+   "textHash": "4cc7885e93be",
+   "figures": [
+    "12.1"
+   ],
+   "sources": [
+    {
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-safe-security",
+     "title": "Quantum-Safe Security App",
+     "quote": "NGFWs running PAN-OS 12.1 or later versions act as the inline proxy, upgrading the security of sessions.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "12.1"
+     ],
+     "missingFigures": [],
+     "fingerprint": "3070abbcd68868f8"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[7].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[7].progress[1]",
+   "label": "Palo Alto Networks: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Its firewalls can use ML-KEM and Kyber key exchange in a decryption profile through Quantum-Safe Cipher Translation.",
+   "textHash": "ee10b840b4fd",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-security-concepts/support-for-quantum-features",
+     "title": "Support for Post-Quantum Features",
+     "quote": "PQC-Standard allows your NGFW to use ML-KEM and Kyber key exchange mechanisms (KEM) families.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "3491983f8474442a"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[7].progress[2]",
+   "file": "readiness.json",
+   "path": "entities[7].progress[2]",
+   "label": "Palo Alto Networks: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "PAN-OS 11.1 released support for RFC 8784 post-quantum pre-shared keys for VPN.",
+   "textHash": "3c05b46c2cd3",
+   "figures": [
+    "11.1",
+    "8784"
+   ],
+   "sources": [
+    {
+     "url": "https://docs.paloaltonetworks.com/ngfw/new-features/by-version/panos/11-2",
+     "title": "New Features - PAN-OS - 11.2",
+     "quote": "If both the RFC 8784 post quantum pre-shared key (released with PAN-OS 11.1) and this new PQ Hybrid Key feature are enabled",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "11.1",
+      "8784"
+     ],
+     "missingFigures": [],
+     "fingerprint": "441a7d8dfedc2acf"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[9].products[0]",
+   "file": "readiness.json",
+   "path": "entities[9].products[0]",
+   "label": "Cisco: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Cisco's Secure Firewall (FTD/ASA) offers IPsec and TLS VPNs that depend on public-key key exchange and are in scope for post-quantum migration.",
+   "textHash": "013f978b74aa",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+     "title": "Preparing for Post-Quantum Cryptography: The Secure Firewall Roadmap",
+     "quote": "Today that job is done by algorithms like ECDH, which quantum computers will break.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "aa93a142ffe7085e"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[9].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[9].progress[0]",
+   "label": "Cisco: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Cisco says it delivers hybrid PQC based on RFC 9370, combining classical key exchange with ML-KEM-768 or ML-KEM-1024 in one handshake.",
+   "textHash": "2c4168dff07c",
+   "figures": [
+    "9370",
+    "768",
+    "1024"
+   ],
+   "sources": [
+    {
+     "url": "https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint",
+     "title": "Safeguard Your WAN from Quantum Threats, Part 2: The CNSA 2.0 Blueprint",
+     "quote": "Cisco delivers hybrid PQC based on RFC 9370, combining classical key exchange (such as Diffie-Hellman / ECDH) with post-quantum KEMs (ML-KEM-768/1024) in a single handshake (Figure 3).",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "9370",
+      "768",
+      "1024"
+     ],
+     "missingFigures": [],
+     "fingerprint": "f2bdcb8fef5530dc"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[10].products[0]",
+   "file": "readiness.json",
+   "path": "entities[10].products[0]",
+   "label": "Nvidia: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "NVIDIA sells GPUs and software whose cryptographic workloads, classical public-key and post-quantum, can be accelerated through its cuPQC SDK.",
+   "textHash": "318d60803825",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://developer.nvidia.com/cupqc",
+     "title": "cuPQC",
+     "quote": "Developers can build and accelerate a broad range of cryptographic systems across NVIDIA GPU architectures, from classical public-key cryptography and post-quantum schemes to zero-knowledge proofs and fully homomorphic encryption.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "964abad1d2180692"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[10].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[10].progress[0]",
+   "label": "Nvidia: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "NVIDIA offers cuPQC, an SDK with GPU-accelerated ML-KEM-512/768/1024 and ML-DSA-44/65/87 for developers.",
+   "textHash": "5ca5f8b8ec0d",
+   "figures": [
+    "512",
+    "768",
+    "1024",
+    "44",
+    "65",
+    "87"
+   ],
+   "sources": [
+    {
+     "url": "https://developer.nvidia.com/cupqc",
+     "title": "cuPQC",
+     "quote": "The cuPQC-PK library delivers GPU-accelerated implementations of NIST-standardized ML-KEM-512/768/1024 and ML-DSA-44/65/87 with exceptional performance across diverse workloads, from low-latency single operations to high-throughput batch processing.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "512",
+      "768",
+      "1024",
+      "44",
+      "65",
+      "87"
+     ],
+     "missingFigures": [],
+     "fingerprint": "964abad1d2180692"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[11].products[0]",
+   "file": "readiness.json",
+   "path": "entities[11].products[0]",
+   "label": "Juniper Networks: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Junos OS and Junos OS Evolved run Juniper's network devices, and the VPN guide covers quantum-safe IPsec on SRX firewalls using post-quantum pre-shared keys.",
+   "textHash": "b19b21c79e21",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.juniper.net/documentation/us/en/software/junos/pki/topics/concept/image-signing-pqc.html",
+     "title": "PQC Signatures for Software Images",
+     "quote": "Junos® operating system (Junos OS) and Junos® OS Evolved are operating systems (OS) for Juniper Networks devices.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "abf4e9bb6e64a23f"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[11].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[11].progress[0]",
+   "label": "Juniper Networks: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Juniper signs Junos OS and Junos OS Evolved software images with the post-quantum ML-DSA-87 signature algorithm.",
+   "textHash": "ccf49fe8d7a1",
+   "figures": [
+    "87"
+   ],
+   "sources": [
+    {
+     "url": "https://www.juniper.net/documentation/us/en/software/junos/pki/topics/concept/image-signing-pqc.html",
+     "title": "PQC Signatures for Software Images",
+     "quote": "ML-DSA-87 PQC algorithm for digital signatures",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "87"
+     ],
+     "missingFigures": [],
+     "fingerprint": "abf4e9bb6e64a23f"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[12].products[0]",
+   "file": "readiness.json",
+   "path": "entities[12].products[0]",
+   "label": "Fortinet: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "FortiOS on FortiGate firewalls and SD-WAN uses IPsec VPN, which relies on key exchange in scope for post-quantum migration.",
+   "textHash": "0c7eb620dac8",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/229631/enhancing-security-with-post-quantum-cryptography-for-ipsec-key-exchange-7-6-1",
+     "title": "Enhancing security with Post-Quantum Cryptography for IPsec key exchange 7.6.1",
+     "quote": "IPsec key exchange now supports Post-Quantum Cryptography (PQC) to enhance security with algorithms that protect against quantum computer attacks.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "7f5128e00f7fb54e"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[12].products[1]",
+   "file": "readiness.json",
+   "path": "entities[12].products[1]",
+   "label": "Fortinet: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "FortiOS also offers an agentless (SSL) VPN, which uses TLS key exchange groups.",
+   "textHash": "b2ff789d0766",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/43632/post-quantum-cryptography-for-agentless-vpn-7-6-5",
+     "title": "Post-Quantum Cryptography for Agentless VPN 7.6.5",
+     "quote": "FortiOS now supports Post-Quantum Cryptography (PQC) for Agentless VPN",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "2d65585a11291e08"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[17].products[0]",
+   "file": "readiness.json",
+   "path": "entities[17].products[0]",
+   "label": "OpenSSL: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "The OpenSSL library and toolkit provide TLS, certificates and signatures that rely on public-key cryptography, so they are in scope for post-quantum migration.",
+   "textHash": "0ab7aedc8c95",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://openssl-library.org/news/openssl-3.5-notes/",
+     "title": "OpenSSL 3.5 Series Release Notes",
+     "quote": "Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "bfc77d4cc3a56c58"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[17].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[17].progress[0]",
+   "label": "OpenSSL: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "OpenSSL Corporation says the OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation, and that the validated module includes ML-KEM, ML-DSA and SLH-DSA.",
+   "textHash": "44b1ade3ed38",
+   "figures": [
+    "3.5.9",
+    "140",
+    "3"
+   ],
+   "sources": [
+    {
+     "url": "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
+     "title": "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included · OpenSSL Corporation",
+     "quote": "The OpenSSL FIPS Provider, version 3.5.9, has completed FIPS 140-3 validation.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "3.5.9",
+      "140",
+      "3"
+     ],
+     "missingFigures": [],
+     "fingerprint": "2bd737cf92053392"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[18].products[0]",
+   "file": "readiness.json",
+   "path": "entities[18].products[0]",
+   "label": "Signal: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Signal's messaging uses the Signal Protocol, whose key agreement and ongoing ratcheting rely on elliptic-curve cryptography and are in scope for post-quantum migration.",
+   "textHash": "66ab57812e1d",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://signal.org/blog/spqr/",
+     "title": "Signal Protocol and Post-Quantum Ratchets",
+     "quote": "We mix the output of this new ratcheting protocol with Signal’s existing Double Ratchet, in a combination we refer to as the Triple Ratchet.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "6cadd5039bae1f07"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[18].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[18].progress[0]",
+   "label": "Signal: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Signal announced the Sparse Post Quantum Ratchet (SPQR), which is mixed with the Double Ratchet to form the Triple Ratchet.",
+   "textHash": "e52d35b51fb8",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://signal.org/blog/spqr/",
+     "title": "Signal Protocol and Post-Quantum Ratchets",
+     "quote": "Today, we are happy to announce the next step in advancing quantum resistance for the Signal Protocol: an additional regularly advancing post-quantum ratchet called the Sparse Post Quantum Ratchet, or SPQR.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "6cadd5039bae1f07"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[19].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[19].progress[0]",
+   "label": "Red Hat: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "With RHEL 10.1, Red Hat says it became the first major distribution to start signing its RPM packages with ML-DSA.",
+   "textHash": "f56c03104c87",
+   "figures": [
+    "10.1"
+   ],
+   "sources": [
+    {
+     "url": "https://www.redhat.com/en/blog/building-levee-why-red-hats-post-quantum-strategy-already-production",
+     "title": "Building the levee: Why Red Hat’s post-quantum strategy is already in production",
+     "quote": "With RHEL 10.1, we became the first major distribution to start signing our RPM packages with post-quantum keys (ML-DSA).",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "10.1"
+     ],
+     "missingFigures": [],
+     "fingerprint": "1313edc605764c98"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[19].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[19].progress[1]",
+   "label": "Red Hat: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "RHEL 10 shipped in May 2025 with ML-KEM, ML-DSA and SLH-DSA support in core libraries such as OpenSSL and NSS.",
+   "textHash": "35bd7d30b830",
+   "figures": [
+    "10",
+    "2025"
+   ],
+   "sources": [
+    {
+     "url": "https://www.redhat.com/en/blog/building-levee-why-red-hats-post-quantum-strategy-already-production",
+     "title": "Building the levee: Why Red Hat’s post-quantum strategy is already in production",
+     "quote": "Red Hat has been laying the groundwork for the post-quantum transition for years, highlighted by the first practical steps towards PQC shipping in Red Hat Enterprise Linux 10 (RHEL) in May 2025. This included support for ML-KEM , ML-DSA , and SLH-DSA in core libraries like OpenSSL and Network Security Services (NSS).",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "10",
+      "2025"
+     ],
+     "missingFigures": [],
+     "fingerprint": "1313edc605764c98"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[20].products[0]",
+   "file": "readiness.json",
+   "path": "entities[20].products[0]",
+   "label": "DigiCert: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "DigiCert Private CA is its private certificate authority service, which issues certificates that rely on public-key cryptography.",
+   "textHash": "cc37160fb6e1",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.digicert.com/en/trust-architecture-playbook/issuance-pillar/planning-for-post-quantum-cryptography.html",
+     "title": "Planning for post-quantum cryptography",
+     "quote": "DigiCert® Private CA supports PQC certificate issuance for private-trust use cases.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "d42b14cb9be973a0"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[20].products[1]",
+   "file": "readiness.json",
+   "path": "entities[20].products[1]",
+   "label": "DigiCert: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Trust Lifecycle Manager issues and manages private ML-DSA certificates from DigiCert Private CA.",
+   "textHash": "6e6b8ac3e7e7",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.digicert.com/en/trust-lifecycle-manager/enroll-and-manage-certificates/post-quantum-cryptography-pqc/issue-pqc-mldsa-dilithium-certificates.html",
+     "title": "Issue PQC ML-DSA certificates",
+     "quote": "Use DigiCert® Trust Lifecycle Manager to issue and manage (revoke, suspend/resume, or escrow/recover) private post-quantum cryptography (PQC) certificates using the ML-DSA algorithm",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "edd90d9baf4adb7e"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[20].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[20].progress[0]",
+   "label": "DigiCert: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "DigiCert plans to offer public ML-DSA certificates once standards permit deployment.",
+   "textHash": "7baa65d49d0e",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan",
+     "title": "DigiCert’s 2029 post-quantum infrastructure migration plan",
+     "quote": "DigiCert plans to offer public ML-DSA certificates as soon as standards permit deployment.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "958167cba489c7af"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[20].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[20].progress[1]",
+   "label": "DigiCert: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "ML-DSA and SLH-DSA certificates support CRL checking but do not yet support OCSP checking.",
+   "textHash": "279b7bb5d555",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
+     "title": "Use post-quantum cryptography",
+     "quote": "CRL support. ML-DSA and SLH-DSA certificates fully support certificate revocation list (CRL) checking. OCSP support. ML-DSA and SLH-DSA certificates do not yet support online certificate status protocol (OCSP) checking.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "24932a43278a482e"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[28].products[0]",
+   "file": "readiness.json",
+   "path": "entities[28].products[0]",
+   "label": "Keyfactor: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Keyfactor's EJBCA is a certificate authority (PKI) that issues certificates using public-key cryptography, including post-quantum keys.",
+   "textHash": "30d6cbac1edd",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.keyfactor.com/ejbca/latest/post-quantum-cryptography-keys-and-signatures",
+     "title": "Post-Quantum Cryptography Keys and Signatures",
+     "quote": "All certificates signed by a post-quantum CA will naturally use post-quantum signatures, regardless of whether the client keys are RSA, ECDSA, EdDSA, or one of the post-quantum algorithms.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "23c254ea082e5e5f"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[28].products[1]",
+   "file": "readiness.json",
+   "path": "entities[28].products[1]",
+   "label": "Keyfactor: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Its SignServer product signs data and code, and Keyfactor Command inventories certificates.",
+   "textHash": "f5e8bc161f3d",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.keyfactor.com/press-releases/keyfactor-expands-post-quantum-security-capabilities-across-its-leading-cryptographic-solutions-portfolio/",
+     "title": "Keyfactor Expands Post-Quantum Security Capabilities Across Its Leading Cryptographic Solutions Portfolio",
+     "quote": "Command will enable customers to inventory all PQC certificates, the critical first step in the PQC transition.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "d253d74e962c74ad"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[28].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[28].progress[0]",
+   "label": "Keyfactor: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "EJBCA supports composite keys that combine a classical key (RSA, ECDSA or EdDSA) with an ML-DSA key.",
+   "textHash": "0abdcf845945",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://docs.keyfactor.com/ejbca/latest/post-quantum-cryptography-keys-and-signatures",
+     "title": "Post-Quantum Cryptography Keys and Signatures",
+     "quote": "EJBCA supports the use of composite keys, which combine a classical cryptographic key (RSA, ECDSA, or EdDSA) with a post-quantum key (ML-DSA-44, ML-DSA-65, or ML-DSA-87).",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "23c254ea082e5e5f"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[29].products[0]",
+   "file": "readiness.json",
+   "path": "entities[29].products[0]",
+   "label": "Utimaco: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "The u.trust General Purpose HSM Se-Series and CSe-Series are hardware security modules that can be upgraded with post-quantum algorithms.",
+   "textHash": "1fdb70a6947f",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://utimaco.com/data-protection/gp-hsm/utrust-general-purpose-hsm-cse-series",
+     "title": "u.trust General Purpose HSM CSe-Series",
+     "quote": "Designed with crypto-agility in mind, the HSMs are in-field upgradable with PQC algorithms such as ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "251de25b6607a07e"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[29].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[29].progress[0]",
+   "label": "Utimaco: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Quantum Protect adds ML-KEM and ML-DSA to the u.trust GP HSM Se-Series as an in-field upgrade, with no HSM exchange needed.",
+   "textHash": "9cc2d7e1210c",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect",
+     "title": "Post Quantum Cryptography HSM Security",
+     "quote": "Quantum Protect is available as seamless in-field upgrade for the u.trust General Purpose HSM Se-Series – no HSM exchange needed.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "c2a3c600b9a36739"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[29].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[29].progress[1]",
+   "label": "Utimaco: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Utimaco launched Quantum Protect on 2 April 2025 and offers a free, fully functional simulator of it.",
+   "textHash": "3e8481235a70",
+   "figures": [
+    "2",
+    "2025"
+   ],
+   "sources": [
+    {
+     "url": "https://utimaco.com/news/press-releases/utimaco-launches-quantum-protect-solution-and-free-pqc-simulator",
+     "title": "Utimaco launches Quantum Protect solution and free PQC simulator",
+     "quote": "AACHEN, Germany – April 2, 2025 – Utimaco, a leading global provider of IT security solutions, today announced the launch of Quantum Protect, the Post Quantum Cryptography application package for its u.trust General Purpose HSM (Hardware Security Modules) Se-Series.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "2",
+      "2025"
+     ],
+     "missingFigures": [],
+     "fingerprint": "b781fd52a793f4cc"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[30].products[0]",
+   "file": "readiness.json",
+   "path": "entities[30].products[0]",
+   "label": "Check Point: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Check Point's site-to-site VPNs use IKEv2 key exchange, which is in scope for post-quantum migration, as is its TLS and HTTPS inspection.",
+   "textHash": "f3b25bd4eb36",
+   "figures": [
+    "2"
+   ],
+   "sources": [
+    {
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "quote": "Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "2"
+     ],
+     "missingFigures": [],
+     "fingerprint": "36d43128c4bb97e8"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[30].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[30].progress[0]",
+   "label": "Check Point: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Check Point says quantum-safe TLS with HTTPS inspection is available from R82.10, currently in early availability.",
+   "textHash": "21b7686ee736",
+   "figures": [
+    "82.10"
+   ],
+   "sources": [
+    {
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "quote": "Quantum-Safe TLS and HTTPS Inspection – from R82.10 (Currently in Early Availability)",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "82.10"
+     ],
+     "missingFigures": [],
+     "fingerprint": "36d43128c4bb97e8"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[30].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[30].progress[1]",
+   "label": "Check Point: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Check Point delivers post-quantum hybrid key exchange in its R82 release, combining classical Diffie-Hellman with ML-KEM in IKEv2.",
+   "textHash": "735483dd204f",
+   "figures": [
+    "82",
+    "2"
+   ],
+   "sources": [
+    {
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "quote": "Site-to-Site VPNs From R82 Check Point delivers Post-Quantum Hybrid Key Exchange in the R82 release . Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [
+      "82",
+      "2"
+     ],
+     "missingFigures": [],
+     "fingerprint": "36d43128c4bb97e8"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[41].products[0]",
+   "file": "readiness.json",
+   "path": "entities[41].products[0]",
+   "label": "HSBC: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "HSBC offers tokenised physical gold to institutional investors on distributed ledger technology, and a HSBC Gold Token for retail investors in Hong Kong.",
+   "textHash": "bb26a3d00f86",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.business.hsbc.com/en-gb/insights/innovation/asset-tokenisation-in-the-quantum-age",
+     "title": "Asset tokenisation in the Quantum Age",
+     "quote": "The bank also launched the HSBC Gold Token for retail investors in Hong Kong SAR leveraging its Orion digital asset platform.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "82c2fdf6eaa9e5fd"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[41].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[41].progress[0]",
+   "label": "HSBC: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "HSBC says it has mobilised a Group-wide quantum threat programme to build the visibility, governance and agility needed to complete migration safely.",
+   "textHash": "fc1c17e03928",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.hsbc.com/news-and-views/views/hsbc-views/increasing-focus-on-quantum-timelines-demands-a-disciplined-response",
+     "title": "Increasing focus on quantum timelines demands a disciplined response",
+     "quote": "We’ve mobilised a Group-wide quantum threat programme to build the visibility, governance and agility needed to complete migration safely",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "54f6c9d7a5250916"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[41].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[41].progress[1]",
+   "label": "HSBC: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "HSBC says it is working with Quantinuum to apply post-quantum cryptography to financial innovation, including the first application for tokenised physical gold.",
+   "textHash": "8923c01ee2c7",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.hsbc.com/who-we-are/hsbc-and-digital/hsbc-and-quantum",
+     "title": "HSBC and Quantum",
+     "quote": "We’re working with Quantinuum to apply quantum technologies and post-quantum cryptography to financial innovation, including the first application for tokenised physical gold.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "61d4dc7afc6014a6"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[44].products[0]",
+   "file": "readiness.json",
+   "path": "entities[44].products[0]",
+   "label": "Vodafone: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Vodafone Secure Net, a customer smartphone security service, is one of its services where post-quantum cryptography has been tested.",
+   "textHash": "ee6eb2e84728",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-and-ibm-work-to-future-proof-smartphone-security-with-quantum-safe-cryptography",
+     "title": "Vodafone and IBM work to future-proof smartphone security with quantum-safe cryptography",
+     "quote": "In this feasibility test, Vodafone is using IBM Quantum Safe technology to implement new post-quantum cryptography standards to the existing encryption methods used by Vodafone Secure Net.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "ca42241232e02013"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[44].products[1]",
+   "file": "readiness.json",
+   "path": "entities[44].products[1]",
+   "label": "Vodafone: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Its business VPN service, reached from smartphones, has also been used in a post-quantum test.",
+   "textHash": "921b037385be",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-tests-quantum-safe-business-network-upgraded-smartphones",
+     "title": "Vodafone tests Quantum-safe business network with upgraded smartphones",
+     "quote": "The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST).",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "7476ca16dc93df47"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[44].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[44].progress[0]",
+   "label": "Vodafone: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Vodafone says it is identifying where its cryptography may be vulnerable, defining supplier requirements and building the ability to update cryptography.",
+   "textHash": "e1b10c319708",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/news/newsroom/technology/the-national-cyber-security-centre-and-vodafone-highlight-importance-of-collaboration-in-post-quantum-cryptography-migration",
+     "title": "The National Cyber Security Centre and Vodafone highlight the importance of collaboration in post-quantum cryptography migration",
+     "quote": "Vodafone is identifying where cryptography is potentially vulnerable to attack from quantum computers, defining supplier requirements and developing the ability to update cryptography when new threats emerge.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "13a8c77376092bf5"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[44].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[44].progress[1]",
+   "label": "Vodafone: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Vodafone and the NCSC hosted the first UK government and industry workshop on post-quantum cryptography migration.",
+   "textHash": "53352a9e15b7",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/news/newsroom/technology/the-national-cyber-security-centre-and-vodafone-highlight-importance-of-collaboration-in-post-quantum-cryptography-migration",
+     "title": "The National Cyber Security Centre and Vodafone highlight the importance of collaboration in post-quantum cryptography migration",
+     "quote": "Together with the National Cyber Advisory Board , NCSC and Vodafone hosted the first UK government and industry workshop focused on PQC migration.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "13a8c77376092bf5"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[44].progress[2]",
+   "file": "readiness.json",
+   "path": "entities[44].progress[2]",
+   "label": "Vodafone: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Vodafone ran a feasibility test using IBM Quantum Safe technology to add NIST post-quantum standards to Vodafone Secure Net.",
+   "textHash": "2f3887b804a1",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-and-ibm-work-to-future-proof-smartphone-security-with-quantum-safe-cryptography",
+     "title": "Vodafone and IBM work to future-proof smartphone security with quantum-safe cryptography",
+     "quote": "In this feasibility test, Vodafone is using IBM Quantum Safe technology to implement new post-quantum cryptography standards to the existing encryption methods used by Vodafone Secure Net.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "ca42241232e02013"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[44].progress[3]",
+   "file": "readiness.json",
+   "path": "entities[44].progress[3]",
+   "label": "Vodafone: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Vodafone tested a quantum-safe VPN on standard smartphones adapted with SandboxAQ using NIST algorithms.",
+   "textHash": "67909bca46a5",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-tests-quantum-safe-business-network-upgraded-smartphones",
+     "title": "Vodafone tests Quantum-safe business network with upgraded smartphones",
+     "quote": "The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST).",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "7476ca16dc93df47"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[47].products[0]",
+   "file": "readiness.json",
+   "path": "entities[47].products[0]",
+   "label": "Telefónica: products",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Telefónica offers Quantum-Safe Networks, a solution to help companies protect critical communications and data from the quantum future.",
+   "textHash": "145f3249f807",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.telefonica.com/en/sustainability-innovation/innovation/quantum-safe-networks/",
+     "title": "Quantum-Safe Networks - Telefónica",
+     "quote": "Within this context, Telefónica is presenting Quantum-Safe Networks , an innovative solution designed to help companies to protect their critical communications and data from today onwards and prepare them for the quantum future.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "f7cdee5c2a6a8aae"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[47].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[47].progress[0]",
+   "label": "Telefónica: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "Telefónica says it is the first operator to launch commercial communications services protected by the new post-quantum cryptography standards.",
+   "textHash": "62ce62fe6c70",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.telefonica.com/en/communication-room/press-room/telefonica-leads-application-quantum-technologies-quantum-telco-proposal-mwc/",
+     "title": "Telefónica leads the application of quantum technologies with its 'Quantum Telco' proposal at MWC - Telefónica",
+     "quote": "Telef&oacute;nica is a leader in this type of solution and is positioned as the first operator to launch commercial communications services protected by the new post-quantum cryptography standards.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "2046878bdc177e23"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[47].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[47].progress[1]",
+   "label": "Telefónica: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "It launched Interconexión CPDs, which it describes as Spain's first data-centre communications service secured with post-quantum cryptography.",
+   "textHash": "c98e438e3e20",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.telefonica.com/en/communication-room/blog/quantum-act-turning-europes-strategy-growth-security/",
+     "title": "The Quantum Act: Turning Europe’s Strategy into Growth and Security - Telefónica",
+     "quote": "And Telef&oacute;nica has recently launched ‘Interconexi&oacute;n CPDs’, Spain’s first data-centre communications service secured with post-quantum cryptography and supporting quantum key distribution (QKD) technology.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "0a71f285d97ccfa6"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[47].progress[2]",
+   "file": "readiness.json",
+   "path": "entities[47].progress[2]",
+   "label": "Telefónica: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "With Halotech it launched an IoT solution using post-quantum encryption, with classical and post-quantum algorithms used together in a hybrid model.",
+   "textHash": "fbe737060b4e",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.telefonica.com/en/communication-room/press-room/telefonica-halotech-integrate-post-quantum-encryption-iot-devices/",
+     "title": "Telefónica and Halotech integrate post-quantum encryption into IoT devices - Telefónica",
+     "quote": "In this way, all critical information is encrypted using classical and post-quantum algorithms.",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "afd0b291e4e246f9"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[49].progress[0]",
+   "file": "readiness.json",
+   "path": "entities[49].progress[0]",
+   "label": "NATO: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "NATO's Quantum Technologies Strategy lists transition of its cryptographic systems to quantum-safe cryptography as a desired end-state.",
+   "textHash": "fe60f9e1384a",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/01/16/summary-of-natos-quantum-technologies-strategy",
+     "title": "Summary of NATO’s Quantum Technologies Strategy",
+     "quote": "NATO has transitioned its cryptographic systems to quantum-safe cryptography;",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "6cdac2ade6277c50"
+    }
+   ],
+   "since": "2026-12-04",
+   "remove": {
+    "drop": true
+   },
+   "status": "confirmed"
+  },
+  {
+   "id": "readiness.json:entities[49].progress[1]",
+   "file": "readiness.json",
+   "path": "entities[49].progress[1]",
+   "label": "NATO: post-quantum progress",
+   "kind": "fact",
+   "origin": "Readiness pass (AI-written)",
+   "text": "The strategy says Allies can support each other in developing and implementing post-quantum cryptography and quantum key distribution through NATO committees and bodies.",
+   "textHash": "d71127183fb1",
+   "figures": [],
+   "sources": [
+    {
+     "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/01/16/summary-of-natos-quantum-technologies-strategy",
+     "title": "Summary of NATO’s Quantum Technologies Strategy",
+     "quote": "Through NATO committees and bodies Allies can support each other, and the NATO Enterprise, in the development and implementation of post-quantum cryptography and quantum key distribution",
+     "quoteBy": "claude-sonnet-5-5",
+     "quoteFound": "2026-12-03",
+     "date": null,
+     "checked": "2026-12-04",
+     "status": "confirmed",
+     "note": null,
+     "foundFigures": [],
+     "missingFigures": [],
+     "fingerprint": "6cdac2ade6277c50"
+    }
+   ],
+   "since": "2026-12-04",
    "remove": {
     "drop": true
    },
@@ -15137,7 +16720,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "d7b2726911cf5677",
+     "fingerprint": "abd6728ba994bccd",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "2bccf484802e8f01",
@@ -15304,7 +16887,7 @@
       "3"
      ],
      "missingFigures": [],
-     "fingerprint": "c6af20e80605ab81",
+     "fingerprint": "93b01dd882fa6e4c",
      "searched": "2026-12-03",
      "searchedFingerprint": "c6415d6f571ca23b",
      "quoteFound": "2026-12-03",
@@ -15353,7 +16936,7 @@
       "2031"
      ],
      "missingFigures": [],
-     "fingerprint": "c6af20e80605ab81",
+     "fingerprint": "93b01dd882fa6e4c",
      "searched": "2026-12-03",
      "searchedFingerprint": "c6415d6f571ca23b",
      "quoteFound": "2026-12-03",
@@ -15393,7 +16976,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "c6af20e80605ab81",
+     "fingerprint": "93b01dd882fa6e4c",
      "searched": "2026-12-03",
      "searchedFingerprint": "c6415d6f571ca23b",
      "quoteFound": "2026-12-03",
@@ -15951,7 +17534,7 @@
      "quote": "High-risk use cases should be transitioned to post-quantum cryptography",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "1fbb8087faa2c99f",
+     "fingerprint": "c84313106c46582f",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -15960,7 +17543,8 @@
      "foundFigures": [
       "2030"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -16017,7 +17601,7 @@
      "quote": "By 2035: The transition to PQC should be completed for as many systems as practically feasible across Europe.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "1fbb8087faa2c99f",
+     "fingerprint": "c84313106c46582f",
      "status": "partial",
      "checked": "2026-12-03",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -16028,7 +17612,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "1fbb8087faa2c99f",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -17224,7 +18809,7 @@
      "quote": "The ISM recommends ceasing the use of traditional asymmetric cryptography by the end of 2030",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c243d6ea4089239d",
+     "fingerprint": "7a22ab502ca555ff",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -17235,7 +18820,8 @@
      ],
      "missingFigures": [],
      "searched": "2026-12-03",
-     "searchedFingerprint": "c243d6ea4089239d"
+     "searchedFingerprint": "c243d6ea4089239d",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://www.themissinglink.com.au/news/australia-2026-post-quantum-cryptography-milestone",
@@ -19371,7 +20957,7 @@
      "quote": "At the Summit, the company showcased the 'IBM Osprey' - its new 433-quantum bit (qubit) processor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "6c817a2496f652ff",
+     "fingerprint": "b7db96b97e40633b",
      "status": "confirmed",
      "checked": "2026-12-03",
      "note": null,
@@ -19482,7 +21068,7 @@
      "quote": "The company made headlines in late 2023 by announcing a 1,225-site optical atom array populated with",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "4d6a2e310590dda4",
+     "fingerprint": "2d517ba796f5a347",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -19495,7 +21081,8 @@
       "1200"
      ],
      "searched": "2026-12-03",
-     "searchedFingerprint": "4d6a2e310590dda4"
+     "searchedFingerprint": "4d6a2e310590dda4",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -20568,7 +22155,7 @@
       "99.921"
      ],
      "missingFigures": [],
-     "fingerprint": "d7b2726911cf5677",
+     "fingerprint": "abd6728ba994bccd",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "c9165084f074fb9a",
@@ -21746,7 +23333,7 @@
      "quote": "The largest general-purpose factorization ever completed in public is RSA-250: a 250-decimal-digit (829-bit) semiprime, factored in February 2020 by an international team using the General Number Field Sieve (GNFS).",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "a37aed8a9bcbdf75",
+     "fingerprint": "6a7744f622e31c50",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -21760,7 +23347,8 @@
      ],
      "missingFigures": [],
      "searched": "2026-12-03",
-     "searchedFingerprint": "a37aed8a9bcbdf75"
+     "searchedFingerprint": "a37aed8a9bcbdf75",
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -21845,7 +23433,7 @@
      "missingFigures": [
       "3072"
      ],
-     "fingerprint": "3087c32954c265ab",
+     "fingerprint": "490842f3e16d1890",
      "changed": "2026-12-03",
      "searched": "2026-12-03",
      "searchedFingerprint": "3087c32954c265ab"
@@ -22598,7 +24186,7 @@
      "quote": "RSA-2048 refers to an integer roughly $$N \\approx 3 \\times 10^{616}$$ (a 2048-bit number, about 617 decimal digits long) which is a product of two 1024-bit prime numbers.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "3984889ac290d0b3",
+     "fingerprint": "f68d84da63e823eb",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -22608,7 +24196,8 @@
       "617",
       "2048"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-03"
     }
    ],
    "since": "2026-12-03",
@@ -22853,8 +24442,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "link-broken",
-     "note": "could not connect (The operation was aborted due to timeout)",
+     "status": "blocked",
+     "note": "the site answered 403",
      "foundFigures": [],
      "missingFigures": []
     }
@@ -23724,9 +25313,10 @@
       "500000",
       "100000"
      ],
-     "fingerprint": "b40ec69b6db682cd",
+     "fingerprint": "abf7b12dd225f370",
      "searched": "2026-12-03",
-     "searchedFingerprint": "b40ec69b6db682cd"
+     "searchedFingerprint": "b40ec69b6db682cd",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://arxiv.org/abs/2001.09580",
@@ -24168,9 +25758,10 @@
       "2124",
       "1193"
      ],
-     "fingerprint": "b40ec69b6db682cd",
+     "fingerprint": "abf7b12dd225f370",
      "searched": "2026-12-03",
-     "searchedFingerprint": "b40ec69b6db682cd"
+     "searchedFingerprint": "b40ec69b6db682cd",
+     "changed": "2026-12-03"
     },
     {
      "url": "https://arxiv.org/abs/2001.09580",
@@ -25327,8 +26918,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site answered 403",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [
       "2024",
       "14",
@@ -25376,7 +26967,7 @@
    "remove": {
     "drop": true
    },
-   "status": "quote-missing"
+   "status": "partial"
   },
   {
    "id": "evidence/items.json:items[15].evidence.claim",
@@ -26406,8 +27997,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site answered 403",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 7 of 23.",
      "foundFigures": [
       "5",
       "2025",
@@ -26625,8 +28216,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-03",
-     "status": "blocked",
-     "note": "the site answered 403",
+     "status": "quote-missing",
+     "note": "Figures found in the source: 5 of 21.",
      "foundFigures": [
       "7",
       "1.40",
