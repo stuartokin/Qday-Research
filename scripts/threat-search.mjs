@@ -34,9 +34,11 @@ export async function threatDocs({ answer, since, today, seen = [], have = [], r
     const page = await read(p.url);
     if (!page?.ok) { log(`${from}: ${p.url} could not be read (${page?.kind || 'error'})`); continue; }
     if (page.text.length < 300) continue;
-    const date = (pageDates && page.date) || said;
-    if (!date || date < since || date > today) { log(`${from}: ${p.url} skipped (${date ? `dated ${date}, outside ${since} to ${today}` : 'no date on the page or from the search'})`); continue; }
-    out.push({ url: p.url, title: p.title || page.title || h, date, from: `${from} (${p.kind})`, text: page.text.slice(0, 12000) });
+    const date = (pageDates && page.date) || said, approx = pageDates && page.date && page.dateApprox ? page.dateApprox : null;
+    // a month-only date counts if any of that month is inside the dates
+    const inside = d => d && (approx ? d.slice(0, 7) >= since.slice(0, 7) : d >= since) && d <= today;
+    if (!inside(date)) { log(`${from}: ${p.url} skipped (${date ? `dated ${date}, outside ${since} to ${today}` : 'no date on the page or from the search'})`); continue; }
+    out.push({ url: p.url, title: p.title || page.title || h, date, ...(approx ? { dateApprox: approx } : {}), from: `${from} (${p.kind})`, text: page.text.slice(0, 12000) });
     skip.add(p.url);
   }
   return out;

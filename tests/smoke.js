@@ -230,9 +230,9 @@ const tabText = page => page.evaluate(() => {
     page.on('pageerror', e => errors.push(e.message));
     const src = (u) => ({ url: 'https://example.org/' + u, title: 'T', publisher: 'example.org', date: '2026-09-01', quote: 'q' });
     const sig = [
-      { id: 's1', date: '2026-09-01', direction: 'closer', kind: 'estimate', title: 'Fewer qubits <img src=x onerror=alert(1)>', summary: 's', source: src(1), point: { series: 'qubits-required', target: 'rsa-2048', year: 2026, qubits: 8e5, as: '800,000' } },
+      { id: 's1', date: '2026-09-01', direction: 'closer', kind: 'estimate', title: 'Fewer qubits <img src=x onerror=alert(1)>', summary: 's', source: src(1), point: { series: 'qubits-required', target: 'rsa-2048', year: 2026, qubits: 8e5, as: '800,000', kind: 'cat' } },
       { id: 's2', date: '2026-10-01', direction: 'closer', kind: 'hardware', title: 'A record machine', summary: 's', source: src(2), point: { series: 'qubits-built', target: 'other', year: 2026, qubits: 3000, as: '3,000' } },
-      { id: 's3', date: '2026-11-01', direction: 'none', kind: 'deadline', title: 'A new deadline', summary: 's', source: src(3) },
+      { id: 's3', date: '2026-11-01', dateApprox: 'month', direction: 'none', kind: 'deadline', title: 'A new deadline', summary: 's', source: src(3) },
     ];
     await page.route('**/data/signals.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ signals: sig }) }));
     await page.goto(base + '/next/'); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
@@ -245,6 +245,9 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'new evidence', "Trends 'What's changed' lists them first, newest first", r.log === 2 && /record machine/.test(r.first), r.first.slice(0, 40));
     T(dev.name, 'new evidence', 'titles are shown as text, never as markup', !r.img);
     T(dev.name, 'new evidence', 'Plan lists the new deadline', r.plan === 1, `${r.plan}`);
+    const extra = await page.evaluate(() => ({ dashed: document.querySelectorAll('#chartCollapse rect.ai5[stroke-dasharray]').length, when: document.querySelector('#planNew time')?.textContent }));
+    T(dev.name, 'new evidence', 'a cat-qubit point is drawn dashed', extra.dashed === 1, `${extra.dashed}`);
+    T(dev.name, 'new evidence', 'evidence dated only by its month shows the month', extra.when === 'Nov 2026', extra.when);
     await page.evaluate(() => { setTarget('ecc'); drawCollapse(); });
     T(dev.name, 'new evidence', 'ECC target: only the built point', await page.evaluate(() => document.querySelectorAll('#chartCollapse rect.ai5').length) === 1);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

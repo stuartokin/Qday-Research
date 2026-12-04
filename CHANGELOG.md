@@ -2,6 +2,11 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5"). The rebuild (`/next/`) shows "Version 4.0.x" at the foot of every tab and in the change log (`appVersion` in `data/text.json`; bump it on every release).
 
+## 2026-12-04 — Version 4.0.2 (`/next/`)
+- Pages with no date of their own (PDFs) are dated from their web address (/2026-08/ gives Aug 2026, shown as a month).
+- Trends points may be written in words ("one million").
+- Cat-qubit and logical-qubit points are drawn dashed, with a note that they are not the physical qubits on the lines.
+
 ## 2026-12-04 — Version 4.0.1 (`/next/`)
 - Dates everywhere read "8 Jan 2034" or "Jan 2034" (`next/dates.js`), including text written by the AIs and by
   sources; quotes checked word for word and source titles stay exactly as published. Every AI prompt now asks for

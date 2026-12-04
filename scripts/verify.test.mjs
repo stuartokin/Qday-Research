@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkItem, checkPoint, norm, numbersIn } from './verify.mjs';
-import { parseFeed, htmlToText, pageDate, textDate } from './text.mjs';
+import { parseFeed, htmlToText, pageDate, textDate, urlDate } from './text.mjs';
 
 const doc = { id: 'd1', url: 'https://example.org/p', text: 'We estimate that RSA-2048 could be factored with fewer than 1 million noisy qubits in under a week. The authors’ earlier 2019 estimate was 20 million.' };
 const docs = new Map([['d1', doc]]);
@@ -67,4 +67,18 @@ test('a page\'s own date: meta tags, structured data, arXiv and ePrint text', ()
   assert.equal(pageDate('<p>nothing</p>'), null);
   assert.equal(textDate('Title [Submitted on 12 Aug 2026 (v1)]'), '2026-08-12');
   assert.equal(textDate('Last updated: 2026-11-17'), '2026-11-17');
+});
+
+test('a data point written in words, and the kind of qubit', () => {
+  const q = 'Breaking RSA-2048 would take one million noisy qubits; a cat qubit design needs 22,593 cat qubits.';
+  assert.equal(checkPoint({ quote: q, point: { series: 'qubits-required', target: 'rsa-2048', year: '2026', qubits: 'one million' } }, '2026-10-01').point.qubits, 1e6);
+  assert.match(checkPoint({ quote: q, point: { series: 'qubits-required', target: 'rsa-2048', year: '2026', qubits: 'two million' } }, '2026-10-01').reason, /two million/);
+  assert.equal(checkPoint({ quote: q, point: { series: 'qubits-required', target: 'rsa-2048', year: '2026', qubits: '22,593' } }, '2026-10-01').point.kind, 'cat');
+  assert.match(checkPoint({ quote: q, point: { series: 'qubits-built', target: 'other', year: '2026', qubits: 'million' } }, '2026-10-01').reason, /not a number/);
+});
+
+test('a date in the web address: a day, or a month marked approximate', () => {
+  assert.deepEqual(urlDate('https://www.ncsc.gov.uk/sites/default/files/2026-08/Timelines.pdf'), { date: '2026-08-01', approx: 'month' });
+  assert.deepEqual(urlDate('https://example.org/news/2026/09/14/story'), { date: '2026-09-14' });
+  assert.equal(urlDate('https://eprint.iacr.org/2026/1'), null);
 });

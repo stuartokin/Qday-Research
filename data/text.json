@@ -347,17 +347,19 @@
   "tlMoscaExposedShort": "Exposed by about {n} year{s}",
   "tlMoscaOkShort": "On track: {n} year{s} to spare",
   "tlMoscaLabShort": "Your data: X + Y from today",
-  "appVersion": "4.0.1",
+  "appVersion": "4.0.2",
   "appVersionDate": "4 Dec 2026",
   "footVersion": "Version {v} · updated weekly, last run {d} · written in a personal capacity and do not represent the position of any organisation I am engaged with",
   "footVersionNoRun": "Version {v} · updated weekly · written in a personal capacity and do not represent the position of any organisation I am engaged with",
   "applogVersion": "<p class=\"ai5 vline\"><b>Version {v}</b> ({d}): the page now updates itself each week from sourced evidence and labelled AI opinion; the clock timeline, source badges, Readiness, new vulnerabilities and weekly takeaways are new. Earlier entries below are the original change log.</p>",
-  "newPointsNote": "◇ new since {d}: found by the weekly run, quote checked, second AI agreed",
+  "newPointsNote": "◇ new since {d}: found by the weekly run, quote checked, second AI agreed (dashed: cat or logical qubits)",
   "newPointTip": "New: AI-found, quote checked word for word, second AI agreed; not checked by a person",
   "newChangeTag": "New · AI-found, checked",
   "planNewHead": "Deadline changes since {d}",
   "planNewNone": "None found yet: the weekly run looks each Monday for new or changed migration deadlines and guidance. Each one found appears here with its source, newest first.",
   "planNewSub": "Found by the weekly run (AI, quote checked word for word, second AI agreed; not checked by a person).",
-  "newSince": "2026-07-16"
+  "newSince": "2026-07-16",
+  "catQubitNote": "Cat qubits: a different kind of qubit that resists one type of error by design, so fewer are needed; not directly comparable with the physical qubits on the lines.",
+  "logicalQubitNote": "Logical qubits: error-corrected qubits, each built from many physical ones; not directly comparable with the physical qubits on the lines."
  }
 }

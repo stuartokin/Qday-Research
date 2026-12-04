@@ -40,6 +40,13 @@ export function pageDate(html) {
   return t ? isoDay(t[1]) : null;
 }
 
+// A date in the web address (/2026/08/12/, /2026-08/): a day where it gives one, else the month (approx)
+export function urlDate(url) {
+  const m = String(url).match(/\/((?:19|20)\d{2})[-\/](0[1-9]|1[0-2])(?:[-\/](0[1-9]|[12]\d|3[01]))?(?=[\/._-]|$)/);
+  if (!m) return null;
+  return m[3] ? { date: `${m[1]}-${m[2]}-${m[3]}` } : { date: `${m[1]}-${m[2]}-01`, approx: 'month' };
+}
+
 // A date the text of a paper page states: arXiv's "[Submitted on 12 Aug 2026]", IACR ePrint's "Last updated: 2026-11-17"
 export function textDate(text) {
   const a = String(text).match(/Submitted on (\d{1,2} [A-Z][a-z]{2} \d{4})/);
@@ -104,7 +111,7 @@ export async function readSource(url, { timeoutMs = 45000 } = {}) {
   const type = r.headers.get('content-type') || '';
   const buf = Buffer.from(await r.arrayBuffer());
   if (/pdf/i.test(type) || buf.subarray(0, 5).toString() === '%PDF-') {
-    try { return { text: await pdfToText(buf), kind: 'pdf', title: null }; }
+    try { const u = urlDate(r.url || url); return { text: await pdfToText(buf), kind: 'pdf', title: null, date: u?.date || null, dateApprox: u?.approx || null }; }
     catch (e) { throw new SourceError('not-text', `PDF could not be read (${e.message})`); }
   }
   if (/json/i.test(type)) {
@@ -117,5 +124,6 @@ export async function readSource(url, { timeoutMs = 45000 } = {}) {
   // Pages that are only a bot check or a script shell
   if (text.length < 200 || /verify you are human|enable javascript (and cookies )?to continue|attention required|access denied|checking your browser/i.test(text.slice(0, 2000)))
     throw new SourceError('blocked', 'the site showed a robot check or an empty page');
-  return { text, kind: 'html', title: titleOf(body), date: pageDate(body) || textDate(text) };
+  const own = pageDate(body) || textDate(text), u = own ? null : urlDate(r.url || url);
+  return { text, kind: 'html', title: titleOf(body), date: own || u?.date || null, dateApprox: own ? null : u?.approx || null };
 }

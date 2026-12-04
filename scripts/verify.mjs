@@ -50,6 +50,7 @@ export function checkItem(item, docs) {
 export const SERIES = ['none', 'qubits-required', 'qubits-built'];
 export const TARGETS = ['rsa-2048', 'ecc-256', 'other'];
 const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9 };
+const WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20, fifty: 50, hundred: 100 };
 export function checkPoint(item, docDate = '') {
   const p = item?.point;
   if (!p || p.series === 'none') return { point: null };
@@ -57,15 +58,19 @@ export function checkPoint(item, docDate = '') {
   if (p.series === 'qubits-required' && p.target === 'other') return { reason: 'data point: qubits required, but not for RSA-2048 or ECC-256' };
   const year = +String(p.year).trim();
   if (!/^\d{4}$/.test(String(p.year).trim()) || year < 2010 || year > 2060) return { reason: `data point: year "${p.year}" not a year` };
-  const m = norm(p.qubits).match(/^(\d+(?:[.,]\d+)*)\s*(thousand|million|billion)?\b/);
-  if (!m) return { reason: `data point: "${p.qubits}" not a number of qubits` };
-  const n = Math.round(+m[1].replace(/,/g, '') * (SCALE[m[2]] || 1));
+  const m = norm(p.qubits).match(/^(\d+(?:[.,]\d+)*|an?|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|a hundred|one hundred)\s*(thousand|million|billion)?\b/);
+  if (!m || (!/\d/.test(m[1]) && !m[2])) return { reason: `data point: "${p.qubits}" not a number of qubits` };
+  const word = !/\d/.test(m[1]);
+  const n = Math.round((word ? WORDS[m[1].replace(/^(a|one) hundred$/, 'hundred')] : +m[1].replace(/,/g, '')) * (SCALE[m[2]] || 1));
   if (!(n >= 1 && n <= 1e10)) return { reason: `data point: ${p.qubits} qubits out of range` };
   const inQuote = new Set(numbersIn(item.quote));
-  const missing = [String(year) === String(docDate).slice(0, 4) ? null : String(year), m[1].replace(/,(?=\d{3}\b)/g, '')].filter(x => x && !inQuote.has(x));
+  const missing = [String(year) === String(docDate).slice(0, 4) ? null : String(year), word ? null : m[1].replace(/,(?=\d{3}\b)/g, '')].filter(x => x && !inQuote.has(x));
   if (missing.length) return { reason: `data point: ${missing.join(' and ')} not in the quote` };
+  if (word && !norm(item.quote).includes(m[0].trim())) return { reason: `data point: "${m[0].trim()}" not in the quote` };
   if (m[2] && !norm(item.quote).includes(m[2])) return { reason: `data point: "${m[2]}" not in the quote` };
-  return { point: { series: p.series, target: p.target, year, qubits: n, as: String(p.qubits).trim() } };
+  // What kind of qubit: cat and logical qubits are not the physical qubits the chart's lines count
+  const kind = /\bcat[- ]qubits?\b/i.test(`${p.qubits} ${item.quote}`) ? 'cat' : /\blogical qubits?\b/i.test(`${p.qubits} ${item.quote}`) ? 'logical' : 'physical';
+  return { point: { series: p.series, target: p.target, year, qubits: n, as: String(p.qubits).trim(), kind } };
 }
 
 // The text around the quote, for the second opinion

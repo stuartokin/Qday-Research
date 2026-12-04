@@ -99,7 +99,7 @@ test('an item that is a cryptographic threat carries its kind and a labelled "wh
 test('a Trends data point is kept when its number is in the quote and the second AI agrees', async () => {
   const point = { series: 'qubits-required', target: 'rsa-2048', year: '2026', qubits: '1 million' };
   let r = await runWeek({ docs, data: data(), ask: fake({ point }).ask, prompts: loadPrompts(), today, log: () => {} });
-  assert.deepEqual(r.signals[0].point, { series: 'qubits-required', target: 'rsa-2048', year: 2026, qubits: 1e6, as: '1 million' });
+  assert.deepEqual(r.signals[0].point, { series: 'qubits-required', target: 'rsa-2048', year: 2026, qubits: 1e6, as: '1 million', kind: 'physical' });
   r = await runWeek({ docs, data: data(), ask: fake({ point, pointOk: false }).ask, prompts: loadPrompts(), today, log: () => {} });
   assert.equal(r.signals[0].point, undefined);                                   // second AI disagrees: item kept, point dropped
   r = await runWeek({ docs, data: data(), ask: fake({ point: { ...point, qubits: '2 million' } }).ask, prompts: loadPrompts(), today, log: () => {} });

@@ -46,3 +46,9 @@ test('deep search dates a page by what the page says, and drops pages with no da
   const d = await threatDocs({ answer, since: '2026-07-16', today: '2026-12-04', read: read2, pageDates: true });
   assert.deepEqual(d.map(x => [x.url.split('/').pop(), x.date]), [['dated', '2026-09-10'], ['ai-only', '2026-08-02']]);
 });
+
+test('deep search: a page dated only by its month counts if the month is inside the dates', async () => {
+  const read3 = async () => ({ ok: true, title: 'T', text, date: '2026-07-01', dateApprox: 'month' });
+  const d = await threatDocs({ answer: { pages: [page({ url: 'https://www.ncsc.gov.uk/files/2026-07/a.pdf', date: '' })] }, since: '2026-07-16', today: '2026-12-04', read: read3, pageDates: true });
+  assert.equal(d.length, 1); assert.equal(d[0].dateApprox, 'month');
+});

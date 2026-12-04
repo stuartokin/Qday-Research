@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: Version 4.0.2: PDFs dated from their address; points in words; cat/logical points marked. Second deep run
+  (£3.15): 12 new items, first Trends point (Alice & Bob, cat qubits), three Plan deadlines, clock moved to Dec 2037.
 - 2026-12-04: Version 4.0.1: dates as "8 Jan 2034" everywhere; deep search fixed (page dates, 10 searches, 12
   topics) and run again; Stack bracketed ids accepted.
 - 2026-12-04: Version 4.0.0 of `/next/`: Clocks timeline with animation and Mosca on it; version footer; "How this
@@ -73,6 +75,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- UI proposals sent 4 Dec 2026: a plain sentence per section with details behind ⓘ, different layouts per
+- UI proofs sent 4 Dec 2026 (Plan tab mock-up on five screens): plain sentence → Explain it → Tech details → Ask AI;
+  tab names unchanged (Stuart). Earlier proposals: a plain sentence per section with details behind ⓘ, different layouts per
   device, and every chart's years following today's date (the Threats chart stops at an earlier year).
 - Nothing at present.

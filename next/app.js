@@ -7,7 +7,8 @@ let planCharted=false;
 
 /* ============================ HELPERS ============================ */
 const $=id=>document.getElementById(id);
-const fmt=d=>fmtDay(d);   // "8 Jan 2034" (next/dates.js)
+const fmt=d=>fmtDay(d);
+const sigDate=g=>g.dateApprox==='month'?fmtMonth(g.date):fmt(g.date);   // evidence dated only by its month   // "8 Jan 2034" (next/dates.js)
 const daysTo=d=>Math.max(0,Math.ceil((new Date(d)-new Date())/864e5));
 const cssvar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const nowYear=()=>new Date().getFullYear();
@@ -94,8 +95,8 @@ function stackView(name){const h=window.stackViews&&stackViews.history;if(!h||!h
   return `<div class="ai5"><div class="lbl two">AI view, ${escH(fmt(last.date))}</div>${views.map(({m,c})=>`<div class="aig"><span class="aim">${escH(m.model)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,c.gauge))}%"></i></span><b>${c.gauge}</b></div><div class="detail">${escH(c.why)}${c.held?' <i>(this week\'s view was held back by the checks; last view shown)</i>':''}</div>`).join('')}<small class="ailab">${escH(last.label)}${h.length>1?' Earlier: '+escH(past):''}</small>${reportLink('Stack: '+name)}</div>`;}
 const THR={'quantum-cryptanalysis':'Quantum cryptanalysis','pqc-attack':'Attack on post-quantum algorithms','classical-break':'Real-world break','hndl':'Harvest now, decrypt later','warning':'Official warning'};
 function drawThreatFeed(){const box=$('threatFeed');if(!box)return;const t=(window.signals&&signals.signals||[]).filter(g=>g.threat).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  box.innerHTML=`<h3>Latest cryptographic threats</h3><p class="csub">${escH(TX('threatFeedSub'))}</p>`+(t.length?t.slice(0,20).map(g=>`<div class="tfi"><time>${fmt(g.date)}</time><span class="tk">${escH(THR[g.threat]||g.threat)}</span><div><b>${escH(g.title)}</b> ${escH(g.summary||'')}<div class="tmean"><b>What this means for Q-Day:</b> ${escH(g.meaning||'')} <small class="ailab">${escH(g.meaningLabel||'')}</small></div><a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a> ${reportLink(g.title,g.source&&g.source.url)}</div></div>`).join(''):`<p class="tnone">${escH(TX('threatFeedNone'))}</p>`);}
-function signalRow(g){return `<div class="sigrow"><span class="sigdir sig-${escH(g.direction)}">${escH(DIR[g.direction]||g.direction)}</span><time>${fmt(g.date)}</time><span><b>${escH(g.title)}</b> ${escH(g.summary||'')} <a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a><em class="siglab">${escH(g.label||'')}</em></span></div>`;}
+  box.innerHTML=`<h3>Latest cryptographic threats</h3><p class="csub">${escH(TX('threatFeedSub'))}</p>`+(t.length?t.slice(0,20).map(g=>`<div class="tfi"><time>${sigDate(g)}</time><span class="tk">${escH(THR[g.threat]||g.threat)}</span><div><b>${escH(g.title)}</b> ${escH(g.summary||'')}<div class="tmean"><b>What this means for Q-Day:</b> ${escH(g.meaning||'')} <small class="ailab">${escH(g.meaningLabel||'')}</small></div><a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a> ${reportLink(g.title,g.source&&g.source.url)}</div></div>`).join(''):`<p class="tnone">${escH(TX('threatFeedNone'))}</p>`);}
+function signalRow(g){return `<div class="sigrow"><span class="sigdir sig-${escH(g.direction)}">${escH(DIR[g.direction]||g.direction)}</span><time>${sigDate(g)}</time><span><b>${escH(g.title)}</b> ${escH(g.summary||'')} <a class="srclink" href="${safeUrl(g.source&&g.source.url)}" target="_blank" rel="noopener">${escH((g.source&&(g.source.publisher||g.source.title))||'source')} ↗</a><em class="siglab">${escH(g.label||'')}</em></span></div>`;}
 function buildMotion(){
   const box=$('motion');if(!box)return;
   const P=clock.positions,d=monthsBetween(clockFirst.likely,clockNow.likely);
@@ -398,7 +399,7 @@ function buildNodes(){$('nodes').innerHTML=model.ncsc.map((n,i)=>`<div class="no
 function buildRegs(){$('regs').innerHTML=model.regulations.map(r=>`<div class="regcard"><div class="rtop"><span class="flag">${r.region}</span><span class="rbody">${r.body}</span></div>${r.milestones.map(m=>`<div class="milestone"><b>${m[0]}</b><span>${m[1]}${chkMini(m)}</span></div>`).join('')}${r.href?`<a class="srclink" href="${r.href}" target="_blank" rel="noopener">${linkIcon}${r.srcLabel} ↗</a>`:`<div class="rsrc">${r.srcLabel}</div>`}</div>`).join('');}
 // New evidence from the weekly run, newest first (signals.json), as log items with their source
 const newSignals=f=>(window.signals&&signals.signals||[]).filter(f||(()=>true)).slice().sort((a,b)=>b.date.localeCompare(a.date));
-const sigItem=s=>`<div class="logitem new"><time>${fmt(s.date)}</time><span><em class="newtag">${escH(TX('newChangeTag'))}</em> ${escH(s.title)}. ${escH(s.summary||'')} <a class="srclink" href="${escH(s.source.url)}" target="_blank" rel="noopener">${escH(s.source.publisher||s.source.title)} ↗</a></span></div>`;
+const sigItem=s=>`<div class="logitem new"><time>${sigDate(s)}</time><span><em class="newtag">${escH(TX('newChangeTag'))}</em> ${escH(s.title)}. ${escH(s.summary||'')} <a class="srclink" href="${escH(s.source.url)}" target="_blank" rel="noopener">${escH(s.source.publisher||s.source.title)} ↗</a></span></div>`;
 function buildPlanNew(){const b=$('planNew');if(!b)return;const since=TX('newSince'),list=newSignals(s=>s.kind==='deadline'&&s.date>=since);
   b.innerHTML=`<h4>${escH(fillTX('planNewHead',{d:fmt(since)}))}</h4>`+(list.length?`<p class="pn-sub">${escH(TX('planNewSub'))}</p>`+list.map(sigItem).join(''):`<p>${escH(TX('planNewNone'))}</p>`);}
 function buildChangelog(){buildPlanNew();const fresh=newSignals(s=>['estimate','hardware','survey','attack'].includes(s.kind));
@@ -723,8 +724,10 @@ function drawCollapse(){
   const since=TX('newSince');
   const np=newSignals(s=>s.point&&s.date>=since&&(s.point.series==='qubits-built'||s.point.target.startsWith(tgt+'-')));
   np.forEach(s=>{const p=s.point,col=p.series==='qubits-built'?cD:cT,x=px(Math.min(x1,Math.max(x0,p.year+.5))),y=py(Math.min(yTop,Math.max(yBot,log(p.qubits))));
-    const tip=`<b>${p.year}: ${escH(p.as)}</b><br>${escH(s.title)}<br><i>${escH(TX('newPointTip'))}</i><br>${escH(s.source.publisher||'')} ${fmt(s.date)}`;
-    svg.appendChild(el('rect',{x:x-5,y:y-5,width:10,height:10,transform:`rotate(45 ${x} ${y})`,fill:'none',stroke:col,'stroke-width':1.6,class:'ai5'}));
+    // cat and logical qubits are not the physical qubits the lines count: dashed, with a note
+    const kind=p.kind||(/\bcat[- ]qubits?\b/i.test(`${s.title} ${s.source&&s.source.quote}`)?'cat':/\blogical qubits?\b/i.test(`${s.title} ${s.source&&s.source.quote}`)?'logical':'physical');
+    const tip=`<b>${p.year}: ${escH(p.as)}</b><br>${escH(s.title)}${kind!=='physical'?`<br><b>${escH(TX(kind==='cat'?'catQubitNote':'logicalQubitNote'))}</b>`:''}<br><i>${escH(TX('newPointTip'))}</i><br>${escH(s.source.publisher||'')} ${sigDate(s)}`;
+    svg.appendChild(el('rect',{x:x-5,y:y-5,width:10,height:10,transform:`rotate(45 ${x} ${y})`,fill:'none',stroke:col,'stroke-width':1.6,class:'ai5',...(kind!=='physical'?{'stroke-dasharray':'2 2'}:{})}));
     addPt(svg,x,y,3,col,tip);});
   if(np.length)svg.appendChild(el('text',{x:L+2,y:H-6,fill:cF,'font-family':'monospace','font-size':9,class:'ai5'},fillTX('newPointsNote',{d:fmt(since)})));
   // labels

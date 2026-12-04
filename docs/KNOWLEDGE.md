@@ -96,7 +96,8 @@ The AIs are asked for the same format (RULES.md rule 11).
 and since inputs. Instead of the feeds and the weekly threat search, `deepSearch` (scripts/threat-search.mjs) runs
 one Claude web search per topic in `agents/deep.json` (prompt `agents/prompts/deep-search.md`; up to `deep.maxUses`
 searches each, `agents/models.json`), reads up to `maxPages` pages per topic and dates each by what the page itself
-states (`pageDate`/`textDate` in scripts/text.mjs; Claude's date only when the page states none), keeping those since
+states (`pageDate`/`textDate` in scripts/text.mjs, then `urlDate` from the web address, which may give only a month:
+`dateApprox: 'month'`, shown as "Aug 2026"; Claude's date only when none of these gives one), keeping those since
 the date given, and the weekly pipeline does the rest (extraction with
 data points, word-for-word checks, second opinion, the clock, verdicts, Stack always, takeaways). Signals keep the
 pages' own dates. The run is logged with `job: 'deep'`, so the Monday run's "since" is unaffected. Spend: at most

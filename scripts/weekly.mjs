@@ -156,7 +156,7 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
     if (!o.supported) { holdIt(it, `second AI (${r.model}): the source does not support it: ${o.reason}`, by); continue; }
     const agree = o.direction === it.direction;
     signals.push({
-      id, date: d.date, direction: agree ? it.direction : 'disputed', kind: it.kind,
+      id, date: d.date, ...(d.dateApprox ? { dateApprox: d.dateApprox } : {}), direction: agree ? it.direction : 'disputed', kind: it.kind,
       title: it.title, summary: it.summary, why: it.why,
       source: { url: d.url, title: d.title, publisher: d.from || host(d.url), date: d.date, quote: it.quote },
       about: (it.about || []).filter(a => topics.includes(a)),
