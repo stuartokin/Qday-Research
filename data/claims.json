@@ -16,8 +16,8 @@
  },
  "counts": {
   "confirmed": 120,
-  "partial": 264,
-  "quote-missing": 9,
+  "partial": 265,
+  "quote-missing": 8,
   "quote-not-found": 0,
   "blocked": 2,
   "not-text": 0,
@@ -830,8 +830,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2e84712af3291c2a",
-     "changed": "2026-12-03"
+     "fingerprint": "42b3a424f18f31a0",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -897,10 +897,10 @@
       "25519",
       "768"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -946,8 +946,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2e84712af3291c2a",
-     "changed": "2026-12-03"
+     "fingerprint": "42b3a424f18f31a0",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -1777,7 +1777,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "00e059291e6f6245",
      "changed": "2026-12-04"
@@ -1852,7 +1852,7 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -1916,7 +1916,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "changed": "2026-12-04"
     },
     {
@@ -2158,7 +2158,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1519e8863b00d7ba",
+     "fingerprint": "5558dfc12533efb6",
      "changed": "2026-12-04"
     }
    ],
@@ -2213,7 +2213,7 @@
      "missingFigures": [
       "2025"
      ],
-     "fingerprint": "1519e8863b00d7ba",
+     "fingerprint": "5558dfc12533efb6",
      "changed": "2026-12-04"
     },
     {
@@ -2327,7 +2327,7 @@
       "2022"
      ],
      "missingFigures": [],
-     "fingerprint": "1519e8863b00d7ba",
+     "fingerprint": "5558dfc12533efb6",
      "changed": "2026-12-04"
     }
    ],
@@ -2483,8 +2483,8 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b7d4ec88b09f8225",
-     "changed": "2026-12-03",
+     "fingerprint": "854630e99102f57d",
+     "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
      "quoteFound": "2026-12-03",
@@ -2527,8 +2527,8 @@
       "7.6"
      ],
      "missingFigures": [],
-     "fingerprint": "b7d4ec88b09f8225",
-     "changed": "2026-12-03",
+     "fingerprint": "854630e99102f57d",
+     "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "9b3cbc023c608cb6",
      "quoteFound": "2026-12-03",
@@ -2569,8 +2569,8 @@
      "missingFigures": [
       "203"
      ],
-     "fingerprint": "b7d4ec88b09f8225",
-     "changed": "2026-12-03"
+     "fingerprint": "854630e99102f57d",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -2616,10 +2616,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.sec.gov/Archives/edgar/data/0002110105/000162827926000511/filename1.htm",
@@ -2706,10 +2706,10 @@
      "missingFigures": [
       "360"
      ],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -2755,8 +2755,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -2965,10 +2965,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.se.com/us/en/work/products/building-management/",
@@ -2979,7 +2979,7 @@
      "quote": "End-to-end, open IoT software that connects building systems into one ecosystem",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "16756b6a6c188cd4",
+     "fingerprint": "6cd50f915388acc6",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -2987,7 +2987,7 @@
      "checked": "2026-12-04",
      "foundFigures": [],
      "missingFigures": [],
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.se.com/us/en/product-category/3900-plc-pac-and-controllers/",
@@ -2998,7 +2998,7 @@
      "quote": "EcoStruxure Control Expert (formerly Unity Pro) is a unique software platform to increase design productivity and performance of your Modicon M340, M580 and M580 Safety, Momentum, Premium, Quantum applications.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "73adcddc030c0f64",
+     "fingerprint": "4efa3a872404353d",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -3008,7 +3008,7 @@
      "searchedFingerprint": "73adcddc030c0f64",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -3078,10 +3078,10 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -3146,8 +3146,8 @@
      "missingFigures": [
       "2035"
      ],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -3191,8 +3191,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://softwaretoolbox.com/resources/what-is-rockwell-ab-protocols",
@@ -3277,11 +3277,11 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03",
+     "changed": "2026-12-04",
      "supports": "partly"
     }
    ],
@@ -3334,8 +3334,8 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -3366,12 +3366,12 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2c65b621a46773e1",
+     "fingerprint": "6b583ea25f7d14a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "9fea8412981baeb8",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://github.com/open-quantum-safe/oqs-provider",
@@ -3384,9 +3384,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "a49c8e3ffb60f408",
+     "fingerprint": "95de093f66fe2988",
      "searched": "2026-12-03",
-     "searchedFingerprint": "a49c8e3ffb60f408"
+     "searchedFingerprint": "a49c8e3ffb60f408",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -3431,11 +3432,11 @@
       "768"
      ],
      "missingFigures": [],
-     "fingerprint": "2c65b621a46773e1",
+     "fingerprint": "6b583ea25f7d14a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "9fea8412981baeb8",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://github.com/open-quantum-safe/oqs-provider",
@@ -3455,9 +3456,10 @@
       "2025",
       "2030"
      ],
-     "fingerprint": "a49c8e3ffb60f408",
+     "fingerprint": "95de093f66fe2988",
      "searched": "2026-12-03",
-     "searchedFingerprint": "a49c8e3ffb60f408"
+     "searchedFingerprint": "a49c8e3ffb60f408",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -3494,8 +3496,8 @@
      "missingFigures": [
       "3.0"
      ],
-     "fingerprint": "2c65b621a46773e1",
-     "changed": "2026-12-03"
+     "fingerprint": "6b583ea25f7d14a0",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://github.com/open-quantum-safe/oqs-provider",
@@ -3510,7 +3512,8 @@
       "3.0"
      ],
      "missingFigures": [],
-     "fingerprint": "a49c8e3ffb60f408"
+     "fingerprint": "95de093f66fe2988",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -4426,10 +4429,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d65c04a79fa7ff25",
+     "fingerprint": "96baaad3f80d270e",
      "searched": "2026-12-03",
      "searchedFingerprint": "fa2656aedfe21867",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -4504,10 +4507,10 @@
       "384",
       "1024"
      ],
-     "fingerprint": "d65c04a79fa7ff25",
+     "fingerprint": "96baaad3f80d270e",
      "searched": "2026-12-03",
      "searchedFingerprint": "fa2656aedfe21867",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -4562,8 +4565,8 @@
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "d65c04a79fa7ff25",
-     "changed": "2026-12-03"
+     "fingerprint": "96baaad3f80d270e",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -4981,10 +4984,10 @@
       "800"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -5050,10 +5053,10 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -5105,8 +5108,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -5152,10 +5155,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.hitachienergy.com/products-and-solutions/substation-automation-protection-and-control/products/protection-and-control/relion-product-family",
@@ -5268,10 +5271,10 @@
       "62351"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -5329,8 +5332,8 @@
      "missingFigures": [
       "2035"
      ],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -5374,10 +5377,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.gevernova.com/gas-power/products/digital-and-controls/mark-vie-ecosystem/mark-vie-unit-control",
@@ -5462,11 +5465,11 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03",
+     "changed": "2026-12-04",
      "supports": "partly"
     }
    ],
@@ -5513,8 +5516,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -5577,7 +5580,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "5a8c87fddf1c7c77",
+     "fingerprint": "f1241dc25f95ce5b",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
      "changed": "2026-12-04"
@@ -5657,7 +5660,7 @@
      "missingFigures": [
       "7.1"
      ],
-     "fingerprint": "5a8c87fddf1c7c77",
+     "fingerprint": "f1241dc25f95ce5b",
      "searched": "2026-12-03",
      "searchedFingerprint": "dbe0609122b423aa",
      "quoteFound": "2026-12-03",
@@ -5720,7 +5723,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "5a8c87fddf1c7c77",
+     "fingerprint": "f1241dc25f95ce5b",
      "changed": "2026-12-04"
     }
    ],
@@ -5904,7 +5907,7 @@
      "missingFigures": [
       "8"
      ],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "36d43128c4bb97e8",
@@ -5969,7 +5972,7 @@
       "25519"
      ],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "36d43128c4bb97e8",
@@ -6019,7 +6022,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-04"
     },
     {
@@ -6059,8 +6062,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "quote-missing",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "11a356270ebe155e",
@@ -6123,8 +6126,8 @@
      "quoteBy": "claude-opus-5-5",
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "partial",
+     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "11a356270ebe155e",
@@ -6167,7 +6170,7 @@
      "crypto"
     ]
    },
-   "status": "quote-missing"
+   "status": "partial"
   },
   {
    "id": "vendors.json:[31].why",
@@ -6187,8 +6190,8 @@
      "quoteBy": null,
      "date": null,
      "checked": "2026-12-04",
-     "status": "blocked",
-     "note": "the site answered 429",
+     "status": "quote-missing",
+     "note": null,
      "foundFigures": [],
      "missingFigures": [],
      "fingerprint": "11a356270ebe155e"
@@ -6247,7 +6250,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "5b3c9adaf601535d",
+     "fingerprint": "ae912f163935f45a",
      "changed": "2026-12-04"
     },
     {
@@ -6261,10 +6264,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://ph.mitsubishielectric.com/en/products-solutions/factory-automation/",
@@ -6359,7 +6362,7 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "5b3c9adaf601535d",
+     "fingerprint": "ae912f163935f45a",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "201f8f12fdfb6301",
@@ -6381,10 +6384,10 @@
      "missingFigures": [
       "2006"
      ],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -6417,7 +6420,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "5b3c9adaf601535d",
+     "fingerprint": "ae912f163935f45a",
      "changed": "2026-12-04"
     },
     {
@@ -6431,8 +6434,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -6476,8 +6479,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://yokogawa.com/solutions/services/oprex/oprex-control/oprex-control-and-safety-system/centum-vp",
@@ -6562,11 +6565,11 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "783455c4a906447d",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03",
+     "changed": "2026-12-04",
      "supports": "partly"
     }
    ],
@@ -6613,8 +6616,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -6660,10 +6663,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.emerson.com/en/automation-systems",
@@ -6748,10 +6751,10 @@
       "62443"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -6809,8 +6812,8 @@
      "missingFigures": [
       "2035"
      ],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -6841,10 +6844,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.bakerhughes.com/bently-nevada",
@@ -6927,10 +6930,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -6969,8 +6972,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -7001,10 +7004,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.vestas.com/en/energy-solutions/plant-energy-solutions",
@@ -7072,10 +7075,10 @@
       "2023"
      ],
      "missingFigures": [],
-     "fingerprint": "7e971c7397804d6a",
+     "fingerprint": "8c7f8b4db184b4b1",
      "searched": "2026-12-03",
      "searchedFingerprint": "c40e51cc3d08371d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -7114,14 +7117,15 @@
      "date": null,
      "checked": "2026-12-04",
      "status": "quote-missing",
-     "note": "Figures found in the source: 0 of 2.",
-     "foundFigures": [],
-     "missingFigures": [
-      "25",
+     "note": "Figures found in the source: 1 of 2.",
+     "foundFigures": [
       "30"
      ],
-     "fingerprint": "7e971c7397804d6a",
-     "changed": "2026-12-03"
+     "missingFigures": [
+      "25"
+     ],
+     "fingerprint": "8c7f8b4db184b4b1",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -7168,10 +7172,10 @@
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "744718509b83eada",
+     "fingerprint": "25231e3c13124b2d",
      "searched": "2026-12-03",
      "searchedFingerprint": "2aedfaba1337948c",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://umbrex.com/resources/company-profiles/nokia/",
@@ -7255,17 +7259,17 @@
      "date": null,
      "checked": "2026-12-04",
      "status": "partial",
-     "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
-     "foundFigures": [
+     "note": "Figures in the claim not found in the source: 2025.",
+     "foundFigures": [],
+     "missingFigures": [
       "2025"
      ],
-     "missingFigures": [],
-     "fingerprint": "744718509b83eada",
+     "fingerprint": "25231e3c13124b2d",
      "searched": "2026-12-03",
      "searchedFingerprint": "80c50f961bcfcf26",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -7310,8 +7314,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "744718509b83eada",
-     "changed": "2026-12-03"
+     "fingerprint": "25231e3c13124b2d",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -7346,12 +7350,12 @@
       "5"
      ],
      "missingFigures": [],
-     "fingerprint": "744718509b83eada",
+     "fingerprint": "25231e3c13124b2d",
      "searched": "2026-12-03",
      "searchedFingerprint": "80c50f961bcfcf26",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://arxiv.org/pdf/2512.20243",
@@ -7405,12 +7409,12 @@
       "3"
      ],
      "missingFigures": [],
-     "fingerprint": "744718509b83eada",
+     "fingerprint": "25231e3c13124b2d",
      "searched": "2026-12-03",
      "searchedFingerprint": "80c50f961bcfcf26",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://arxiv.org/pdf/2512.20243",
@@ -7460,8 +7464,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "744718509b83eada",
-     "changed": "2026-12-03"
+     "fingerprint": "25231e3c13124b2d",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://arxiv.org/pdf/2512.20243",
@@ -7693,7 +7697,7 @@
       "1"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "00e059291e6f6245",
      "changed": "2026-12-04"
@@ -7769,7 +7773,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "changed": "2026-12-04"
     },
     {
@@ -7922,7 +7926,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -7971,7 +7975,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "changed": "2026-12-04"
     },
     {
@@ -8019,7 +8023,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -8057,7 +8061,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "changed": "2026-12-04"
     }
    ],
@@ -8225,10 +8229,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b1b08cc7fcee3d62",
+     "fingerprint": "b50234e4ba57dfad",
      "searched": "2026-12-03",
      "searchedFingerprint": "838766915009dec2",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://thequantuminsider.com/2024/09/02/sk-telecom-partners-with-id-quantique-for-samsung-galaxy-quantum-5/",
@@ -8292,8 +8296,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b1b08cc7fcee3d62",
-     "changed": "2026-12-03"
+     "fingerprint": "b50234e4ba57dfad",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -8324,11 +8328,11 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b1b08cc7fcee3d62",
+     "fingerprint": "b50234e4ba57dfad",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ac41ed337684b43",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03",
+     "changed": "2026-12-04",
      "supports": "partly"
     }
    ],
@@ -8362,8 +8366,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b1b08cc7fcee3d62",
-     "changed": "2026-12-03"
+     "fingerprint": "b50234e4ba57dfad",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -8398,10 +8402,10 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "b1b08cc7fcee3d62",
+     "fingerprint": "b50234e4ba57dfad",
      "searched": "2026-12-03",
      "searchedFingerprint": "838766915009dec2",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -8445,8 +8449,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "b1b08cc7fcee3d62",
-     "changed": "2026-12-03"
+     "fingerprint": "b50234e4ba57dfad",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -8497,7 +8501,7 @@
      "quote": "January 1, 2027: the procurement gate. All new acquisitions for NSS must support CNSA 2.0 algorithms, unless an exception is explicitly noted.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "980ea61cc6b9a98e",
+     "fingerprint": "2e3135c2f965f751",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "Figures in the claim not found in the source: 2035.",
@@ -8511,7 +8515,7 @@
      "searchedFingerprint": "4868e453cb11ca93",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -8587,10 +8591,10 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "15a1c9fa54b2cdb1",
+     "fingerprint": "e6575ff1b8a5e052",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa23a941b70e00ac",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://pqshield.com/nato-releases-quantum-strategy/",
@@ -8644,8 +8648,8 @@
      "missingFigures": [
       "30"
      ],
-     "fingerprint": "15a1c9fa54b2cdb1",
-     "changed": "2026-12-03"
+     "fingerprint": "e6575ff1b8a5e052",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://pqshield.com/nato-releases-quantum-strategy/",
@@ -8882,7 +8886,7 @@
       "2025"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -8931,7 +8935,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "changed": "2026-12-04"
     }
    ],
@@ -8967,7 +8971,7 @@
       "8.0"
      ],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "searched": "2026-12-03",
      "searchedFingerprint": "e8c5f67a41cf3784",
      "quoteFound": "2026-12-03",
@@ -9004,7 +9008,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d62fbc77cb107983",
+     "fingerprint": "85f8db7d8472e53f",
      "changed": "2026-12-04"
     }
    ],
@@ -9057,7 +9061,7 @@
      "quote": "LG Uplus announced on Dec. 31 that its proposed post-quantum cryptography (PQC)-based SDN interface and its NTRU lattice-based digital signature scheme, known as SOLMAE, have been officially adopted as domestic standards by the Telecommunications Technology Association (TTA).",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "1222d709321c926b",
+     "fingerprint": "b776a2bc3d9258bc",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "Figures in the claim not found in the source: 300, 2025, 2026.",
@@ -9070,7 +9074,7 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "7d4e58157353a194",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -9154,7 +9158,7 @@
       "2016"
      ],
      "missingFigures": [],
-     "fingerprint": "8c1d0753579d4695",
+     "fingerprint": "3ff0a86514b71e27",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9203,7 +9207,7 @@
      "missingFigures": [
       "25"
      ],
-     "fingerprint": "8c1d0753579d4695",
+     "fingerprint": "3ff0a86514b71e27",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "6296488697751036",
@@ -9552,7 +9556,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "1519e8863b00d7ba",
+     "fingerprint": "5558dfc12533efb6",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -9597,7 +9601,7 @@
      "missingFigures": [
       "71000"
      ],
-     "fingerprint": "1519e8863b00d7ba",
+     "fingerprint": "5558dfc12533efb6",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "1bf3ef440a585448",
@@ -9907,7 +9911,7 @@
      "quote": "Around a third of trusts were disrupted due to the cyber-attack, with an estimated 19,000 appointments and operations cancelled. It’s calculated to have cost the NHS £92m, mainly in emergency IT support.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "a9bc782896eedcd2",
+     "fingerprint": "889850de5d1fba7d",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -9920,7 +9924,7 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "4589a562832857f9",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -10160,7 +10164,7 @@
      "quote": "The US Department of Justice has recovered the majority of the $4.4 million ransom payment paid by Colonial Pipeline to the DarkSide ransomware operation. On May 7th, Colonial Pipeline suffered a DarkSide ransomware attack that forced them to shut down their fuel pipeline operation. This shutdown led to temporary gas shortages on the east coast as people began to rush to stock up on gasoline.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "b21eb6a823fd58f9",
+     "fingerprint": "f5bf945e9dce537a",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -10183,7 +10187,7 @@
      "quote": "Fear of a gas shortage caused panic-buying and long lines at gas stations",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "1311894e1de2b20f",
+     "fingerprint": "9b18051c5b849f1e",
      "quoteFound": "2026-12-03",
      "status": "partial",
      "note": "claude-sonnet-5-5 judged that this quote supports only part of the claim.",
@@ -10713,7 +10717,7 @@
      "quote": "The current number of organizations that fell victim stands at 2,771, and the total number of affected individuals is just shy of 95 million. Major organizations such as the BBC and British Airways fell victim to Cl0p's attacks despite the large majority of data breaches targeting North America.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "56e14c42876adbcb",
+     "fingerprint": "84c4b257f62e22ad",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "Figures in the claim not found in the source: 2500.",
@@ -10726,7 +10730,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "56e14c42876adbcb",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -10776,7 +10781,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8d7776489287032e",
+     "fingerprint": "05406fd55fba1cc0",
      "searched": "2026-12-03",
      "searchedFingerprint": "9934de04b1894702",
      "changed": "2026-12-04"
@@ -10853,7 +10858,7 @@
       "100"
      ],
      "missingFigures": [],
-     "fingerprint": "8d7776489287032e",
+     "fingerprint": "05406fd55fba1cc0",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10891,7 +10896,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8d7776489287032e",
+     "fingerprint": "05406fd55fba1cc0",
      "changed": "2026-12-04"
     },
     {
@@ -10960,7 +10965,7 @@
       "15"
      ],
      "missingFigures": [],
-     "fingerprint": "8d7776489287032e",
+     "fingerprint": "05406fd55fba1cc0",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -10998,7 +11003,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "d82d2bbaf29f78b1",
+     "fingerprint": "ccdc7a88adfca479",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -11042,7 +11047,7 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "d82d2bbaf29f78b1",
+     "fingerprint": "ccdc7a88adfca479",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "39db2459181e3e1c",
@@ -11080,7 +11085,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "533e8a236148664c",
+     "fingerprint": "a151c24046b33a59",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -11124,7 +11129,7 @@
       "25",
       "1"
      ],
-     "fingerprint": "533e8a236148664c",
+     "fingerprint": "a151c24046b33a59",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "61ac9ab6a82bab79",
@@ -11161,7 +11166,7 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "8d7776489287032e",
+     "fingerprint": "05406fd55fba1cc0",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -11209,7 +11214,7 @@
       "50"
      ],
      "missingFigures": [],
-     "fingerprint": "8d7776489287032e",
+     "fingerprint": "05406fd55fba1cc0",
      "searched": "2026-12-03",
      "searchedFingerprint": "56e4c10d548b8c31",
      "quoteFound": "2026-12-03",
@@ -11404,7 +11409,7 @@
      "quote": "The cyberattack occurred in April , forcing Co-op to shut down several IT systems to prevent the threat actors from further spreading to devices and ultimately deploying the DragonForce ransomware encryptor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "eb95b41beb95dc5e",
+     "fingerprint": "65762f45de33cbe6",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -11538,7 +11543,7 @@
      "quote": "The company has halted production at its plants in Halewood, Solihull and Wolverhampton and extended the shutdown to international facilities in Slovakia, Brazil and India.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "35f4085f44a9a880",
+     "fingerprint": "f6dcf339d02c5f6c",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -11551,7 +11556,8 @@
       "1"
      ],
      "searched": "2026-12-03",
-     "searchedFingerprint": "35f4085f44a9a880"
+     "searchedFingerprint": "35f4085f44a9a880",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.hotcars.com/jlr-cyber-attack-production-stopped/",
@@ -11562,7 +11568,7 @@
      "quote": "Screenshots of what looked like the company’s internal systems were even posted on",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "f336d27231f192d3",
+     "fingerprint": "dac65773c44f285c",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -11940,7 +11946,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "dc41413188ec1b4d",
+     "fingerprint": "85e9294a32230d5d",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -11982,7 +11988,7 @@
      "missingFigures": [
       "750000"
      ],
-     "fingerprint": "dc41413188ec1b4d",
+     "fingerprint": "85e9294a32230d5d",
      "searched": "2026-12-03",
      "searchedFingerprint": "1ec67c350ee68118",
      "quoteFound": "2026-12-03",
@@ -12023,10 +12029,11 @@
       "32"
      ],
      "missingFigures": [],
-     "fingerprint": "2f0d5754c5898170",
+     "fingerprint": "e2f88ac860b6d38f",
      "searched": "2026-12-03",
      "searchedFingerprint": "2f0d5754c5898170",
-     "quoteFound": "2026-12-03"
+     "quoteFound": "2026-12-03",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -12059,11 +12066,12 @@
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2f0d5754c5898170",
+     "fingerprint": "e2f88ac860b6d38f",
      "searched": "2026-12-03",
      "searchedFingerprint": "2f0d5754c5898170",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -12251,7 +12259,7 @@
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "9d7bd8e979580b8d",
+     "fingerprint": "b427ac4a3d70c950",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12292,7 +12300,7 @@
       "4"
      ],
      "missingFigures": [],
-     "fingerprint": "9d7bd8e979580b8d",
+     "fingerprint": "b427ac4a3d70c950",
      "searched": "2026-12-03",
      "searchedFingerprint": "83b5d7fbd7602605",
      "quoteFound": "2026-12-03",
@@ -12561,7 +12569,7 @@
      "note": "Read through NIST's official data service (the same record).",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7d41cc175e2233ff",
+     "fingerprint": "45d5ae292124f2e3",
      "searched": "2026-12-03",
      "searchedFingerprint": "addd7a71341ab545",
      "changed": "2026-12-04"
@@ -12628,7 +12636,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "7d41cc175e2233ff",
+     "fingerprint": "45d5ae292124f2e3",
      "searched": "2026-12-03",
      "searchedFingerprint": "144ea4066343db35",
      "quoteFound": "2026-12-03",
@@ -12666,7 +12674,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "5a0d11da3d38ba62",
+     "fingerprint": "98173f488db0bf42",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12704,7 +12712,7 @@
      "note": "Read through NIST's official data service (the same record). claude-opus-5-5 judged that this quote supports only part of the claim.",
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "5a0d11da3d38ba62",
+     "fingerprint": "98173f488db0bf42",
      "searched": "2026-12-03",
      "searchedFingerprint": "aa5985a1bff0372b",
      "quoteFound": "2026-12-03",
@@ -12918,7 +12926,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "89698270127fb9e6",
+     "fingerprint": "8a687799c113a580",
      "changed": "2026-12-04"
     },
     {
@@ -12991,7 +12999,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "89698270127fb9e6",
+     "fingerprint": "8a687799c113a580",
      "changed": "2026-12-04"
     },
     {
@@ -13352,7 +13360,7 @@
       "1990",
       "512"
      ],
-     "fingerprint": "ec9d9158183037ad",
+     "fingerprint": "33b009e0e59dcd51",
      "changed": "2026-12-04"
     },
     {
@@ -13425,7 +13433,7 @@
      "missingFigures": [
       "512"
      ],
-     "fingerprint": "ec9d9158183037ad",
+     "fingerprint": "33b009e0e59dcd51",
      "changed": "2026-12-04"
     },
     {
@@ -14131,7 +14139,7 @@
      "quote": "“Even when the SimpleHelp server is configured to enforce MFA for technicians, this issue allows the attacker to bypass this mechanism because on first login, technicians can self-register their own MFA method,” Horizon3.ai researchers noted.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "670fb7f04608b7f9",
+     "fingerprint": "3637815c7a500334",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "Figures in the claim not found in the source: 347.",
@@ -14142,7 +14150,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "670fb7f04608b7f9",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -14817,7 +14826,7 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "e7172f8c33e148d5",
+     "fingerprint": "3491983f8474442a",
      "changed": "2026-12-04"
     }
    ],
@@ -15710,7 +15719,7 @@
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-04"
     }
    ],
@@ -15747,7 +15756,7 @@
       "82.10"
      ],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-04"
     }
    ],
@@ -15786,7 +15795,7 @@
       "2"
      ],
      "missingFigures": [],
-     "fingerprint": "afa2ff5b051babbc",
+     "fingerprint": "36d43128c4bb97e8",
      "changed": "2026-12-04"
     }
    ],
@@ -16139,7 +16148,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "2046878bdc177e23"
+     "fingerprint": "a7b2fa9e31a0c6db",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-04",
@@ -16171,7 +16181,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "0a71f285d97ccfa6"
+     "fingerprint": "e79785fdfd61dbb8",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-04",
@@ -16203,7 +16214,8 @@
      "note": null,
      "foundFigures": [],
      "missingFigures": [],
-     "fingerprint": "afd0b291e4e246f9"
+     "fingerprint": "4be7c70d3b094910",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-04",
@@ -16301,7 +16313,7 @@
      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "Figures in the claim not found in the source: 1000.",
@@ -16317,7 +16329,7 @@
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -16365,7 +16377,7 @@
      "quote": "And ECC requires roughly half the physical qubits of RSA-2048 on comparable surface code assumptions (500,000 vs. 1 million).",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "bf9d0fe083bc38e0",
+     "fingerprint": "d2d056b9619c41dd",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -16726,7 +16738,7 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "fc6729c9db1c328a",
+     "fingerprint": "9255a1abafd84b0d",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "2bccf484802e8f01",
@@ -16844,12 +16856,12 @@
       "2024"
      ],
      "missingFigures": [],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -16893,11 +16905,11 @@
       "3"
      ],
      "missingFigures": [],
-     "fingerprint": "93b01dd882fa6e4c",
+     "fingerprint": "ce4fbbb1b02dc853",
      "searched": "2026-12-03",
      "searchedFingerprint": "c6415d6f571ca23b",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -16942,12 +16954,12 @@
       "2031"
      ],
      "missingFigures": [],
-     "fingerprint": "93b01dd882fa6e4c",
+     "fingerprint": "ce4fbbb1b02dc853",
      "searched": "2026-12-03",
      "searchedFingerprint": "c6415d6f571ca23b",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -16982,12 +16994,12 @@
       "2026"
      ],
      "missingFigures": [],
-     "fingerprint": "93b01dd882fa6e4c",
+     "fingerprint": "ce4fbbb1b02dc853",
      "searched": "2026-12-03",
      "searchedFingerprint": "c6415d6f571ca23b",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -17263,7 +17275,7 @@
      "quote": "Starting January 1, 2027, all new acquisitions for National Security Systems must support CNSA 2.0 algorithms unless an exception is explicitly noted in the acquisition documentation.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "d2723f3fb898b015",
+     "fingerprint": "aa509dd34f03292b",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -17540,7 +17552,7 @@
      "quote": "High-risk use cases should be transitioned to post-quantum cryptography",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c84313106c46582f",
+     "fingerprint": "69c778205ef39e13",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -17550,7 +17562,7 @@
       "2030"
      ],
      "missingFigures": [],
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -17607,7 +17619,7 @@
      "quote": "By 2035: The transition to PQC should be completed for as many systems as practically feasible across Europe.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "c84313106c46582f",
+     "fingerprint": "69c778205ef39e13",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -17619,7 +17631,7 @@
      "searchedFingerprint": "1fbb8087faa2c99f",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -18815,7 +18827,7 @@
      "quote": "The ISM recommends ceasing the use of traditional asymmetric cryptography by the end of 2030",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "7a22ab502ca555ff",
+     "fingerprint": "83f37969f54ce83b",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -18827,7 +18839,7 @@
      "missingFigures": [],
      "searched": "2026-12-03",
      "searchedFingerprint": "c243d6ea4089239d",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.themissinglink.com.au/news/australia-2026-post-quantum-cryptography-milestone",
@@ -19380,7 +19392,7 @@
      "quote": "2035 Ultimate Goal: NSA intends that all U.S. national security systems will be fully quantum-resistant by 2035, a date aligned with the White House’s NSM-10 directive for government-wide quantum security readiness.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "b2a2518a2ee82dee",
+     "fingerprint": "1f01e225dd4b0e1f",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "claude-opus-5-5 judged that this quote supports only part of the claim.",
@@ -19391,7 +19403,8 @@
      "searched": "2026-12-03",
      "searchedFingerprint": "b2a2518a2ee82dee",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -20707,7 +20720,7 @@
      "quote": "Title: How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits Authors: Craig Gidney , Martin Ekerå",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "3847dffb9e1f5907",
+     "fingerprint": "4f1226c167047339",
      "status": "confirmed",
      "checked": "2026-12-04",
      "note": null,
@@ -20720,7 +20733,7 @@
      "searchedFingerprint": "3847dffb9e1f5907",
      "quoteFound": "2026-12-03",
      "supports": "yes",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -20963,7 +20976,7 @@
      "quote": "At the Summit, the company showcased the 'IBM Osprey' - its new 433-quantum bit (qubit) processor.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "8ce595b46ded067f",
+     "fingerprint": "593f8c34afd91d81",
      "status": "confirmed",
      "checked": "2026-12-04",
      "note": null,
@@ -21074,7 +21087,7 @@
      "quote": "The company made headlines in late 2023 by announcing a 1,225-site optical atom array populated with",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "2d517ba796f5a347",
+     "fingerprint": "12eb623d75c2aa91",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -21088,7 +21101,7 @@
      ],
      "searched": "2026-12-03",
      "searchedFingerprint": "4d6a2e310590dda4",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -21158,7 +21171,7 @@
      "quote": "Starling is expected to have ~200 logical qubits (encoded via quantum error correction ) comprising on the order of 10,000 physical qubits, and be capable of running quantum circuits with 100 million gates.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "65e5f3593476e34b",
+     "fingerprint": "5daf64ef64f1ea30",
      "status": "confirmed",
      "checked": "2026-12-04",
      "note": null,
@@ -21216,7 +21229,7 @@
      "quote": "Eventually, IBM envisions building a “quantum-centric supercomputer” called Blue Jay by 2033, scaling up to 2,000 logical qubits (likely ~100,000 physical qubits or more) and able to execute billion-gate quantum programs.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "65e5f3593476e34b",
+     "fingerprint": "5daf64ef64f1ea30",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -21327,7 +21340,7 @@
      "quote": "2030: Scale out to over 2,000,000 physical qubits (via many linked modules), yielding 40,000-80,000 logical qubits in total.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "c3e2a6a053e308ed",
+     "fingerprint": "4e62b95147c34e01",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -21812,7 +21825,7 @@
      "quote": "In 2023, we observed 3,998 posts from ransomware leak sites, compared to 2,679 posts in 2022.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "2c77f97cc1aea938",
+     "fingerprint": "12e5ee3597802f3b",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -21822,7 +21835,8 @@
       "2022",
       "2679"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -21865,7 +21879,7 @@
      "quote": "In 2023, we observed 3,998 posts from ransomware leak sites, compared to 2,679 posts in 2022.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "2c77f97cc1aea938",
+     "fingerprint": "12e5ee3597802f3b",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -21875,7 +21889,8 @@
       "2023",
       "3998"
      ],
-     "missingFigures": []
+     "missingFigures": [],
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -22035,7 +22050,7 @@
      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "status": "partial",
      "checked": "2026-12-04",
      "note": "Figures in the claim not found in the source: 2026, 500, 256, 2029, 2033, 2037, 2036, 2028.",
@@ -22060,7 +22075,7 @@
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
      "supports": "partly",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -22161,7 +22176,7 @@
       "99.921"
      ],
      "missingFigures": [],
-     "fingerprint": "fc6729c9db1c328a",
+     "fingerprint": "9255a1abafd84b0d",
      "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "c9165084f074fb9a",
@@ -23197,11 +23212,12 @@
       "10",
       "50"
      ],
-     "fingerprint": "5d87c1fc15130d0e",
+     "fingerprint": "e73b8e0d00cb9196",
      "searched": "2026-12-03",
      "searchedFingerprint": "5d87c1fc15130d0e",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-04"
     },
     {
      "url": "https://www.corvusinsurance.com/blog/q4-ransomware-report",
@@ -23339,7 +23355,7 @@
      "quote": "The largest general-purpose factorization ever completed in public is RSA-250: a 250-decimal-digit (829-bit) semiprime, factored in February 2020 by an international team using the General Number Field Sieve (GNFS).",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "6a7744f622e31c50",
+     "fingerprint": "2b98a4d66afb8531",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -23354,7 +23370,7 @@
      "missingFigures": [],
      "searched": "2026-12-03",
      "searchedFingerprint": "a37aed8a9bcbdf75",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -23439,8 +23455,8 @@
      "missingFigures": [
       "3072"
      ],
-     "fingerprint": "490842f3e16d1890",
-     "changed": "2026-12-03",
+     "fingerprint": "32791fe4f67a5fa2",
+     "changed": "2026-12-04",
      "searched": "2026-12-03",
      "searchedFingerprint": "3087c32954c265ab"
     }
@@ -23630,10 +23646,10 @@
       "10000",
       "26000"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -24052,7 +24068,7 @@
      "quote": "On physical qubits, ECC-256 requires roughly half what RSA-2048 demands on comparable surface code assumptions: ~500,000 versus ~1 million.",
      "quoteBy": "claude-opus-5-5",
      "date": null,
-     "fingerprint": "f0b3ea9eb57530f3",
+     "fingerprint": "003e32a85a2262a3",
      "quoteFound": "2026-12-03",
      "supports": "partly",
      "status": "partial",
@@ -24192,7 +24208,7 @@
      "quote": "RSA-2048 refers to an integer roughly $$N \\approx 3 \\times 10^{616}$$ (a 2048-bit number, about 617 decimal digits long) which is a product of two 1024-bit prime numbers.",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "f68d84da63e823eb",
+     "fingerprint": "afb4db02d6a7ce31",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -24203,7 +24219,7 @@
       "2048"
      ],
      "missingFigures": [],
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -24550,7 +24566,7 @@
      "quote": "Starting January 1, 2027, all new acquisitions for National Security Systems must support CNSA 2.0 algorithms",
      "quoteBy": "claude-sonnet-5-5",
      "date": null,
-     "fingerprint": "d2723f3fb898b015",
+     "fingerprint": "aa509dd34f03292b",
      "quoteFound": "2026-12-03",
      "supports": "yes",
      "status": "confirmed",
@@ -25398,11 +25414,11 @@
       "2602.11457",
       "100000"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     },
     {
      "url": "https://eprint.iacr.org/2026/280",
@@ -25596,10 +25612,10 @@
       "2602.11457",
       "100000"
      ],
-     "fingerprint": "8fe0cf2607d53e96",
+     "fingerprint": "631f0d80d346a9ec",
      "searched": "2026-12-03",
      "searchedFingerprint": "8fe0cf2607d53e96",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -25970,11 +25986,11 @@
       "2607.13816",
       "835"
      ],
-     "fingerprint": "2e84712af3291c2a",
+     "fingerprint": "42b3a424f18f31a0",
      "searched": "2026-12-03",
      "searchedFingerprint": "2e84712af3291c2a",
      "quoteFound": "2026-12-03",
-     "changed": "2026-12-03"
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",
@@ -26884,11 +26900,12 @@
       "128"
      ],
      "missingFigures": [],
-     "fingerprint": "53070a5d067f9b9b",
+     "fingerprint": "8e78a572192f0df8",
      "searched": "2026-12-03",
      "searchedFingerprint": "53070a5d067f9b9b",
      "quoteFound": "2026-12-03",
-     "supports": "partly"
+     "supports": "partly",
+     "changed": "2026-12-04"
     }
    ],
    "since": "2026-12-03",

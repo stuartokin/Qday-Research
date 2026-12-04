@@ -298,6 +298,386 @@
    },
    "checked": "2026-12-04",
    "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261101-0941be42",
+   "date": "2026-11-01",
+   "direction": "closer",
+   "kind": "estimate",
+   "title": "RSA-2048 circuits with shared lookups need fewer Toffoli gates",
+   "summary": "A preprint estimates 2.99 billion Toffolis at 1,450 logical qubits for RSA-2048. On Gidney's surface-code model this fits under one million physical qubits and factors in 2.7 days. It is a resource estimate, not a demonstration, and fewer gates do not always mean a shorter runtime.",
+   "why": "It lowers the gate cost of breaking RSA-2048 while staying under one million physical qubits.",
+   "source": {
+    "url": "https://arxiv.org/pdf/2611.08907",
+    "title": "Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048",
+    "publisher": "deep search, trends (paper)",
+    "date": "2026-11-01",
+    "quote": "On Gidney’s surface-code model, the 1,450-qubit circuit fits under one million physical qubits and factors in 2.7 days, whereas a 2,925-qubit circuit finishes in 16 hours on 3.2 million physical qubits—illustrating that minimizing Toffoli count does not automatically minimize physical runtime."
+   },
+   "about": [
+    "algo-shor",
+    "algo-resource-estimation",
+    "crqc"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "The cost of breaking RSA-2048 keeps falling on paper, which supports migrating early; no machine of this size exists yet.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The excerpt reports reduced Toffoli counts and corresponding surface‑code runtime and physical‑qubit estimates for RSA‑2048, including the quoted sentence, which lowers resource requirements even though it is only a resource estimate."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261101-bc5939aa",
+   "date": "2026-11-01",
+   "direction": "closer",
+   "kind": "estimate",
+   "title": "Compiler search brings RSA-2048 factoring below one billion Toffolis",
+   "summary": "A preprint uses language-model-guided search and a verified compiler to cut expected factoring Toffolis by up to 78.6% against Gidney's 2025 baseline. This takes RSA-2048 below one billion Toffolis. It counts logical gates only and does not give a new physical-qubit figure.",
+   "why": "Fewer gates mean a shorter or smaller computation to break RSA-2048.",
+   "source": {
+    "url": "https://arxiv.org/pdf/2611.31158",
+    "title": "Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Optimisation",
+    "publisher": "deep search, trends (paper)",
+    "date": "2026-11-01",
+    "quote": "Relative to Gidney’s 2025 baseline under matched adder accounting, our frontier cuts the minimum qubit–Toffoli product by 70.1% and lowers expected factoring Toffolis by up to 78.6% at matched accumulator precision, bringing RSA-2048 factoring below one billion Toffolis for the first time."
+   },
+   "about": [
+    "algo-shor",
+    "algo-resource-estimation",
+    "enable-compilers"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "The algorithmic cost of factoring RSA-2048 dropped again, which strengthens the case to migrate now; it does not show that hardware able to run it is near.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The excerpt states that an LLM-driven compilation approach reduces expected RSA-2048 factoring Toffolis by up to 78.6% versus Gidney’s 2025 baseline and brings it below one billion Toffolis, focusing on logical gate counts without presenting new physical-qubit figures."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261029-972bb8e0",
+   "date": "2026-10-29",
+   "direction": "closer",
+   "kind": "estimate",
+   "title": "Alice & Bob estimate 22,593 cat qubits to break RSA-2048 in 3.14 days",
+   "summary": "An Alice & Bob preprint estimates RSA-2048 could be broken with 22,593 physical cat qubits in 3.14 days. It is a theoretical projection that assumes cat-qubit hardware not yet built at this scale.",
+   "why": "It is a much lower physical-qubit estimate for breaking RSA-2048 than earlier work.",
+   "source": {
+    "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
+    "title": "Alice & Bob Estimates 22,593 Qubits to Break RSA-2048",
+    "publisher": "deep search, trends (press)",
+    "date": "2026-10-29",
+    "quote": "RSA-2048: 22,593 physical qubits, 3.14 days."
+   },
+   "about": [
+    "algo-shor",
+    "algo-resource-estimation",
+    "arch-cat-qubits",
+    "crqc"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "If cat-qubit hardware performs as assumed, the machine needed is far smaller than once thought; this is an estimate, not an attack, and depends on unproven hardware.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The press release cites an IACR ePrint estimating RSA-2048 could be broken with 22,593 physical cat qubits in 3.14 days, a theoretical resource estimate that reduces prior requirements."
+   },
+   "point": {
+    "series": "qubits-required",
+    "target": "rsa-2048",
+    "year": 2026,
+    "qubits": 22593,
+    "as": "22,593"
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261029-4cfa7bca",
+   "date": "2026-10-29",
+   "direction": "disputed",
+   "kind": "estimate",
+   "title": "Alice & Bob estimate 29,588 cat qubits for 256-bit elliptic curves in 61.8 minutes",
+   "summary": "The same preprint estimates the 256-bit elliptic-curve discrete logarithm problem could be solved with 29,588 physical qubits in 61.8 minutes. It is a projection on assumed cat-qubit hardware, not a demonstration.",
+   "why": "It gives a low estimate for breaking the elliptic-curve cryptography used in web key exchange and signatures.",
+   "source": {
+    "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
+    "title": "Alice & Bob Estimates 22,593 Qubits to Break RSA-2048",
+    "publisher": "deep search, trends (press)",
+    "date": "2026-10-29",
+    "quote": "ECDLP-256: 29,588 physical qubits, 61.8 minutes."
+   },
+   "about": [
+    "algo-shor",
+    "algo-resource-estimation",
+    "arch-cat-qubits",
+    "crqc"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "Elliptic-curve keys may fall with a fairly small machine if the hardware assumptions hold; it does not show such a machine exists.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The excerpt reports a press‑release estimate of 29,588 physical cat qubits and 61.8 minutes for ECDLP‑256, which matches the item but is a projection (not a demonstrated or paper-sourced result) so it does not move the clock, and the “in 2026” year is not stated in the excerpt."
+   },
+   "disputed": "claude-opus-5-5 says closer; gpt-5-2025-08-07 says none",
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261016-0dfd73f7",
+   "date": "2026-10-16",
+   "direction": "closer",
+   "kind": "hardware",
+   "title": "Quantinuum shows colour codes well below threshold on Helios trapped-ion processor",
+   "summary": "A preprint reports colour codes on Quantinuum's Helios processor operating below threshold, with errors suppressed by over an order of magnitude at each increase in code distance. It shows small logical qubits, not a machine large enough to break encryption.",
+   "why": "Strong below-threshold error suppression is a precondition for a fault-tolerant machine that could run Shor's algorithm.",
+   "source": {
+    "url": "https://arxiv.org/abs/2610.24077",
+    "title": "Quantum error correction well below the color code threshold",
+    "publisher": "deep search, trends (paper)",
+    "date": "2026-10-16",
+    "quote": "Leveraging both circuit- and hardware- level leakage reduction schemes, we achieve logical error rates as low as $5_{-2}^{+4}\\times 10^{-6}$, and demonstrate error suppression by over an order of magnitude, $\\Lambda=12_{-2}^{+3}$, with each successive increase in code distance."
+   },
+   "about": [
+    "qec-colour-code",
+    "qec-error-correction-threshold",
+    "qec-logical-fidelity",
+    "arch-trapped-ion"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The preprint demonstrates below-threshold colour-code error correction on Quantinuum’s Helios with over-an-order-of-magnitude error suppression per distance increase, improving practical prospects though not yet at crypto-breaking scale."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261027-5c034642",
+   "date": "2026-10-27",
+   "direction": "disputed",
+   "kind": "survey",
+   "title": "Review charts fall in RSA-2048 qubit estimates from one billion to 11,000–471,000",
+   "summary": "A peer-reviewed systematic review traces estimates for factoring RSA-2048 from about one billion physical qubits in 2012 to between about 11,000 and 471,000 in 2026. It stresses that a smaller resource threshold is not a calendar date, and that peer-reviewed sources alone show a weaker reduction.",
+   "why": "It brings together the resource estimates that set how big a machine must be to break RSA-2048 and elliptic-curve keys.",
+   "source": {
+    "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1914634/full",
+    "title": "Mosca's inequality revisited: a systematic review of quantum risk-timing models after the 2025–2026 reductions in quantum resource estimates",
+    "publisher": "deep search, trends (paper)",
+    "date": "2026-10-27",
+    "quote": "The headline physical-qubit estimate for factoring RSA-2048 fell from about one billion in 2012 to 20 million in 2019, to roughly 900,000 in 2025, and to figures between about 11,000 and 471,000 in 2026 depending on the operating point selected."
+   },
+   "about": [
+    "algo-resource-estimation",
+    "algo-shor",
+    "crqc"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The peer-reviewed review explicitly reports a drop in RSA‑2048 physical‑qubit estimates to 11,000–471,000 in 2026 and cautions this compresses a resource threshold, not a calendar date, implying fewer resources needed."
+   },
+   "disputed": "claude-opus-5-5 says none; gpt-5-2025-08-07 says closer",
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20260825-f8a516de",
+   "date": "2026-08-25",
+   "direction": "disputed",
+   "kind": "other",
+   "title": "Preprint shows real-time decoding of 408 logical qubits on a single CPU",
+   "summary": "A preprint benchmarks a full real-time decoding stack for a trapped-ion fault-tolerant design on workloads of up to 408 logical qubits and one million T gates, running on a single CPU. The workloads are simulated; it does not show a machine running them.",
+   "why": "Real-time decoding at this scale is one of the engineering steps a code-breaking machine would need.",
+   "source": {
+    "url": "https://arxiv.org/abs/2608.25027v2",
+    "title": "Real-time decoder for a MegaQuOp quantum computer using a single CPU",
+    "publisher": "deep search, stack (paper)",
+    "date": "2026-08-25",
+    "quote": "We benchmark the decoder on practically relevant quantum applications spanning up to 408 logical qubits, and up to one million $T$ gates. Assuming a trapped-ion architecture with 1 to 5 ms cycle time, the decoding delay stretches the computation by less than $0.3\\%$ at $p_{\\mathrm{CNOT}}=10^{-4}$"
+   },
+   "about": [
+    "qec-realtime-decoding",
+    "arch-trapped-ion",
+    "enable-control-electronics"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "Benchmarked real-time decoding on a single CPU for up to 408 logical qubits is relevant to large-scale FTQC, but it is a simulated/software result that does not change quantum resource needs or demonstrate hardware, so it does not move Q-Day."
+   },
+   "disputed": "claude-opus-5-5 says closer; gpt-5-2025-08-07 says none",
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261017-b29886ca",
+   "date": "2026-10-17",
+   "direction": "closer",
+   "kind": "hardware",
+   "title": "Google shows magic state cultivation on Willow, cutting errors 40-fold",
+   "summary": "A peer-reviewed Science paper reports magic state cultivation on Google's Willow superconducting processor. It cut errors by a factor of 40 and gave magic states of about 99.99% fidelity, but only about 8% of attempts passed every check. It is a small proof of principle, not a large fault-tolerant machine.",
+   "why": "Cheaper magic states lower the overhead of the non-Clifford gates that Shor's algorithm needs, which could reduce the resources required to break RSA or ECC.",
+   "source": {
+    "url": "https://phys.org/news/2026-10-quantum-magic-state-cleanup-errors.html",
+    "title": "Quantum magic state cleanup cuts errors 40-fold in first successful hardware run",
+    "publisher": "deep search, stack (press)",
+    "date": "2026-10-17",
+    "quote": "\"Cultivation reduces the error by a factor of 40,\" the scientists wrote. And that yielded refined magic states with a fidelity of at least approximately 99.99% (a measure of how closely the prepared quantum state matches the intended state)."
+   },
+   "about": [
+    "arch-superconducting",
+    "qec-surface-code",
+    "qec-logical-fidelity",
+    "algo-resource-estimation"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "Peer-reviewed on-hardware results on Willow showing 40× error reduction and ~99.99% fidelity magic states (8% yield) are a small proof of principle that could cut resources for fault-tolerant computation, nudging Q-Day closer."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261027-df05d15a",
+   "date": "2026-10-27",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "NIST IR 8547 final backs federal PQC deadlines of 2030 and 2031",
+   "summary": "NIST has published its final transition report. It supports Executive Order 14412, which requires federal high-value assets and high-impact systems to migrate by 2030 for key establishment and 2031 for digital signatures, ahead of the earlier 2035 target. The report sets deadlines and does not change when a quantum computer might arrive.",
+   "why": "Government deadlines for moving off RSA and elliptic curves show how urgent officials judge the quantum threat to be.",
+   "source": {
+    "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+    "title": "NIST Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards",
+    "publisher": "deep search, plan (official)",
+    "date": "2026-10-27",
+    "quote": "National Security Memorandum 10 established the year 2035 as the primary target for completing the migration to PQC across federal systems. Executive Order 14412 accelerated this timeline, requiring federal high-value assets and high-impact systems to migrate by 2030 for key establishment and 2031 for digital signatures."
+   },
+   "about": [
+    "mig-crypto-agility",
+    "harvest-now-decrypt-later",
+    "pqc-fips-203"
+   ],
+   "threat": "warning",
+   "meaning": "The US government has brought forward its migration dates for its most sensitive systems, so suppliers to federal agencies should plan for 2030; this reflects risk judgement, not new evidence that a quantum computer is near.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The NIST news release on NISTIR 8547 states that EO 14412 accelerates PQC migration to 2030 (key establishment) and 2031 (digital signatures) from the 2035 NSM-10 target, and that NISTIR 8547 supports these timelines; this is a policy deadline and does not change quantum arrival."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261027-a8c058e6",
+   "date": "2026-10-27",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "NIST says moving to new algorithms historically takes 10 to 20 years",
+   "summary": "The final NIST IR 8547 notes that moving from algorithm standardisation to full integration has historically taken 10 to 20 years. This is a statement about migration time, not about quantum progress.",
+   "why": "Long migration times mean organisations must start before a cryptographically relevant quantum computer exists.",
+   "source": {
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (PDF)",
+    "publisher": "deep search, plan (official)",
+    "date": "2026-10-27",
+    "quote": "Historically, the journey from algorithm standardization to full integration into information systems can take 10 to 20 years."
+   },
+   "about": [
+    "mig-crypto-agility",
+    "mig-supply-chain"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The excerpt contains the exact 10 to 20 years statement from NIST IR 8547 about migration from standardisation to full integration, which is relevant to PQC transition but does not move Q-Day, and no data point was put forward."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20260913-41184f10",
+   "date": "2026-09-13",
+   "direction": "none",
+   "kind": "other",
+   "title": "RFC 10024 standardises hybrid ML-KEM key agreement for TLS 1.3",
+   "summary": "The IETF has published a Standards Track RFC defining hybrid groups that combine ML-KEM with elliptic-curve Diffie-Hellman in TLS 1.3. It is a standard for migration and does not change quantum timelines.",
+   "why": "A finished standard for hybrid post-quantum key exchange in TLS helps protect web traffic against harvest-now-decrypt-later attacks.",
+   "source": {
+    "url": "https://www.ietf.org/ietf-ftp/rfc/rfc10024.pdf",
+    "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS",
+    "publisher": "deep search, plan (official)",
+    "date": "2026-09-13",
+    "quote": "This document defines three hybrid key agreement mechanisms for TLS 1.3"
+   },
+   "about": [
+    "hybrid-tls-mlkem",
+    "pqc-fips-203",
+    "harvest-now-decrypt-later"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "RFC 10024 is a Standards Track document that defines three hybrid ML‑KEM plus ECDHE mechanisms for TLS 1.3, informing migration but not advancing quantum-breaking capability."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20260728-8b53fd2a",
+   "date": "2026-07-28",
+   "direction": "closer",
+   "kind": "estimate",
+   "title": "Blog cites Caltech-led preprint: Shor with as few as 10,000 atomic qubits",
+   "summary": "The blog reports a Caltech-led preprint, not yet peer-reviewed, which found that Shor's algorithm could run at cryptographically relevant scales with as few as 10,000 reconfigurable atomic qubits. This is a second-hand report in a vendor blog. It is a resource estimate, not a demonstrated machine.",
+   "why": "A lower qubit estimate for running Shor's algorithm would bring a cryptographically relevant quantum computer within reach sooner.",
+   "source": {
+    "url": "https://cpl.thalesgroup.com/blog/encryption/harvest-now-decrypt-later-quantum-ai-threat",
+    "title": "Harvest Now, Decrypt Later: Quantum & AI Threat",
+    "publisher": "deep search, threats (company)",
+    "date": "2026-07-28",
+    "quote": "A recent preprint (not yet peer-reviewed) from a Caltech-led research team found that Shor’s algorithm could run at cryptographically relevant scales with as few as 10,000 reconfigurable atomic qubits — dramatically fewer than earlier estimates for attacks on schemes such as 256-bit elliptic curve cryptography."
+   },
+   "about": [
+    "algo-shor",
+    "algo-resource-estimation",
+    "arch-neutral-atom",
+    "crqc"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "If the estimate holds, breaking elliptic-curve cryptography may need far fewer qubits than thought, which strengthens the case for starting migration now. It is an unreviewed preprint reported second-hand, and no such machine has been built.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "A vendor blog reports a Caltech-led preprint lowering qubit requirements for Shor to cryptographically relevant scales, which would move timelines closer, though it is second-hand and not peer-reviewed."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
   }
  ]
 }

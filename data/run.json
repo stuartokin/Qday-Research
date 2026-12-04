@@ -5,6 +5,387 @@
    "date": "2026-12-04",
    "job": "deep",
    "since": "2026-07-16",
+   "read": 19,
+   "signals": 12,
+   "held": 8,
+   "verdicts": 4,
+   "stack": true,
+   "clockMoved": true,
+   "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "gpt-5"
+   ],
+   "costGBP": 3.1468,
+   "monthGBP": 26.6355,
+   "capGBP": 35,
+   "warning": "Over 75% of the monthly cap",
+   "stopped": null,
+   "notes": [
+    "deep search, trends: https://eprint.iacr.org/2026/2665 skipped (dated 2026-01-01, outside 2026-07-16 to 2026-12-04)",
+    "deep search, trends: 5 pages proposed, 4 new and read (8 searches)",
+    "deep search, trends: https://arxiv.org/abs/2609.00000 could not be read (link-broken)",
+    "deep search, trends: 1 pages proposed, 0 new and read (10 searches)",
+    "deep search, trends: 0 pages proposed, 0 new and read (10 searches)",
+    "deep search, trends: https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029 skipped (no date on the page or from the search)",
+    "deep search, trends: https://www.quantinuum.com/blog/quantinuum-closes-in-on-one-million-error-free-operations skipped (no date on the page or from the search)",
+    "deep search, trends: 4 pages proposed, 2 new and read (10 searches)",
+    "deep search, trends: 1 pages proposed, 1 new and read (9 searches)",
+    "deep search, stack: https://arxiv.org/pdf/2610.29986 skipped (no date on the page or from the search)",
+    "deep search, stack: 8 pages proposed, 6 new and read (10 searches)",
+    "deep search, plan: https://www.ncsc.gov.uk/sites/default/files/2026-08/Timelines-for-migration-to-post-quantum-cryptography.pdf skipped (no date on the page or from the search)",
+    "deep search, plan: 1 pages proposed, 0 new and read (10 searches)",
+    "deep search, plan: https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/ could not be read (blocked)",
+    "deep search, plan: 1 pages proposed, 0 new and read (10 searches)",
+    "deep search, plan: 0 pages proposed, 0 new and read (10 searches)",
+    "deep search, plan: 0 pages proposed, 0 new and read (10 searches)",
+    "deep search, plan: https://csrc.nist.gov/Projects/post-quantum-cryptography/publications skipped (dated 2017-01-03, outside 2026-07-16 to 2026-12-04)",
+    "deep search, plan: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2 skipped (no date on the page or from the search)",
+    "deep search, plan: 7 pages proposed, 5 new and read (10 searches)",
+    "deep search, threats: https://thehackernews.com/2026/12/nsa-urges-immediate-post-q could not be read (link-broken)",
+    "deep search, threats: 2 pages proposed, 1 new and read (10 searches)",
+    "RSA-2048 circuits with shared lookups need fewer Toffoli gates: data point: \"one million\" not a number of qubits; the item is kept without it",
+    "takeaways: 6 tabs written (clocks, trends, stack, plan, threats, vendors), 1 held"
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (trends)",
+     "in": 37569,
+     "out": 1415,
+     "searches": 8,
+     "costGBP": 0.1354
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (trends)",
+     "in": 45199,
+     "out": 1099,
+     "searches": 10,
+     "costGBP": 0.1611
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (trends)",
+     "in": 40637,
+     "out": 768,
+     "searches": 10,
+     "costGBP": 0.1512
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (trends)",
+     "in": 48143,
+     "out": 1367,
+     "searches": 10,
+     "costGBP": 0.168
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (trends)",
+     "in": 58008,
+     "out": 1040,
+     "searches": 9,
+     "costGBP": 0.1731
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (stack)",
+     "in": 39121,
+     "out": 1832,
+     "searches": 10,
+     "costGBP": 0.1572
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (plan)",
+     "in": 53211,
+     "out": 1068,
+     "searches": 10,
+     "costGBP": 0.1737
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (plan)",
+     "in": 51172,
+     "out": 1176,
+     "searches": 10,
+     "costGBP": 0.1713
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (plan)",
+     "in": 41155,
+     "out": 725,
+     "searches": 10,
+     "costGBP": 0.1516
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (plan)",
+     "in": 43109,
+     "out": 914,
+     "searches": 10,
+     "costGBP": 0.1563
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (plan)",
+     "in": 50658,
+     "out": 1881,
+     "searches": 10,
+     "costGBP": 0.1761
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "deep search (threats)",
+     "in": 44258,
+     "out": 1214,
+     "searches": 10,
+     "costGBP": 0.1605
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 24375,
+     "out": 3336,
+     "costGBP": 0.1314
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 21409,
+     "out": 2249,
+     "costGBP": 0.1045
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 23515,
+     "out": 2286,
+     "costGBP": 0.1118
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 6355,
+     "out": 1581,
+     "costGBP": 0.0456
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1663,
+     "out": 1694,
+     "costGBP": 0.0152
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1821,
+     "out": 2443,
+     "costGBP": 0.0214
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1670,
+     "out": 2070,
+     "costGBP": 0.0182
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1660,
+     "out": 1929,
+     "costGBP": 0.0171
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1708,
+     "out": 2002,
+     "costGBP": 0.0177
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1670,
+     "out": 1522,
+     "costGBP": 0.0138
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1736,
+     "out": 3294,
+     "costGBP": 0.0281
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1588,
+     "out": 1683,
+     "costGBP": 0.0151
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1631,
+     "out": 1970,
+     "costGBP": 0.0174
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1606,
+     "out": 2140,
+     "costGBP": 0.0187
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1660,
+     "out": 1884,
+     "costGBP": 0.0167
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1295,
+     "out": 1416,
+     "costGBP": 0.0126
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1336,
+     "out": 914,
+     "costGBP": 0.0086
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1588,
+     "out": 1536,
+     "costGBP": 0.0139
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1653,
+     "out": 3204,
+     "costGBP": 0.0273
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "clock",
+     "in": 11706,
+     "out": 612,
+     "costGBP": 0.0473
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "clock",
+     "in": 7455,
+     "out": 4793,
+     "costGBP": 0.0458
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "verdicts",
+     "in": 5772,
+     "out": 636,
+     "costGBP": 0.0286
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "verdicts",
+     "in": 5867,
+     "out": 1376,
+     "costGBP": 0.0408
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "verdict second opinion",
+     "in": 1505,
+     "out": 1772,
+     "costGBP": 0.0157
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "stack",
+     "in": 9550,
+     "out": 1402,
+     "costGBP": 0.053
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "stack",
+     "in": 6029,
+     "out": 6811,
+     "costGBP": 0.0605
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "takeaways",
+     "in": 43639,
+     "out": 4557,
+     "costGBP": 0.2126
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "takeaways review",
+     "in": 5971,
+     "out": 5723,
+     "costGBP": 0.0518
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "deep",
+   "since": "2026-07-16",
    "read": 9,
    "signals": 8,
    "held": 4,

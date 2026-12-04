@@ -3,6 +3,70 @@
  "held": [
   {
    "date": "2026-12-04",
+   "url": "https://www.manilatimes.net/2026/12/02/tmt-newswire/pr-newswire/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding/2482069",
+   "title": "Quantinuum runs fault-tolerant logical computation guided by real-time GPU decoding",
+   "quote": "The decoding framework reduced the effective logical error rate from 10.79% to 0.719% per operation layer, an approximately 15-fold improvement.",
+   "reason": "second AI (gpt-5-2025-08-07): the source does not support it: It bears on fault tolerance and shows a demonstrated logical error-rate reduction via real-time decoding (pushing closer), but the summary overreaches since the excerpt does not mention Helios or claim a universal computation.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://www.ibm.com/quantum/blog/qdc-2026",
+   "title": "IBM Nighthawk r2 runs 7,500-operation circuits on 458 physical qubits",
+   "quote": "Its square-lattice connectivity across 120 programmable qubits (458 physical qubits) allows it to run circuits that are far more challenging for classical methods to simulate.",
+   "reason": "second AI (gpt-5-2025-08-07): the source does not support it: The excerpt confirms >7,500 operations on 120 programmable qubits (458 physical qubits) but does not mention 99% state transfer fidelity or a 2029 Starling plan, and these results do not by themselves change Q‑Day timing.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://cpl.thalesgroup.com/blog/encryption/harvest-now-decrypt-later-quantum-ai-threat",
+   "title": "Thales survey of 3,120 professionals: harvest now, decrypt later is the top quantum concern",
+   "quote": "Harvest-Now, Decrypt-Later (HNDL) attacks are now the leading quantum-related concern, cited by 61% of respondents.",
+   "reason": "second AI (gpt-5-2025-08-07): the source does not support it: It is relevant to Q‑Day and the excerpt confirms the HNDL and PQC percentages, but it does not mention the sample size or countries, so the title/summary are not fully supported.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Cloudflare: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "AWS: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Thales: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Fortinet: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (plan): Nearer deadlines: EU member states should have initial national roadmaps by 31 Dec 2026, and new US national security system acquisitions must support CNSA 2.0 from 1 Jan 2027.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 31, 2026",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
    "url": "https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/",
    "title": "NSA tells National Security Systems to start post-quantum migration immediately",
    "quote": "The US National Security Agency (NSA) has called on the operators of the nation’s most sensitive information and communications systems to immediately begin their journey to quantum safety. It warned that delaying these vital modernization efforts “exposes sensitive information, increases costs, and disrupts critical mission systems.”",

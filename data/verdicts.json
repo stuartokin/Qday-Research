@@ -21,6 +21,21 @@
      "reason": "The post states “EJBCA 9.4 expands support for quantum-safe cryptography with broader ML-DSA key support across the industry’s leading HSMs, including:” and “Quantum-safe keys can now be generated, stored, and managed in enterprise-grade HSMs,” indicating released PQC features with HSM integration."
     },
     "agreed": true
+   },
+   {
+    "date": "2026-12-04",
+    "verdict": "moved forward",
+    "summary": "Keyfactor's post on EJBCA 9.4, dated 15 Dec 2025, describes a release that widens ML-DSA key support across several named HSMs. This lets PQC keys sit in hardware-backed environments. It is the same release the site already records, not a new step this week.",
+    "source": {
+     "url": "https://www.keyfactor.com/blog/whats-new-in-keyfactor-ejbca-9-4-quantum-safe-planet-scale-appliance-ready/",
+     "title": "What’s New in Keyfactor EJBCA 9.4: Quantum-Safe, Planet-Scale, and Appliance-Ready | Keyfactor",
+     "date": "2026-12-04",
+     "quote": "EJBCA 9.4 expands support for quantum-safe cryptography with broader ML-DSA key support across the industry’s leading HSMs, including: Thales Luna 7 Utimaco u.trust Anchor Entrust nShield Connect AWS KMS Fortanix DSM Securosys Primus",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
    }
   ],
   "vendor:Check Point": [
@@ -41,6 +56,60 @@
      "model": "gpt-5-2025-08-07",
      "verdict": "moved forward",
      "reason": "Check Point says this capability is already shipping: “The advancements below are available in our newest software release, R82” and “From R82 Check Point delivers Post-Quantum Hybrid Key Exchange”, which “implements hybrid IKEv2 key exchange.” It also notes related TLS capability is not yet GA: “Quantum-Safe TLS and HTTPS Inspection – from R82.10 (Currently in Early Availability)”. "
+    },
+    "agreed": true
+   },
+   {
+    "date": "2026-12-04",
+    "verdict": "moved forward",
+    "summary": "Check Point says R82 delivers hybrid IKEv2 key exchange with ML-KEM for site-to-site VPNs, on-premises and in the cloud. Quantum-safe HTTPS inspection in R82.10 is still in Early Availability. Check Point also says its remote access VPNs still use classical key exchange.",
+    "source": {
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "date": "2026-12-04",
+     "quote": "From R82 Check Point delivers Post-Quantum Hybrid Key Exchange in the R82 release . Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
+   }
+  ],
+  "vendor:IBM": [
+   {
+    "date": "2026-12-04",
+    "verdict": "can't tell",
+    "summary": "The passages contain only a list of IBM newsroom headlines, including one on advancing post-quantum protections for clients. The second source is empty. Nothing shows what, if anything, was shipped or changed.",
+    "source": {
+     "url": "https://newsroom.ibm.com/2026-08-19-ibm-connects-its-first-modular-cryogenic-systems-in-milestone-toward-fault-tolerant-quantum-computing",
+     "title": "IBM connects its first modular cryogenic systems",
+     "date": "2026-08-19",
+     "quote": "Research and innovation | Dec 1, 2026 IBM Advances Post-Quantum Protections for Clients",
+     "from": "feed"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
+   }
+  ],
+  "vendor:F5": [
+   {
+    "date": "2026-12-04",
+    "verdict": "moved forward",
+    "summary": "An F5 DevCentral article dated 5 August 2025 says BIG-IP TMOS 17.5.1 supports post-quantum algorithms. It uses a hybrid TLS handshake with ML-KEM for session keys, while server certificates stay classical RSA/ECDSA. The passage does not cover the newer NIST-parameter hybrids or quantum-safe VPN tunnelling.",
+    "source": {
+     "url": "https://community.f5.com/kb/technicalarticles/future-proofing-your-network-enabling-quantum-ciphers-on-f5-big-ip-tmos-17-5-1/342586",
+     "title": "Future-Proofing Your Network: Enabling Quantum Ciphers on F5 BIG-IP TMOS 17.5.1 - DevCentral",
+     "date": "2026-12-04",
+     "quote": "F5’s BIG-IP TMOS 17.5.1 introduces support for post-quantum cryptographic algorithms, positioning your network security ahead of the quantum curve.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "second": {
+     "model": "gpt-5-2025-08-07",
+     "verdict": "moved forward",
+     "reason": "The article states “F5’s BIG-IP TMOS 17.5.1 introduces support for post-quantum cryptographic algorithms, positioning your network security ahead of the quantum curve,” and describes a hybrid TLS setup where “the actual TLS handshake would use ML-KEM for establishing quantum-safe session keys.”"
     },
     "agreed": true
    }

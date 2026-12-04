@@ -109,6 +109,69 @@
    "signals": [],
    "held": null,
    "sources": []
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "ai",
+   "by": "weekly run",
+   "earliest": "2035-04",
+   "likely": "2037-12",
+   "latest": "2041-01",
+   "labels": {
+    "fast": "Earliest",
+    "weighted": "Most likely",
+    "cautious": "Latest"
+   },
+   "text": {
+    "fast": "Resource estimates keep falling, with papers this year putting RSA-2048 under one million physical qubits and some architectures claiming far fewer, so an aggressive build-out could arrive slightly sooner than the present earliest date. (claude-opus-5-5) New work reports 'bringing RSA-2048 factoring below one billion Toffolis for the first time' and a circuit that 'fits under one million physical qubits and factors in 2.7 days', plus trapped‑ion colour codes that 'demonstrate error suppression by over an order of magnitude, $\\Lambda=12_{-2}^{+3}$', nudging the earliest plausible date forward. (gpt-5-2025-08-07)",
+    "weighted": "Colour codes well below threshold on trapped ions and magic state cultivation on Willow narrow the gap between shown error correction and what estimates assume, which justifies a small pull forward of the central date. (claude-opus-5-5) We keep the centre of the range because 'No machine capable of running these circuits exists' and the new results are estimates and early experiments rather than end‑to‑end demonstrations. (gpt-5-2025-08-07)",
+    "cautious": "No machine has run Shor beyond toy sizes, and scaling, cooling and real-time decoding to hundreds of thousands of qubits are still unshown, so the late bound stays put. (claude-opus-5-5) Policy timelines support a long tail—NCSC urges organisations to 'complete migration by 2035' and NIST says it can take '10 to 20 years'—so there is no basis to push the backstop later. (gpt-5-2025-08-07)"
+   },
+   "opinions": [
+    {
+     "model": "claude-opus-5-5",
+     "earliest": "2035-04",
+     "likely": "2037-10",
+     "latest": "2041-01",
+     "reasoning": "The main movement this year is on paper. Several preprints cut the gates and qubits needed to factor RSA-2048, including one that brings it below one billion Toffoli gates and another that fits it under one million physical qubits in 2.7 days. None of these is peer-reviewed or demonstrated, and vendor estimates such as the cat-qubit figures are treated cautiously. On hardware, Quantinuum's colour codes showed error suppression of more than an order of magnitude per distance step, and Google showed magic state cultivation cutting errors 40-fold; both are real, shown results on parts of the fault-tolerant stack. Against this, the largest honest Shor factoring is still 21, and work on cooling at data-centre scale shows engineering limits remain. Government deadlines and post-quantum standards do not move the date, so I pull the earliest and likely dates forward by a few months only and keep the latest unchanged."
+    },
+    {
+     "model": "gpt-5-2025-08-07",
+     "earliest": "2035-05",
+     "likely": "2038-01",
+     "latest": "2041-01",
+     "reasoning": "Two new algorithm papers materially reduce estimated resources for RSA, including 'bringing RSA-2048 factoring below one billion Toffolis for the first time' and a design where 'the 1,450-qubit circuit fits under one million physical qubits and factors in 2.7 days'. On hardware, a trapped‑ion study shows colour codes well below threshold and 'demonstrate error suppression by over an order of magnitude, $\\Lambda=12_{-2}^{+3}$', adding weight to steady improvements in logical performance. These advances narrow the gap, but they are still resource estimates or early experiments; 'No machine capable of running these circuits exists' and the runtimes rely on assumptions about error rates and architecture. Policy signals set guardrails rather than acceleration, with the UK aiming to 'complete migration by 2035' and NIST noting integration can take '10 to 20 years'. Accordingly, I move the earliest in slightly to acknowledge algorithmic and QEC progress, while keeping the likely and latest unchanged until scalable, fault‑tolerant demonstrations appear."
+    }
+   ],
+   "signals": [
+    "sig-20261016-0dfd73f7",
+    "sig-20261017-b29886ca",
+    "sig-20261101-bc5939aa",
+    "sig-20261101-0941be42"
+   ],
+   "held": null,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2610.24077",
+     "title": "Quantum error correction well below the color code threshold",
+     "date": "2026-10-16"
+    },
+    {
+     "url": "https://phys.org/news/2026-10-quantum-magic-state-cleanup-errors.html",
+     "title": "Quantum magic state cleanup cuts errors 40-fold in first successful hardware run",
+     "date": "2026-10-17"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2611.31158",
+     "title": "Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Optimisation",
+     "date": "2026-11-01"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2611.08907",
+     "title": "Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048",
+     "date": "2026-11-01"
+    }
+   ]
   }
  ]
 }

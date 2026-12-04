@@ -85,6 +85,137 @@
     }
    ],
    "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
+  },
+  {
+   "date": "2026-12-04",
+   "models": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "No new demonstration this period beats the best public count of 94 error-detected logical qubits, with 48 error-corrected, on Quantinuum's 98-qubit processor. The decoder preprint covering up to 408 logical qubits is a benchmark of decoding, not of hardware, and it is disputed. The gauge stays well short of the roughly 1,000 logical qubits an attack would need.",
+       "signals": []
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 5,
+       "change": "same",
+       "why": "No larger processor was shown this period, and the biggest published devices are still near 1,100 to 1,200 physical qubits. New estimates such as Alice & Bob's 22,593 cat qubits lower the target, but they are estimates, not machines. The Fermilab cooling study says scaling superconducting machines will need new helium plant, which is a reminder of how far there is to go.",
+       "signals": [
+        "sig-20261029-972bb8e0",
+        "sig-20261203-40600507"
+       ]
+      },
+      {
+       "name": "Error correction",
+       "gauge": 24,
+       "change": "up",
+       "why": "Quantinuum showed colour codes well below threshold on Helios, with logical error rates as low as 5×10⁻⁶ and error suppression of Λ=12 per step in code distance. Google showed magic state cultivation on Willow, which cut the error by a factor of 40. These are demonstrated results on small codes, so the gauge moves up a little, but large-distance logical computation is still not shown.",
+       "signals": [
+        "sig-20261016-0dfd73f7",
+        "sig-20261017-b29886ca"
+       ]
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "The best verified figures are still Helios at 99.921% two-qubit and 99.9975% single-qubit fidelity. Nothing reported this period raises physical gate fidelity. Cultivated magic states at about 99.99% fidelity are an error-correction result, not a physical gate result.",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 6,
+       "change": "same",
+       "why": "No long, deep fault-tolerant computation has been shown. The real-time decoding preprint suggests decoding delays could stay small on trapped-ion machines, but it is disputed and is a simulation benchmark. The resource papers show runtimes for RSA-2048 from hours to days on machines that do not exist.",
+       "signals": [
+        "sig-20260825-f8a516de",
+        "sig-20261101-0941be42"
+       ]
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 17,
+       "change": "up",
+       "why": "Two preprints cut RSA-2048 costs further: a compiler search brings factoring below one billion Toffolis, and shared-lookup circuits fit under one million physical qubits at 2.7 days. Alice & Bob estimate 22,593 cat qubits for RSA-2048 in 3.14 days. These are estimates, not demonstrations, and none has been independently replicated, so the gauge moves only slightly.",
+       "signals": [
+        "sig-20261101-bc5939aa",
+        "sig-20261101-0941be42",
+        "sig-20261029-972bb8e0",
+        "sig-20261203-6c5f85e6"
+       ]
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5-2025-08-07",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "No new results expanded the count of working logical qubits. Quantinuum’s Helios colour‑code work improved logical quality but not the number of simultaneous logical qubits.",
+       "signals": [
+        "sig-20261016-0dfd73f7"
+       ]
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 5,
+       "change": "same",
+       "why": "There were no larger public devices this week, and cryogenic engineering headwinds at data‑centre scales were highlighted. Fermilab notes current precooling for large dilution refrigerators “appears increasingly unattractive at future superconducting qubit-based quantum data center scales.”",
+       "signals": [
+        "sig-20261203-40600507"
+       ]
+      },
+      {
+       "name": "Error correction",
+       "gauge": 25,
+       "change": "up",
+       "why": "Quantinuum showed colour codes well below threshold with “error suppression by over an order of magnitude” per distance step. Google reported magic‑state cultivation that “reduces the error by a factor of 40,” reaching “a fidelity of at least approximately 99.99%,” strengthening non‑Clifford resources.",
+       "signals": [
+        "sig-20261016-0dfd73f7",
+        "sig-20261017-b29886ca"
+       ]
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "No new peer‑reviewed records for native single‑ or two‑qubit gate fidelities were reported this week. Recent advances were at the logical layer (codes and magic‑state handling), not raw gate performance.",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 6,
+       "change": "same",
+       "why": "Algorithmic work clarified runtime trade‑offs for RSA‑2048: one circuit “factors in 2.7 days” while another “finishes in 16 hours” depending on resource choices, and a compiler frontier pushed “below one billion Toffolis.” Hardware cycle times and sustained depth did not move; a “up to 408 logical qubits” real‑time decoder result is disputed.",
+       "signals": [
+        "sig-20261101-0941be42",
+        "sig-20261101-bc5939aa",
+        "sig-20260825-f8a516de"
+       ]
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 18,
+       "change": "up",
+       "why": "Compiler‑driven search “bring[s] RSA-2048 factoring below one billion Toffolis for the first time,” and shared‑lookup circuits illustrate runtime/width trade‑offs (“2.7 days” vs “16 hours”). A cat‑qubit estimate puts RSA‑2048 at “22,593 physical qubits, 3.14 days.” These are estimates, not demonstrations, but they move the stack side closer.",
+       "signals": [
+        "sig-20261101-bc5939aa",
+        "sig-20261101-0941be42",
+        "sig-20261029-972bb8e0"
+       ]
+      }
+     ]
+    }
+   ],
+   "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
   }
  ]
 }

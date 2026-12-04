@@ -4,6 +4,120 @@
   {
    "date": "2026-12-04",
    "kind": "signal",
+   "ref": "sig-20261101-0941be42",
+   "text": "New evidence (closer): RSA-2048 circuits with shared lookups need fewer Toffoli gates"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261101-bc5939aa",
+   "text": "New evidence (closer): Compiler search brings RSA-2048 factoring below one billion Toffolis"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261029-972bb8e0",
+   "text": "New evidence (closer): Alice & Bob estimate 22,593 cat qubits to break RSA-2048 in 3.14 days"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261029-4cfa7bca",
+   "text": "New evidence (disputed): Alice & Bob estimate 29,588 cat qubits for 256-bit elliptic curves in 61.8 minutes"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261016-0dfd73f7",
+   "text": "New evidence (closer): Quantinuum shows colour codes well below threshold on Helios trapped-ion processor"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261027-5c034642",
+   "text": "New evidence (disputed): Review charts fall in RSA-2048 qubit estimates from one billion to 11,000–471,000"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20260825-f8a516de",
+   "text": "New evidence (disputed): Preprint shows real-time decoding of 408 logical qubits on a single CPU"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261017-b29886ca",
+   "text": "New evidence (closer): Google shows magic state cultivation on Willow, cutting errors 40-fold"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261027-df05d15a",
+   "text": "New evidence (none): NIST IR 8547 final backs federal PQC deadlines of 2030 and 2031"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261027-a8c058e6",
+   "text": "New evidence (none): NIST says moving to new algorithms historically takes 10 to 20 years"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20260913-41184f10",
+   "text": "New evidence (none): RFC 10024 standardises hybrid ML-KEM key agreement for TLS 1.3"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20260728-8b53fd2a",
+   "text": "New evidence (closer): Blog cites Caltech-led preprint: Shor with as few as 10,000 atomic qubits"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:IBM",
+   "text": "IBM: can't tell (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:F5",
+   "text": "F5: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Keyfactor",
+   "text": "Keyfactor: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Check Point",
+   "text": "Check Point: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "takeaways",
+   "ref": "2026-12-04",
+   "text": "This week's takeaways rewritten: clocks, trends, stack, plan, threats, vendors."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "stack",
+   "ref": "2026-12-04",
+   "text": "Stack: both AIs gave their view of each part."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "clock",
+   "ref": "2026-12-04",
+   "text": "Clock moved: most likely 2038-01 → 2037-12."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
    "ref": "sig-20261117-faec7930",
    "text": "New evidence (none): Side-channel attack recovers HQC secret keys on a microcontroller"
   },
