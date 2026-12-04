@@ -16,7 +16,7 @@ const ONLY = arg('only');
 // data out changed nothing); '/?live' is the same page on the real data the weekly run writes.
 const PATHS = ONLY ? [ONLY] : ['/v3/', '/', '/?live'];
 const COMPARE = PATHS.includes('/v3/') && PATHS.includes('/');
-const REWORDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'reword.json'), 'utf8')).changes.map(c => String(c.before || '').toLowerCase().replace(/[^a-z0-9]+/g, '')).filter(b => b.length > 12); } catch { return []; } })();
+const REWORDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'reword.json'), 'utf8')).changes.map(c => String(c.before || '').toLowerCase().replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/g, '$1').replace(/[^a-z0-9]+/g, '')).filter(b => b.length > 12); } catch { return []; } })();
 const DEVICES = [
   { name: 'laptop', viewport: { width: 1440, height: 900 } },
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -536,7 +536,8 @@ const tabText = page => page.evaluate(() => {
       // 5.8.0: Q-Day dates are shown to the quarter, so the archive's "1 Jan 2038" is "Q1 2038" now
       const MQ = { Jan: 1, Feb: 1, Mar: 1, Apr: 2, May: 2, Jun: 2, Jul: 3, Aug: 3, Sep: 3, Oct: 4, Nov: 4, Dec: 4 }, asQ = t => { const m = /^(?:\d{1,2} )?([A-Z][a-z]{2}) (\d{4})$/.exec(t); return m && MQ[m[1]] ? `Q${MQ[m[1]]} ${m[2]}` : null; };
       // 5.9.0: claims reworded to say no more than their sources (data/reword.json) no longer read as the archive did
-      const nrm = x => x.toLowerCase().replace(/[^a-z0-9]+/g, ''), reworded = t => { const n = nrm(t); return n.length > 10 && REWORDED.some(b => b.includes(n) || n.includes(b)); };
+      // (compared without punctuation, months to three letters: the archive says "Jul 2026" where the data said "July 2026")
+      const nrm = x => x.toLowerCase().replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/g, '$1').replace(/[^a-z0-9]+/g, ''), reworded = t => { const n = nrm(t); return n.length > 10 && REWORDED.some(b => b.includes(n) || n.includes(b)); };
       const lost = v['/v3/'].filter(t => !all.includes(t) && !rewritten(t) && !reworded(t) && !(asQ(t) && all.includes(asQ(t))) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
       T(dev.name, 'compare', `${k.split(' ')[1]}: nothing from the archived page is lost`, lost.length === 0, lost.slice(0, 3).join(' | '));
     }
