@@ -67,6 +67,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   What's changed, Plan deadline list), a deep search started by hand, the clock animation and more weight on Mosca;
   optimised for laptop, phone, tablet and the Fold.
 - 2026-12-03 (Stuart): raise the monthly cap to £35 and finish Readiness now; back to £10 at switchover.
+- 2026-12-04 (Stuart): raise the monthly cap to £45.
   Clocks proofs approved.
 - 2026-12-03 (Stuart): spend about £6 to finish the source search now; happy to go over budget while building.
   Monthly cap raised to £20 (`agents/models.json`); set it back to £10 at switchover.
@@ -78,9 +79,6 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- **Cap for the rest of December (4 Dec 2026):** £32.41 of £35 spent (two deep runs, Readiness catch-up, two full
-  runs, one of which failed its page test and published nothing). About £2.59 is left, so Monday 7 Dec's run will
-  stop early when the cap is reached. Raise the cap, or let it run short until 1 Jan.
 - **LinkedIn link (4 Dec 2026):** link the preview (`/next/`) or switch over first (plan step 7)?
 - UI proofs sent 4 Dec 2026 (Plan tab mock-up on five screens): plain sentence → Explain it → Tech details → Ask AI;
   tab names unchanged (Stuart). Earlier proposals: a plain sentence per section with details behind ⓘ, different layouts per
