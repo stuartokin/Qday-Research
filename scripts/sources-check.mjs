@@ -79,7 +79,7 @@ export function failedCheck(s, p, today) {
 }
 
 export async function checkAll({ claims, limit = Infinity, today, log = console.log }) {
-  const urls = [...new Set(claims.flatMap(c => c.sources.map(s => s.url)))].slice(0, limit);
+  const urls = [...new Set(claims.flatMap(c => [...c.sources.map(s => s.url), ...(c.parts || []).map(p => p.url)]))].slice(0, limit);
   const pages = await readAll(urls, log);
   for (const c of claims) {
     c.sources = c.sources.map(s => {
@@ -91,6 +91,15 @@ export async function checkAll({ claims, limit = Infinity, today, log = console.
       if (p.viaNote) a.note = [p.viaNote, a.note].filter(Boolean).join(' ');
       if (s.fingerprint && s.fingerprint !== p.fingerprint) a.changed = today;
       return { ...a, fingerprint: p.fingerprint };
+    });
+    // parts (5.9.0): each sentence's quote must still be on its page, word for word
+    if (c.parts) c.parts = c.parts.map(pt => {
+      const p = pages.get(pt.url);
+      if (!p) return pt;
+      if (!p.ok) return failedCheck(pt, p, today);
+      const ok = norm(p.text).includes(norm(pt.quote));
+      const { failed, ...rest } = pt;
+      return { ...rest, status: ok ? 'confirmed' : 'quote-not-found', checked: today, ...(ok ? {} : { note: 'The quote is no longer on the page.' }) };
     });
     c.status = claimStatus(c);
   }

@@ -25,6 +25,9 @@ name: Weekly run
 # Research (scripts/research.mjs, tasks in agents/research.json, each monthly, capped at £0.60 a week): other countries'
 # official migration milestones for Plan, promised vs delivered machines, and post-quantum traffic share; quotes
 # checked word for word, second opinion from OpenAI. Mode 'research' runs every task by hand.
+# Mode 'reword' (by hand, 5.9.0): claims that say more than their sources are rewritten sentence by sentence by Claude
+# (scripts/reword.mjs), every quote, figure and versioned name checked by the script, every sentence and the meaning
+# checked by OpenAI; failures stay as they were. About £0.02-0.04 a claim; log in data/reword.json.
 # It also gives labelled AI opinions (scripts/opinions.mjs): vendor and organisation verdicts from their own or official
 # pages (a change needs both AIs), both AIs' Stack gauges, and a "what this means" line for cryptographic threats.
 # Cost: Claude and OpenAI, estimated and capped per month (capGBP in agents/models.json: £10, raised to £35 while building); the run stops itself before
@@ -40,7 +43,7 @@ on:
       mode:
         description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish; search = check sources, then search the web for sources for unsupported claims (AI, up to the budget), remove what has none, and publish; readiness = check sources, then rewrite vendors'' and organisations'' Readiness from their own and official pages (AI, up to the budget), and publish; rescore = Readiness for every vendor not yet done (80% of the budget), then both AIs re-score every vendor with checked evidence (the rest), and publish; deep = search the web topic by topic (agents/deep.json) for pages since the date below, read them with the same checks, redo Stack, the clock and the takeaways (AI, up to the budget), and publish'
         type: choice
-        options: [full, dry, collect, sources, quotes, search, readiness, rescore, research, deep]
+        options: [full, dry, collect, sources, quotes, search, readiness, rescore, research, deep, reword]
         default: full
       budget:
         description: 'Most the quote finder, the source search, the Readiness pass or the deep search may spend this run, in £ (quotes, search, readiness and deep modes; full mode uses £1 each). Never past the month''s cap.'
@@ -49,7 +52,7 @@ on:
         description: 'Deep mode only: find pages published since this date (YYYY-MM-DD; empty = since in agents/deep.json)'
         default: ''
       only:
-        description: 'Research mode only: the task ids to run, comma-separated (agents/research.json; empty = every task)'
+        description: 'Research mode: the task ids to run (agents/research.json); reword mode: the data files to reword, e.g. vendors.json,orgs.json. Comma-separated; empty = all'
         default: ''
 
 permissions:
@@ -136,7 +139,7 @@ jobs:
         if: env.MODE != 'collect' && env.MODE != 'dry'
         run: node scripts/sources-check.mjs
       - name: Read, ask the AIs, check (first, so the catch-up jobs below can never use up its share of the cap)
-        if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search' && env.MODE != 'readiness' && env.MODE != 'rescore' && env.MODE != 'research'
+        if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search' && env.MODE != 'readiness' && env.MODE != 'rescore' && env.MODE != 'research' && env.MODE != 'reword'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -191,6 +194,14 @@ jobs:
           if [ "$MODE" = "research" ] && [ -n "$ONLY" ]; then node scripts/research.mjs --only="$ONLY" --budget="$BUDGET";
           elif [ "$MODE" = "research" ]; then node scripts/research.mjs --all --budget="$BUDGET"; else node scripts/research.mjs; fi
           node scripts/claims.mjs
+      - name: Reword claims that say more than their sources (AI, capped; the script checks every quote and figure, a second AI checks meaning)
+        if: env.MODE == 'reword'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BUDGET: ${{ github.event.inputs.budget || '3' }}
+          ONLY: ${{ github.event.inputs.only || '' }}
+        run: node scripts/reword.mjs --budget="$BUDGET" ${ONLY:+--only="$ONLY"}
       - name: This week's share image (no AI)
         if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep'
         run: node scripts/share-image.mjs
@@ -199,10 +210,10 @@ jobs:
           CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
           if [ -n "$CHANGED" ]; then echo "::error::Unexpected files changed: $CHANGED"; exit 1; fi
       - name: Page tests (nothing is published if these fail)
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword'
         run: cd tests && npm test
       - name: Commit and publish
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep'
+        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword'
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
           git config user.name "qday-weekly[bot]"
@@ -216,14 +227,14 @@ jobs:
           fi
           git pull --rebase -q origin main && git push origin HEAD:main   # code may have been pushed during the run
       - name: Keep a failed run's data for 14 days (Actions → this run → Artifacts), so paid results can be checked
-        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep')
+        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword')
         uses: actions/upload-artifact@v4
         with:
           name: data-not-published
           path: data/
           retention-days: 14
       - name: Record what a run that failed its tests cost (nothing else is published)
-        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep')
+        if: failure() && (env.MODE == 'full' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword')
         run: |
           node -e "const fs=require('fs'),r=JSON.parse(fs.readFileSync('data/run.json'));fs.writeFileSync('/tmp/runs.json',JSON.stringify(r.runs.filter(x=>x.date===new Date().toISOString().slice(0,10))))"
           git checkout -- data/ && git clean -fdq data/

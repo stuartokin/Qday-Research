@@ -41,6 +41,11 @@ const CHK={confirmed:['✓','ok'],partial:['≈','part'],withdrawn:['✗','gone'
 const KIND={official:'official source',paper:'research paper',company:'company source',press:'press',other:'other source'};
 function chk(file,path){const c=CLAIMS.get(file+':'+path);if(!c||c.kind!=='fact')return'';
   const [ic,cl]=CHK[c.status]||['○','no'];const lab=(claims.labels&&claims.labels[c.status])||c.status;
+  // 5.9.0: a claim checked sentence by sentence shows each sentence's quote and source
+  if(c.parts&&c.status==='confirmed'&&c.parts.length){const when=c.parts[0].checked;
+    return `<div class="chk chk-${cl}" title="${escH(lab)}"><b>${ic} ${escH(lab)}</b>${when?` <small>checked ${fmt(when)}</small>`:''}${c.parts.length>1?` <small>${escH(TX('chkParts'))}</small>`:''}`+
+      c.parts.map(p=>` <q>${escH(p.quote)}</q> <a href="${safeUrl(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(p.title||'source')} ↗</a>`).join('')+
+      (c.reworded?` <small>${escH(fillTX('chkReworded',{d:fmt(c.reworded)}))}</small>`:'')+`</div>`;}
   const s=c.sources.find(x=>x.status===c.status&&x.quote);
   const q=s?` <q>${escH(s.quote)}</q> <a href="${safeUrl(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(s.title||'source')} ↗</a>${s.sourceKind?` <small>(${escH(KIND[s.sourceKind]||s.sourceKind)}, found by web search)</small>`:''}`:'';
   const when=(c.sources.find(x=>x.checked)||{}).checked;
@@ -48,7 +53,7 @@ function chk(file,path){const c=CLAIMS.get(file+':'+path);if(!c||c.kind!=='fact'
 // Claims marked in the data by withdraw.js (tagClaims): show a claim's check next to it wherever it appears
 function claimOf(o,k=''){const id=o&&o._c&&o._c[k];const c=id&&CLAIMS.get(id);return c&&c.kind==='fact'?c:null;}
 function chkOf(o,k=''){const c=claimOf(o,k);if(!c)return'';const i=c.id.indexOf(':');return chk(c.id.slice(0,i),c.id.slice(i+1));}
-function bestSrc(c){return c&&c.sources.find(x=>x.status===c.status&&x.quote);}
+function bestSrc(c){if(c&&c.parts&&c.status==='confirmed'&&c.parts.length)return c.parts[0];return c&&c.sources.find(x=>x.status===c.status&&x.quote);}
 function chkLab(c){return (claims.labels&&claims.labels[c.status])||c.status;}
 function chkLink(s){return `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escH(s.title||'source')} ↗</a>`;}
 function chkMini(o,k=''){const c=claimOf(o,k);if(!c)return'';const [ic,cl]=CHK[c.status]||['○','no'];const s=bestSrc(c);

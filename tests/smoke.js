@@ -465,6 +465,13 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'plan', 'the US row is labelled CNSA 2.0 (national security systems)', v58.cnsa, '');
     T(dev.name, 'vendors', 'scores hidden until the reader accepts they are AI-managed; right of reply link and AI label on each vendor', v58.gated && v58.open && v58.reply, JSON.stringify([v58.gated, v58.open, v58.reply]));
     T(dev.name, 'page', 'each tab says what it rests on (checked, partly, our judgement)', v58.rests, '');
+    // 5.9.0: a claim checked sentence by sentence shows each sentence's quote and source, escaped; it counts as confirmed
+    const v59 = await page.evaluate(() => { const c = CLAIMS.get('vendors.json:[0].crypto'); if (!c) return { none: true }; const keep = JSON.stringify(c);
+      Object.assign(c, { status: 'confirmed', reworded: '2026-12-04', parts: [{ text: 'a', url: 'https://example.org/a', title: 'Page A', quote: 'First <b>quote</b>.', status: 'confirmed', checked: '2026-12-04' }, { text: 'b', url: 'javascript:alert(1)', title: 'Page B', quote: 'Second quote.', status: 'confirmed', checked: '2026-12-04' }] });
+      const h = chk('vendors.json', '[0].crypto'), d = document.createElement('div'); d.innerHTML = h;
+      const r = { qs: d.querySelectorAll('q').length, esc: !d.querySelector('q b'), safe: [...d.querySelectorAll('a')].every(a => /^https:|#$/.test(a.getAttribute('href'))), rew: /Reworded on/.test(d.textContent), tip: bestSrc(c).quote === 'First <b>quote</b>.' };
+      Object.keys(c).forEach(k => delete c[k]); Object.assign(c, JSON.parse(keep)); return r; });
+    T(dev.name, 'claims', 'a claim checked sentence by sentence shows each quote and source, escaped, with the reword note', v59.none || (v59.qs === 2 && v59.esc && v59.safe && v59.rew && v59.tip), JSON.stringify(v59));
     // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
     await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);
     const ret = await page.evaluate(() => ({ welcome: document.getElementById('welcome').classList.contains('open'), tl: document.getElementById('qtlSvg').childElementCount }));

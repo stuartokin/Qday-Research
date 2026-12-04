@@ -25,6 +25,11 @@
 //                    world: no outside source is needed (only page text can be this, never data)
 //     assessment     the site's own judgement
 //
+// Parts (5.9.0, scripts/reword.mjs): a claim rewritten sentence by sentence carries parts: [{ text, url, title, quote,
+// quoteBy, status, checked, failed? }] and partsHash (the textHash they were checked against). Each part is one
+// sentence of the claim with its own source and quote; the script checked the quote word for word on the page and
+// every figure of the sentence in the quote, and a second AI agreed the quote supports the sentence. A claim whose
+// parts are all confirmed for its present words is confirmed, whatever its sources say on their own.
 // Extra fields: sourceSearch { date, model, tried[] } once searched; site: true when the search judged the words
 // describe this site; remove (how the page hides it: 'blank' fields, 'drop' the list item, or 'cut' the words)
 import fs from 'node:fs';
@@ -115,8 +120,10 @@ function* rules() {
 }
 
 const best = statuses => ORDER.find(s => statuses.includes(s)) || 'unchecked';
+export const partsOk = c => !!(c.parts && c.parts.length && c.partsHash === c.textHash && c.parts.every(p => p.status === 'confirmed'));
 export function claimStatus(c) {
   if (c.kind === 'assessment') return 'assessment';
+  if (partsOk(c)) return 'confirmed';
   const s = c.sources.length ? best(c.sources.map(x => x.status || 'unchecked')) : 'no-source';
   if (s === 'confirmed' || s === 'partial') return s;
   if (c.site && c.file === 'text.json') return 'site';
@@ -143,6 +150,8 @@ export function build(prev = { claims: [] }, today = new Date().toISOString().sl
       figures: [...new Set(numbersIn(r.text))], sources, since: same ? was.since : today, remove: r.remove || { blank: true } };
     if (same && was.sourceSearch) c.sourceSearch = was.sourceSearch;
     if (same && was.site) c.site = true;
+    if (same && was.parts) { c.parts = was.parts; c.partsHash = was.partsHash; }
+    if (same && was.reworded) c.reworded = was.reworded;
     c.status = claimStatus(c);
     claims.push(c);
   }

@@ -73,7 +73,10 @@
  },
  "research": {
   "weeklyBudgetGBP": 0.6,
-  "search": { "maxUses": 3, "worstInTok": 60000 },
+  "search": {
+   "maxUses": 3,
+   "worstInTok": 60000
+  },
   "_note": "Research (scripts/research.mjs, tasks in agents/research.json): more countries in the Plan race, promised vs delivered, and post-quantum traffic share. Each task at most every 28 days in the weekly run, up to weeklyBudgetGBP; mode 'research' by hand does all tasks (about £1–2). Claude reads each page, the script checks every quote and figure, OpenAI must agree."
  },
  "threats": {
@@ -91,5 +94,10 @@
   "maxPages": 8,
   "shareOfBudget": 1,
   "_note": "The deep search (mode 'deep', by hand; scripts/threat-search.mjs deepSearch): one Claude (the search model above) web search per topic in agents/deep.json, up to maxUses searches each. The first run (4 Dec 2026, 5 searches a topic, Claude asked for exact dates) found pages for only 2 of 8 topics; now 10 searches, and the date comes from the page itself. Capped by the run's budget and the month's cap."
+ },
+ "reword": {
+  "effort": "medium",
+  "maxTokens": 12000,
+  "_note": "The rewording pass (scripts/reword.mjs, mode reword) uses the Claude model above at this effort, four claims a call, and the OpenAI model above to check; budget per run set by --budget."
  }
 }
