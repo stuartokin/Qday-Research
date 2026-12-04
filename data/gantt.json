@@ -118,5 +118,84 @@
     "d": "NIST IR 8547: quantum-vulnerable algorithms (RSA, ECDSA, EdDSA, DH) disallowed after 2035."
    }
   ]
+ },
+ {
+  "region": "FR",
+  "body": "ANSSI",
+  "start": 2027,
+  "end": 2030,
+  "url": "https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/",
+  "auto": true,
+  "checked": "2026-12-04",
+  "label": "Found by AI on the page named and checked by script: every quote is on the page word for word, every year and figure is in its quote, and a second AI agreed. Not checked by a person.",
+  "marks": [
+   {
+    "y": 2027,
+    "l": "Qualification obligations",
+    "d": "ANSSI aims to begin requiring post-quantum cryptography for product qualification from 2027.",
+    "quote": "In addition, the Agency aims to set up PQC obligations for qualification, starting from 2027.",
+    "url": "https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/",
+    "by": [
+     "claude-opus-5-5",
+     "gpt-5-2025-08-07"
+    ]
+   },
+   {
+    "y": 2030,
+    "l": "PQC in purchases",
+    "d": "ANSSI says organisations should not buy products without post-quantum cryptography after 2030.",
+    "quote": "According to ANSSI, it would not be reasonable to purchase products which do not incorporate PQC after 2030.",
+    "url": "https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/",
+    "by": [
+     "claude-opus-5-5",
+     "gpt-5-2025-08-07"
+    ]
+   }
+  ]
+ },
+ {
+  "region": "SG",
+  "body": "Cyber Security Agency of Singapore",
+  "start": 2027,
+  "end": 2035,
+  "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+  "auto": true,
+  "checked": "2026-12-04",
+  "label": "Found by AI on the page named and checked by script: every quote is on the page word for word, every year and figure is in its quote, and a second AI agreed. Not checked by a person.",
+  "marks": [
+   {
+    "y": 2027,
+    "l": "Migration plan ready",
+    "d": "Organisations exposed to quantum-related risks should have a quantum-safe migration plan in place.",
+    "quote": "CSA has published a new advisory recommending that organisations exposed to quantum-related cybersecurity risks put in place a quantum-safe migration plan by 2027, and aim to complete migration by 2035, the latter being in line with international guidance.",
+    "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+    "by": [
+     "claude-opus-5-5",
+     "gpt-5-2025-08-07"
+    ]
+   },
+   {
+    "y": 2031,
+    "l": "CII systems migrated",
+    "d": "Critical Information Infrastructure systems should complete their quantum-safe migration.",
+    "quote": "The migration of Critical Information Infrastructure (CII) systems should be completed by 2031, while other organisations exposed to the quantum threat are encouraged to complete migration by 2035 to minimise their risk exposure.",
+    "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+    "by": [
+     "claude-opus-5-5",
+     "gpt-5-2025-08-07"
+    ]
+   },
+   {
+    "y": 2035,
+    "l": "Migration complete",
+    "d": "Other organisations exposed to the quantum threat are encouraged to complete their quantum-safe migration.",
+    "quote": "The migration of Critical Information Infrastructure (CII) systems should be completed by 2031, while other organisations exposed to the quantum threat are encouraged to complete migration by 2035 to minimise their risk exposure.",
+    "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+    "by": [
+     "claude-opus-5-5",
+     "gpt-5-2025-08-07"
+    ]
+   }
+  ]
  }
 ]

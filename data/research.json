@@ -1,4 +1,594 @@
 {
- "_readme": "Research found by the weekly run (scripts/research.mjs; tasks in agents/research.json). Empty until the first research run.",
- "tasks": {}
+ "_readme": "Research found by the weekly run (scripts/research.mjs; tasks in agents/research.json): plan milestones (also in gantt.json), roadmaps promised and delivered, and the share of web traffic using post-quantum key agreement. Every item: quote found on its page word for word, years and figures in the quote, agreed by a second AI. held: what was dropped and why.",
+ "tasks": {
+  "plan-CA": {
+   "kind": "plan",
+   "date": "2026-12-04",
+   "region": "CA",
+   "body": "Canadian Centre for Cyber Security",
+   "items": [
+    {
+     "y": 2035,
+     "l": "Migration complete",
+     "d": "Federal departments and agencies must finish moving their remaining non-classified IT systems to post-quantum cryptography by the end of 2035.",
+     "quote": "End of 2035: Completion of PQC migration of remaining systems",
+     "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+     "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001) - Canadian Centre for Cyber Security",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [],
+   "tried": [
+    "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+   ]
+  },
+  "plan-DE": {
+   "kind": "plan",
+   "date": "2026-12-04",
+   "region": "DE",
+   "body": "BSI",
+   "items": [
+    {
+     "y": 2030,
+     "l": "Sensitive data protected",
+     "d": "The most sensitive use cases should be protected against 'store now, decrypt later' attacks as soon as possible, and by the end of 2030 at the latest.",
+     "quote": "To ensure an acceptable level of readiness, we recommend that these should be protected against ‘store now, decrypt later’ attacks as soon as possible, latest by the end of 2030.",
+     "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement-2025.pdf?__blob=publicationFile&v=3",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "y": 2030,
+     "l": "PKI transition plans",
+     "d": "Detailed transition plans for public-key infrastructure systems should be developed by the end of 2030.",
+     "quote": "To ensure an acceptable level of readiness, we recommend that these should be protected against ‘store now, decrypt later’ attacks as soon as possible, latest by the end of 2030. Moreover, we also recommend to develop detailed transition plans for public-key infrastructure systems in the same timeframe.",
+     "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement-2025.pdf?__blob=publicationFile&v=3",
+     "title": "",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "y": 2030,
+     "l": "Most sensitive uses protected",
+     "d": "The most sensitive use-cases should be protected against store now, decrypt later attacks by the end of 2030 at the latest.",
+     "quote": "Therefore, the statement recommends that the most sensitive use-cases should be protected against these attacks as soon as possible, latest by the end of 2030.",
+     "url": "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
+     "title": "BSI - Press - BSI and partners from 17 other EU member states demand transition to Post-Quantum Cryptography",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [],
+   "tried": [
+    "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Quantentechnologien-und-Post-Quanten-Kryptografie/quantentechnologien-und-post-quanten-kryptografie_node.html",
+    "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement-2025.pdf?__blob=publicationFile&v=3",
+    "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
+    "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Brochure/quantum-safe-cryptography.pdf?__blob=publicationFile&amp=&v=6"
+   ]
+  },
+  "plan-FR": {
+   "kind": "plan",
+   "date": "2026-12-04",
+   "region": "FR",
+   "body": "ANSSI",
+   "items": [
+    {
+     "y": 2027,
+     "l": "Qualification obligations",
+     "d": "ANSSI aims to begin requiring post-quantum cryptography for product qualification from 2027.",
+     "quote": "In addition, the Agency aims to set up PQC obligations for qualification, starting from 2027.",
+     "url": "https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/",
+     "title": "Post-quantum cryptography (PQC) — ANSSI",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "y": 2030,
+     "l": "PQC in purchases",
+     "d": "ANSSI says organisations should not buy products without post-quantum cryptography after 2030.",
+     "quote": "According to ANSSI, it would not be reasonable to purchase products which do not incorporate PQC after 2030.",
+     "url": "https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/",
+     "title": "Post-quantum cryptography (PQC) — ANSSI",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [],
+   "tried": [
+    "https://cyber.gouv.fr/en/technological-and-cybersecurity-challenges/post-quantum-cryptography/"
+   ]
+  },
+  "plan-JP": {
+   "kind": "plan",
+   "date": "2026-12-04",
+   "region": "JP",
+   "body": "National Cybersecurity Office",
+   "items": [],
+   "held": [],
+   "tried": [
+    "https://www.cyber.go.jp/",
+    "https://www.nisc.go.jp/"
+   ]
+  },
+  "plan-SG": {
+   "kind": "plan",
+   "date": "2026-12-04",
+   "region": "SG",
+   "body": "Cyber Security Agency of Singapore",
+   "items": [
+    {
+     "y": 2027,
+     "l": "Migration plan ready",
+     "d": "Organisations exposed to quantum-related risks should have a quantum-safe migration plan in place.",
+     "quote": "CSA has published a new advisory recommending that organisations exposed to quantum-related cybersecurity risks put in place a quantum-safe migration plan by 2027, and aim to complete migration by 2035, the latter being in line with international guidance.",
+     "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+     "title": "CSA Sets Out Quantum-Safe Migration Timeline for Organisations and Launches New Grant | Cyber Security Agency of Singapore",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "y": 2031,
+     "l": "CII systems migrated",
+     "d": "Critical Information Infrastructure systems should complete their quantum-safe migration.",
+     "quote": "The migration of Critical Information Infrastructure (CII) systems should be completed by 2031, while other organisations exposed to the quantum threat are encouraged to complete migration by 2035 to minimise their risk exposure.",
+     "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+     "title": "CSA Sets Out Quantum-Safe Migration Timeline for Organisations and Launches New Grant | Cyber Security Agency of Singapore",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "y": 2035,
+     "l": "Migration complete",
+     "d": "Other organisations exposed to the quantum threat are encouraged to complete their quantum-safe migration.",
+     "quote": "The migration of Critical Information Infrastructure (CII) systems should be completed by 2031, while other organisations exposed to the quantum threat are encouraged to complete migration by 2035 to minimise their risk exposure.",
+     "url": "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/",
+     "title": "CSA Sets Out Quantum-Safe Migration Timeline for Organisations and Launches New Grant | Cyber Security Agency of Singapore",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [],
+   "tried": [
+    "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/"
+   ]
+  },
+  "plan-IN": {
+   "kind": "plan",
+   "date": "2026-12-04",
+   "region": "IN",
+   "body": "Department of Science and Technology",
+   "items": [],
+   "held": [
+    {
+     "url": "https://dst.gov.in/sites/default/files/Quantum-Safe-Ecosystem-in-India.pdf",
+     "reason": "could not read: link-broken"
+    },
+    {
+     "url": "https://dst.gov.in/",
+     "reason": "could not read: blocked"
+    },
+    {
+     "url": "https://nqm.gov.in/",
+     "reason": "could not read: link-broken"
+    }
+   ],
+   "tried": [
+    "https://dst.gov.in/sites/default/files/Quantum-Safe-Ecosystem-in-India.pdf",
+    "https://dst.gov.in/",
+    "https://nqm.gov.in/"
+   ]
+  },
+  "roadmap-IBM": {
+   "kind": "roadmap",
+   "date": "2026-12-04",
+   "company": "IBM",
+   "items": [
+    {
+     "type": "promised",
+     "year": 2025,
+     "what": "IBM Quantum Loon processor to test architecture components for the qLDPC code, including C-couplers",
+     "quote": "IBM Quantum Loon , expected in 2025 , is designed to test architecture components for the qLDPC code, including \"C-couplers\" that connect qubits over longer distances within the same chip.",
+     "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+     "title": "IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer at New IBM Quantum Data Center - Jun 10, 2025",
+     "date": "2025-06-10",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2026,
+     "what": "IBM Quantum Kookaburra, IBM's first modular processor designed to store and process encoded information",
+     "quote": "IBM Quantum Kookaburra , expected in 2026 , will be IBM's first modular processor designed to store and process encoded information.",
+     "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+     "title": "IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer at New IBM Quantum Data Center - Jun 10, 2025",
+     "date": "2025-06-10",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2027,
+     "what": "IBM Quantum Cockatoo, entangling two Kookaburra modules using L-couplers",
+     "quote": "IBM Quantum Cockatoo , expected in 2027 , will entangle two Kookaburra modules using \"L-couplers.\"",
+     "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+     "title": "IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer at New IBM Quantum Data Center - Jun 10, 2025",
+     "date": "2025-06-10",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2026,
+     "what": "Quantum advantage by the end of 2026",
+     "quote": "YORKTOWN HEIGHTS, New York – November 12, 2025 – At the annual Quantum Developer Conference , IBM (NYSE: IBM ) today unveiled fundamental progress on its path to delivering both quantum advantage by the end of 2026 and fault-tolerant quantum computing by 2029.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2029,
+     "what": "First large-scale, fault-tolerant quantum computer",
+     "quote": "In a parallel path, IBM is rapidly delivering milestones towards building the world’s first large-scale, fault-tolerant quantum computer by 2029.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2025,
+     "what": "Nighthawk processor delivered to IBM users by the end of 2025",
+     "quote": "IBM Nighthawk is expected to be delivered to IBM users by the end of 2025, and will offer:",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2026,
+     "what": "Nighthawk iterations running up to 7,500 gates by the end of 2026",
+     "quote": "IBM expects future iterations of Nighthawk to deliver up to 7,500 gates by the end of 2026 and then up to 10,000 gates in 2027.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2027,
+     "what": "Nighthawk iterations running up to 10,000 gates",
+     "quote": "IBM expects future iterations of Nighthawk to deliver up to 7,500 gates by the end of 2026 and then up to 10,000 gates in 2027.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2028,
+     "what": "Nighthawk-based systems with up to 15,000 two-qubit gates and 1,000 or more connected qubits (stated as 'could')",
+     "quote": "By 2028, Nighthawk-based systems could support up to 15,000 two-qubit gates enabled by 1,000 or more connected qubits extended through long-range couplers first demonstrated on IBM experimental processors last year.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "delivered",
+     "year": 2025,
+     "what": "Loon experimental processor showing all key processor components for fault-tolerant computing",
+     "quote": "The company is announcing IBM Quantum Loon, its experimental processor that, for the first time, shows that IBM has demonstrated all the key processor components needed for fault-tolerant quantum computing.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "delivered",
+     "year": 2025,
+     "what": "Real-time decoding of qLDPC code errors in less than 480 nanoseconds on classical hardware",
+     "quote": "Delivering on another key pillar of fault-tolerant quantum computing, IBM has proven it is possible to use classical computing hardware to accurately decode errors in real-time (less than 480 nanoseconds) using qLDPC codes.",
+     "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+     "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+     "date": "2025-11-12",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [
+    {
+     "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+     "item": {
+      "type": "promised",
+      "year": 2029,
+      "what": "IBM Quantum Starling, a large-scale fault-tolerant quantum computer in Poughkeepsie, New York, expected to perform 20,000 times more operations than today's quantum computers",
+      "quote": "Delivered by 2029, IBM Quantum Starling will be built in a new IBM Quantum Data Center in Poughkeepsie, New York and is expected to perform 20,000 times more operations than today's quantum computers."
+     },
+     "reason": "description missing or too long"
+    }
+   ],
+   "tried": [
+    "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+    "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance"
+   ]
+  },
+  "roadmap-Google": {
+   "kind": "roadmap",
+   "date": "2026-12-04",
+   "company": "Google",
+   "items": [
+    {
+     "type": "delivered",
+     "year": 2024,
+     "what": "Willow chip with 105 qubits, best-in-class on error correction and random circuit sampling benchmarks",
+     "quote": "With 105 qubits, Willow now has best-in-class performance across the two system benchmarks discussed above: quantum error correction and random circuit sampling.",
+     "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+     "title": "Meet Willow, our state-of-the-art quantum chip",
+     "date": "2024-12-09",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "delivered",
+     "year": 2024,
+     "what": "Below-threshold error correction on Willow, scaling from a 3x3 to a 5x5 to a 7x7 grid and halving the error rate each time",
+     "quote": "We tested ever-larger arrays of physical qubits, scaling up from a grid of 3x3 encoded qubits, to a grid of 5x5, to a grid of 7x7 — and each time, using our latest advances in quantum error correction, we were able to cut the error rate in half.",
+     "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+     "title": "Meet Willow, our state-of-the-art quantum chip",
+     "date": "2024-12-09",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "delivered",
+     "year": 2019,
+     "what": "Sycamore random circuit sampling results",
+     "quote": "We’ve consistently used this benchmark to assess progress from one generation of chip to the next — we reported Sycamore results in October 2019 and again recently in October 2024 .",
+     "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+     "title": "Meet Willow, our state-of-the-art quantum chip",
+     "date": "2024-12-09",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [],
+   "tried": [
+    "https://blog.google/technology/research/google-willow-quantum-chip/",
+    "https://quantumai.google/roadmap"
+   ]
+  },
+  "roadmap-Quantinuum": {
+   "kind": "roadmap",
+   "date": "2026-12-04",
+   "company": "Quantinuum",
+   "items": [
+    {
+     "type": "promised",
+     "year": 2027,
+     "what": "Sol, the next system after Helios",
+     "quote": "Our hardware roadmap charts the planned evolution of Quantinuum systems toward greater scale and accuracy—from today’s Helios to Sol, planned for 2027, and Apollo, our universal, fully fault-tolerant quantum computer planned for 2029.",
+     "url": "https://www.quantinuum.com/company/roadmaps",
+     "title": "Roadmaps | Quantinuum",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2029,
+     "what": "Apollo, a universal, fully fault-tolerant quantum computer",
+     "quote": "Our hardware roadmap charts the planned evolution of Quantinuum systems toward greater scale and accuracy—from today’s Helios to Sol, planned for 2027, and Apollo, our universal, fully fault-tolerant quantum computer planned for 2029.",
+     "url": "https://www.quantinuum.com/company/roadmaps",
+     "title": "Roadmaps | Quantinuum",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "delivered",
+     "year": 2025,
+     "what": "Helios commercial quantum computer launched",
+     "quote": "New York City, November 5, 2025 – Quantinuum, the world leader in quantum computing, today announced the launch of Helios, the world’s most accurate general-purpose commercial quantum computer, designed to accelerate quantum computing adoption by enterprises.",
+     "url": "https://www.quantinuum.com/press-releases/quantinuum-announces-commercial-launch-of-new-helios-quantum-computer-that-offers-unprecedented-accuracy-to-enable-generative-quantum-ai-genqai",
+     "title": "Quantinuum Announces Commercial Launch of New Helios Quantum Computer that Offers Unprecedented Accuracy to Enable Generative Quantum AI (GenQAI)",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "promised",
+     "year": 2029,
+     "what": "Apollo, a fully fault-tolerant quantum computer",
+     "quote": "Complementing Quantinuum's recent world-record logical-fidelity achievements, this result demonstrates another critical capability within the company's end-to-end logical architecture and further strengthens its roadmap to Apollo, its fully fault-tolerant quantum computer planned for 2029.",
+     "url": "https://www.quantinuum.com/press-releases/quantinuum-announces-commercial-launch-of-new-helios-quantum-computer-that-offers-unprecedented-accuracy-to-enable-generative-quantum-ai-genqai",
+     "title": "Quantinuum Announces Commercial Launch of New Helios Quantum Computer that Offers Unprecedented Accuracy to Enable Generative Quantum AI (GenQAI)",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "type": "delivered",
+     "year": 2021,
+     "what": "Real-time decoding first shown on a quantum computer",
+     "quote": "Building on Quantinuum's pioneering real-time decoding work, first demonstrated on a quantum computer in 2021, this result brings GPU-accelerated decoding into one of the most computationally demanding fault-tolerant workflows demonstrated to date.",
+     "url": "https://www.quantinuum.com/press-releases/quantinuum-announces-commercial-launch-of-new-helios-quantum-computer-that-offers-unprecedented-accuracy-to-enable-generative-quantum-ai-genqai",
+     "title": "Quantinuum Announces Commercial Launch of New Helios Quantum Computer that Offers Unprecedented Accuracy to Enable Generative Quantum AI (GenQAI)",
+     "date": "",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [
+    {
+     "url": "https://www.quantinuum.com/blog/quantinuums-accelerated-roadmap-to-achieve-universal-fault-tolerant-quantum-computing-by-2030",
+     "reason": "could not read: link-broken"
+    }
+   ],
+   "tried": [
+    "https://www.quantinuum.com/blog/quantinuums-accelerated-roadmap-to-achieve-universal-fault-tolerant-quantum-computing-by-2030",
+    "https://www.quantinuum.com/company/roadmaps",
+    "https://www.quantinuum.com/press-releases/quantinuum-announces-commercial-launch-of-new-helios-quantum-computer-that-offers-unprecedented-accuracy-to-enable-generative-quantum-ai-genqai"
+   ]
+  },
+  "pq-traffic": {
+   "kind": "metric",
+   "date": "2026-12-04",
+   "company": "Cloudflare",
+   "items": [
+    {
+     "month": "2024-04",
+     "share": 2,
+     "quote": "In 2024, Google's Chrome 124 enabled it by default on April 17, and adoption grew rapidly following that release , increasing from just over 2% of requests to around 12% within a month, and ended November at 13%.",
+     "url": "https://blog.cloudflare.com/radar-2024-year-in-review/",
+     "title": "Cloudflare 2024 Year in Review | Cloudflare Blog",
+     "date": "2024-12-09",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "month": "2024-05",
+     "share": 12,
+     "quote": "In 2024, Google's Chrome 124 enabled it by default on April 17, and adoption grew rapidly following that release , increasing from just over 2% of requests to around 12% within a month, and ended November at 13%.",
+     "url": "https://blog.cloudflare.com/radar-2024-year-in-review/",
+     "title": "Cloudflare 2024 Year in Review | Cloudflare Blog",
+     "date": "2024-12-09",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "month": "2024-11",
+     "share": 13,
+     "quote": "In 2024, Google's Chrome 124 enabled it by default on April 17, and adoption grew rapidly following that release , increasing from just over 2% of requests to around 12% within a month, and ended November at 13%.",
+     "url": "https://blog.cloudflare.com/radar-2024-year-in-review/",
+     "title": "Cloudflare 2024 Year in Review | Cloudflare Blog",
+     "date": "2024-12-09",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    },
+    {
+     "month": "2025-10",
+     "share": 50,
+     "quote": "But we’re finally here now: over 50% (and rising!) of human traffic is protected against store-now/decrypt-later, making post-quantum key agreement the new security baseline for the Web.",
+     "url": "https://blog.cloudflare.com/pq-2025/",
+     "title": "State of the post-quantum Internet in 2025 | Cloudflare Blog",
+     "date": "2025-10-28",
+     "by": [
+      "claude-opus-5-5",
+      "gpt-5-2025-08-07"
+     ]
+    }
+   ],
+   "held": [
+    {
+     "url": "https://blog.cloudflare.com/pq-2024/",
+     "item": {
+      "month": "2024-03",
+      "share": 2,
+      "quote": "Today, nearly two percent of all TLS 1.3 connections established with Cloudflare are secured with post-quantum cryptography ."
+     },
+     "reason": "share 2 not in the quote"
+    },
+    {
+     "url": "https://blog.cloudflare.com/post-quantum-zero-trust/",
+     "item": {
+      "month": "2025-03",
+      "share": 35,
+      "quote": "Over 35% of the non-bot HTTPS traffic that touches Cloudflare today is post-quantum secure."
+     },
+     "reason": "second opinion disagreed: The quote says “Over 35% … today,” not exactly 35% for March."
+    }
+   ],
+   "tried": [
+    "https://blog.cloudflare.com/pq-2024/",
+    "https://blog.cloudflare.com/radar-2024-year-in-review/",
+    "https://blog.cloudflare.com/pq-2025/",
+    "https://blog.cloudflare.com/post-quantum-zero-trust/"
+   ]
+  }
+ },
+ "label": "Found by AI on the page named and checked by script: every quote is on the page word for word, every year and figure is in its quote, and a second AI agreed. Not checked by a person.",
+ "updated": "2026-12-04"
 }

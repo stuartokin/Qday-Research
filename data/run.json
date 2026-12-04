@@ -13,6 +13,319 @@
     "gpt-5",
     "claude-sonnet-5-5"
    ],
+   "costGBP": 0.8779,
+   "monthGBP": null,
+   "capGBP": 2,
+   "notes": [
+    "Research: 10 tasks; cost £0.88 (budget £2.00)."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3670,
+     "out": 274,
+     "costGBP": 0.0161
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1274,
+     "out": 1420,
+     "costGBP": 0.0126
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3323,
+     "out": 42,
+     "costGBP": 0.0113
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "research-search",
+     "in": 36396,
+     "out": 591,
+     "searches": 1,
+     "costGBP": 0.071
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 5035,
+     "out": 690,
+     "costGBP": 0.0272
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1736,
+     "out": 1359,
+     "costGBP": 0.0126
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 2724,
+     "out": 262,
+     "costGBP": 0.0129
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1302,
+     "out": 1735,
+     "costGBP": 0.0152
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 5222,
+     "out": 81,
+     "costGBP": 0.018
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 4117,
+     "out": 323,
+     "costGBP": 0.0183
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1631,
+     "out": 1455,
+     "costGBP": 0.0133
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "research-search",
+     "in": 34767,
+     "out": 907,
+     "searches": 3,
+     "costGBP": 0.0869
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 2580,
+     "out": 10,
+     "costGBP": 0.0084
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 2580,
+     "out": 10,
+     "costGBP": 0.0084
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3956,
+     "out": 402,
+     "costGBP": 0.0191
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 2034,
+     "out": 965,
+     "costGBP": 0.0098
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "research-search",
+     "in": 19471,
+     "out": 651,
+     "searches": 3,
+     "costGBP": 0.0604
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 4594,
+     "out": 932,
+     "costGBP": 0.0296
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 2106,
+     "out": 1357,
+     "costGBP": 0.013
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 5698,
+     "out": 1874,
+     "costGBP": 0.0482
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 4051,
+     "out": 2245,
+     "costGBP": 0.022
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 5748,
+     "out": 956,
+     "costGBP": 0.0337
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 2146,
+     "out": 1737,
+     "costGBP": 0.016
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 2132,
+     "out": 9,
+     "costGBP": 0.007
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "research-search",
+     "in": 37361,
+     "out": 573,
+     "searches": 2,
+     "costGBP": 0.0804
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3202,
+     "out": 566,
+     "costGBP": 0.0193
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1661,
+     "out": 1090,
+     "costGBP": 0.0104
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 4586,
+     "out": 857,
+     "costGBP": 0.0284
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 2126,
+     "out": 2110,
+     "costGBP": 0.019
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3386,
+     "out": 300,
+     "costGBP": 0.0156
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3982,
+     "out": 760,
+     "costGBP": 0.0249
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 2200,
+     "out": 2441,
+     "costGBP": 0.0217
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3667,
+     "out": 306,
+     "costGBP": 0.0166
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1334,
+     "out": 2483,
+     "costGBP": 0.0212
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "research",
+     "in": 3252,
+     "out": 149,
+     "costGBP": 0.0128
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "research-check",
+     "in": 1255,
+     "out": 1925,
+     "costGBP": 0.0167
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "research",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5",
+    "gpt-5",
+    "claude-sonnet-5-5"
+   ],
    "costGBP": 0.8022,
    "monthGBP": null,
    "capGBP": 2,
