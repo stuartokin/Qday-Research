@@ -123,6 +123,25 @@ The AIs are asked for the same format (RULES.md rule 11).
   (only when `research.tasks` has data); `rsItem` builds the side-panel items.
 - Mode `research` in the workflow runs every task (`--all`) at the budget given; the full run does those due.
 
+### Version 5.7.0: one Plan chart, full screen, ransomware volume
+- **Plan** (`buildRace`, `drawGantt` in app.js): `buildRace` writes the chips into `#raceHead` and moves the old
+  `#secGantt .chart` (h3, csub, `#chartGantt`, `#ganttInfo`, legend, takeaway, sources) into `#planRace` (class
+  `gmerged`), hiding `#secGantt` and its heading. `drawGantt` draws at the card's real width (`W` from the parent),
+  rows `g.rrow[data-r]` (background click → `raceSel`), milestone halo + dot with hover (`showTip`) and tap
+  (`showGanttInfo`), labels under marks when `W>=820`. `drawRace` is an alias. Resize redraws it.
+- **Full screen** (end of dash.js): `addMaxBtns()` puts a `.maxbtn` in every `.chart` (not `.gmerged`), `.dcard` and
+  `#planRace` that holds a drawn svg or a heat grid; it runs after every `showView`. `maxOpen(c)` adds `.maxed`
+  (fixed, inset 0, z-index 90; the side panel is 95), `body.hasmax` (which also removes `.appmain`'s leftover
+  transform: a transformed ancestor would pin "fixed" to it), marks big svgs `.maxsvg`, pushes a history entry and
+  fires `resize` so charts drawn at real width redraw. `maxClose()` undoes it; on close the history entry is only
+  replaced, never gone back through (going back raced with tab changes and left the address on another tab).
+- **Ransomware volume** (`volSeries()` in app.js): `{fbi, leak}` by year from `research.tasks['ransom-fbi']` and
+  `['ransom-leak']` (leak falls back to the checked Unit 42 counts in ransom-volume.json until the research has two
+  years); a series needs three years. `drawVulnCluster` draws faint (leak) then solid (FBI) dots, one per
+  `VOL_PER_DOT`, and a `.vpill` per year at the foot with both numbers (hover, tap, keyboard). `#volNote` in the key
+  names the shades and links the latest source. `volOff` now starts false.
+- **Trends** (`drawEvKind`): an All row and a centre hit (`.dkall`) clear `_evKind`.
+
 ### Version 5.6.0: the Threats tab after review
 - **Order** (`dashThreats`): `#dash-threats` (plain sentence `thWhy` + tiles), then the landscape `.chart`, then
   `#thPair` (`dThMonth` card + `#threatFeed`, two columns from 1000px). `#thKey` is inserted *before* `#chartVuln`

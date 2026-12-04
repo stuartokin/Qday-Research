@@ -23,7 +23,7 @@
   "not-text": 0,
   "link-broken": 0,
   "unchecked": 0,
-  "no-source": 3,
+  "no-source": 4,
   "withdrawn": 77,
   "site": 9,
   "assessment": 60
@@ -25305,6 +25305,25 @@
    "textHash": "d6c8103e6526",
    "figures": [
     "2024"
+   ],
+   "sources": [],
+   "since": "2026-12-04",
+   "remove": {
+    "blank": true
+   },
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.volFloor",
+   "file": "text.json",
+   "path": "strings.volFloor",
+   "label": "Page text: volFloor",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Reported attacks only: the real number is higher. One dot ≈ 50 attacks.",
+   "textHash": "f313d8146ee3",
+   "figures": [
+    "50"
    ],
    "sources": [],
    "since": "2026-12-04",

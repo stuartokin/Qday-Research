@@ -124,3 +124,12 @@
 47. **Don't show a layer whose data is mostly withdrawn** (4 Dec 2026). Five of seven ransomware years had no checked
     source and were withdrawn, leaving a layer of two dots that looked broken. A layer now needs three checked years
     to be offered at all; the weekly research looks for the rest.
+48. **"position: fixed" is not fixed inside a transformed parent** (4 Dec 2026). The full-screen chart filled only the
+    main column and scrolled with it: `.appmain` kept an identity transform from its entrance animation, which makes
+    it the containing block. While a chart is full screen the transform is removed.
+49. **Don't close an overlay with history.back()** (4 Dec 2026). The step back is asynchronous; when the tab changed
+    straight after, the address ended on the old tab and a reload opened the wrong one. Replace the overlay's history
+    entry instead; the back button still closes it.
+50. **One source per series** (4 Dec 2026). Ransomware counts differ by a factor of two between trackers; mixing them
+    year to year draws trends that are only changes of counter. Each series (FBI complaints; one leak-site tracker)
+    takes all its years from one publisher, named in the key.

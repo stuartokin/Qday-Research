@@ -1,5 +1,5 @@
 {
- "_readme": "Research read by the weekly run (scripts/research.mjs, mode 'research' by hand; the full run does tasks not done for 'everyDays'). Each task reads its lead pages ('urls'); if no checked item comes from them and 'search' is set, Claude's web search looks for pages on the task's own 'hosts' only. Claude finds the items with a quote; a script checks every quote word for word against the page and every figure and year against the quote; OpenAI gives a second opinion on each, and only items both accept are kept. kind 'plan': a country's migration milestones, official pages only, added to the Plan race (data/gantt.json, rows marked auto; the hand-made rows are never changed). kind 'roadmap': a company's promised and delivered machines (Trends: promised vs delivered). kind 'metric': the share of web traffic using post-quantum key agreement (Trends). kind 'volume': ransomware leak-site posts per calendar year, one count per year with its quote (the ransomware layer of the Threats chart shows once three or more years are confirmed). Results: data/research.json. Add or remove tasks freely.",
+ "_readme": "Research read by the weekly run (scripts/research.mjs, mode 'research' by hand; the full run does tasks not done for 'everyDays'). Each task reads its lead pages ('urls'); if no checked item comes from them and 'search' is set, Claude's web search looks for pages on the task's own 'hosts' only. Claude finds the items with a quote; a script checks every quote word for word against the page and every figure and year against the quote; OpenAI gives a second opinion on each, and only items both accept are kept. kind 'plan': a country's migration milestones, official pages only, added to the Plan race (data/gantt.json, rows marked auto; the hand-made rows are never changed). kind 'roadmap': a company's promised and delivered machines (Trends: promised vs delivered). kind 'metric': the share of web traffic using post-quantum key agreement (Trends). kind 'volume': ransomware attacks per calendar year, one count per year with its quote, from one source counted the same way every year ('tracker' names it when a page quotes several): ransom-fbi (complaints to the FBI, official, US only) and ransom-leak (victims named on leak sites worldwide). The Threats chart draws each series once it has three or more years. Results: data/research.json. Add or remove tasks freely.",
  "everyDays": 28,
  "tasks": [
   {
@@ -64,10 +64,20 @@
    "search": "Cloudflare share of human HTTPS traffic using post-quantum key agreement, latest figure"
   },
   {
-   "id": "ransom-volume", "kind": "volume", "company": "Unit 42", "what": "ransomware and extortion leak-site posts (victims named publicly)",
-   "hosts": ["unit42.paloaltonetworks.com", "paloaltonetworks.com"],
-   "urls": ["https://unit42.paloaltonetworks.com/unit-42-ransomware-leak-site-data-analysis-all-2023/"],
-   "search": "Unit 42 ransomware leak site posts per year 2024 2025 (number of victims posted on leak sites)"
+   "id": "ransom-fbi", "kind": "volume", "company": "FBI IC3", "what": "ransomware complaints received by the FBI's Internet Crime Complaint Center (IC3)",
+   "hosts": ["ic3.gov", "fbi.gov"],
+   "urls": ["https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf", "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+            "https://ic3.gov/annualreport/reports/2023_ic3report.pdf", "https://www.ic3.gov/media/pdf/annualreport/2022_ic3report.pdf",
+            "https://www.ic3.gov/Media/PDF/AnnualReport/2021_IC3Report.pdf", "https://www.ic3.gov/Media/PDF/AnnualReport/2020_IC3Report.pdf",
+            "https://ic3.gov/media/pdf/annualreport/2019_ic3Report.pdf"],
+   "search": "FBI Internet Crime Report (IC3 annual report): number of ransomware complaints received each year"
+  },
+  {
+   "id": "ransom-leak", "kind": "volume", "company": "Emsisoft", "tracker": "RansomLook.io", "what": "victims claimed on ransomware leak sites worldwide",
+   "hosts": ["emsisoft.com"],
+   "urls": ["https://www.emsisoft.com/en/blog/47215/the-state-of-ransomware-in-the-u-s-report-and-statistics-2025/",
+            "https://www.emsisoft.com/en/blog/46288/the-state-of-ransomware-in-the-u-s-report-and-statistics-2024/"],
+   "search": "Emsisoft state of ransomware report: claimed victims on leak sites per year (RansomLook.io)"
   }
  ]
 }

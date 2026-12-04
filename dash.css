@@ -414,3 +414,32 @@ body.demoing .ddrawer{display:none}
 .drow{margin:6px 0 0;font-size:13px}
 .thkey{margin:2px 0 8px}
 .thkey .catfilter{margin-top:0}
+
+/* 5.7: the Plan chart merged into the Deadlines card */
+#planRace .gmerged{background:none;border:0;box-shadow:none;padding:0;margin:8px 0 0}
+#planRace .gmerged h3{font-size:15px;margin:4px 0 2px}
+#planRace #chartGantt{display:block;width:100%;height:auto;overflow:visible}
+#planRace .gmerged .legend{margin-top:6px}
+
+/* 5.7: maximise a chart */
+.maxbtn{position:absolute;top:8px;right:8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);cursor:pointer;opacity:.75;padding:0}
+.maxbtn:hover,.maxbtn:focus-visible{opacity:1;color:var(--ink);border-color:var(--defence)}
+.maxbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.maxbtn .x{display:none}.maxed>.maxbtn .o{display:none}.maxed>.maxbtn .x{display:inline}
+.dcard,#planRace{position:relative}
+.dcard>.dhead{padding-right:36px}
+.maxed{position:fixed!important;inset:0!important;z-index:90!important;margin:0!important;max-width:none!important;width:auto!important;height:auto!important;border-radius:0!important;overflow:auto!important;background:var(--bg)!important;padding:clamp(14px,2.5vw,32px) clamp(14px,3vw,40px) 24px!important;grid-column:auto!important}
+.maxed>.maxbtn{position:fixed;top:12px;right:12px;width:40px;height:40px;opacity:1;z-index:91;border-color:var(--defence);color:var(--ink)}
+.maxed>.maxbtn svg{width:20px;height:20px}
+.maxed .maxsvg{max-width:none!important;max-height:none!important;margin-left:auto;margin-right:auto}
+@media(min-height:600px){.maxed .maxsvg{max-height:calc(100vh - 210px)!important;max-height:calc(100dvh - 210px)!important}}
+body.hasmax{overflow:hidden}
+body.hasmax .bnav,body.hasmax .tabbar{visibility:hidden}
+.maxhint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--solid,#0d1417);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;font-size:12px;color:var(--muted);z-index:91;white-space:nowrap}
+body.hasmax .appmain,body.hasmax .view{transform:none!important;animation:none!important;filter:none!important}
+
+/* 5.7: the ransomware layer's two shades */
+.volnote{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:4px 0 2px}
+.volnote .vs{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle;background:radial-gradient(circle,#ff6a2d 1.3px,transparent 1.6px) 0 0/4px 4px}
+.volnote .vs.f{opacity:.6;background:radial-gradient(circle,#ffb27a 1.1px,transparent 1.4px) 0 0/5px 5px}
+.volnote a{color:var(--defence-2);text-decoration:none}.volnote .vfl{color:var(--faint)}

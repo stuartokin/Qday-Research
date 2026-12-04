@@ -1009,7 +1009,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
         <p class="csub" data-t="p-19"></p>
         <svg id="chartGantt" viewBox="0 0 540 300" role="img" aria-label="Timeline showing UK, US, EU, Australia and NIST post-quantum migration milestones, all completing by 2035, set against the 2036 to 2041 expert quantum-threat window."></svg>
         <div class="sizeinfo callout" id="ganttInfo" hidden></div>
-        <div class="legend"><span><i class="swatch" style="background:var(--defence)"></i> Migration window</span><span><i class="swatch" style="background:var(--threat)"></i> Milestone</span><span><i class="swatch band"></i> Est. Q-Day window</span></div>
+        <div class="legend"><span><i class="swatch" style="background:var(--defence)"></i> Migration window</span><span><i class="swatch" style="background:var(--threat)"></i> Milestone</span><span><i class="swatch" style="background:transparent;border:2px solid var(--faint)"></i> Passed</span><span><i class="swatch" style="background:var(--defence);border-radius:50%"></i> Finish</span><span><i class="swatch band"></i> Est. Q-Day window</span></div>
         <button class="disc tk" aria-expanded="false" data-target="tGantt" onclick="toggle(this)" style="margin-top:11px">Key takeaway<svg class="ic chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="takeaway" id="tGantt" hidden data-t="tGantt-20"></div>
       </div>
@@ -1069,7 +1069,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     <div class="chart ai5" id="threatFeed"></div>
     <div class="chart">
       <h3>Threat landscape</h3>
-      <p class="csub">Year × severity · ● vulnerability (size ∝ CVSS) · ◆ attack (size ∝ impact) · tap a point for its detail · ransomware starts hidden: switch it on in the key above</p>
+      <p class="csub">Year × severity · ● vulnerability (size ∝ CVSS) · ◆ attack (size ∝ impact) · tap a point for its detail · the orange haze is ransomware attacks per year (tap a year’s label)</p>
       <svg id="chartVuln" viewBox="0 0 540 340" role="img" aria-label="Scatter plot of major cryptographic, certificate and component vulnerabilities plotted by year and CVSS severity, coloured and clustered by category."></svg>
       <div class="catfilter" id="catFilter"></div>
       <p class="cathint">Tap a category to show or hide it — dimmed chips are hidden from the chart and cards.</p>

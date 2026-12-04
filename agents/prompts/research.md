@@ -21,9 +21,11 @@ What to find depends on the task:
   month it refers to (month = "YYYY-MM"; if the page gives only a year, use its last month unless the page says
   otherwise), share = the percentage as a number, exactly as the quote has it; quote = the sentence giving it.
 
-- volume (ransomware leak-site posts per calendar year): year = the calendar year counted; count = the number of
-  posts or victims named on leak sites in that year, as a whole number exactly as the quote has it ("3,998" → 3998);
-  quote = the sentence giving it. Only whole-year counts from the publisher's own tracking; leave out part-year,
-  monthly or forecast figures, and counts of something else (attacks, payments, groups).
+- volume (ransomware attacks per calendar year, as the task says what is counted): year = the calendar year counted;
+  count = the number for that whole year, as a whole number exactly as the quote has it ("3,998" → 3998); quote = the
+  sentence or table row giving it. Give every year the page gives (a report often compares with earlier years). Only
+  what the task counts (for example complaints to the FBI, or victims named on leak sites) and, if the task names a
+  tracker, only that tracker's counts; leave out part-year, monthly or forecast figures, and counts of something else
+  (losses, payments, groups, variants).
 
 Each quote: one or two whole sentences, at most about 300 characters, copied exactly. Give nothing rather than guess.

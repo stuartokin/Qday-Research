@@ -1,7 +1,7 @@
 // Words that carry figures live in data/text.json (strings); TX(key) reads one
 const TX=k=>(TEXT.strings&&TEXT.strings[k])??'';
 let catOff={},threatsCharted=false;const atkOff={crypto:false,hndl:false,ransom:true};
-let volOff=true;
+let volOff=false;
 const VOL_PER_DOT=50;
 let planCharted=false;
 
@@ -170,7 +170,7 @@ function readURL(){try{const p=new URLSearchParams(location.search);if(p.get('th
 const sunI='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const moonI='<svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
 function paintTheme(){const light=document.documentElement.dataset.theme==='light';$('themeBtn').innerHTML=light?sunI:moonI;$('themeBtn').title=light?'Switch to dark':'Switch to light';}
-function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';paintTheme();if(charted){drawCollapse();drawOutlook();}if(threatsCharted){drawVulnCluster();}if(planCharted){drawSizes();drawGantt();drawRace();}if(vendCharted){drawVendors();drawOrgs();}if(learnCharted){drawEcc();drawConst();drawCycle();_mgSel=null;drawMgmt();}syncURL();}
+function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';paintTheme();if(charted){drawCollapse();drawOutlook();}if(threatsCharted){drawVulnCluster();}if(planCharted){drawSizes();drawGantt();}if(vendCharted){drawVendors();drawOrgs();}if(learnCharted){drawEcc();drawConst();drawCycle();_mgSel=null;drawMgmt();}syncURL();}
 
 /* ============================ COUNTDOWN ============================ */
 function parts(ms){ms=Math.max(0,ms);return{d:Math.floor(ms/864e5),h:Math.floor(ms%864e5/36e5),m:Math.floor(ms%36e5/6e4),s:Math.floor(ms%6e4/1e3)};}
@@ -422,11 +422,19 @@ function cardKey(e,el){if(e.key==='Enter'||e.key===' '){e.preventDefault();cardT
 function buildCatFilter(){$('catFilter').innerHTML=Object.entries(catMeta).map(([k,m])=>`<button class="catchip" data-c="${k}" aria-pressed="true" title="Tap to show/hide" onclick="toggleCat('${k}')"><span class="dot" style="background:${m.color}"></span>${m.label}</button>`).join('')+Object.entries(akMeta).map(([k,m])=>`<button class="catchip${atkOff[k]?' off':''}" data-c="atk_${k}" aria-pressed="${!atkOff[k]}" title="Tap to show/hide" onclick="toggleCat('atk_${k}')"><span class="dot dia" style="background:${m.color}"></span>${m.label}</button>`).join('')
   +(volOk()?'':'<!-- volume layer: fewer than three years with a checked source -->')+`<button class="catchip${volOff?' off':''}"${volOk()?'':' hidden'} data-c="vol" aria-pressed="${!volOff}" title="Illustrative annual-volume layer" onclick="toggleCat('vol')"><span class="dot" style="background:#ff8a3d;width:5px;height:5px"></span>Attack volume (annual)</button>`;}
 function toggleCat(k){let off;if(k==='vol'){volOff=!volOff;off=volOff;const b=document.querySelector('.catchip[data-c="vol"]');if(b){b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));}drawVulnCluster();return;}if(k.indexOf('atk_')===0){const kk=k.slice(4);atkOff[kk]=!atkOff[kk];off=atkOff[kk];buildAttacks();}else{catOff[k]=!catOff[k];off=catOff[k];buildVulns();}const b=document.querySelector('.catchip[data-c="'+k+'"]');if(b){b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));}drawVulnCluster();}
-// The ransomware volume layer: confirmed years from ransom-volume.json, plus years the weekly research found with a
-// checked quote (research task "ransom-volume"). Fewer than three years tell too little: then the layer is not offered.
-function ransomVol(){const out={...ransomVolume},rs=((window.research&&research.tasks&&research.tasks['ransom-volume'])||{}).items||[];
-  rs.forEach(x=>{if(out[x.year]==null&&x.count>0)out[x.year]=+x.count;});return out;}
-const volOk=()=>Object.keys(ransomVol()).length>=3;
+// The ransomware volume layer (5.7): two series, each one source counted the same way every year.
+// fbi: ransomware complaints to the FBI (research task "ransom-fbi"; official, US only).
+// leak: victims named on ransomware leak sites worldwide (task "ransom-leak", one tracker); until it has two years,
+// the checked Unit 42 counts (ransom-volume.json). Every figure has a quote checked word for word on its page.
+// A series is drawn when it has three or more years; the layer is offered when either is.
+function volSeries(){const R=(window.research&&research.tasks)||{},it=id=>((R[id]||{}).items||[]).filter(x=>x.count>0&&x.year>=2010);
+  const fbi={},leak={};it('ransom-fbi').forEach(x=>{if(!fbi[x.year])fbi[x.year]={n:+x.count,url:x.url,title:x.title};});
+  const lr=it('ransom-leak');if(lr.length>=2)lr.forEach(x=>{if(!leak[x.year])leak[x.year]={n:+x.count,url:x.url,title:x.title};});
+  else{Object.keys(ransomVolume).forEach(y=>{const v=ransomVolume[y];leak[y]={n:+(v&&v.value!=null?v.value:v),url:'',title:'Unit 42'};});
+    it('ransom-volume').forEach(x=>{if(!leak[x.year])leak[x.year]={n:+x.count,url:x.url,title:x.title};});}
+  const ok=o=>Object.keys(o).filter(y=>o[y].n>0).length>=3;return{fbi:ok(fbi)?fbi:{},leak:ok(leak)?leak:{}};}
+function ransomVol(){const v=volSeries(),out={};Object.keys(v.leak).forEach(y=>out[y]=v.leak[y].n);Object.keys(v.fbi).forEach(y=>{if(out[y]==null)out[y]=v.fbi[y].n;});return out;}
+const volOk=()=>{const v=volSeries();return Object.keys(v.fbi).length>0||Object.keys(v.leak).length>0;};
 function drawVulnCluster(){
   const svg=$('chartVuln');if(!svg)return;svg.innerHTML='';srcRow('chartVuln',Object.keys(ransomVolume).map(y=>claimOf(ransomVolume,y)));
   const phone=(typeof innerWidth==='number')&&innerWidth<700,W=540,H=phone?600:340,L=42,R=18,T=18,B=52;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -460,18 +468,22 @@ function drawVulnCluster(){
     if((wide||(phone&&!v.isRec))&&!/^CVE-/.test(nm))svg.appendChild(el('text',{x:cx,y:cy-r-4,fill:ink,'font-family':'monospace','font-size':LF,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none','data-p':pr,'data-cx':cx,'data-cy':cy,'data-r':r},nm.length>mx?nm.slice(0,mx-1)+'\u2026':nm));
   });
   // attacks: diamonds sized by impact
+  {const vn=$('volNote');if(vn)vn.hidden=volOff||!volOk();}
   if(!volOff&&volOk()){
-    const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
-    Object.entries(ransomVol()).forEach(([yr,count])=>{
-      const n=Math.round(count/VOL_PER_DOT),xc=px(+yr);
-      for(let i=0;i<n;i++){
-        const dx=(rr(+yr*97+i)-0.5)*14, dy=T+6+rr(+yr*13+i*7)*(H-T-B-12);
-        svg.appendChild(el('circle',{cx:xc+dx,cy:dy,r:1.1,fill:'#ff8a3d',opacity:.45,style:'pointer-events:none'}));
-      }
-      const lab=count>=1000?(count/1000).toFixed(1).replace(/\.0$/,'')+'k':''+count;
-      const lw=lab.length*4.2+6;
-      svg.appendChild(el('rect',{x:xc-lw/2,y:T-11.5,width:lw,height:9,rx:4.5,fill:cssvar('--solid')||'#0d1417',opacity:.92,style:'pointer-events:none'}));
-      svg.appendChild(el('text',{x:xc,y:T-4.5,fill:'#ff8a3d','font-family':'monospace','font-size':6.4,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none'},lab));
+    const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);},V=volSeries(),yrs=[...new Set([...Object.keys(V.fbi),...Object.keys(V.leak)])].filter(y=>+y>=x0&&+y<=x1);
+    const fmtK=c=>c>=1000?(c/1000).toFixed(1).replace(/\.0$/,'')+'k':''+c,solid=cssvar('--solid')||'#0d1417';
+    yrs.forEach(yr=>{const xc=px(+yr),f=V.fbi[yr],l=V.leak[yr];
+      // faint: leak-site victims (behind, wider); solid: FBI complaints (in front)
+      [[l,22,.3,1.25,'#ffb27a',3],[f,11,.8,1.45,'#ff6a2d',7]].forEach(([d,w,op,r,col,seed])=>{if(!d)return;const n=Math.round(d.n/VOL_PER_DOT);
+        for(let i=0;i<n;i++){const dx=(rr(+yr*97+i*seed)-0.5)*w,dy=T+6+rr(+yr*13+i*7+seed)*(H-T-B-30);
+          svg.appendChild(el('circle',{cx:xc+dx,cy:dy,r:r*(phone?1.5:1),fill:col,opacity:op,class:'vdot'+(d===f?' vs':' vf'),style:'pointer-events:none'}));}});
+      // at the foot of the column: the worldwide count (faint) over the FBI count (solid); a tap or hover gives both
+      const fs=phone?12:6.6,yb=H-B-4,lines=[l?[fmtK(l.n),'#ffb27a',.85]:null,f?[fmtK(f.n),'#ff6a2d',1]:null].filter(Boolean);
+      const tip=`<b>${escH(yr)}</b>`+(f?`<br>${escH(fillTX('volFbi',{n:f.n.toLocaleString('en-GB')}))}`:'')+(l?`<br>${escH(fillTX('volLeak',{n:l.n.toLocaleString('en-GB'),src:l.title||''}))}`:'')+`<br><small>${escH(TX('volFloor'))}</small>`;
+      const bw=fs*2.9,bh=lines.length*(fs+2)+4,hit=el('rect',{x:xc-bw/2,y:yb-bh+2,width:bw,height:bh,rx:3,fill:solid,opacity:.82,class:'vpill',style:'cursor:pointer'});
+      hit.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});hit.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip();});
+      tapOpen(hit,e=>showTip(svg,e,tip));kbd(hit,`${yr}: ${f?fillTX('volFbi',{n:f.n}):''} ${l?fillTX('volLeak',{n:l.n,src:l.title||''}):''}`,e=>showTip(svg,e,tip));svg.appendChild(hit);
+      lines.forEach(([t,c,o],i)=>svg.appendChild(el('text',{x:xc,y:yb-(lines.length-1-i)*(fs+2),fill:c,opacity:o,'font-family':'monospace','font-size':fs,'font-weight':700,'text-anchor':'middle',style:'pointer-events:none'},t)));
     });
   }
   {
@@ -625,40 +637,56 @@ function vendorCSV(){
   const csv='\uFEFF'+head.map(esc).join(',')+'\n'+rows.join('\n')+TX('csvCaveat');
   try{const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qday-vendor-crypto-analysis.csv';document.body.appendChild(a);a.click();a.remove();}catch(e){}
 }
+// 5.7: one Plan chart, "Deadlines vs Q-Day, by country": the race's rows, chips, today line and past/finish marks,
+// with the old timeline's migration bars, hover tips, tap-for-detail, sources and key. Drawn at the real width, so
+// text stays readable on every screen; on wide screens the milestone names are written under their marks.
 function drawGantt(){
   const svg=$('chartGantt');if(!svg)return;svg.innerHTML='';srcRow('chartGantt',gantt.flatMap(g=>g.marks).map(m=>claimOf(m)));
-  const W=540,L=66,R=16,T=16,B=30,rowH=34,x0=Math.min(Math.floor(NOW_Y),...gantt.map(g=>g.start)),x1=Math.max(Math.ceil(QWIN.hi),...gantt.map(g=>g.end))+1;svg.dataset.x1=x1;
+  const W=Math.max(300,Math.floor(svg.parentNode&&svg.parentNode.clientWidth||540)),narrow=W<520,wide=W>=820;
+  const L=narrow?50:132,R=40,T=30,B=26,rowH=narrow?36:wide?52:40;
+  const x0=Math.min(Math.floor(NOW_Y),...gantt.map(g=>g.start),...gantt.flatMap(g=>g.marks.map(m=>m.y)))-.3,x1=Math.max(Math.ceil(QWIN.hi),...gantt.map(g=>g.end))+.6;svg.dataset.x1=x1;
   const H=T+B+gantt.length*rowH;svg.setAttribute('viewBox','0 0 '+W+' '+H);
   const px=x=>L+(x-x0)/(x1-x0)*(W-L-R);
-  const cF=cssvar('--faint'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cInk=cssvar('--ink'),bg=cssvar('--bg');
-  // Q-Day window band: earliest to latest on the live clock
-  svg.appendChild(el('rect',{x:px(QWIN.lo),y:T,width:px(QWIN.hi)-px(QWIN.lo),height:H-T-B,fill:'rgba(255,158,61,.10)',stroke:'rgba(255,158,61,.3)','stroke-width':1,style:'pointer-events:none'}));
-  svg.appendChild(el('text',{x:(px(QWIN.lo)+px(QWIN.hi))/2,y:H-B+16,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':8.5},'Q-Day'));
-  // today line
-  todayLine(svg,px,T,H-B,W,cD2);
-  yearTicks(x0,x1,4).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-B+16,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':9},t)));
+  const cF=cssvar('--faint'),cM=cssvar('--muted'),cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cInk=cssvar('--ink'),bg=cssvar('--bg');
+  // Q-Day window band: earliest to latest on the live clock, with the most likely date
+  svg.appendChild(el('rect',{x:px(QWIN.lo),y:T-6,width:px(QWIN.hi)-px(QWIN.lo),height:H-T-B+6,rx:6,fill:'rgba(255,158,61,.11)',stroke:'rgba(255,158,61,.32)','stroke-width':1,style:'pointer-events:none'}));
+  const ql=px(QWIN.likely);svg.appendChild(el('line',{x1:ql,x2:ql,y1:T-6,y2:H-B,stroke:cT,'stroke-width':1.6,opacity:.8,style:'pointer-events:none'}));
+  svg.appendChild(el('text',{x:ql,y:T-12,'text-anchor':'middle',fill:cT2,'font-family':'monospace','font-size':10.5,'font-weight':700},'Q-Day'));
+  todayLine(svg,px,T-6,H-B,W,cD2);
+  yearTicks(Math.ceil(x0),Math.floor(x1),narrow?4:2).forEach(t=>svg.appendChild(el('text',{x:px(t),y:H-8,'text-anchor':'middle',fill:cF,'font-family':'monospace','font-size':10},t)));
   gantt.forEach((g,i)=>{
-    const y=T+i*rowH+rowH/2;
-    svg.appendChild(el('text',{x:L-8,y:y-1,'text-anchor':'end',fill:cInk,'font-family':'monospace','font-size':10,'font-weight':700},g.region));
-    svg.appendChild(el('text',{x:L-8,y:y+9,'text-anchor':'end',fill:cF,'font-family':'monospace','font-size':7.5},g.body.length>12?g.body.slice(0,11)+'…':g.body));
-    svg.appendChild(el('rect',{x:px(g.start),y:y-4,width:Math.max(3,px(g.end)-px(g.start)),height:8,rx:4,fill:cD,opacity:.32}));
+    const y=T+i*rowH+(wide?rowH/2-7:rowH/2),sel=g.region===_raceSel,all=_raceSel==='all',grp=el('g',{class:'rrow','data-r':g.region});
+    const bgr=el('rect',{x:2,y:T+i*rowH+2,width:W-4,height:rowH-4,rx:8,fill:sel?'rgba(70,212,196,.07)':'transparent',stroke:sel?'rgba(70,212,196,.5)':'none',style:'cursor:pointer'});
+    bgr.addEventListener('click',()=>raceSel(g.region));grp.appendChild(bgr);
+    grp.appendChild(el('text',{x:8,y:y+4,fill:sel?cInk:cM,'font-family':'monospace','font-size':12,'font-weight':700,style:'pointer-events:none'},g.region));
+    if(!narrow)grp.appendChild(el('text',{x:46,y:y+4,fill:cM,'font-size':11,style:'pointer-events:none'},g.body.length>13?g.body.slice(0,12)+'…':g.body));
+    if(g.auto)grp.appendChild(el('text',{x:narrow?8:46,y:y+16,fill:cD2,'font-family':'monospace','font-size':8.5,style:'pointer-events:none'},TX('ganttAi')));
+    // the migration window: faint before today, solid from today to the finish
+    const op=sel||all?1:.55,now=Math.max(NOW_Y,g.start);
+    grp.appendChild(el('rect',{x:px(g.start),y:y-4,width:Math.max(3,px(g.end)-px(g.start)),height:8,rx:4,fill:cD,opacity:.25*op,style:'pointer-events:none'}));
+    if(g.end>now)grp.appendChild(el('rect',{x:px(now),y:y-5,width:px(g.end)-px(now),height:10,rx:5,fill:cD,opacity:.85*op,style:'pointer-events:none'}));
+    let lastLab=-1e9;
     g.marks.forEach(m=>{
-      const cx=px(m.y);
-      const tip='<b>'+g.region+' · '+m.y+'</b><br>'+m.l+chkTip(m)+'<br><span style="opacity:.7">tap for detail</span>';
-      const halo=el('circle',{cx,cy:y,r:13,fill:'transparent',style:'cursor:pointer;pointer-events:all'});
-      const dot=el('circle',{cx,cy:y,r:5,fill:cT,stroke:bg,'stroke-width':1.4,style:'cursor:pointer;pointer-events:all'});
+      const cx=px(m.y),past=m.y+1<=NOW_Y,fin=m.y===g.end;
+      const tip='<b>'+escH(g.region)+' · '+m.y+'</b><br>'+escH(m.l)+chkTip(m)+'<br><span style="opacity:.7">'+escH(TX('ganttTap'))+'</span>';
+      const halo=el('circle',{cx,cy:y,r:13,fill:'transparent',class:'ghit',style:'cursor:pointer;pointer-events:all'});
+      const dot=el('circle',{cx,cy:y,r:fin?7:5.5,fill:fin?cD:past?bg:cT,stroke:fin?bg:past?cF:bg,'stroke-width':past?2.2:1.4,opacity:op,style:'cursor:pointer;pointer-events:all'});
       [halo,dot].forEach(t=>{
         t.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});
         t.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(svg,e,tip);});
         t.addEventListener('pointerleave',hideTip);
         tapOpen(t,e=>{hideTip();showGanttInfo(g,m,e);});
       });
-      kbd(dot,g.region+' '+m.y+': '+m.l+' — open detail',e=>{hideTip();showGanttInfo(g,m,e);});
-      svg.appendChild(halo);svg.appendChild(dot);
+      kbd(dot,g.region+' '+m.y+': '+m.l+' — '+TX('ganttTap'),e=>{hideTip();showGanttInfo(g,m,e);});
+      grp.appendChild(halo);grp.appendChild(dot);
+      if(wide&&cx-lastLab>96){const t=String(m.l);grp.appendChild(el('text',{x:cx,y:y+21,'text-anchor':'middle',fill:past?cF:cM,'font-size':9.5,style:'pointer-events:none',class:'glab'},t.length>17?t.slice(0,16)+'…':t));lastLab=cx;}
     });
-    if(g.marks.length)svg.appendChild(el('text',{x:px(g.end)+7,y:y+3,fill:cT2,'font-family':'monospace','font-size':8.5,'font-weight':700},g.marks[g.marks.length-1].y));
+    if(!g.marks.some(m=>m.y===g.end))grp.appendChild(el('circle',{cx:px(g.end),cy:y,r:7,fill:cD,stroke:bg,'stroke-width':1.4,opacity:op,style:'pointer-events:none'}));
+    grp.appendChild(el('text',{x:px(g.end)+11,y:y+4,fill:sel?cD2:cT2,'font-family':'monospace','font-size':11,'font-weight':700,style:'pointer-events:none'},g.end));
+    svg.appendChild(grp);
   });
 }
+const drawRace=()=>drawGantt();
 let _coAt=0;
 // rows the weekly run added (Stage 4) are AI-found text: strip anything that could be markup, once, so every place
 // that prints a row (charts, tiles, tips) is safe; their quote and label are shown escaped in the detail
@@ -850,37 +878,16 @@ function buildRace(){
   const box=$('planRace');if(!box)return;
   const fresh=newSignals(s=>s.kind==='deadline'&&s.date>=TX('newSince')).length;
   const chip=(c,lab)=>`<button class="cc" aria-pressed="${_raceSel===c}" onclick="raceSel('${escH(c)}')">${c==='all'?'':`<i>${escH(c)}</i>`}${escH(lab)}</button>`;
-  box.innerHTML=`<div class="plab"><span>${escH(TX('raceLab'))}</span></div><div class="cchips">${chip('all',TX('chipAll'))}${gantt.map(g=>chip(g.region,rgName(g.region))).join('')}`+
-    `<button class="cc more" onclick="var e=$('planNew');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})">${escH(fresh?fillTX('chipMore',{n:fresh}):TX('chipMoreNone'))}</button></div>`+
-    `<div class="prace" id="raceSvg"></div><div class="rleg"><span><i class="m"></i>${escH(TX('legMilestone'))}</span><span><i class="p"></i>${escH(TX('legPast'))}</span><span><i class="f"></i>${escH(TX('legFinish'))}</span><span><i class="q"></i>${escH(TX('legQday'))}</span></div>`;
-  drawRace();
+  let head=$('raceHead');if(!head){head=document.createElement('div');head.id='raceHead';box.prepend(head);}
+  head.innerHTML=`<div class="plab"><span>${escH(TX('raceLab'))}</span></div><div class="cchips">${chip('all',TX('chipAll'))}${gantt.map(g=>chip(g.region,rgName(g.region))).join('')}`+
+    `<button class="cc more" onclick="var e=$('planNew');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})">${escH(fresh?fillTX('chipMore',{n:fresh}):TX('chipMoreNone'))}</button></div>`;
+  // the old "All milestones vs Q-Day" chart moves into this card; its section heading goes
+  const ch=$('chartGantt')&&$('chartGantt').closest('.chart');
+  if(ch&&ch.parentNode!==box){box.appendChild(ch);ch.classList.add('gmerged');const sec=$('secGantt'),hd=document.querySelector('.sechead[data-target="secGantt"]');if(sec)sec.hidden=true;if(hd)hd.hidden=true;}
+  drawGantt();
 }
 function raceSel(c){_raceSel=c;document.querySelectorAll('#planRace .cc:not(.more)').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+c+"'"))));drawRace();planPlain();}
-function drawRace(){
-  const box=$('raceSvg');if(!box)return;box.innerHTML='';
-  const W=Math.max(280,Math.floor(box.clientWidth||320)),narrow=W<480;
-  const L=narrow?48:128,R=36,T=24,RH=narrow?34:38,H=T+gantt.length*RH+22;
-  const x0=Math.min(Math.floor(NOW_Y),...gantt.flatMap(g=>g.marks.map(m=>m.y)))-.3,x1=Math.max(QWIN.hi,...gantt.map(g=>g.end))+.4;
-  const px=y=>L+(y-x0)/(x1-x0)*(W-L-R);
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':TX('raceLab')});box.appendChild(svg);
-  const cD=cssvar('--defence'),cD2=cssvar('--defence-2'),cT=cssvar('--threat'),cT2=cssvar('--threat-2'),cInk=cssvar('--ink'),cF=cssvar('--faint'),cM=cssvar('--muted'),bg=cssvar('--bg');
-  svg.appendChild(el('rect',{x:px(QWIN.lo),y:T-8,width:px(QWIN.hi)-px(QWIN.lo),height:H-T-14,rx:8,fill:'rgba(255,158,61,.13)',stroke:'rgba(255,158,61,.35)'}));
-  const ql=px(QWIN.likely);svg.appendChild(el('line',{x1:ql,x2:ql,y1:T-12,y2:H-22,stroke:cT,'stroke-width':2}));
-  svg.appendChild(el('text',{x:ql,y:T-14,'text-anchor':'middle',fill:cT2,'font-size':10.5,'font-weight':700,'font-family':'monospace'},TX('trackQday')));
-  const tx=px(NOW_Y);svg.appendChild(el('line',{x1:tx,x2:tx,y1:T-12,y2:H-22,stroke:cInk,'stroke-dasharray':'3 3',class:'today'}));
-  svg.appendChild(el('text',{x:tx+3,y:T-14,fill:cInk,'font-size':10.5,'font-family':'monospace'},TX('trackToday')));
-  yearTicks(Math.ceil(x0),Math.floor(x1),narrow?4:2).forEach(y=>svg.appendChild(el('text',{x:px(y),y:H-6,'text-anchor':'middle',fill:cF,'font-size':10,'font-family':'monospace'},y)));
-  gantt.forEach((g,i)=>{const y=T+i*RH+RH/2,sel=g.region===_raceSel,grp=el('g',{class:'rrow'});
-    grp.appendChild(el('rect',{x:2,y:y-RH/2+2,width:W-4,height:RH-4,rx:8,fill:sel?'rgba(70,212,196,.06)':'transparent',stroke:sel?'rgba(70,212,196,.5)':'none'}));
-    grp.appendChild(el('text',{x:8,y:y+4,fill:sel?cInk:cM,'font-size':12,'font-weight':700,'font-family':'monospace'},g.region));
-    if(!narrow)grp.appendChild(el('text',{x:44,y:y+4,fill:cM,'font-size':11},g.body.length>13?g.body.slice(0,12)+'…':g.body));
-    const s=Math.max(NOW_Y,x0);if(g.end>s)grp.appendChild(el('rect',{x:px(s),y:y-5,width:px(g.end)-px(s),height:10,rx:5,fill:cD,opacity:sel||_raceSel==='all'?.9:.45}));
-    g.marks.filter(m=>m.y<g.end).forEach(m=>grp.appendChild(el('circle',{cx:px(m.y),cy:y,r:5.5,fill:bg,stroke:m.y+1<=NOW_Y?cF:cD,'stroke-width':2.5})));
-    grp.appendChild(el('circle',{cx:px(g.end),cy:y,r:7,fill:cD}));
-    grp.appendChild(el('text',{x:px(g.end)+10,y:y+4,fill:sel?cD2:cM,'font-size':11,'font-weight':700,'font-family':'monospace'},g.end));
-    grp.addEventListener('click',()=>raceSel(g.region));svg.appendChild(grp);});
-}
-let _raceRz=null;addEventListener('resize',()=>{clearTimeout(_raceRz);_raceRz=setTimeout(()=>{if(planCharted)drawRace();},150);});
+let _raceRz=null;addEventListener('resize',()=>{clearTimeout(_raceRz);_raceRz=setTimeout(()=>{if(planCharted)drawGantt();},150);});
 
 
 /* "In short", the end of the Clocks tab: one plain line per tab, each from the live data */

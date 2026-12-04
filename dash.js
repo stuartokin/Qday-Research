@@ -127,9 +127,14 @@ function drawEvKind(){
   ent.forEach(([k,n])=>{const a1=a0+n/tot*Math.PI*2,big=a1-a0>Math.PI?1:0,p=(rr,a)=>`${cx+rr*Math.cos(a)} ${cy+rr*Math.sin(a)}`;
     const d=`M${p(R,a0)} A${R} ${R} 0 ${big} 1 ${p(R,a1-.012)} L${p(r,a1-.012)} A${r} ${r} 0 ${big} 0 ${p(r,a0)} Z`;
     const seg=el('path',{d,fill:pal[k]||c.faint,class:'dseg',opacity:_evKind&&_evKind!==k?.25:1});s.appendChild(seg);dTipOn(seg,s,`<b>${escH(TX('kind_'+k)||k)}</b><br>${n} / ${tot}<br><small>${escH(TX('dKindTap'))}</small>`,()=>evKind(k));dKey(seg,`${TX('kind_'+k)||k}: ${n}`,()=>evKind(k));a0=a1;});
-  dText(s,cx,cy-2,tot,{'text-anchor':'middle','font-size':30,'font-weight':700,fill:c.ink,'font-family':'inherit'});
-  dText(s,cx,cy+18,TX('dKindCentre'),{'text-anchor':'middle'});
-  ent.slice(0,6).forEach(([k,n],i)=>{const y=40+i*28,hit=el('rect',{x:220,y:y-16,width:W-220,height:26,rx:6,fill:_evKind===k?c.def:'transparent',opacity:_evKind===k?.12:1,class:'dhit'});s.appendChild(hit);dTipOn(hit,s,`<b>${escH(TX('kind_'+k)||k)}</b><br><small>${escH(TX('dKindTap'))}</small>`,()=>evKind(k));s.appendChild(el('rect',{x:226,y:y-10,width:12,height:12,rx:3,fill:pal[k]||c.faint,style:'pointer-events:none'}));
+  // the centre and an All row clear the choice (5.7)
+  const allF=()=>{if(_evKind)evKind(_evKind);},ch=el('circle',{cx,cy,r:r-4,fill:'transparent',class:'dhit dkall'});s.appendChild(ch);dTipOn(ch,s,`<b>${escH(TX('dKindAll'))}</b><br>${tot}<br><small>${escH(TX('dKindAllTap'))}</small>`,allF);dKey(ch,`${TX('dKindAll')}: ${tot}`,allF);
+  dText(s,cx,cy-2,tot,{'text-anchor':'middle','font-size':30,'font-weight':700,fill:c.ink,'font-family':'inherit',style:'pointer-events:none'});
+  dText(s,cx,cy+18,TX('dKindCentre'),{'text-anchor':'middle',style:'pointer-events:none'});
+  {const y=26,hit=el('rect',{x:220,y:y-16,width:W-220,height:26,rx:6,fill:!_evKind?c.def:'transparent',opacity:!_evKind?.12:1,class:'dhit dkall','aria-pressed':String(!_evKind)});s.appendChild(hit);dTipOn(hit,s,`<b>${escH(TX('dKindAll'))}</b><br><small>${escH(TX('dKindAllTap'))}</small>`,allF);dKey(hit,`${TX('dKindAll')}: ${tot}`,allF);
+    s.appendChild(el('circle',{cx:232,cy:y-4,r:6,fill:'none',stroke:c.ink,'stroke-width':1.5,style:'pointer-events:none'}));
+    dText(s,246,y,TX('dKindAll'),{fill:c.ink,'font-family':'inherit','font-size':12.5,'font-weight':!_evKind?700:400,style:'pointer-events:none'});dText(s,W-6,y,tot,{'text-anchor':'end',fill:c.muted,'font-weight':700,style:'pointer-events:none'});}
+  ent.slice(0,6).forEach(([k,n],i)=>{const y=54+i*28,hit=el('rect',{x:220,y:y-16,width:W-220,height:26,rx:6,fill:_evKind===k?c.def:'transparent',opacity:_evKind===k?.12:1,class:'dhit'});s.appendChild(hit);dTipOn(hit,s,`<b>${escH(TX('kind_'+k)||k)}</b><br><small>${escH(TX('dKindTap'))}</small>`,()=>evKind(k));s.appendChild(el('rect',{x:226,y:y-10,width:12,height:12,rx:3,fill:pal[k]||c.faint,style:'pointer-events:none'}));
     dText(s,246,y,TX('kind_'+k)||k,{fill:c.ink,'font-family':'inherit','font-size':12.5,style:'pointer-events:none'});dText(s,W-6,y,n,{'text-anchor':'end',fill:c.muted,'font-weight':700,style:'pointer-events:none'});});
   dGrow(s);
 }
@@ -221,7 +226,13 @@ function dashThreats(){
   // the key sits right above the chart, so both are on screen together: key (categories, Show, hint), chart, flaws strip, sources
   if(land&&cf){const svg=$('chartVuln'),hint=land.querySelector('.cathint');let key=$('thKey');
     if(!key){key=document.createElement('div');key.id='thKey';key.className='thkey';svg.before(key);}
-    key.appendChild(cf);if($('thCtl'))key.appendChild($('thCtl'));if(hint)key.appendChild(hint);
+    key.appendChild(cf);
+    // what the two shades of the ransomware layer are, with their sources (5.7)
+    let vn=$('volNote');if(!vn){vn=document.createElement('div');vn.id='volNote';vn.className='volnote';key.appendChild(vn);}
+    {const V=volSeries(),u=o=>{const k=Object.keys(o).sort();for(let i=k.length-1;i>=0;i--)if(o[k[i]].url)return o[k[i]];return null;},f=u(V.fbi),l=u(V.leak),a=d=>d?` <a href="${safeUrl(d.url)}" target="_blank" rel="noopener">${escH(d.title||TX('volSrc'))} ↗</a>`:'';
+      vn.innerHTML=(Object.keys(V.fbi).length?`<span><i class="vs s"></i>${escH(TX('volKeyFbi'))}${a(f)}</span>`:'')+(Object.keys(V.leak).length?`<span><i class="vs f"></i>${escH(TX('volKeyLeak'))}${a(l)}</span>`:'')+`<span class="vfl">${escH(TX('volFloor'))}</span>`;
+      vn.hidden=volOff||!volOk();}
+    if($('thCtl'))key.appendChild($('thCtl'));if(hint)key.appendChild(hint);
     if(!$('dThYear')){const w=document.createElement('div');w.className='dstrip';
       w.innerHTML=`<div class="dsh"><b>${escH(TX('dThYearTitle'))}</b><span>${escH(TX('dThYearSub'))}</span></div><div id="dThYear"></div>`;svg.after(w);}
     const src=$('chartVulnSrc');if(src)land.appendChild(src);}
@@ -569,4 +580,31 @@ function dashAll(){
   const _ba=window.buildAnswer;if(_ba)window.buildAnswer=function(){_ba.apply(this,arguments);try{buildChip();}catch(e){}};
   let _tkW=innerWidth;addEventListener('resize',()=>{if((_tkW<700)!==(innerWidth<700)){_tkW=innerWidth;buildTicker();try{drawSectors();}catch(e){}}});
   dashAll();if(threatsCharted)dashDeclutter($('chartVuln'));
+  // 5.7: every chart can be maximised (re-run as charts are drawn on first visit to a tab)
+  const _sv2=window.showView;window.showView=function(){_sv2.apply(this,arguments);setTimeout(addMaxBtns,80);};
+  addMaxBtns();
 })();
+
+/* 5.7: maximise any chart to the whole window. The real chart moves into view (not a copy), so hover, taps, filters,
+   keys and the side panel keep working; it is redrawn at the new size. Close: the button, Esc or the back button. */
+var MAX_SEL='.chart:not(.gmerged), .dcard, #planRace';
+function maxable(c){return !c.closest('.ddrawer,.welcome,#hmenu')&&([...c.querySelectorAll('svg')].some(s=>s.childElementCount>3)||c.querySelector('.hc'));}
+function addMaxBtns(){document.querySelectorAll(MAX_SEL).forEach(c=>{if(c.querySelector(':scope>.maxbtn')||!maxable(c))return;
+  const b=document.createElement('button');b.type='button';b.className='maxbtn';b.setAttribute('aria-label',TX('maxOpen'));b.title=TX('maxOpen');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>';
+  b.addEventListener('click',e=>{e.stopPropagation();c.classList.contains('maxed')?maxClose():maxOpen(c);});c.prepend(b);});}
+var _maxEl=null;
+function maxOpen(c){if(_maxEl)maxClose(true);_maxEl=c;c.classList.add('maxed');document.body.classList.add('hasmax');
+  c.querySelectorAll('svg').forEach(s=>{if(s.childElementCount>3&&!s.closest('.maxbtn'))s.classList.add('maxsvg');});
+  const b=c.querySelector(':scope>.maxbtn');if(b){b.setAttribute('aria-label',TX('maxClose'));b.title=TX('maxClose');b.focus({preventScroll:true});}
+  if(innerWidth<700&&innerHeight>innerWidth){const h=document.createElement('div');h.className='maxhint';h.textContent=TX('maxTurn');c.appendChild(h);}
+  c.scrollTop=0;try{history.pushState({qmax:1},'',location.href);}catch(e){}
+  dispatchEvent(new Event('resize'));}
+function maxClose(quiet){const c=_maxEl;if(!c)return;_maxEl=null;c.classList.remove('maxed');document.body.classList.remove('hasmax');
+  c.querySelectorAll('.maxhint').forEach(h=>h.remove());c.querySelectorAll('.maxsvg').forEach(s=>s.classList.remove('maxsvg'));
+  const b=c.querySelector(':scope>.maxbtn');if(b){b.setAttribute('aria-label',TX('maxOpen'));b.title=TX('maxOpen');}
+  // the entry added on opening stays (going back through it changes nothing); it just stops being a full-screen one
+  if(!quiet&&history.state&&history.state.qmax){try{history.replaceState(null,'',location.href);}catch(e){}}
+  dispatchEvent(new Event('resize'));if(c.scrollIntoView)c.scrollIntoView({block:'nearest'});}
+addEventListener('popstate',()=>{if(_maxEl)maxClose(true);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&_maxEl){const d=$('ddrawer');if(d&&!d.hidden)return;maxClose();}});

@@ -3,6 +3,24 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.7.0: one Plan chart, full screen for every chart, ransomware volume back
+- **Plan:** "Deadlines by country" and "All milestones vs Q-Day" are one chart, *Deadlines vs Q-Day, by country*, in
+  the country card: a row per country with its migration bar (faint before today), milestones (hover for the
+  milestone and its checked source, tap for the detail with quote), passed milestones hollow, the finish year, Today
+  and the Q-Day window; the country chips pick the row and the sentence beside it. Milestone names are written under
+  their marks on wide screens; rows the weekly run added say "found by AI". The old section heading is gone.
+- **Full screen:** every chart has a ⤢ button in its corner. The real chart fills the window (taps, hover, filters,
+  key and the side panel all still work) and is redrawn at that size. Close with ✕, Esc (the side panel closes
+  first) or the back button. A phone held upright is told to turn sideways.
+- **Trends:** "What the evidence is about" has an **All** row; it, the centre number or the chosen slice again
+  clears the choice.
+- **Threats: ransomware volume is back, as two shades.** Solid: ransomware complaints to the FBI each year (IC3
+  annual reports; official, US only). Faint: victims named on ransomware leak sites worldwide (one tracker,
+  RansomLook.io, as published by Emsisoft). The numbers sit at the foot of each year; hover or tap gives both with
+  their sources; the key says what each shade is and that both are reported attacks only. It is on when the tab
+  opens and can be switched off. The figures come through the weekly run's research (tasks `ransom-fbi` and
+  `ransom-leak`), every one checked word for word on its page; each series shows once it has three years.
+
 ## 2026-12-04 — Version 5.6.0: the Threats tab reviewed
 - **Key next to the chart.** The category chips (now small: a dimmed, dashed chip with "+" is hidden), the New
   this month and year filters, and the hint sit in one row right above the landscape, so they are seen with it.

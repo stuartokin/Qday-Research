@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: **5.7.0**: one Plan chart (deadlines vs Q-Day, by country, with hover); full screen for every chart;
+  Trends "All"; ransomware volume as two shades (FBI complaints; leak-site victims), sourced through the research.
 - 2026-12-04: **5.6.0**: Threats review (key above the chart, tiles first, one sortable list opening the side
   panel, taller phone chart, labels back, Q-Day sentence, product names for new records, ransomware layer only with
   three checked years plus a research task to find them).
@@ -58,11 +60,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Threats (5.6.0, 4 Dec 2026):** the seven review fixes are in. The ransomware layer appears by itself once the
-  `ransom-volume` research task confirms a third year. First run (4 Dec 2026, £0.11) found nothing: the guessed lead
-  pages and the three Unit 42 pages its search found all came back as broken links. The lead is now the page that
-  confirmed 2022 and 2023; it retries monthly. A working Unit 42 page for 2024/2025, or another official source
-  allowed in its `hosts`, would fill the layer.
+- **Ransomware volume (5.7.0, 4 Dec 2026):** tasks `ransom-fbi` (IC3 annual reports 2019–2025, PDFs) and
+  `ransom-leak` (Emsisoft's yearly reports, RansomLook.io counts) dispatched by hand on 4 Dec; each shade appears
+  once three years are checked. If the IC3 PDFs cannot be read, the FBI's press releases are the fallback.
 - **Stage 4 results (first research run, 4 Dec 2026, £0.88 after a £0.80 run that failed one page test):** France
   (2027, 2030) and Singapore (2027, 2031, 2035) joined the Plan race. Canada found only its 2035 milestone and
   Germany only 2030 milestones (two different years are needed), Japan found nothing (no lead page) and India's PDF

@@ -49,7 +49,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.chart:has(#chartOrgs), #view-vendors .vhead .lab, .counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style]), #chartVuln text, #chartGantt text, #chartCollapse text, #chartOutlook text').forEach(x => x.remove());
+  c.querySelectorAll('.chart:has(#chartOrgs), #view-vendors .vhead .lab, .counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5:not(#planTop), .chkm, .srcrow, .minifoot:not([style]), #chartVuln text, #chartGantt text, #chartCollapse text, #chartOutlook text').forEach(x => x.remove());
   // the words as pieces (text nodes), so a block that moved to another tab is still found
   const out = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const t = niceDateStr(n.nodeValue).replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim(); if (t) out.push(t); }
@@ -182,6 +182,12 @@ const tabText = page => page.evaluate(() => {
       document.querySelector('#dPqt circle.pqt').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); r.js2 = [...D.querySelectorAll('a')].some(a => /^javascript/i.test(a.getAttribute('href') || '')); r.pqDrawer = D.textContent; dDrawerClose(); showView('clocks'); return r; });
     T('moved', '/', 'a country added by the research joins the Plan race; its text is stripped of markup; quote and label shown', s4.chip && s4.clean && !/javascript/i.test(s4.badUrl) && /TEST quote 2026 <img src=x>/.test(s4.info) && /quotes checked word for word/.test(s4.info) && s4.infoImgs === 0, JSON.stringify(s4).slice(0, 300));
     T('moved', '/', 'promised vs delivered and post-quantum traffic drawn; a tap lists the checked quotes, escaped, no unsafe links', s4.pvd === 2 && s4.pqt === 2 && /TEST delivered quote <b>x<\/b>/.test(s4.drawer) && /TEST promised quote/.test(s4.drawer) && s4.drawerImgs === 0 && !s4.js && !s4.js2 && /TEST 38% quote/.test(s4.pqDrawer), JSON.stringify(s4).slice(0, 300));
+    // 5.7: the ransomware layer, two series from the research (fixture): both shades drawn, a year gives both numbers, escaped
+    const vol = await page.evaluate(() => { showView('threats'); const r = {}; r.solid = document.querySelectorAll('#chartVuln .vdot.vs').length; r.faint = document.querySelectorAll('#chartVuln .vdot.vf').length;
+      r.pills = document.querySelectorAll('#chartVuln .vpill').length; const vn = document.getElementById('volNote'); r.note = vn && !vn.hidden ? vn.textContent : ''; r.noteTags = vn ? vn.querySelectorAll('i:not(.vs),b').length : -1;
+      const p = [...document.querySelectorAll('#chartVuln .vpill')].find(x => /^2024/.test(x.getAttribute('aria-label') || '')); p && p.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      r.tip = document.getElementById('tip').textContent; hideTip(); toggleCat('vol'); r.offDots = document.querySelectorAll('#chartVuln .vdot').length; r.offNote = document.getElementById('volNote').hidden; toggleCat('vol'); showView('clocks'); return r; });
+    T('moved', '/', 'ransomware layer: FBI complaints solid, leak-site victims faint, both numbers per year, sources named, switch off works', vol.solid > 0 && vol.faint > 0 && vol.pills === 5 && /FBI/.test(vol.note) && /leak sites/.test(vol.note) && vol.noteTags === 0 && /3,100 ransomware complaints/.test(vol.tip) && /6,000 victims/.test(vol.tip) && vol.offDots === 0 && vol.offNote, JSON.stringify(vol).slice(0, 300));
     const vv = await page.evaluate(() => { showView('vendors'); showVendInfo('Cloudflare'); const b = document.querySelector('#vendInfo .vblock'); return b ? { text: b.textContent, imgs: b.querySelectorAll('img').length, now: (b.querySelector('.vnow') || {}).textContent } : null; });
     T('moved', '/', 'vendor verdict: latest agreed shown, disputed one under review, history', !!vv && /moved forward/.test(vv.now) && /TEST under review/.test(vv.text) && /History \(3\)/.test(vv.text) && /Report an error/.test(vv.text), JSON.stringify(vv));
     T('moved', '/', 'vendor verdict escaped', !!vv && vv.imgs === 0);
@@ -277,7 +283,7 @@ const tabText = page => page.evaluate(() => {
     await page.evaluate(() => { setTarget('ecc'); drawCollapse(); });
     T(dev.name, 'new evidence', 'ECC target: only the built point', await page.evaluate(() => document.querySelectorAll('#chartCollapse rect.ai5').length) === 1);
     // Plan, top: plain sentence, layers that open, one race row per country, chips that switch the card
-    const pt = await page.evaluate(() => { showView('plan'); const r = { head: document.querySelector('#planPlain .phead')?.textContent || '', rows: document.querySelectorAll('#raceSvg g.rrow').length, tiles: document.querySelectorAll('#planTiles .ptile').length };
+    const pt = await page.evaluate(() => { showView('plan'); const r = { head: document.querySelector('#planPlain .phead')?.textContent || '', rows: document.querySelectorAll('#chartGantt g.rrow').length, tiles: document.querySelectorAll('#planTiles .ptile').length };
       const lb = document.querySelector('#planPlain .lb'); lb.click(); r.open = !document.getElementById('planLEx').hidden; lb.click(); r.closed = document.getElementById('planLEx').hidden;
       raceSel('EU'); r.card = document.getElementById('planWho')?.textContent || ''; r.euHead = document.querySelector('#planPlain .phead')?.textContent || ''; r.euTile = document.querySelector('#planTiles .ptile .k')?.textContent || '';
       raceSel('all'); r.allHead = document.querySelector('#planPlain .phead')?.textContent || ''; r.allTiles = document.querySelectorAll('#planTiles .ptile').length; raceSel('UK'); return r; });
@@ -414,6 +420,24 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'threats', 'a row of the list opens the side panel; held-back records say so', v56.rowPanel && v56.held, JSON.stringify([v56.rowPanel, v56.held]));
     T(dev.name, 'threats', 'no point is labelled by a bare CVE number; the chart is tall enough to read', v56.cveLabels === 0 && v56.h > (dev.viewport.width < 700 ? 300 : 200), JSON.stringify([v56.cveLabels, v56.h]));
     T(dev.name, 'threats', 'the ransomware layer is offered only with three or more checked years', v56.volChip === (v56.vol >= 3), JSON.stringify([v56.vol, v56.volChip]));
+    // 5.7: Trends "All"; one Plan chart (rows, chips, hover); every chart can be maximised and still works
+    const v57 = await page.evaluate(() => { const r = {}; showView('trends'); const k = Object.keys(signals.signals.reduce((a, g) => (a[g.kind || 'other'] = 1, a), {}))[0];
+      evKind(k); r.picked = _evKind === k; document.querySelector('#dEvKind .dkall')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); r.cleared = _evKind === null;
+      r.allRow = document.querySelectorAll('#dEvKind .dkall').length;
+      showView('plan'); const g = document.getElementById('chartGantt'); r.inCard = !!g && !!g.closest('#planRace'); r.oldGone = !document.getElementById('raceSvg') && document.getElementById('secGantt').hidden;
+      r.rows = g.querySelectorAll('g.rrow').length; r.gn = gantt.length; raceSel('EU'); r.sel = !!g.querySelector('g.rrow[data-r="EU"] rect[stroke="rgba(70,212,196,.5)"]'); raceSel('UK');
+      const m = g.querySelector('circle[role=button]'); m.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true, pointerType: 'mouse', clientX: 50, clientY: 50 })); const tip = document.getElementById('tip'); r.hover = tip.classList.contains('show') && /UK|US|EU/.test(tip.textContent); hideTip();
+      r.btns = {}; ['trends', 'plan', 'threats', 'vendors', 'stack'].forEach(v => { showView(v); addMaxBtns(); r.btns[v] = document.querySelectorAll('#view-' + v + ' .maxbtn').length; });
+      showView('threats'); addMaxBtns(); const land = document.getElementById('chartVuln').closest('.chart'); land.querySelector(':scope>.maxbtn').click();
+      const b = land.getBoundingClientRect(); r.full = land.classList.contains('maxed') && Math.abs(b.width - innerWidth) < 2 && Math.abs(b.height - innerHeight) < 2 && b.top === 0;
+      r.wide = document.documentElement.scrollWidth - innerWidth;
+      focusThreatCard('v', vulns[0].cve); const D = document.getElementById('ddrawer'); r.panel = !D.hidden && +getComputedStyle(D).zIndex > +getComputedStyle(land).zIndex;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); r.escPanelFirst = D.hidden && land.classList.contains('maxed');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); r.closed = !land.classList.contains('maxed') && !document.body.classList.contains('hasmax');
+      showView('plan'); addMaxBtns(); const pr = document.getElementById('planRace'); pr.querySelector(':scope>.maxbtn').click(); r.planMax = pr.classList.contains('maxed'); maxClose(true); showView('clocks'); return r; });
+    T(dev.name, 'trends', 'What the evidence is about has an All row; it clears a chosen kind', v57.picked && v57.cleared && v57.allRow >= 2, JSON.stringify([v57.picked, v57.cleared, v57.allRow]));
+    T(dev.name, 'plan', 'one Plan chart: deadlines vs Q-Day in the country card, a row per country, chips select, hover shows the milestone', v57.inCard && v57.oldGone && v57.rows === v57.gn && v57.sel && v57.hover, JSON.stringify([v57.inCard, v57.oldGone, v57.rows, v57.sel, v57.hover]));
+    T(dev.name, 'page', 'every chart has a full-screen button; full screen fills the window, keeps the side panel, Esc closes panel then chart', Object.values(v57.btns).every(n => n >= 1) && v57.full && v57.wide <= 0 && v57.panel && v57.escPanelFirst && v57.closed && v57.planMax, JSON.stringify(v57).slice(0, 260));
     // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
     await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);
     const ret = await page.evaluate(() => ({ welcome: document.getElementById('welcome').classList.contains('open'), tl: document.getElementById('qtlSvg').childElementCount }));

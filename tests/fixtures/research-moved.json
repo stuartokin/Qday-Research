@@ -47,6 +47,73 @@
      "date": "2025-10-01"
     }
    ]
+  },
+  "ransom-fbi": {
+   "kind": "volume",
+   "date": "2026-12-04",
+   "company": "FBI IC3 <i>test</i>",
+   "items": [
+    {
+     "year": 2021,
+     "count": 3000,
+     "quote": "Test quote: 3000 in 2021.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "FBI IC3 <i>test</i>"
+    },
+    {
+     "year": 2022,
+     "count": 2400,
+     "quote": "Test quote: 2400 in 2022.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "FBI IC3 <i>test</i>"
+    },
+    {
+     "year": 2023,
+     "count": 2800,
+     "quote": "Test quote: 2800 in 2023.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "FBI IC3 <i>test</i>"
+    },
+    {
+     "year": 2024,
+     "count": 3100,
+     "quote": "Test quote: 3100 in 2024.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "FBI IC3 <i>test</i>"
+    }
+   ],
+   "held": [],
+   "tried": []
+  },
+  "ransom-leak": {
+   "kind": "volume",
+   "date": "2026-12-04",
+   "company": "Emsisoft test",
+   "items": [
+    {
+     "year": 2023,
+     "count": 5400,
+     "quote": "Test quote: 5400 in 2023.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "Emsisoft test"
+    },
+    {
+     "year": 2024,
+     "count": 6000,
+     "quote": "Test quote: 6000 in 2024.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "Emsisoft test"
+    },
+    {
+     "year": 2025,
+     "count": 8800,
+     "quote": "Test quote: 8800 in 2025.",
+     "url": "https://example.org/<b>x</b>",
+     "title": "Emsisoft test"
+    }
+   ],
+   "held": [],
+   "tried": []
   }
  }
 }

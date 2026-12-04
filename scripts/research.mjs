@@ -69,11 +69,11 @@ export function checkFound(kind, x, page) {
 }
 
 const near = (page, quote, span = 700) => { const t = String(page.text).replace(/\s+/g, ' '), i = norm(t).indexOf(norm(quote)); return i < 0 ? '' : t.slice(Math.max(0, i - span), i + quote.length + span); };
-const brief = t => t.kind === 'plan' ? `plan: the post-quantum migration milestones set by ${t.body} (${t.region})` : t.kind === 'roadmap' ? `roadmap: ${t.company}'s quantum computers, promised and delivered` : t.kind === 'volume' ? `volume: ${t.what} per calendar year (${t.company || 'any'})` : `metric: share of web traffic using post-quantum key agreement (${t.company || 'any'})`;
+const brief = t => t.kind === 'plan' ? `plan: the post-quantum migration milestones set by ${t.body} (${t.region})` : t.kind === 'roadmap' ? `roadmap: ${t.company}'s quantum computers, promised and delivered` : t.kind === 'volume' ? `volume: ${t.what} per calendar year (${t.company || 'any'}${t.tracker ? `; only counts from ${t.tracker}` : ''})` : `metric: share of web traffic using post-quantum key agreement (${t.company || 'any'})`;
 
 // One page through Claude, the script and OpenAI (tested with stand-in AIs)
 async function readOne({ task, url, page, ask, prompts, log }) {
-  const kind = task.kind, words = brief(task) + ' post-quantum quantum migration roadmap qubits percent traffic deadline', held = [];
+  const kind = task.kind, words = brief(task) + ' post-quantum quantum migration roadmap qubits percent traffic deadline ransomware complaints victims leak sites claimed', held = [];
   const text = page.text.length > 14000 ? passages(page.text, { text: words, figures: [] }, 12000) || page.text.slice(0, 12000) : page.text;
   const user = `Task: ${brief(task)}\nPage: ${url}\nTitle: ${page.title || ''}\nPublished: ${page.date || 'unknown'}\n\n<document>\n${text}\n</document>`;
   const A = await ask('claude', { job: 'research', system: prompts.extract, user, schema: SCHEMAS[kind] });
