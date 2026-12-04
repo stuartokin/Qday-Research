@@ -54,3 +54,12 @@ test('auto rows replace auto rows; hand-made rows are never changed; tasks run m
   const T = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
   assert.deepEqual(due(T, { tasks: { a: { date: '2026-12-01' }, b: { date: '2026-10-01' } } }, '2026-12-04').map(t => t.id), ['b', 'c']);
 });
+
+test('volume: a whole-year count must be in its quote, with the year in the quote or the page date', () => {
+  const V = { ok: true, date: '2025-02-10', text: 'Leak sites listed 3,998 victims in 2023. Last year, we observed 5,243 posts on leak sites. In January, 412 posts.' };
+  assert.equal(checkFound('volume', { year: 2023, count: 3998, quote: 'Leak sites listed 3,998 victims in 2023.' }, V), null);
+  assert.equal(checkFound('volume', { year: 2024, count: 5243, quote: 'Last year, we observed 5,243 posts on leak sites.' }, V), null);
+  assert.match(checkFound('volume', { year: 2023, count: 4000, quote: 'Leak sites listed 3,998 victims in 2023.' }, V), /count 4000 not in the quote/);
+  assert.match(checkFound('volume', { year: 2021, count: 5243, quote: 'Last year, we observed 5,243 posts on leak sites.' }, V), /year 2021/);
+  assert.match(checkFound('volume', { year: 2023, count: 0, quote: 'Leak sites listed 3,998 victims in 2023.' }, V), /positive whole number/);
+});

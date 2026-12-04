@@ -57,3 +57,20 @@ test('merge keeps CVSS 9+ and KEV records for good; others drop off after keepDa
   // switched off: the old 90-day rule
   assert.deepEqual(merge(old, [], '2026-12-03', { ...c, keepForever: false }).map(v => v.cve), []);
 });
+
+test('records that name no product get a plain name from their own first sentence, never a bare CVE number', async () => {
+  const { productFromDesc, friendlyName } = await import('./vulns-new.mjs');
+  assert.equal(productFromDesc('Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK product of Oracle Java SE (component: JSSE).'), 'Oracle Java SE');
+  assert.equal(productFromDesc('Certifi is a curated collection of Root Certificates for validating SSL certificates.'), 'Certifi');
+  assert.equal(productFromDesc('A use of cryptographically weak pseudo-random number generator (PRNG) in the redis of Synology MailPlus Server before 4.0.0-21657 allows attackers'), 'Synology MailPlus Server');
+  assert.equal(productFromDesc('Improper certificate validation in websocket connections in Canonical pylxd before 2.4.3 allows a network attacker'), 'Canonical pylxd');
+  assert.equal(productFromDesc('Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability.'), 'Dell Secure Connect Gateway - Virtual Edition');
+  assert.equal(productFromDesc('A flaw was found somewhere in something.'), null);
+  const c = { nameSuffix: { pki: 'certificate flaw' } };
+  assert.equal(friendlyName({ cve: 'CVE-1', name: 'CVE-1', cat: 'pki', desc: 'react-native-pure-jwt before 3.1.1 on Android contains a signature verification bypass' }, c), 'react-native-pure-jwt certificate flaw');
+  assert.equal(friendlyName({ cve: 'CVE-1', name: 'Cesanta Mongoose', cat: 'pki', desc: 'Mongoose is a server' }, c), 'Cesanta Mongoose');
+  assert.equal(friendlyName({ cve: 'CVE-1', name: 'CVE-1', cat: 'pki', desc: 'A flaw was found.' }, c), 'CVE-1');
+  // merge renames old entries, so the weekly run fixes what is already published
+  const out = merge([{ cve: 'CVE-1', name: 'CVE-1', cat: 'pki', cvss: 9.5, date: '2026-12-01', desc: 'Certifi is a curated collection of roots.' }], [], '2026-12-04', { ...cfg, nameSuffix: c.nameSuffix });
+  assert.equal(out[0].name, 'Certifi certificate flaw');
+});

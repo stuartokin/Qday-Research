@@ -48,6 +48,9 @@ on:
       since:
         description: 'Deep mode only: find pages published since this date (YYYY-MM-DD; empty = since in agents/deep.json)'
         default: ''
+      only:
+        description: 'Research mode only: the task ids to run, comma-separated (agents/research.json; empty = every task)'
+        default: ''
 
 permissions:
   contents: read
@@ -183,8 +186,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           BUDGET: ${{ github.event.inputs.budget || '1' }}
+          ONLY: ${{ github.event.inputs.only || '' }}
         run: |
-          if [ "$MODE" = "research" ]; then node scripts/research.mjs --all --budget="$BUDGET"; else node scripts/research.mjs; fi
+          if [ "$MODE" = "research" ] && [ -n "$ONLY" ]; then node scripts/research.mjs --only="$ONLY" --budget="$BUDGET";
+          elif [ "$MODE" = "research" ]; then node scripts/research.mjs --all --budget="$BUDGET"; else node scripts/research.mjs; fi
           node scripts/claims.mjs
       - name: This week's share image (no AI)
         if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep'

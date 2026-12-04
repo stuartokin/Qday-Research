@@ -23,8 +23,9 @@ export const SCHEMAS = {
   plan: obj({ marks: arr(obj({ y: int, l: str, d: str, quote: str })) }),
   roadmap: obj({ items: arr(obj({ type: { type: 'string', enum: ['promised', 'delivered'] }, year: int, what: str, quote: str })) }),
   metric: obj({ points: arr(obj({ month: str, share: { type: 'number' }, quote: str })) }),
+  volume: obj({ items: arr(obj({ year: int, count: int, quote: str })) }),
 };
-const LIST = { plan: 'marks', roadmap: 'items', metric: 'points' };
+const LIST = { plan: 'marks', roadmap: 'items', metric: 'points', volume: 'items' };
 export const CHECK = obj({ agree: arr({ type: 'boolean' }), why: arr(str) });
 export const TOOL = { name: 'report_pages', description: 'Give the pages to read.', input_schema: obj({ urls: arr(str) }) };
 export const LABEL = 'Found by AI on the page named and checked by script: every quote is on the page word for word, every year and figure is in its quote, and a second AI agreed. Not checked by a person.';
@@ -58,12 +59,17 @@ export function checkFound(kind, x, page) {
     if (!has(x.quote, x.share)) return `share ${x.share} not in the quote`;
     if (!/%|per ?cent/i.test(x.quote)) return 'the quote gives no percentage';
     if (!has(x.quote, yearOf(x.month)) && yearOf(page.date) !== yearOf(x.month)) return `year ${yearOf(x.month)} not in the quote or the page date`;
+  } else if (kind === 'volume') {
+    if (!(x.year >= 2015 && x.year <= 2040)) return `year ${x.year} out of range`;
+    if (!(Number.isInteger(x.count) && x.count > 0)) return `count ${x.count} not a positive whole number`;
+    if (!has(x.quote, x.count)) return `count ${x.count} not in the quote`;
+    if (!has(x.quote, x.year) && yearOf(page.date) !== String(x.year + 1) && yearOf(page.date) !== String(x.year)) return `year ${x.year} not in the quote or the page date`;
   } else return `unknown kind ${kind}`;
   return null;
 }
 
 const near = (page, quote, span = 700) => { const t = String(page.text).replace(/\s+/g, ' '), i = norm(t).indexOf(norm(quote)); return i < 0 ? '' : t.slice(Math.max(0, i - span), i + quote.length + span); };
-const brief = t => t.kind === 'plan' ? `plan: the post-quantum migration milestones set by ${t.body} (${t.region})` : t.kind === 'roadmap' ? `roadmap: ${t.company}'s quantum computers, promised and delivered` : `metric: share of web traffic using post-quantum key agreement (${t.company || 'any'})`;
+const brief = t => t.kind === 'plan' ? `plan: the post-quantum migration milestones set by ${t.body} (${t.region})` : t.kind === 'roadmap' ? `roadmap: ${t.company}'s quantum computers, promised and delivered` : t.kind === 'volume' ? `volume: ${t.what} per calendar year (${t.company || 'any'})` : `metric: share of web traffic using post-quantum key agreement (${t.company || 'any'})`;
 
 // One page through Claude, the script and OpenAI (tested with stand-in AIs)
 async function readOne({ task, url, page, ask, prompts, log }) {
@@ -100,7 +106,7 @@ export async function researchTask({ task, ask, search = null, read = readPage, 
     else await go((s.json.urls || []).filter(u => hostOk(u, task.hosts)).slice(0, 3));
   }
   // the same item from two pages is kept once (the first page's)
-  const key = x => task.kind === 'plan' ? `${x.y}|${norm(x.l)}` : task.kind === 'roadmap' ? `${x.type}|${x.year}|${norm(x.what)}` : `${x.month}|${x.share}`;
+  const key = x => task.kind === 'plan' ? `${x.y}|${norm(x.l)}` : task.kind === 'roadmap' ? `${x.type}|${x.year}|${norm(x.what)}` : task.kind === 'volume' ? `${x.year}` : `${x.month}|${x.share}`;
   const seen = new Set(), items = kept.filter(x => !seen.has(key(x)) && seen.add(key(x)));
   return { items, held, tried };
 }
@@ -135,7 +141,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const rules = fs.readFileSync(F('agents/RULES.md'), 'utf8'), P = f => fs.readFileSync(F(`agents/prompts/${f}`), 'utf8').replace('{{RULES}}', rules);
   const prompts = { extract: P('research.md'), check: P('research-check.md'), search: P('research-search.md') };
   const sf = F('data/research.json'), store = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')) : {};
-  store._readme = 'Research found by the weekly run (scripts/research.mjs; tasks in agents/research.json): plan milestones (also in gantt.json), roadmaps promised and delivered, and the share of web traffic using post-quantum key agreement. Every item: quote found on its page word for word, years and figures in the quote, agreed by a second AI. held: what was dropped and why.';
+  store._readme = 'Research found by the weekly run (scripts/research.mjs; tasks in agents/research.json): plan milestones (also in gantt.json), roadmaps promised and delivered, the share of web traffic using post-quantum key agreement, and ransomware volume by year (Threats chart). Every item: quote found on its page word for word, years and figures in the quote, agreed by a second AI. held: what was dropped and why.';
   store.label = LABEL; store.tasks ||= {};
   const only = (arg('only') || '').split(',').filter(Boolean);
   const list = only.length ? R.tasks.filter(t => only.includes(t.id)) : due(R.tasks, store, today, R.everyDays, process.argv.includes('--all'));

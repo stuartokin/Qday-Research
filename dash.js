@@ -200,17 +200,17 @@ function dashStack(){
 function dashThreats(){
   const sig=(window.signals&&signals.signals)||[],th=sig.filter(g=>g.threat),since=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
   const nv=(window.vulns||[]).filter(v=>v.isNew),kev=nv.filter(v=>v.kev).length;
-  dMount('threats',dTiles([
+  // 5.6: one plain sentence on why this tab matters for Q-Day, then the key numbers, then the landscape with its key
+  dMount('threats',`<p class="dplain">${escH(TX('thWhy'))}</p>`+dTiles([
     {k:TX('dThReports'),v:String(th.filter(g=>g.date>=since).length),s:escH(TX('dThReportsSub'))},
     {k:TX('dThNew'),v:String(nv.length),s:escH(dTX('dThNewSub',{n:kev})),cls:nv.length?'thr':''},
     {k:TX('dThPqc'),v:String(th.filter(g=>g.threat==='pqc-attack').length),s:escH(TX('dThPqcSub'))},
-    {k:TX('dThQc'),v:String(th.filter(g=>g.threat==='quantum-cryptanalysis').length),s:escH(TX('dThQcSub')),cls:'thr'}])+
-    `<div class="dgrid g1">${dCard('dThMonth',TX('dThMonthTitle'),TX('dThMonthSub'))}</div>`);
-  // the landscape goes to the top, with the flaws-by-year strip under it on the same year axis
-  const land=$('chartVuln')&&$('chartVuln').closest('.chart'),dt=$('dash-threats');if(land&&dt&&land.nextElementSibling!==dt)dt.before(land);
-  if(land&&!$('dThYear')){const f=$('catFilter');const w=document.createElement('div');w.className='dstrip';
-    w.innerHTML=`<div class="dsh"><b>${escH(TX('dThYearTitle'))}</b><span>${escH(TX('dThYearSub'))}</span></div><div id="dThYear"></div>`;$('chartVuln').after(w);}
-  // filters for the landscape, the strip and the cards: new this month, and a year range
+    {k:TX('dThQc'),v:String(th.filter(g=>g.threat==='quantum-cryptanalysis').length),s:escH(TX('dThQcSub')),cls:'thr'}]));
+  const land=$('chartVuln')&&$('chartVuln').closest('.chart'),dt=$('dash-threats');if(land&&dt&&dt.nextElementSibling!==land)dt.after(land);
+  // the quantum threat reports chart beside the weekly feed of the same reports
+  let pair=$('thPair');if(land&&!pair){pair=document.createElement('div');pair.id='thPair';pair.className='dgrid g2 thpair ai5';land.after(pair);}
+  if(pair){const feed=$('threatFeed');pair.innerHTML=dCard('dThMonth',TX('dThMonthTitle'),TX('dThMonthSub'));if(feed)pair.appendChild(feed);}
+  // filters for the landscape, the strip and the list: new this month, and a year range
   const cf=$('catFilter');if(cf&&!$('thCtl')){const d=document.createElement('div');d.id='thCtl';d.className='thctl';
     d.innerHTML=`<span>${escH(TX('thFilterLbl'))}</span><button type="button" class="catchip" data-th="new" aria-pressed="false">${escH(TX('thNewOnly'))}</button>`+
       [[0,'thYearsAll'],[10,'thYears10'],[5,'thYears5']].map(([n,k])=>`<button type="button" class="catchip thy" data-y="${n}" aria-pressed="${n===0}">${escH(TX(k))}</button>`).join('')+`<small>${escH(TX('thNewRing'))}</small>`;
@@ -218,6 +218,16 @@ function dashThreats(){
       if(b.dataset.th==='new'){thF.newOnly=!thF.newOnly;b.setAttribute('aria-pressed',String(thF.newOnly));}
       else{const n=+b.dataset.y;thF.from=n?new Date().getUTCFullYear()-n+1:0;d.querySelectorAll('.thy').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}
       drawVulnCluster();buildVulns();buildAttacks();});}
+  // the key sits right above the chart, so both are on screen together: key (categories, Show, hint), chart, flaws strip, sources
+  if(land&&cf){const svg=$('chartVuln'),hint=land.querySelector('.cathint');let key=$('thKey');
+    if(!key){key=document.createElement('div');key.id='thKey';key.className='thkey';svg.before(key);}
+    key.appendChild(cf);if($('thCtl'))key.appendChild($('thCtl'));if(hint)key.appendChild(hint);
+    if(!$('dThYear')){const w=document.createElement('div');w.className='dstrip';
+      w.innerHTML=`<div class="dsh"><b>${escH(TX('dThYearTitle'))}</b><span>${escH(TX('dThYearSub'))}</span></div><div id="dThYear"></div>`;svg.after(w);}
+    const src=$('chartVulnSrc');if(src)land.appendChild(src);}
+  // the list's sort buttons and its count
+  const so=$('thSort');if(so&&!so.childElementCount){so.innerHTML=`<span>${escH(TX('thSortLbl'))}</span>`+[['year','thSortYear'],['score','thSortScore'],['name','thSortName']].map(([k,l])=>`<button type="button" class="catchip" data-s="${k}" aria-pressed="${k===thSort}" onclick="setThSort('${k}')">${escH(TX(l))}</button>`).join('');}
+  thListCount();
   const m=$('dThMonth');if(m&&!m.parentElement.querySelector('.dnote'))m.insertAdjacentHTML('afterend',`<p class="dnote">${escH(TX('dThMonthNote'))}</p>`);
   drawThMonth();drawThYear();
 }
@@ -254,10 +264,15 @@ function dashFeed(){const f=$('threatFeed');if(!f)return;f.classList.add('compac
 // the landscape chart: labels that would overlap are hidden (the marker keeps its tip)
 function dashDeclutter(svg){if(!svg)return;const kept=[];
   svg.querySelectorAll('circle.ai5').forEach(c=>{const r=+c.getAttribute('r'),x=+c.getAttribute('cx'),y=+c.getAttribute('cy');kept.push({x:x-r,y:y-r,w:2*r,h:2*r});});
+  // the markers themselves: a label may not cover another point (its own sits just below it)
+  svg.querySelectorAll('.pt').forEach(c=>{try{const b=c.getBBox();kept.push({x:b.x+1,y:b.y+1,w:b.width-2,h:b.height-2});}catch(e){}});
   svg.querySelectorAll('text.ai5:not([data-p])').forEach(t=>{const fs=+t.getAttribute('font-size')||8,w=t.textContent.length*fs*.62,a=t.getAttribute('text-anchor'),x0=+t.getAttribute('x');kept.push({x:a==='end'?x0-w:a==='middle'?x0-w/2:x0,y:+t.getAttribute('y')-fs,w,h:fs+2});});
-  [...svg.querySelectorAll('text[data-p]')].sort((a,b)=>b.dataset.p-a.dataset.p).forEach(t=>{const fs=+t.getAttribute('font-size')||7,w=t.textContent.length*fs*.62,x=+t.getAttribute('x')-w/2,y=+t.getAttribute('y')-fs;
-    const box={x,y,w,h:fs+1};const hit=kept.some(k=>box.x<k.x+k.w&&k.x<box.x+box.w&&box.y<k.y+k.h&&k.y<box.y+box.h);
-    if(hit)t.style.display='none';else kept.push(box);});}
+  // each label, most important first, tries above its point, then below, right and left; hidden only if none fits
+  [...svg.querySelectorAll('text[data-p]')].sort((a,b)=>b.dataset.p-a.dataset.p).forEach(t=>{const fs=+t.getAttribute('font-size')||7,w=t.textContent.length*fs*.62;
+    const cx=+t.dataset.cx,cy=+t.dataset.cy,r=+t.dataset.r,x0=+t.getAttribute('x'),y0=+t.getAttribute('y');
+    const at=[[x0,y0]].concat(isFinite(cx)?[[cx,cy+r+fs+3],[cx+r+4+w/2,cy+fs*.35],[cx-r-4-w/2,cy+fs*.35]]:[]);
+    const fit=at.map(([x,y])=>({x:x-w/2,y:y-fs,w,h:fs+1,ax:x,ay:y})).find(b=>!kept.some(k=>b.x<k.x+k.w&&k.x<b.x+b.w&&b.y<k.y+k.h&&k.y<b.y+b.h));
+    if(!fit){t.style.display='none';return;}t.style.display='';t.setAttribute('x',fit.ax);t.setAttribute('y',fit.ay);kept.push(fit);});}
 
 /* ---------- Readiness: a heat grid of the five scores ---------- */
 let _heatAll=false,_heatSort=-1;
@@ -528,11 +543,15 @@ let _ptCard=null;
 function dShowCard(){const c=_ptCard;if(c){dDrawerClose();_ftc(c[0],c[1]);}}
 const _ftc=window.focusThreatCard;
 window.focusThreatCard=function(kind,key){const x=kind==='v'?vulns.find(v=>v.cve===key):attacks.find(a=>a.name===key);if(!x)return _ftc(kind,key);_ptCard=[kind,key];
+  const pl=t=>String(t||'').replace(/<[^>]+>/g,'').trim(),row=(l,t)=>t?`<p class="drow"><b>${escH(l)}</b> ${escH(t)}</p>`:'';
   const btn=`<button type="button" class="disc dcardbtn" onclick="dShowCard()">${escH(TX('drwCard'))}</button>`;
-  if(kind==='v'){const m=catMeta[x.cat]||{};dDrawer(x.name.replace(/<[^>]+>/g,''),[{k:x.cat,lab:m.label,col:m.color,items:[{date:String(x.date||x.year),badge:m.label,col:m.color,title:`${x.cve}${x.cvss!=null?' · CVSS '+x.cvss:''}`,
-    text:String(x.desc||x.affects||'').replace(/<[^>]+>/g,''),url:x.url,src:x.src||'NVD',extra:btn}]}],x.isNew?TX(x.kev?'vulnNewKev':'vulnNew'):x.isRec?TX(x.kev?'vulnRecKev':'vulnRec'):String(x.year));}
-  else{const m=akMeta[x.akind]||{};dDrawer(x.name.replace(/<[^>]+>/g,''),[{k:x.akind,lab:m.label,col:m.color,items:[{date:String(x.date||x.year),badge:m.label,col:m.color,title:fillTX(x.rep?'atkImpactAi':'atkImpactEd',{n:x.impactScore}),
-    text:String(x.rep?x.method:(x.method||'')).replace(/<[^>]+>/g,''),url:x.url,src:String(x.src||'').replace(/<[^>]+>/g,''),extra:btn}]}],String(x.year));}};
+  if(kind==='v'){const m=catMeta[x.cat]||{},aff=/^see the record$/i.test(pl(x.affects))?'':pl(x.affects),held=!pl(x.desc)&&!aff;
+    dDrawer(pl(x.name),[{k:x.cat,lab:m.label,col:m.color,items:[{date:String(x.date||x.year),badge:m.label,col:m.color,title:`${x.cve}${x.cvss!=null?' · CVSS '+x.cvss:''}`,
+      text:held?TX('thHeld'):pl(x.desc),url:x.url,src:pl(x.src)||'NVD',extra:(aff&&aff!==pl(x.desc)?row(TX('thAffects'),aff):'')+row(TX('thFix'),pl(x.fix))+btn}]}],x.isNew?TX(x.kev?'vulnNewKev':'vulnNew'):x.isRec?TX(x.kev?'vulnRecKev':'vulnRec'):String(x.year));}
+  else{const m=akMeta[x.akind]||{};
+    dDrawer(pl(x.name),[{k:x.akind,lab:m.label,col:m.color,items:[{date:String(x.date||x.year),badge:m.label,col:m.color,title:fillTX(x.rep?'atkImpactAi':'atkImpactEd',{n:x.impactScore}),
+      text:pl(x.method)||TX('thHeld'),url:x.url,src:pl(x.src),extra:(x.rep?row(TX('atkSourceLbl'),pl(x.brand))+(x.quote?`<blockquote class="aquote">“${escH(pl(x.quote))}”</blockquote>`:''):row(TX('thTarget'),pl(x.brand))+row(TX('thAttrib'),pl(x.attribution)))+
+        row(x.rep?TX('atkMeansLbl'):TX('atkImpactLbl'),pl(x.impact))+row(TX('thPrevent'),pl(x.prevented))+btn}]}],String(x.year));}};
 /* ---------- start, and keep in step with the theme ---------- */
 function dashAll(){
   [heroBuild,()=>heroUpdate(false),dashWeek,buildChip,()=>buildTicker(((document.querySelector('.view.active')||{}).id||'view-clocks').slice(5)),dashClocks,heroOrder,dashMotion,dashTrends,dashStack,dashThreats,dashFeed,dashReady,dashSectors,dashLog].forEach(f=>{try{f();}catch(e){console.error('dash',f.name,e);}});

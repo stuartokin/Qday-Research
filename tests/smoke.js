@@ -286,7 +286,7 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'plan', 'the sentence and numbers follow the country; All compares them', /^EU member states/.test(pt.euHead) && /roadmap/.test(pt.euTile) && /Most plans/.test(pt.allHead) && pt.allTiles === 3, pt.euHead.slice(0, 40) + ' | ' + pt.allHead.slice(0, 40));
     // Dashboard layer (dash.js): key numbers and drawn charts on each tab, "This week" as one sentence, compact feed, rail on wide screens
     const dsh = await page.evaluate(() => { const r = {}; ['clocks','trends','stack','threats','vendors'].forEach(t => { showView(t); const d = document.getElementById('dash-' + t);
-        r[t] = d ? { tiles: d.querySelectorAll('.dtile').length, svgs: [...d.querySelectorAll('svg')].filter(s => s.childElementCount > 3).length, heat: d.querySelectorAll('.hc').length } : null; });
+        r[t] = d ? { tiles: d.querySelectorAll('.dtile').length, svgs: [...d.querySelectorAll('svg'), ...(t === 'threats' ? document.querySelectorAll('#thPair svg') : [])].filter(s => s.childElementCount > 3).length, heat: d.querySelectorAll('.hc').length } : null; });
       showView('trends'); const wk = document.querySelector('#view-trends .aitk'); const shut = wk && getComputedStyle(wk).display === 'none';
       const tkr = document.getElementById('ticker'); const rd = tkr && tkr.querySelector('.tkread'); rd && rd.click(); const open = wk && getComputedStyle(wk).display !== 'none' && getComputedStyle(wk.querySelector('p')).display !== 'none';
       const btn = wk && wk.querySelector('.tkmore'); btn && btn.click(); const shutAgain = wk && getComputedStyle(wk).display === 'none';
@@ -319,8 +319,8 @@ const tabText = page => page.evaluate(() => {
       // the flaws strip follows the landscape's category chips; the landscape is at the top
       const before = document.querySelectorAll('#dThYear .dbar').length; const cc = document.querySelector('#catFilter .catchip[data-c="proto"]') || document.querySelector('#catFilter .catchip'); cc && cc.click();
       r.toggled = document.querySelectorAll('#dThYear .dbar').length < before; cc && cc.click();
-      const land = document.getElementById('chartVuln').closest('.chart'); r.landTop = !!(land.compareDocumentPosition(document.getElementById('dash-threats')) & Node.DOCUMENT_POSITION_FOLLOWING) && land.contains(document.getElementById('dThYear'));
-      r.repTitle = document.querySelector('#dash-threats .dcard .dt')?.textContent || '';
+      const land = document.getElementById('chartVuln').closest('.chart'); r.landTop = !!(document.getElementById('dash-threats').compareDocumentPosition(land) & Node.DOCUMENT_POSITION_FOLLOWING) && land.contains(document.getElementById('dThYear'));
+      r.repTitle = document.querySelector('#thPair .dcard .dt')?.textContent || '';
       // the side panel: text size, keep open, move (remembered)
       hit && hit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); D().querySelector('.dfs[data-f="1"]').click(); D().querySelector('.dpin').click();
       document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); const ps = JSON.parse(localStorage.getItem('qday_panel') || '{}');
@@ -343,7 +343,7 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'clocks', 'each clock has a ring and years left; the headroom gauge is filled', v51.rings === 2 && v51.ringTxt.every(t => /^\d+\.\d$/.test(t)) && v51.gauge > 0, JSON.stringify([v51.rings, v51.ringTxt, v51.gauge]));
     T(dev.name, 'charts', 'a bar opens its items (with sources) in the side panel', v51.drawer > 0 && v51.drawerLinks > 0, JSON.stringify([v51.drawer, v51.drawerLinks]));
     T(dev.name, 'charts', 'a category chip filters the flaws strip too; range shows twelve months', v51.toggled && v51.range12 === 12, JSON.stringify([v51.toggled, v51.range12]));
-    T(dev.name, 'threats', 'the landscape is at the top with the flaws strip; reports chart renamed', v51.landTop && /papers, news, warnings/.test(v51.repTitle), JSON.stringify([v51.landTop, v51.repTitle]));
+    T(dev.name, 'threats', 'the tiles come first, then the landscape with the flaws strip; reports chart renamed', v51.landTop && /papers, news, warnings/.test(v51.repTitle), JSON.stringify([v51.landTop, v51.repTitle]));
     T(dev.name, 'charts', 'side panel: larger text and Keep open are remembered; a tap outside leaves it open', v51.panel, JSON.stringify(v51.panel));
     T(dev.name, 'charts', 'vendor grid sorts by a column; a sector opens its examples', v51.sorted && v51.sector > 0, JSON.stringify([v51.sorted, v51.sector]));
     T(dev.name, 'exposure', 'the Mosca test lives on Your exposure; the button goes there', v51.mosca);
@@ -389,6 +389,31 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'vendors', 'each vendor shows when it was scored, in the panel and the grid', /Scored/i.test(v54.age) && v54.hage > 0, JSON.stringify([v54.age, v54.hage]));
     T(dev.name, 'plan', 'the Plan timeline\'s row labels sit inside the chart', v54.ganttIn >= -1, String(v54.ganttIn));
     T(dev.name, 'page', "this week's image is in the menu and is the link preview", /data\/share\.png$/.test(v54.img) && /data\/share\.png$/.test(v54.og), JSON.stringify([v54.img, v54.og]));
+    // 5.6: the Threats review — key above the chart, tiles first, feed paired (no empty column), one collapsible
+    // sortable list whose rows open the side panel, held-back records say so, a taller phone chart, no CVE-number labels
+    const v56 = await page.evaluate(() => { const r = {}; showView('threats'); const $ = id => document.getElementById(id), svg = $('chartVuln');
+      const key = $('thKey'); r.keyAbove = !!key && key.getBoundingClientRect().bottom <= svg.getBoundingClientRect().top + 2 && key.contains($('catFilter'));
+      const pair = $('thPair'); r.paired = !!pair && pair.contains($('threatFeed')) && pair.children.length === 2;
+      if (pair && innerWidth >= 1000) { const [a, b] = [...pair.children].map(x => x.getBoundingClientRect()); r.side = Math.abs(a.top - b.top) < 4 && b.left > a.right - 2; } else r.side = true;
+      r.why = /Q-Day/.test(($('dash-threats').querySelector('.dplain') || {}).textContent || '');
+      const L = $('thList'); r.closed = L && !L.open; r.count = ($('thListLbl') || {}).textContent || '';
+      r.n = L.querySelectorAll('[data-t]').length; L.open = true;
+      const names = () => [...L.querySelectorAll('#vulnList [data-t="v"]')].map(e => vulns[+e.dataset.i].name);
+      document.querySelector('#thSort button[data-s="name"]')?.click(); const nm = names().map(x => String(x).replace(/<[^>]+>/g, '').toLowerCase());
+      r.byName = nm.length > 3 && nm.every((x, i) => i === 0 || nm[i - 1].localeCompare(x) <= 0);
+      document.querySelector('#thSort button[data-s="year"]')?.click();
+      const row = L.querySelector('#vulnList [data-t="v"]'); row && row.click(); const D = $('ddrawer'); r.rowPanel = !!D && !D.hidden && /CVSS|CVE/.test(D.textContent); dDrawerClose();
+      const held = vulns.findIndex(v => !v.desc && !v.affects); if (held >= 0) { focusThreatCard('v', vulns[held].cve); r.held = D.textContent.includes(TX('thHeld')); dDrawerClose(); } else r.held = true;
+      L.open = false;
+      r.cveLabels = [...svg.querySelectorAll('text')].filter(t => /^CVE-\d/.test(t.textContent.trim())).length;
+      r.h = svg.getBoundingClientRect().height; r.vol = Object.keys(ransomVol()).length; r.volChip = !(document.querySelector('.catchip[data-c="vol"]') || {}).hidden;
+      showView('clocks'); return r; });
+    T(dev.name, 'threats', 'the key and filters sit right above the landscape', v56.keyAbove, JSON.stringify(v56).slice(0, 200));
+    T(dev.name, 'threats', 'tiles and a plain Q-Day sentence come first; the feed is paired with no empty column', v56.why && v56.paired && v56.side, JSON.stringify([v56.why, v56.paired, v56.side]));
+    T(dev.name, 'threats', 'every flaw and attack is one list, closed at first, with its count, sortable by name', v56.closed && new RegExp('\\(' + v56.n + '\\)').test(v56.count) && v56.byName, JSON.stringify([v56.closed, v56.count, v56.n, v56.byName]));
+    T(dev.name, 'threats', 'a row of the list opens the side panel; held-back records say so', v56.rowPanel && v56.held, JSON.stringify([v56.rowPanel, v56.held]));
+    T(dev.name, 'threats', 'no point is labelled by a bare CVE number; the chart is tall enough to read', v56.cveLabels === 0 && v56.h > (dev.viewport.width < 700 ? 300 : 200), JSON.stringify([v56.cveLabels, v56.h]));
+    T(dev.name, 'threats', 'the ransomware layer is offered only with three or more checked years', v56.volChip === (v56.vol >= 3), JSON.stringify([v56.vol, v56.volChip]));
     // a returning visitor (no welcome card) still gets the clock animation and a drawn timeline
     await page.evaluate(() => localStorage.setItem('qday_welcomed', '1')); await page.reload(); await page.waitForTimeout(1600);
     const ret = await page.evaluate(() => ({ welcome: document.getElementById('welcome').classList.contains('open'), tl: document.getElementById('qtlSvg').childElementCount }));
@@ -443,7 +468,9 @@ const tabText = page => page.evaluate(() => {
         T(dev.name, 'compare', `${k.split(' ')[1]} reads the same as the archived page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`); continue; }
       if (!v['/v3/']) continue;
       // 5.2: the Q-Day date is shown as a month ("Jan 2038", not "1 Jan 2038"), as the estimate is to the month
-      const lost = v['/v3/'].filter(t => !all.includes(t) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
+      // 5.6: the Threats chart's instructions were rewritten (one tap opens the side panel; the key sits above the chart)
+      const rewritten = t => /double-tap to open its card · ransomware layer starts hidden/.test(t);
+      const lost = v['/v3/'].filter(t => !all.includes(t) && !rewritten(t) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
       T(dev.name, 'compare', `${k.split(' ')[1]}: nothing from the archived page is lost`, lost.length === 0, lost.slice(0, 3).join(' | '));
     }
   }

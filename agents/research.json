@@ -1,5 +1,5 @@
 {
- "_readme": "Research read by the weekly run (scripts/research.mjs, mode 'research' by hand; the full run does tasks not done for 'everyDays'). Each task reads its lead pages ('urls'); if no checked item comes from them and 'search' is set, Claude's web search looks for pages on the task's own 'hosts' only. Claude finds the items with a quote; a script checks every quote word for word against the page and every figure and year against the quote; OpenAI gives a second opinion on each, and only items both accept are kept. kind 'plan': a country's migration milestones, official pages only, added to the Plan race (data/gantt.json, rows marked auto; the hand-made rows are never changed). kind 'roadmap': a company's promised and delivered machines (Trends: promised vs delivered). kind 'metric': the share of web traffic using post-quantum key agreement (Trends). Results: data/research.json. Add or remove tasks freely.",
+ "_readme": "Research read by the weekly run (scripts/research.mjs, mode 'research' by hand; the full run does tasks not done for 'everyDays'). Each task reads its lead pages ('urls'); if no checked item comes from them and 'search' is set, Claude's web search looks for pages on the task's own 'hosts' only. Claude finds the items with a quote; a script checks every quote word for word against the page and every figure and year against the quote; OpenAI gives a second opinion on each, and only items both accept are kept. kind 'plan': a country's migration milestones, official pages only, added to the Plan race (data/gantt.json, rows marked auto; the hand-made rows are never changed). kind 'roadmap': a company's promised and delivered machines (Trends: promised vs delivered). kind 'metric': the share of web traffic using post-quantum key agreement (Trends). kind 'volume': ransomware leak-site posts per calendar year, one count per year with its quote (the ransomware layer of the Threats chart shows once three or more years are confirmed). Results: data/research.json. Add or remove tasks freely.",
  "everyDays": 28,
  "tasks": [
   {
@@ -62,6 +62,12 @@
    "hosts": ["blog.cloudflare.com", "radar.cloudflare.com", "cloudflare.com"],
    "urls": ["https://blog.cloudflare.com/pq-2024/", "https://blog.cloudflare.com/radar-2024-year-in-review/", "https://blog.cloudflare.com/pq-2025/", "https://blog.cloudflare.com/post-quantum-zero-trust/"],
    "search": "Cloudflare share of human HTTPS traffic using post-quantum key agreement, latest figure"
+  },
+  {
+   "id": "ransom-volume", "kind": "volume", "company": "Unit 42", "what": "ransomware and extortion leak-site posts (victims named publicly)",
+   "hosts": ["unit42.paloaltonetworks.com", "paloaltonetworks.com"],
+   "urls": ["https://unit42.paloaltonetworks.com/2024-ransomware-retrospective/", "https://unit42.paloaltonetworks.com/ransomware-and-extortion-report-2024/"],
+   "search": "Unit 42 ransomware leak site posts per year 2024 2025 (number of victims posted on leak sites)"
   }
  ]
 }

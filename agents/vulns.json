@@ -1,5 +1,5 @@
 {
- "_readme": "What the weekly check for new vulnerabilities reads (scripts/vulns-new.mjs, no AI, no cost). NVD: the official US vulnerability database's data service, asked for records changed in the last lookbackDays with one of these weaknesses (CWE), each mapped to a category of the Threats chart (data/cat-meta.json); only records scored at least minScore (CVSS) and published within keepDays are taken; the page shows those found in the last showDays (the first real week found about 50 scored 7 or more, 12 scored 9 or more, so 9 keeps the chart readable). KEV: CISA's catalogue of vulnerabilities known to be exploited; entries added in the last lookbackDays with one of these weaknesses, or whose description matches 'match', are kept whatever their score. Add or remove weaknesses freely. A KEV entry with none of the weaknesses takes its category from matchCat (first match), else 'proto'. Kept for good (keepForever, Stuart 4 Dec 2026): any record scored at least foreverScore, and every KEV entry; they stay on the Threats chart as ordinary points, ringed as new for showDays. Others drop off after keepDays.",
+ "_readme": "What the weekly check for new vulnerabilities reads (scripts/vulns-new.mjs, no AI, no cost). NVD: the official US vulnerability database's data service, asked for records changed in the last lookbackDays with one of these weaknesses (CWE), each mapped to a category of the Threats chart (data/cat-meta.json); only records scored at least minScore (CVSS) and published within keepDays are taken; the page shows those found in the last showDays (the first real week found about 50 scored 7 or more, 12 scored 9 or more, so 9 keeps the chart readable). KEV: CISA's catalogue of vulnerabilities known to be exploited; entries added in the last lookbackDays with one of these weaknesses, or whose description matches 'match', are kept whatever their score. Add or remove weaknesses freely. A KEV entry with none of the weaknesses takes its category from matchCat (first match), else 'proto'. Kept for good (keepForever, Stuart 4 Dec 2026): any record scored at least foreverScore, and every KEV entry; they stay on the Threats chart as ordinary points, ringed as new for showDays. Others drop off after keepDays. Records that name no product get one from their own first sentence, plus nameSuffix for their category (so the chart and list never show a bare CVE number when the record names a product).",
  "nvd": "https://services.nvd.nist.gov/rest/json/cves/2.0",
  "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
  "lookbackDays": 8,
@@ -35,5 +35,9 @@
  },
  "showDays": 30,
  "foreverScore": 9,
- "keepForever": true
+ "keepForever": true,
+ "nameSuffix": {
+  "proto": "crypto flaw",
+  "pki": "certificate flaw"
+ }
 }

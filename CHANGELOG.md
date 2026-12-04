@@ -3,6 +3,23 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.6.0: the Threats tab reviewed
+- **Key next to the chart.** The category chips (now small: a dimmed, dashed chip with "+" is hidden), the New
+  this month and year filters, and the hint sit in one row right above the landscape, so they are seen with it.
+- **Order and layout.** A plain sentence on why this matters for Q-Day, then the tiles, then the landscape with its
+  flaws strip; the "Latest cryptographic threats" feed now sits beside the monthly chart (no empty column).
+- **One list instead of card grids.** "Every flaw and attack, as a list (n)" is closed at first; sort by newest,
+  highest score or name. A row (or a point on the chart) opens the side panel with the description, what it
+  affects, the fix, the source and, for attacks, the target, attribution and how to prevent it. "Show in the list"
+  opens the list at that row. Records held back say so instead of showing "Removed…".
+- **Phones:** a taller chart with larger text; the famous flaws and attacks are labelled again, and labels move
+  round markers instead of hiding. One tap opens a point (the double-tap instruction is gone).
+- **Names, not numbers.** New records that name no product in their configuration get a name from their own first
+  sentence ("Certifi certificate flaw", "Canonical pylxd certificate flaw"); the weekly run renames old ones too.
+- **Ransomware volume.** Only two years (2022, 2023) have a checked source, so the layer's chip is hidden until three
+  do. A new research task (`ransom-volume`, Unit 42's own pages) looks for the missing years with the usual checks;
+  the workflow's research mode takes an `only` input to run one task.
+
 ## 2026-12-04 — Version 5.5.0: research through the weekly run (Stage 4)
 - **New `scripts/research.mjs`** (tasks and lead pages in `agents/research.json`, prompts `research*.md`): reads
   official and company pages, Claude finds the items with a quote, the script checks every quote word for word and

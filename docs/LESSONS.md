@@ -118,3 +118,9 @@
     (£0.80) was not published because a check expected exactly two Trends charts; with research data there are four.
     Checks on things data can add say "at least". Its results were kept as an artifact, which this sandbox cannot
     download, so it was run again.
+46. **A legend below the fold is a lost legend** (4 Dec 2026). Stuart thought the Threats key had gone: it was under
+    the chart, off screen on his 950px-high window. Keys and filters go *above* the chart they control, and the rig
+    checks that the key's bottom is above the chart's top.
+47. **Don't show a layer whose data is mostly withdrawn** (4 Dec 2026). Five of seven ransomware years had no checked
+    source and were withdrawn, leaving a layer of two dots that looked broken. A layer now needs three checked years
+    to be offered at all; the weekly research looks for the rest.

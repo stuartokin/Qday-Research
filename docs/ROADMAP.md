@@ -3,6 +3,9 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: **5.6.0**: Threats review (key above the chart, tiles first, one sortable list opening the side
+  panel, taller phone chart, labels back, Q-Day sentence, product names for new records, ransomware layer only with
+  three checked years plus a research task to find them).
 - 2026-12-04: **5.5.0** (Stage 4 code): research through the weekly run; new countries join the Plan race,
   promised vs delivered and post-quantum traffic on Trends, once checked data arrives (first run dispatched by hand).
 - 2026-12-04: **5.4.0** (Stage 3): serious flaws kept for good with a "new" ring; New this month and year filters;
@@ -55,6 +58,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
+- **Threats (5.6.0, 4 Dec 2026):** the seven review fixes are in. The ransomware layer appears by itself once the
+  `ransom-volume` research task confirms a third year (first run dispatched 4 Dec 2026).
 - **Stage 4 results (first research run, 4 Dec 2026, £0.88 after a £0.80 run that failed one page test):** France
   (2027, 2030) and Singapore (2027, 2031, 2035) joined the Plan race. Canada found only its 2035 milestone and
   Germany only 2030 milestones (two different years are needed), Japan found nothing (no lead page) and India's PDF

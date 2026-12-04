@@ -531,7 +531,8 @@ body.noscroll{overflow:hidden}
 .catchip{border-style:dashed}
 .catchip[aria-pressed=true]{border-style:solid}
 @media(hover:hover){.catchip:hover{border-color:var(--defence);color:var(--defence)}}
-.catchip.off{opacity:.38;text-decoration:line-through}
+.catchip.off{opacity:.62;border-style:dashed}
+.catchip.off::before{content:'+';margin-right:-2px;font-weight:700;color:var(--defence-2)}
 /* keyboard focus on interactive svg + controls */
 svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px;border-radius:3px}
 .sechead:focus-visible,.disc:focus-visible,.catchip:focus-visible,.tab:focus-visible,.ibtn:focus-visible{outline:2px solid var(--defence);outline-offset:2px}
@@ -1068,16 +1069,19 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     <div class="chart ai5" id="threatFeed"></div>
     <div class="chart">
       <h3>Threat landscape</h3>
-      <p class="csub">Year × severity · ● vulnerability (size ∝ CVSS) · ◆ attack (size ∝ impact) · tap a marker · double-tap to open its card · ransomware layer starts hidden — enable it with the chips below</p>
+      <p class="csub">Year × severity · ● vulnerability (size ∝ CVSS) · ◆ attack (size ∝ impact) · tap a point for its detail · ransomware starts hidden: switch it on in the key above</p>
       <svg id="chartVuln" viewBox="0 0 540 340" role="img" aria-label="Scatter plot of major cryptographic, certificate and component vulnerabilities plotted by year and CVSS severity, coloured and clustered by category."></svg>
       <div class="catfilter" id="catFilter"></div>
       <p class="cathint">Tap a category to show or hide it — dimmed chips are hidden from the chart and cards.</p>
     </div>
+    <details class="thlist" id="thList"><summary><span id="thListLbl">Every flaw and attack, as a list</span></summary>
+    <div class="thsort" id="thSort"></div>
     <div class="vhead" style="margin-top:22px"><span class="lab">Critical vulnerabilities</span></div>
     <div class="grid-auto vulns" id="vulnList"></div>
     <div class="vhead" style="margin-top:24px"><span class="lab">Attacks that abused them</span></div>
     <p class="thead-lead">Documented, attributed incidents where cryptographic keys, certificates or trust were the pivot. Dollar losses are frequently undisclosed, so impact is shown by verified scale — victims, records and scope — not invented figures.</p>
     <div class="grid-auto attacks" id="attackList"></div>
+    </details>
     <p class="minifoot" style="text-align:left" data-t="p-29"></p>
     <p class="minifoot verfoot"></p>
   </section>

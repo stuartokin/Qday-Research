@@ -123,6 +123,22 @@ The AIs are asked for the same format (RULES.md rule 11).
   (only when `research.tasks` has data); `rsItem` builds the side-panel items.
 - Mode `research` in the workflow runs every task (`--all`) at the budget given; the full run does those due.
 
+### Version 5.6.0: the Threats tab after review
+- **Order** (`dashThreats`): `#dash-threats` (plain sentence `thWhy` + tiles), then the landscape `.chart`, then
+  `#thPair` (`dThMonth` card + `#threatFeed`, two columns from 1000px). `#thKey` is inserted *before* `#chartVuln`
+  and holds `#catFilter`, `#thCtl` and the hint; `#dThYear` goes after the svg.
+- **List** (`index.html` `<details id="thList">`): wraps the vulnerability and attack lists; rows carry
+  `data-t="v|a" data-i` (index into `vulns`/`attacks`) and open the side panel (`thRow` → `focusThreatCard`, the
+  dash.js version; its "Show in the list" calls the app.js original, which opens the list at the row). Sort:
+  `thSort` (`year|score|name`), `thSorted`, `setThSort`; the count `thListCount` (`thListSum`).
+- **Chart** (`drawVulnCluster`): on phones (<700px) the viewBox is 540×600 with larger text; labels carry a priority
+  (`data-p`) and `dashDeclutter` tries above, below, right, left of the marker before hiding one. Names that are a
+  bare CVE number get no label.
+- **Ransomware volume**: `ransomVol()` = `ransomVolume` (checked) plus `research.tasks['ransom-volume'].items`;
+  `volOk()` needs three years, otherwise the chip is hidden and nothing is drawn.
+- **Names** (`scripts/vulns-new.mjs`): `productFromDesc` and `friendlyName` (suffix per category from
+  `nameSuffix` in `agents/vulns.json`); `merge` renames old records every week.
+
 ### Version 5.4.0: flaws kept, filters, reported attacks, score age, share image
 - **Flaws** (`scripts/vulns-new.mjs`): `forever(v,cfg)` = KEV or CVSS ≥ `foreverScore`; `merge` keeps those
   (`kept: true`), others drop after `keepDays`/`maxItems`. On the page (`mergeNewVulns`) every record is `isRec`,

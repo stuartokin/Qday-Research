@@ -37,6 +37,27 @@ export function products(cve, max = 3) {
   return [...names].slice(0, max);
 }
 
+// A plain product name from the record's own first sentence, when it names none in its configurations (pure; tested).
+// "Vulnerability in the Oracle Java SE, …" → Oracle Java SE; "Certifi is a curated …" → Certifi;
+// "… in the redis of Synology MailPlus Server before …" → Synology MailPlus Server; "react-native-pure-jwt before …".
+export function productFromDesc(desc) {
+  const d = String(desc || '').trim(), ok = x => x && x.length <= 50 && x.split(/\s+/).length <= 7 && !/^(a|an|the|improper|use|in|when|if)\b/i.test(x);
+  const tries = [
+    /^Vulnerability in the (.+?)(?:,| product\b)/,
+    /^(.+?) (?:is|are) (?:a|an|the) /,
+    / in (?:the )?(?:\w+ of )?([A-Z][\w.\- ]+?) (?:before|prior to|versions?|through|allows)\b/,
+    /^(.+?)(?:,| before\b| prior to\b| versions?\b| through\b| contains\b| allows\b)/,
+  ];
+  for (const re of tries) { const m = d.match(re), x = m && m[1].trim(); if (ok(x)) return x; }
+  return null;
+}
+// The name shown on the chart and in the list: never a bare CVE number if the record names a product (pure; tested)
+export function friendlyName(v, cfg) {
+  if (v.name && v.name !== v.cve) return v.name;
+  const p = productFromDesc(v.quote || v.desc);
+  return p ? `${p} ${(cfg.nameSuffix || {})[v.cat] || ''}`.trim() : v.cve;
+}
+
 // One NVD record to an entry of the Threats chart, or null if it is not kept (pure; tested)
 export function fromNvd(cve, cfg, kev = null) {
   const cwes = cwesOf(cve);
@@ -48,7 +69,7 @@ export function fromNvd(cve, cfg, kev = null) {
   if (!desc) return null;
   const prods = products(cve);
   const date = String(cve.published || '').slice(0, 10);
-  return {
+  const v = {
     name: kev ? `${kev.vendorProject} ${kev.product}` : prods[0] ? prods[0] : cve.id,
     cve: cve.id, year: +date.slice(0, 4), date, cvss: s, cat, cwes,
     affects: kev ? `${kev.vendorProject} ${kev.product}` : prods.join('; ') || 'See the record',
@@ -56,6 +77,7 @@ export function fromNvd(cve, cfg, kev = null) {
     fix: kev?.requiredAction ? clip(kev.requiredAction, 300) : '',
     url: nvdPage(cve.id), src: kev ? 'CISA KEV and NVD' : 'NVD', kev: !!kev, kevAdded: kev?.dateAdded || null,
   };
+  return { ...v, name: friendlyName(v, cfg) };
 }
 export function catByText(text, cfg) {
   for (const [cat, re] of Object.entries(cfg.matchCat || {})) if (new RegExp(re, 'i').test(text)) return cat;
@@ -76,7 +98,7 @@ export function merge(old, found, today, cfg) {
   for (const v of found) by.set(v.cve, { ...by.get(v.cve), ...v, found: by.get(v.cve)?.found || today });
   const keepFrom = new Date(Date.parse(today) - cfg.keepDays * 864e5).toISOString().slice(0, 10);
   const newest = (a, b) => (b.kevAdded || b.date).localeCompare(a.kevAdded || a.date);
-  const all = [...by.values()], keep = all.filter(v => forever(v, cfg)).map(v => ({ ...v, kept: true }));
+  const all = [...by.values()].map(v => ({ ...v, name: friendlyName(v, cfg) })), keep = all.filter(v => forever(v, cfg)).map(v => ({ ...v, kept: true }));
   const rest = all.filter(v => !forever(v, cfg) && (v.kevAdded || v.date) >= keepFrom).sort(newest).slice(0, cfg.maxItems);
   return [...keep, ...rest].sort(newest);
 }
