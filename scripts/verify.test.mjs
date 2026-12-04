@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkItem, checkPoint, norm, numbersIn } from './verify.mjs';
-import { parseFeed, htmlToText } from './text.mjs';
+import { parseFeed, htmlToText, pageDate, textDate } from './text.mjs';
 
 const doc = { id: 'd1', url: 'https://example.org/p', text: 'We estimate that RSA-2048 could be factored with fewer than 1 million noisy qubits in under a week. The authors’ earlier 2019 estimate was 20 million.' };
 const docs = new Map([['d1', doc]]);
@@ -58,4 +58,13 @@ test('a Trends data point: number in the quote, year in the quote or the documen
   assert.match(it({ series: 'qubits-built', target: 'other', year: 'soon', qubits: '1,121' }).reason, /not a year/);
   assert.equal(it({ series: 'qubits-built', target: 'other', year: '2023', qubits: '1,121' }, 'Condor, shown in 2023, has 1,121 qubits.').point.qubits, 1121);
   assert.match(it({ series: 'qubits-built', target: 'other', year: '2023', qubits: '1 billion' }, 'In 2023 it had 1 million qubits.').reason, /billion/);
+});
+
+test('a page\'s own date: meta tags, structured data, arXiv and ePrint text', () => {
+  assert.equal(pageDate('<meta property="article:published_time" content="2026-09-10T08:00:00Z">'), '2026-09-10');
+  assert.equal(pageDate('<script type="application/ld+json">{"datePublished": "2026-10-02"}</script>'), '2026-10-02');
+  assert.equal(pageDate('<time class="published" datetime="2026-11-05">5 Nov</time>'), '2026-11-05');
+  assert.equal(pageDate('<p>nothing</p>'), null);
+  assert.equal(textDate('Title [Submitted on 12 Aug 2026 (v1)]'), '2026-08-12');
+  assert.equal(textDate('Last updated: 2026-11-17'), '2026-11-17');
 });

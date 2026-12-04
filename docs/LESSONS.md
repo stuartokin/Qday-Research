@@ -68,3 +68,8 @@
 26. **Draw SVG to the width it is shown at** (4 Dec 2026). A fixed viewBox shrinks text to nothing on the folded
     Fold; the timeline reads its container's width, switches to short labels under 600 px, and the test checks every
     label's box sits inside the picture on every device and scenario.
+27. **Don't make the AI sure of a date the script can read** (4 Dec 2026). The first deep search asked Claude for each
+    page's exact day and to give none rather than pages outside the dates; six of eight topics came back empty. The
+    page usually states its own date (meta tags, structured data, arXiv's "Submitted on"); read it there.
+28. **Let the browser's British dates go** (4 Dec 2026). `toLocaleDateString('en-GB', {month:'short'})` writes
+    "Sept"; Stuart wants "Sep". Format dates by hand (`next/dates.js`).

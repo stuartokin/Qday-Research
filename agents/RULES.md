@@ -23,3 +23,5 @@ Quantum Observatory's `agents/_decisions.md`.
    quote and figures in the source), "partly confirmed" or "UNCONFIRMED". Do not rest an opinion on unconfirmed
    evidence alone; if you use it, say it is unconfirmed.
 10. **Personal capacity.** Never mention the site owner's employer or job.
+11. **Dates:** write them as 8 Jan 2034, or Jan 2034 when there is no day (never 2034-01-08, 2034-01, January 8,
+    2034 or 08/01/2034). Quotes are the exception: they are copied exactly. Fields that ask for YYYY-MM-DD keep it.

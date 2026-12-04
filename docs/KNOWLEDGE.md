@@ -81,12 +81,23 @@ the quote or is the document's year; the second AI must agree (`point_ok`). The 
 draws signals with a point as diamonds (required ones only for the chosen target) and lists estimate, hardware,
 survey and attack signals first in "What's changed"; Plan lists deadline signals since `newSince` in `#planNew`.
 
+### Dates
+
+Every date on the page reads "8 Jan 2034" or "Jan 2034". `next/dates.js` (loaded before everything else):
+`fmtDay`, `fmtMonth`, `niceDateStr` (rewrites 2034-01-08, 2034-01, January 8, 2034, 8th January 2034, January
+2034 and "Sept") and `niceDates(root)`, which `app.js` runs on the page at start and on everything added later (a
+MutationObserver). It leaves alone `q`, `blockquote`, `a`, `code` and `[data-verbatim]`: quotes checked word for word
+and source titles stay exactly as published. Model names such as gpt-5-2025-08-07 are not dates and are untouched.
+The AIs are asked for the same format (RULES.md rule 11).
+
 ### The deep search (mode `deep`, by hand)
 
 `node scripts/weekly.mjs --deep --budget=5 [--since=YYYY-MM-DD]`, or the workflow's mode `deep` with its budget
 and since inputs. Instead of the feeds and the weekly threat search, `deepSearch` (scripts/threat-search.mjs) runs
-one Claude web search per topic in `agents/deep.json` (prompt `agents/prompts/deep-search.md`), reads up to
-`maxPages` pages per topic dated since the date given, and the weekly pipeline does the rest (extraction with
+one Claude web search per topic in `agents/deep.json` (prompt `agents/prompts/deep-search.md`; up to `deep.maxUses`
+searches each, `agents/models.json`), reads up to `maxPages` pages per topic and dates each by what the page itself
+states (`pageDate`/`textDate` in scripts/text.mjs; Claude's date only when the page states none), keeping those since
+the date given, and the weekly pipeline does the rest (extraction with
 data points, word-for-word checks, second opinion, the clock, verdicts, Stack always, takeaways). Signals keep the
 pages' own dates. The run is logged with `job: 'deep'`, so the Monday run's "since" is unaffected. Spend: at most
 the budget, and never past the month's cap (the meter's cap is the lower of the two).

@@ -50,7 +50,8 @@ const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
   c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style])').forEach(x => x.remove());
-  return c.innerText.replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
+  // dates are written "8 Jan 2034" on the new page; the live page's dates are compared after the same tidy-up
+  return niceDateStr(c.innerText).replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
 
 (async () => {
@@ -77,6 +78,7 @@ const tabText = page => page.evaluate(() => {
       await page.goto(base + p); await page.waitForFunction(() => typeof window.showView === 'function', null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(600);
       await page.evaluate(() => { if (window.closeWelcome) closeWelcome(); });
+      if ((await page.evaluate(() => typeof window.niceDateStr)) !== 'function') await page.addScriptTag({ path: path.join(ROOT, 'next', 'dates.js') });
       T(dev.name, p, 'page starts', await page.evaluate(() => typeof window.showView === 'function'));
       for (const t of TABS) {
         await page.evaluate(t => showView(t), t); await page.waitForTimeout(500);
@@ -86,10 +88,17 @@ const tabText = page => page.evaluate(() => {
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         T(dev.name, p, `${t} not wider than the screen`, wide <= 1, `${wide}px`);
         (texts[`${dev.name} ${t}`] ||= {})[p] = await tabText(page);
+        if (p !== '/') {   // every date reads "8 Jan 2034" or "Jan 2034" (quotes, source titles and model names stay exact)
+          const odd = await page.evaluate(() => { const out = [], w = document.createTreeWalker(document.querySelector('.view.active'), NodeFilter.SHOW_TEXT);
+            const r = /\b\d{4}-\d{2}(-\d{2})?\b|\bSept\b|\b(January|February|March|April|June|July|August|September|October|November|December)\s+(\d{1,2},\s*)?\d{4}/;
+            for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('q,blockquote,a,code,script,style')) continue;
+              const m = n.nodeValue.replace(/gpt-[\w.-]+|claude-[\w.-]+/g, '').match(r); if (m) out.push(m[0]); } return out; });
+          T(dev.name, p, `${t} dates read like 8 Jan 2034`, odd.length === 0, odd.slice(0, 4).join(' | '));
+        }
       }
       // the drawer panes (menu → glossary, sources, methodology …) read the data too
       for (const k of await page.evaluate(() => Object.keys(panes))) {
-        const txt = await page.evaluate(k => { open_(k); const b = document.getElementById('paneBody').cloneNode(true); b.querySelectorAll('.chk, .chksum, .ai5, .chkm, .srcrow').forEach(x => x.remove()); document.body.appendChild(b); const t = b.innerText.replace(/\s+/g, ' ').trim(); b.remove(); close_(); return t; }, k);
+        const txt = await page.evaluate(k => { open_(k); const b = document.getElementById('paneBody').cloneNode(true); b.querySelectorAll('.chk, .chksum, .ai5, .chkm, .srcrow').forEach(x => x.remove()); document.body.appendChild(b); const t = niceDateStr(b.innerText).replace(/\s+/g, ' ').trim(); b.remove(); close_(); return t; }, k);
         T(dev.name, p, `pane ${k} opens`, txt.length > 20, txt.slice(0, 60));
         (texts[`${dev.name} pane:${k}`] ||= {})[p] = txt;
       }

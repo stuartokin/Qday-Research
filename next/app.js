@@ -7,7 +7,7 @@ let planCharted=false;
 
 /* ============================ HELPERS ============================ */
 const $=id=>document.getElementById(id);
-const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const fmt=d=>fmtDay(d);   // "8 Jan 2034" (next/dates.js)
 const daysTo=d=>Math.max(0,Math.ceil((new Date(d)-new Date())/864e5));
 const cssvar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const nowYear=()=>new Date().getFullYear();
@@ -20,7 +20,7 @@ model.scenarios=Object.fromEntries(Object.entries(AXES).map(([k,a])=>[k,{label:c
 const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?escH(u):'#';
 function monthsBetween(a,b){const[ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return(by-ay)*12+(bm-am);}
-function fmtYM(s){const[y,m]=s.split('-');return new Date(Date.UTC(+y,+m-1,1)).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});}
+function fmtYM(s){const[y,m]=String(s).split('-');return fmtMonth(Date.UTC(+y,(+m||1)-1,1));}
 const DIR={closer:'Closer',further:'Further',none:'No change',disputed:'AIs disagree'};
 // Source checks (data/claims.json, scripts/sources-check.mjs): a badge per claim, the checked quote when there is one
 const CLAIMS=new Map(((window.claims&&claims.claims)||[]).map(c=>[c.id,c]));
@@ -1013,6 +1013,9 @@ function drawCycle(){const svg=$('cycleSvg');if(!svg)return;svg.innerHTML='';
 
 mergeNewVulns();buildTakeaways();buildMotion();buildScenario();buildStack();buildNodes();buildRegs();buildChangelog();buildCatFilter();buildVulns();buildAttacks();buildVendFilter();loadAns();
 document.querySelectorAll('[data-checked]').forEach(x=>x.textContent=CHECKED);
+// Every date on the page reads "8 Jan 2034" or "Jan 2034", whoever wrote it (quotes and source titles stay exact)
+niceDates(document.body);
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)niceDates(n);else if(n.nodeType===3&&n.parentElement)niceDates(n.parentElement);}}).observe(document.body,{childList:true,subtree:true});
 // The version and the weekly run's last date, at the foot of every tab; "How this works" in the menu
 function setFooters(last){const v=TX('appVersion'),d=last?fmt(last):'';
   document.querySelectorAll('.verfoot').forEach(x=>x.textContent=fillTX(d?'footVersion':'footVersionNoRun',{v,d}));}

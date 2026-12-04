@@ -73,5 +73,13 @@
   "maxPages": 8,
   "shareOfBudget": 1,
   "_note": "The weekly threat search (scripts/threat-search.mjs) in the weekly run: one Claude (the search model above) web search for the past week's threats to public-key cryptography; the pages it finds join the week's reading and go through the same checks. About £0.10 to £0.30 a week (estimate, 3 Dec 2026); counted in the weekly run's cost and capped by the month's cap."
+ },
+ "deep": {
+  "maxUses": 10,
+  "maxTokens": 6000,
+  "worstInTok": 150000,
+  "maxPages": 8,
+  "shareOfBudget": 1,
+  "_note": "The deep search (mode 'deep', by hand; scripts/threat-search.mjs deepSearch): one Claude (the search model above) web search per topic in agents/deep.json, up to maxUses searches each. The first run (4 Dec 2026, 5 searches a topic, Claude asked for exact dates) found pages for only 2 of 8 topics; now 10 searches, and the date comes from the page itself. Capped by the run's budget and the month's cap."
  }
 }

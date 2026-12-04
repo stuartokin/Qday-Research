@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-04: Version 4.0.1: dates as "8 Jan 2034" everywhere; deep search fixed (page dates, 10 searches, 12
+  topics) and run again; Stack bracketed ids accepted.
 - 2026-12-04: Version 4.0.0 of `/next/`: Clocks timeline with animation and Mosca on it; version footer; "How this
   works" in the menu; Trends new points and "What's changed" from the weekly run; Plan "Deadline changes since July";
   deep search mode; tablet and Fold in the page tests.
@@ -54,6 +56,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-04 (Stuart): dates always "8 Jan 2034" or "Jan 2034". Fix the deep search and run it again (about
+  £3–4). UI ideas (plainer text, details behind ⓘ, charts that move with the current year) as proposals first.
 - 2026-12-04 (Stuart): build all five (Clocks, version 4.0 and footer, How this works in the menu, Trends points and
   What's changed, Plan deadline list), a deep search started by hand, the clock animation and more weight on Mosca;
   optimised for laptop, phone, tablet and the Fold.
@@ -69,4 +73,6 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
+- UI proposals sent 4 Dec 2026: a plain sentence per section with details behind ⓘ, different layouts per
+  device, and every chart's years following today's date (the Threats chart stops at an earlier year).
 - Nothing at present.

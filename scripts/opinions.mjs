@@ -99,6 +99,8 @@ export function checkStack(json, { names, signalIds, prev, maxStep }) {
   const ok = [], held = [];
   for (const n of names) {
     const c = (json.components || []).find(x => x.name === n);
+    // An AI sometimes writes an id as "[sig-…]": the id is what counts
+    if (c) c.signals = (c.signals || []).map(x => String(x).replace(/^[\s[("']+|[\s\])"']+$/g, ''));
     const p = prev?.components.find(x => x.name === n);
     if (!c) { held.push(`${n}: no answer`); if (p) ok.push({ ...p, held: true }); continue; }
     if (!Number.isInteger(c.gauge) || c.gauge < 0 || c.gauge > 100) held.push(`${n}: gauge ${c.gauge} is not 0 to 100`);

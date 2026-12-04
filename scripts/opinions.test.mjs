@@ -79,3 +79,8 @@ test('checkStack keeps the last view for a part an AI left out', () => {
   const r = checkStack({ components: [] }, { names: ['A'], signalIds: new Set(), prev: { components: [{ name: 'A', gauge: 5 }] }, maxStep: 10 });
   assert.equal(r.components[0].gauge, 5); assert.ok(r.components[0].held);
 });
+
+test('checkStack accepts an evidence id written in square brackets', () => {
+  const r = checkStack({ components: [{ name: 'A', gauge: 40, why: 'w', signals: ['[sig-1]', ' sig-2 '] }] }, { names: ['A'], signalIds: new Set(['sig-1', 'sig-2']), prev: null, maxStep: 10 });
+  assert.equal(r.held.length, 0); assert.deepEqual(r.components[0].signals, ['sig-1', 'sig-2']);
+});

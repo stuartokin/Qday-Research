@@ -38,3 +38,11 @@ test('deep search: one search per topic, dated pages since the date given, no pa
   assert.deepEqual(d.map(x => x.url), ['https://eprint.iacr.org/2026/9']);
   assert.equal(d[0].date, '2026-08-01'); assert.match(d[0].from, /deep search, trends/);
 });
+
+test('deep search dates a page by what the page says, and drops pages with no date', async () => {
+  const read2 = async u => ({ ok: true, title: 'T', text, date: /dated/.test(u) ? '2026-09-10' : /old/.test(u) ? '2025-01-01' : null });
+  const answer = { pages: [page({ url: 'https://a.example.org/dated', date: '' }), page({ url: 'https://a.example.org/old', date: '2026-09-01' }),
+    page({ url: 'https://a.example.org/none', date: '' }), page({ url: 'https://a.example.org/ai-only', date: '2026-08-02' })] };
+  const d = await threatDocs({ answer, since: '2026-07-16', today: '2026-12-04', read: read2, pageDates: true });
+  assert.deepEqual(d.map(x => [x.url.split('/').pop(), x.date]), [['dated', '2026-09-10'], ['ai-only', '2026-08-02']]);
+});

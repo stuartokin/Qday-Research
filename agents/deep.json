@@ -1,15 +1,55 @@
 {
- "_readme": "The deep search (mode 'deep' of the weekly run, started by hand): one Claude web search per topic below, for pages published since the date given (default since), each topic's pages going through the same reading, word-for-word checks and second opinion as the weekly run, keeping their real dates. Then the Stack view, the clock and the takeaways are redone. maxPages: most pages read per topic. Add, remove or reword topics freely; 'section' is only a label for the log.",
+ "_readme": "The deep search (mode 'deep' of the weekly run, started by hand): one Claude web search per topic below, for pages published since the date given (default since), each topic's pages going through the same reading, word-for-word checks and second opinion as the weekly run, keeping their real dates. Then the Stack view, the clock and the takeaways are redone. maxPages: most pages read per topic. Searches per topic: \"deep\" in agents/models.json. Threats from 16 Jul 2026 were covered by the first run (4 Dec 2026), so one threats topic remains. Add, remove or reword topics freely; 'section' is only a label for the log.",
  "since": "2026-07-16",
  "maxPages": 6,
  "topics": [
-  { "section": "trends", "find": "new published estimates of the number of physical qubits, or the time, needed to break RSA-2048 or 256-bit elliptic-curve cryptography with a quantum computer (papers on arXiv or IACR ePrint, and the researchers' own pages)" },
-  { "section": "trends", "find": "quantum computers that have actually demonstrated new records: physical qubit counts, logical qubits, error rates below threshold, error-corrected operations (the company's or lab's own announcement or paper, not roadmaps alone)" },
-  { "section": "trends", "find": "surveys or reports of expert opinion on when a cryptographically relevant quantum computer could exist (e.g. the Global Risk Institute's Quantum Threat Timeline report)" },
-  { "section": "stack", "find": "progress on the parts of a fault-tolerant quantum computer: quantum error correction, magic-state distillation, decoders, cryogenics and control electronics, qubit fabrication and interconnects, published roadmaps with dates" },
-  { "section": "plan", "find": "government or standards-body deadlines and guidance for migrating to post-quantum cryptography, new or changed (NCSC, NIST, CISA, NSA CNSA 2.0, the EU roadmap, ENISA, BSI, ANSSI, ASD, Canada, Japan, Singapore and others), and regulators' requirements for finance or critical infrastructure" },
-  { "section": "plan", "find": "standards for post-quantum cryptography published or updated: NIST FIPS and SPs (including HQC), IETF RFCs and drafts for ML-KEM in TLS and certificates, ETSI and ISO work" },
-  { "section": "threats", "find": "attacks on post-quantum algorithms or their implementations (ML-KEM, ML-DSA, SLH-DSA, Falcon, HQC), including side channels, and classical breaks or weakening of RSA or elliptic-curve cryptography" },
-  { "section": "threats", "find": "official warnings about harvest-now-decrypt-later, and evidence of encrypted data being collected for later decryption" }
+  {
+   "section": "trends",
+   "find": "new research papers (arXiv, IACR ePrint, journals) estimating the physical qubits or run time needed to break RSA-2048 with a quantum computer"
+  },
+  {
+   "section": "trends",
+   "find": "new research papers estimating the qubits or time needed to break elliptic-curve cryptography (ECC-256, ECDSA, secp256k1) with a quantum computer"
+  },
+  {
+   "section": "trends",
+   "find": "quantum computers that have demonstrated new physical qubit counts (company or lab announcements and papers, not plans)"
+  },
+  {
+   "section": "trends",
+   "find": "demonstrations of logical qubits, error rates below the error-correction threshold, or error-corrected operations (the lab's or company's own paper or announcement)"
+  },
+  {
+   "section": "trends",
+   "find": "surveys or reports of expert opinion on when a cryptographically relevant quantum computer could exist (e.g. the Global Risk Institute's Quantum Threat Timeline report)"
+  },
+  {
+   "section": "stack",
+   "find": "progress on the hardware needed for a fault-tolerant quantum computer: real-time decoders, magic-state distillation or cultivation, cryogenics and control electronics, qubit interconnects, and published hardware roadmaps with dates"
+  },
+  {
+   "section": "plan",
+   "find": "UK, EU and European national guidance or deadlines for migrating to post-quantum cryptography (NCSC, the EU coordinated roadmap, ENISA, BSI, ANSSI, Netherlands)"
+  },
+  {
+   "section": "plan",
+   "find": "US guidance or deadlines for migrating to post-quantum cryptography (NIST, CISA, NSA CNSA 2.0, OMB, the White House, federal acquisition rules)"
+  },
+  {
+   "section": "plan",
+   "find": "Asia-Pacific and Canadian guidance or deadlines for migrating to post-quantum cryptography (Australia ASD, Canada, Japan, Singapore, South Korea, India)"
+  },
+  {
+   "section": "plan",
+   "find": "regulators' and industry bodies' post-quantum requirements for finance, payments, telecoms and critical infrastructure (e.g. Europol, BIS, G7 Cyber Expert Group, EBA, GSMA)"
+  },
+  {
+   "section": "plan",
+   "find": "post-quantum standards published or updated: NIST FIPS and special publications (including HQC and FIPS 206), IETF RFCs for ML-KEM in TLS and certificates, ETSI and ISO"
+  },
+  {
+   "section": "threats",
+   "find": "official warnings about harvest-now-decrypt-later, and evidence of encrypted data being collected for later decryption"
+  }
  ]
 }

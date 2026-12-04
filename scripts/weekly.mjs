@@ -204,6 +204,11 @@ export async function runWeek({ docs, data, ask, prompts, rulesCfg, today, log =
   return { signals, held, retry: [...retry], position, notes };
 }
 
+// Dates as the page writes them ("8 Jan 2034", "Jan 2034"), for text the AIs are given to write from
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const niceMonth = ym => { const [y, m] = String(ym).split('-'); return m ? `${MON[+m - 1]} ${y}` : String(ym); };
+export const niceDay = d => { const [y, m, dd] = String(d).split('-'); return dd ? `${+dd} ${MON[+m - 1]} ${y}` : niceMonth(d); };
+
 // What this month's runs have cost so far: every job counts toward the monthly cap (agents/models.json capGBP)
 export const monthSpent = (runs, month) => runs.filter(r => String(r.date).startsWith(month)).reduce((a, r) => a + (+r.costGBP || 0), 0);
 
@@ -254,7 +259,7 @@ async function main() {
   // The weekly threat search: pages it finds join this week's reading and go through the same checks
   const threatNotes = [];
   if (deep && !process.env.QDAY_DOCS) try {
-    const found = await deepSearch({ search: makeSearch({ ...cfg, search: { ...cfg.search, ...cfg.threats } }, meter), prompt: loadPrompts().deep, topics: deepCfg.topics,
+    const found = await deepSearch({ search: makeSearch({ ...cfg, search: { ...cfg.search, ...cfg.deep } }, meter), prompt: loadPrompts().deep, topics: deepCfg.topics,
       since, today: day, seen: data.watch.seen, have: docs.map(d => d.url), max: deepCfg.maxPages, log: m => { threatNotes.push(m); console.log(m); } });
     found.forEach(d => docs.push({ id: `d${docs.length + 1}`, ...d }));
   } catch (e) { if (!(e instanceof CapReached)) throw e; threatNotes.push(`Deep search stopped: ${e.message}`); }
@@ -291,8 +296,8 @@ async function main() {
     const pos = res.position || data.clock.positions.at(-1);
     const views = (stackRes.entry || data.stack.history.at(-1))?.models || [];
     const extra = [
-      { kind: 'clock', id: 'clock', text: `This site's Q-Day estimate (${pos.date}): earliest ${pos.earliest}, most likely ${pos.likely}, latest ${pos.latest}; first estimate ${data.clock.positions[0].likely}.`,
-        quote: `earliest ${pos.earliest}, most likely ${pos.likely}, latest ${pos.latest}; first estimate ${data.clock.positions[0].likely}`, url: null, title: 'This site\'s clock', date: pos.date },
+      { kind: 'clock', id: 'clock', text: `This site's Q-Day estimate (${niceDay(pos.date)}): earliest ${niceMonth(pos.earliest)}, most likely ${niceMonth(pos.likely)}, latest ${niceMonth(pos.latest)}; first estimate ${niceMonth(data.clock.positions[0].likely)}.`,
+        quote: `earliest ${niceMonth(pos.earliest)}, most likely ${niceMonth(pos.likely)}, latest ${niceMonth(pos.latest)}; first estimate ${niceMonth(data.clock.positions[0].likely)}`, url: null, title: 'This site\'s clock', date: pos.date },
       ...views.flatMap(m => m.components.map(c => ({ kind: 'stack', id: `stack:${m.provider}:${c.name}`, text: `${m.model}'s view of ${c.name}: ${c.gauge} out of 100. ${c.why}`, quote: `${c.name}: ${c.gauge} out of 100`, url: null, title: 'AI view (Stack)', date: day }))),
       ...Object.entries(data.verdicts.history).map(([k, h]) => [k, h.filter(x => x.agreed).at(-1)]).filter(([, v]) => v)
         .map(([k, v]) => ({ kind: 'verdict', id: `verdict:${k}`, text: `${k.split(':')[1]}: ${v.verdict} (${v.date}). ${v.summary}`, quote: v.source.quote, url: v.source.url, title: v.source.title, date: v.date })),

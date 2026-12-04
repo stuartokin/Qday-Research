@@ -1200,6 +1200,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 <div id="fsdim" hidden onclick="exitFS()"></div>
 <div class="tip" id="tip"></div>
 
+<script src="dates.js"></script>
 <script src="withdraw.js"></script>
 <script>
 /* Loads every data file named in data/manifest.json as a global of the same name, then starts app.js.
@@ -1213,7 +1214,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
     if (window.applyWithdrawn && window.claims) { const byFile = Object.fromEntries(m.files.map(f => [f.file, window[f.name]])); tagClaims(claims, byFile); window.WITHDRAWN = applyWithdrawn(claims, byFile); }
     // Sentences with figures live in data/text.json: fill every element marked data-t before the page starts
     document.querySelectorAll('[data-t]').forEach(e => { const t = window.TEXT && TEXT.html && TEXT.html[e.dataset.t]; if (t) e.innerHTML = t.html; });
-    const s = document.createElement('script'); s.src = 'app.js?v=' + (document.documentElement.dataset.ver || ''); document.body.appendChild(s);
+    const s = document.createElement('script'); s.src = 'app.js?v=' + ((window.TEXT && TEXT.strings && TEXT.strings.appVersion) || document.documentElement.dataset.ver || ''); document.body.appendChild(s);   // the version in the address: never an old cached copy
   } catch (e) {
     const b = document.createElement('p'); b.className = 'loadfail'; b.setAttribute('role', 'alert');
     b.textContent = 'The data for this page did not load. Please refresh; if it keeps happening, the page is being updated.';

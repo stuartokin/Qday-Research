@@ -31,7 +31,21 @@ export const titleOf = html => { const m = String(html).match(/<title[^>]*>([\s\
 export function pageDate(html) {
   const m = String(html).match(/<meta[^>]+(?:property|name|itemprop)=["'](?:article:published_time|citation_publication_date|citation_date|dc\.date|date|datePublished|og:published_time)["'][^>]*content=["']([^"']+)["']/i)
     || String(html).match(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:article:published_time|citation_publication_date|dc\.date)["']/i);
-  return m ? isoDay(m[1]) : null;
+  if (m) return isoDay(m[1]);
+  // Structured data ("datePublished": "…"), then a <time datetime> marked as the publication date
+  const j = String(html).match(/"datePublished"\s*:\s*"([^"]+)"/i);
+  if (j) return isoDay(j[1]);
+  const t = String(html).match(/<time[^>]+(?:itemprop=["']datePublished["']|class=["'][^"']*(?:published|pubdate|post-date)[^"']*["'])[^>]*datetime=["']([^"']+)["']/i)
+    || String(html).match(/<time[^>]+datetime=["']([^"']+)["'][^>]*(?:itemprop=["']datePublished["']|class=["'][^"']*(?:published|pubdate|post-date)[^"']*["'])/i);
+  return t ? isoDay(t[1]) : null;
+}
+
+// A date the text of a paper page states: arXiv's "[Submitted on 12 Aug 2026]", IACR ePrint's "Last updated: 2026-11-17"
+export function textDate(text) {
+  const a = String(text).match(/Submitted on (\d{1,2} [A-Z][a-z]{2} \d{4})/);
+  if (a) return isoDay(a[1] + ' UTC');
+  const e = String(text).match(/(?:Last updated|Date published|Published|Received)\s*:?\s*(\d{4}-\d{2}-\d{2})/i);
+  return e ? e[1] : null;
 }
 
 export function isoDay(s) {
@@ -103,5 +117,5 @@ export async function readSource(url, { timeoutMs = 45000 } = {}) {
   // Pages that are only a bot check or a script shell
   if (text.length < 200 || /verify you are human|enable javascript (and cookies )?to continue|attention required|access denied|checking your browser/i.test(text.slice(0, 2000)))
     throw new SourceError('blocked', 'the site showed a robot check or an empty page');
-  return { text, kind: 'html', title: titleOf(body) };
+  return { text, kind: 'html', title: titleOf(body), date: pageDate(body) || textDate(text) };
 }

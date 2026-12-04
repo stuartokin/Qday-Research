@@ -2,6 +2,15 @@
 
 Newest first. The live page shows its version in the reference pane ("Version 3.5"). The rebuild (`/next/`) shows "Version 4.0.x" at the foot of every tab and in the change log (`appVersion` in `data/text.json`; bump it on every release).
 
+## 2026-12-04 — Version 4.0.1 (`/next/`)
+- Dates everywhere read "8 Jan 2034" or "Jan 2034" (`next/dates.js`), including text written by the AIs and by
+  sources; quotes checked word for word and source titles stay exactly as published. Every AI prompt now asks for
+  that format (RULES.md rule 11). A page test checks every tab.
+- Deep search: 10 searches per topic (was 5), twelve narrower topics, and a page is dated by what the page itself
+  states (meta tags, structured data, arXiv and ePrint text) rather than Claude having to be sure of the day.
+- Stack: an AI writing an evidence id in square brackets no longer gets its view held back.
+- The page loads its code afresh whenever the version changes.
+
 ## 2026-12-04 — Version 4.0.0 of the rebuild (`/next/`; live page unchanged, still 3.5)
 - Clocks: a timeline answers the question first ("Most likely Q-Day: Jan 2038, 2.0 years after the NCSC deadline"):
   axis from today, Today and NCSC lines, the estimate range, the Q-Day marker (slides from the original date if the
