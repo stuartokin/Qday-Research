@@ -66,7 +66,7 @@
   {
    "id": "ransom-volume", "kind": "volume", "company": "Unit 42", "what": "ransomware and extortion leak-site posts (victims named publicly)",
    "hosts": ["unit42.paloaltonetworks.com", "paloaltonetworks.com"],
-   "urls": ["https://unit42.paloaltonetworks.com/2024-ransomware-retrospective/", "https://unit42.paloaltonetworks.com/ransomware-and-extortion-report-2024/"],
+   "urls": ["https://unit42.paloaltonetworks.com/unit-42-ransomware-leak-site-data-analysis-all-2023/"],
    "search": "Unit 42 ransomware leak site posts per year 2024 2025 (number of victims posted on leak sites)"
   }
  ]

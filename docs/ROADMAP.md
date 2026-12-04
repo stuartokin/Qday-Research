@@ -59,7 +59,10 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Next
 - **Threats (5.6.0, 4 Dec 2026):** the seven review fixes are in. The ransomware layer appears by itself once the
-  `ransom-volume` research task confirms a third year (first run dispatched 4 Dec 2026).
+  `ransom-volume` research task confirms a third year. First run (4 Dec 2026, £0.11) found nothing: the guessed lead
+  pages and the three Unit 42 pages its search found all came back as broken links. The lead is now the page that
+  confirmed 2022 and 2023; it retries monthly. A working Unit 42 page for 2024/2025, or another official source
+  allowed in its `hosts`, would fill the layer.
 - **Stage 4 results (first research run, 4 Dec 2026, £0.88 after a £0.80 run that failed one page test):** France
   (2027, 2030) and Singapore (2027, 2031, 2035) joined the Plan race. Canada found only its 2035 milestone and
   Germany only 2030 milestones (two different years are needed), Japan found nothing (no lead page) and India's PDF
