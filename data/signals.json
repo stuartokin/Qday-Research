@@ -57,6 +57,247 @@
    },
    "checked": "2026-12-03",
    "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261117-faec7930",
+   "date": "2026-11-17",
+   "direction": "none",
+   "kind": "attack",
+   "title": "Side-channel attack recovers HQC secret keys on a microcontroller",
+   "summary": "A preprint shows an end-to-end side-channel attack that recovers the HQC secret key; in the known-ciphertext setting it succeeded in all 200 trials using 1 000 000 traces. It targets one implementation, not the HQC algorithm's mathematical security.",
+   "why": "HQC is a NIST-selected post-quantum replacement, so weaknesses in its implementations affect migration plans.",
+   "source": {
+    "url": "https://eprint.iacr.org/2026/2914",
+    "title": "Recovering HQC Secret Key from Distance Spectrum using Side-Channel Attack",
+    "publisher": "deep search, threats (paper)",
+    "date": "2026-11-17",
+    "quote": "Most notably, in the more restrictive KCA setting, our approach recovers the secret key in all 200 trials using 1 000 000 traces, whereas the reconstruction algorithm from SSV26 fails to recover the key in any of the 200 trials, even with 1 300 000 traces."
+   },
+   "about": [
+    "pqc-hqc"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "Organisations adopting HQC will need hardened implementations; this does not break HQC itself or change when a quantum computer could arrive.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "This preprint shows end-to-end side‑channel key recovery on an HQC-1 microcontroller implementation, which is relevant to PQC deployment but does not change when a quantum computer could break RSA or ECC."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261016-9af6ec16",
+   "date": "2026-10-16",
+   "direction": "none",
+   "kind": "attack",
+   "title": "Laser fault attacks recover HQC and BIKE keys using valid ciphertexts",
+   "summary": "New fault injection attacks recover full keys at NIST Level 1, needing 17392 queries for HQC and approximately 3 million for BIKE. They need physical access to the device and do not break the schemes mathematically.",
+   "why": "Implementation attacks on post-quantum schemes shape how safely organisations can migrate away from RSA and elliptic curves.",
+   "source": {
+    "url": "https://eprint.iacr.org/2026/2492",
+    "title": "Exploring Fault Injection Attacks on HQC and BIKE Beyond Fujisaki-Okamoto Verification",
+    "publisher": "deep search, threats (paper)",
+    "date": "2026-10-16",
+    "quote": "The proposed attacks achieve full key recovery using only valid ciphertexts under NIST Level 1 parameters, requiring 17392 and approximately 3 million decapsulation queries for HQC and BIKE, respectively."
+   },
+   "about": [
+    "pqc-hqc"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "Hardware deployments of code-based post-quantum schemes need fault protection beyond the usual checks; this does not show the algorithms are broken.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The abstract reports experimentally validated laser fault-injection key-recovery attacks on HQC and BIKE using only valid ciphertexts, which is relevant to PQC deployment but does not change timelines for quantum attacks on RSA or elliptic curves."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261124-68be6a4e",
+   "date": "2026-11-24",
+   "direction": "none",
+   "kind": "attack",
+   "title": "First kleptographic key-generation backdoor shown for HQC",
+   "summary": "A paper builds a backdoor in subverted HQC key generation that lets the subverter recover the victim's secret state, and contrasts this with ML-DSA, where seed recomputation constrains similar tricks. It assumes a malicious implementation, not a flaw in the standard.",
+   "why": "Trust in post-quantum implementations matters for migration before Q-Day.",
+   "source": {
+    "url": "https://eprint.iacr.org/2026/3001",
+    "title": "Representation-Aware Kleptographic Attacks on Post-Quantum Cryptography",
+    "publisher": "deep search, threats (paper)",
+    "date": "2026-11-24",
+    "quote": "We further present the first kleptographic key-generation backdoor targeting HQC. Our construction instantiates the model in the expanded-key setting by building a BIKE-form in-band carrier that exploits structural similarities between HQC public-key formation and BIKE decoding instances."
+   },
+   "about": [
+    "pqc-hqc",
+    "pqc-fips-204",
+    "mig-supply-chain"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "Buyers of post-quantum implementations should consider supply-chain trust and key representation; this does not weaken HQC used honestly.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The abstract explicitly claims the first HQC key-generation kleptographic backdoor, describes recovery of randomness to derive the victim’s secret state, and contrasts ML-DSA’s seed recomputability; it is an implementation subversion rather than a quantum advance, so it does not move Q‑Day."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20260908-1eefaf8a",
+   "date": "2026-09-08",
+   "direction": "none",
+   "kind": "attack",
+   "title": "Updated HQC reference multiplication still leaks the secret key via power analysis",
+   "summary": "Researchers show the updated HQC polynomial multiplication remains open to power analysis, and that a simple input-swap countermeasure does not help. It affects the reference implementation, not HQC's underlying security.",
+   "why": "Weak post-quantum implementations can slow or undermine migration away from quantum-vulnerable cryptography.",
+   "source": {
+    "url": "https://eprint.iacr.org/2026/1906",
+    "title": "Revisiting Simple Power Analysis of Polynomial Multiplication in the HQC Implementation",
+    "publisher": "deep search, threats (paper)",
+    "date": "2026-09-08",
+    "quote": "We show that the updated implementation is still vulnerable to SPA with clearly distinguishable secret data dependent variations in power consumption when compiled using the \\texttt{-O0} flag."
+   },
+   "about": [
+    "pqc-hqc"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "HQC implementations need side-channel hardening before wide deployment; this does not bring Q-Day nearer.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The paper shows the updated HQC reference multiplication still leaks secret-dependent information via power analysis and that swapping inputs is ineffective, which is an implementation-side issue and does not change timelines for quantum attacks on RSA/ECC."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20260722-3a6aef16",
+   "date": "2026-07-22",
+   "direction": "none",
+   "kind": "attack",
+   "title": "Electromagnetic leakage of sparse vectors helps recover HQC keys",
+   "summary": "A preprint uses load/store leakage in HQC's reference code on a microcontroller to find zero words in the secret vector, sharply cutting the cost of key recovery. Countermeasures are discussed; the scheme itself is not broken.",
+   "why": "HQC is a NIST-selected post-quantum scheme, so its implementation security bears on migration readiness.",
+   "source": {
+    "url": "https://eprint.iacr.org/2026/1491",
+    "title": "Exploiting Load/Store Leakage of Sparse Vectors for Key Recovery in HQC",
+    "publisher": "deep search, threats (paper)",
+    "date": "2026-07-22",
+    "quote": "We exploit this leakage to construct a simple zero-word distinguisher classifying machine words of the secret vector as zero or nonzero from electromagnetic measurements. The recovered zero positions are then translated into decoding hints, reducing HQC key recovery to a shortened syndrome-decoding problem."
+   },
+   "about": [
+    "pqc-hqc"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "Another sign that HQC implementations need care; it says nothing about when a quantum computer could break RSA or elliptic curves.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "A preprint demonstrates an electromagnetic side‑channel on HQC’s reference microcontroller implementation that identifies zero words to reduce key‑recovery cost and discusses countermeasures without breaking the scheme, so it is relevant to PQC readiness but does not change Q‑Day timing."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261014-74c4e334",
+   "date": "2026-10-14",
+   "direction": "none",
+   "kind": "attack",
+   "title": "Side-channel attack on ML-KEM key generation presented at LightSec 2026",
+   "summary": "SEALSQ researchers presented a peer-reviewed side-channel attack on the encoding step of ML-KEM key generation, with countermeasures. It targets implementations through physical leakage. It does not break the ML-KEM mathematics and does not bear on quantum attacks against RSA or elliptic curves.",
+   "why": "Implementation weaknesses in ML-KEM affect how safely organisations can move off quantum-vulnerable RSA and elliptic-curve cryptography.",
+   "source": {
+    "url": "https://thequantuminsider.com/2026/10/14/sealsq-research-side-channel-attacks-ml-kem/",
+    "title": "SEALSQ Presents Research on Side-Channel Attacks Against ML-KEM",
+    "publisher": "deep search, threats (press)",
+    "date": "2026-10-14",
+    "quote": "The paper, titled “Cross-information lattice attack on ML-KEM,” demonstrates how the encoding step during ML-KEM key generation is vulnerable to side-channel attacks under realistic conditions. The work introduces a novel attack method that combines profiling-based techniques with lattice reduction."
+   },
+   "about": [
+    "pqc-fips-203"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "Migrating to ML-KEM still needs hardened implementations, especially in long-lived devices; this is a side-channel risk, not a break of the standard, and it does not change when Q-Day arrives.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The document describes a peer‑reviewed side‑channel attack on ML‑KEM key generation with countermeasures that concerns implementation leakage rather than the mathematics, so it is relevant to PQC deployment but does not move the Q‑Day timeline."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261202-6c2a6520",
+   "date": "2026-12-02",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "NCSC timeline: migration plan by 2028, migration complete by 2035",
+   "summary": "The article restates the UK NCSC timeline: large organisations should have a post-quantum migration plan ready by 2028 and complete migration by 2035. It is a guidance timeline, not a forecast of when quantum computers will break RSA.",
+   "why": "Government deadlines set when organisations are expected to have left quantum-vulnerable cryptography.",
+   "source": {
+    "url": "https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/",
+    "title": "NSA Calls for “Immediate” Transition to Post-Quantum Cryptography",
+    "publisher": "deep search, threats (press)",
+    "date": "2026-12-02",
+    "quote": "The timeline for PQC migration from the National Cyber Security Centre (NCSC) urges large organizations to have a migration plan ready by 2028 and to complete migration by 2035."
+   },
+   "about": [
+    "mig-discovery"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The excerpt explicitly states that the NCSC urges large organisations to have a PQC migration plan by 2028 and complete by 2035, which is a guidance deadline relevant to Q-Day but does not move the clock."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261202-01606885",
+   "date": "2026-12-02",
+   "direction": "none",
+   "kind": "attack",
+   "title": "US agencies say AI firms disclosed crypto-relevant discoveries but no immediate threat",
+   "summary": "The NSA urged faster post-quantum migration and cited undisclosed AI company discoveries affecting some cryptography in use. A joint NSA, ONCD and CISA statement said these advances do not present an immediate and widespread threat. Neither names the affected algorithms or shows a break of RSA or elliptic curves.",
+   "why": "Official warnings about new attacks on cryptography in use bear directly on how urgently organisations must leave RSA and elliptic curves.",
+   "source": {
+    "url": "https://gizmodo.com/nsa-urges-immediate-encryption-upgrades-following-discoveries-by-ai-companies-2000848325",
+    "title": "NSA Issues Vague Warning About AI and Encryption",
+    "publisher": "deep search, threats (press)",
+    "date": "2026-12-02",
+    "quote": "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography."
+   },
+   "about": [
+    "cnsa-2-timeline",
+    "harvest-now-decrypt-later",
+    "crqc"
+   ],
+   "threat": "warning",
+   "meaning": "Planners should keep migration moving, but the statements give no technical detail and do not show that RSA or elliptic-curve cryptography has been broken or that Q-Day is nearer.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The excerpt reports a joint NSA/ONCD/CISA statement that AI companies disclosed findings affecting some current cryptography but pose no immediate widespread threat, alongside an NSA push to accelerate post‑quantum migration without any shown break of RSA or elliptic curves."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
   }
  ]
 }

@@ -2,6 +2,38 @@
  "_readme": "Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.",
  "held": [
   {
+   "date": "2026-12-04",
+   "url": "https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/",
+   "title": "NSA tells National Security Systems to start post-quantum migration immediately",
+   "quote": "The US National Security Agency (NSA) has called on the operators of the nation’s most sensitive information and communications systems to immediately begin their journey to quantum safety. It warned that delaying these vital modernization efforts “exposes sensitive information, increases costs, and disrupts critical mission systems.”",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://infleqtion.com/roadmap/",
+   "title": "Infleqtion reports 30 entangled logical qubits from 80 physical neutral-atom qubits",
+   "quote": "Infleqtion demonstrated 30 entangled logical qubits in a single computation on Sqale, using 80 physical qubits and approximately 1,000 physical operations.",
+   "reason": "second AI (gpt-5-2025-08-07): the source does not support it: The page reports a demonstration of 30 entangled logical qubits using 80 physical qubits, which is relevant but appears on a vendor roadmap (so it does not move the clock), and the summary adds unstated claims about full error correction and RSA/ECC scale.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (plan): EU member states should have initial national transition roadmaps by the end of 2026 and finish moving high-risk use cases by the end of 2030.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 2026, 2030",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (threats)",
+   "quote": null,
+   "reason": "second AI: It introduces “electromagnetic” attacks, which are not mentioned in the cited items; the rest (implementation‑level nature and need for physical access/leakage) is supported.",
+   "by": "takeaways"
+  },
+  {
    "date": "2026-12-03",
    "url": "https://arxiv.org/abs/2612.03088",
    "title": "Benchmark tests AI coding agents on adding NIST post-quantum standards to libraries",

@@ -2,6 +2,84 @@
  "_readme": "What's changed, newest first. Written by the weekly run.",
  "changes": [
   {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261117-faec7930",
+   "text": "New evidence (none): Side-channel attack recovers HQC secret keys on a microcontroller"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261016-9af6ec16",
+   "text": "New evidence (none): Laser fault attacks recover HQC and BIKE keys using valid ciphertexts"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261124-68be6a4e",
+   "text": "New evidence (none): First kleptographic key-generation backdoor shown for HQC"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20260908-1eefaf8a",
+   "text": "New evidence (none): Updated HQC reference multiplication still leaks the secret key via power analysis"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20260722-3a6aef16",
+   "text": "New evidence (none): Electromagnetic leakage of sparse vectors helps recover HQC keys"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261014-74c4e334",
+   "text": "New evidence (none): Side-channel attack on ML-KEM key generation presented at LightSec 2026"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261202-6c2a6520",
+   "text": "New evidence (none): NCSC timeline: migration plan by 2028, migration complete by 2035"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261202-01606885",
+   "text": "New evidence (none): US agencies say AI firms disclosed crypto-relevant discoveries but no immediate threat"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Keyfactor",
+   "text": "Keyfactor: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Check Point",
+   "text": "Check Point: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "takeaways",
+   "ref": "2026-12-04",
+   "text": "This week's takeaways rewritten: clocks, trends, stack, plan, vendors."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "stack",
+   "ref": "2026-12-04",
+   "text": "Stack: both AIs gave their view of each part."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "clock",
+   "ref": "2026-12-04",
+   "text": "Clock reconsidered by both AIs; most likely date unchanged (2038-01)."
+  },
+  {
    "date": "2026-12-03",
    "kind": "signal",
    "ref": "sig-20261203-6c5f85e6",

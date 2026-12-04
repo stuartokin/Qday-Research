@@ -1,1 +1,299 @@
-{"tabs":{}}
+{
+ "tabs": {
+  "clocks": {
+   "date": "2026-12-04",
+   "sentences": [
+    {
+     "text": "This site's Q-Day estimate stays at a most likely date of 2038-01, the same as its first estimate, with a range from 2035-07 to 2041-01.",
+     "cites": [
+      {
+       "id": "clock",
+       "url": null,
+       "title": "This site's clock"
+      }
+     ]
+    },
+    {
+     "text": "This week's new research, an exact adder circuit used in Shor's algorithm and a study of cooling for very large machines, gives no new estimate of when RSA could be broken.",
+     "cites": [
+      {
+       "id": "sig-20261203-6c5f85e6",
+       "url": "https://arxiv.org/abs/2612.03014",
+       "title": "A linear-size, logarithmic-depth quantum constant adder with one dirty ancilla"
+      },
+      {
+       "id": "sig-20261203-40600507",
+       "url": "https://arxiv.org/abs/2612.04207",
+       "title": "Evaluation of Helium Cryogenic Plant Integration for Future Quantum Computing Data Centers: An Efficiency Analysis and Cost Assessment"
+      }
+     ]
+    },
+    {
+     "text": "US agencies said undisclosed AI-related discoveries do not present an immediate and widespread threat to cryptography in use, but they named no affected algorithms.",
+     "cites": [
+      {
+       "id": "sig-20261202-01606885",
+       "url": "https://gizmodo.com/nsa-urges-immediate-encryption-upgrades-following-discoveries-by-ai-companies-2000848325",
+       "title": "NSA Issues Vague Warning About AI and Encryption"
+      }
+     ]
+    },
+    {
+     "text": "The UK NCSC timeline still asks large organisations for a migration plan by 2028 and full migration by 2035.",
+     "cites": [
+      {
+       "id": "sig-20261202-6c2a6520",
+       "url": "https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/",
+       "title": "NSA Calls for “Immediate” Transition to Post-Quantum Cryptography"
+      }
+     ]
+    }
+   ],
+   "by": "claude-opus-5-5",
+   "review": {
+    "model": "gpt-5-2025-08-07",
+    "reason": "All points match the cited items: the clock range and first estimate, the two research items offering no new RSA timeline, the US agencies’ statement of no immediate and widespread threat without naming algorithms, and the NCSC milestones."
+   },
+   "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
+  },
+  "trends": {
+   "date": "2026-12-04",
+   "sentences": [
+    {
+     "text": "Published estimates of the qubits needed to break RSA-2048 have fallen from about a billion, to 20 million, to less than a million noisy qubits.",
+     "cites": [
+      {
+       "id": "collapse.json:required[0]",
+       "url": "https://arxiv.org/pdf/1208.0928",
+       "title": "Surface codes: Towards practical large-scale quantum computation"
+      },
+      {
+       "id": "collapse.json:required[1]",
+       "url": "https://arxiv.org/abs/1905.09749",
+       "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits"
+      },
+      {
+       "id": "collapse.json:required[2]",
+       "url": "https://arxiv.org/pdf/2505.15917",
+       "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits"
+      }
+     ]
+    },
+    {
+     "text": "Machines actually built remain far smaller: IBM's Condor processor has 1,121 qubits, and IBM's plan for around 100,000 physical qubits by 2033 is a roadmap, not a result.",
+     "cites": [
+      {
+       "id": "collapse.json:builtReported[4]",
+       "url": "https://www.ibm.com/quantum/blog/ibm-quantum-roadmap",
+       "title": "IBM’s roadmap for scaling quantum technology"
+      },
+      {
+       "id": "collapse.json:builtRoadmap[2]",
+       "url": "https://postquantum.com/quantum-computing-companies/ibm/",
+       "title": "IBM"
+      }
+     ]
+    },
+    {
+     "text": "A survey of 47 experts put the chance of a cryptographically relevant quantum computer at 34% by 2034 and 55% by 2039.",
+     "cites": [
+      {
+       "id": "gri-curve.json:[1]",
+       "url": "https://arxiv.org/html/2603.06969v1",
+       "title": "Securing Cryptography in the Age of Quantum Computing and AI: Threats, Implementations, and Strategic Response"
+      },
+      {
+       "id": "gri-curve.json:[2]",
+       "url": "https://arxiv.org/html/2603.06969v1",
+       "title": "Securing Cryptography in the Age of Quantum Computing and AI: Threats, Implementations, and Strategic Response"
+      }
+     ]
+    }
+   ],
+   "by": "claude-opus-5-5",
+   "review": {
+    "model": "gpt-5-2025-08-07",
+    "reason": "The qubit requirement figures, IBM’s 1,121‑qubit device versus its ~100,000‑qubit 2033 roadmap, and the GRI probabilities (34% by 2034, 55% by 2039) are all supported by the cited items."
+   },
+   "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
+  },
+  "stack": {
+   "date": "2026-12-04",
+   "sentences": [
+    {
+     "text": "Quantinuum has made 94 logical qubits from 98 physical qubits, and its Helios machine showed 99.9975% single-qubit and 99.921% two-qubit fidelity in a peer-reviewed Nature paper.",
+     "cites": [
+      {
+       "id": "model.json:components[0].detail",
+       "url": "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
+       "title": "Quantinuum"
+      },
+      {
+       "id": "model.json:components[3].detail",
+       "url": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+       "title": "Nature / Sandia 2026"
+      }
+     ]
+    },
+    {
+     "text": "These are results on a machine of about a hundred qubits, while Gidney's estimate for RSA-2048 still needs less than a million noisy qubits.",
+     "cites": [
+      {
+       "id": "model.json:components[5].detail",
+       "url": "https://arxiv.org/abs/2505.15917",
+       "title": "Gidney 2025"
+      },
+      {
+       "id": "stack:claude:Gate fidelity",
+       "url": null,
+       "title": "AI view (Stack)"
+      }
+     ]
+    },
+    {
+     "text": "No gauge moved this week: logical qubits stand at 8 out of 100 and physical scale at 5 out of 100.",
+     "cites": [
+      {
+       "id": "stack:claude:Logical qubits",
+       "url": null,
+       "title": "AI view (Stack)"
+      },
+      {
+       "id": "stack:openai:Logical qubits",
+       "url": null,
+       "title": "AI view (Stack)"
+      },
+      {
+       "id": "stack:claude:Physical scale",
+       "url": null,
+       "title": "AI view (Stack)"
+      }
+     ]
+    }
+   ],
+   "by": "claude-opus-5-5",
+   "review": {
+    "model": "gpt-5-2025-08-07",
+    "reason": "The 94‑from‑98 logical result and Nature‑reviewed fidelities are quoted, the “less than a million noisy qubits” RSA estimate is cited, and the gauges and their values (8/100 logical, 5/100 physical) are as in the items."
+   },
+   "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
+  },
+  "plan": {
+   "date": "2026-12-04",
+   "sentences": [
+    {
+     "text": "The UK NCSC asks organisations to complete discovery and planning by 2028, their highest-priority migration by 2031, and full migration to PQC by 2035.",
+     "cites": [
+      {
+       "id": "model.json:regulations[2].milestones[0]",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "title": "NCSC"
+      },
+      {
+       "id": "model.json:regulations[2].milestones[1]",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "title": "NCSC"
+      },
+      {
+       "id": "model.json:regulations[2].milestones[2]",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "title": "NCSC"
+      }
+     ]
+    },
+    {
+     "text": "In the US, new acquisitions for national security systems must support CNSA 2.0 from January 1, 2027, and federal high-value systems must move to post-quantum key establishment by December 31, 2030 and signatures by December 31, 2031.",
+     "cites": [
+      {
+       "id": "deadlines.json:deadlines[4].what",
+       "url": "https://postquantum.com/cnsa-2-0/complete-guide/",
+       "title": "CNSA 2.0: Complete Guide to NSA's PQC Requirements"
+      },
+      {
+       "id": "deadlines.json:deadlines[11].what",
+       "url": "https://www.elisity.com/blog/post-quantum-cryptography-executive-order-eo-14412",
+       "title": "EO 14412: the post-quantum cryptography executive order"
+      }
+     ]
+    },
+    {
+     "text": "US agencies urged faster migration this week while saying recent AI-related discoveries pose no immediate and widespread threat.",
+     "cites": [
+      {
+       "id": "sig-20261202-01606885",
+       "url": "https://gizmodo.com/nsa-urges-immediate-encryption-upgrades-following-discoveries-by-ai-companies-2000848325",
+       "title": "NSA Issues Vague Warning About AI and Encryption"
+      }
+     ]
+    }
+   ],
+   "by": "claude-opus-5-5",
+   "review": {
+    "model": "gpt-5-2025-08-07",
+    "reason": "The NCSC 2028/2031/2035 milestones, the US CNSA 2.0 acquisition date (2027‑01‑01), the HVA deadlines (2030/2031), and the agencies’ “no immediate and widespread threat” wording are all directly supported."
+   },
+   "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
+  },
+  "vendors": {
+   "date": "2026-12-04",
+   "sentences": [
+    {
+     "text": "Cloudflare reports that over two-thirds of browser traffic to its network is protected with post-quantum encryption.",
+     "cites": [
+      {
+       "id": "readiness.json:entities[0].progress[1]",
+       "url": "https://blog.cloudflare.com/post-quantum-eo-2026",
+       "title": "The White House's post-quantum executive order is an important milestone. It’s time to get to work"
+      }
+     ]
+    },
+    {
+     "text": "Post-quantum algorithms are now generally available in Windows Server 2025, Windows 11 and .NET 10, and the OpenSSL FIPS Provider 3.5.9 with ML-KEM, ML-DSA and SLH-DSA has completed FIPS 140-3 validation.",
+     "cites": [
+      {
+       "id": "readiness.json:entities[4].progress[1]",
+       "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+       "title": "Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms"
+      },
+      {
+       "id": "readiness.json:entities[17].progress[0]",
+       "url": "https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
+       "title": "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included · OpenSSL Corporation"
+      }
+     ]
+    },
+    {
+     "text": "Check Point offers hybrid post-quantum key exchange for site-to-site VPNs in R82, though its quantum-safe TLS inspection is still in early availability.",
+     "cites": [
+      {
+       "id": "verdict:vendor:Check Point",
+       "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+       "title": "Quantum-Safe Cybersecurity with Check Point"
+      }
+     ]
+    },
+    {
+     "text": "Gaps remain: DigiCert will offer public ML-DSA certificates only once standards permit, and these certificates do not yet support OCSP checking.",
+     "cites": [
+      {
+       "id": "readiness.json:entities[20].progress[0]",
+       "url": "https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan",
+       "title": "DigiCert’s 2029 post-quantum infrastructure migration plan"
+      },
+      {
+       "id": "readiness.json:entities[20].progress[1]",
+       "url": "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
+       "title": "Use post-quantum cryptography"
+      }
+     ]
+    }
+   ],
+   "by": "claude-opus-5-5",
+   "review": {
+    "model": "gpt-5-2025-08-07",
+    "reason": "Cloudflare’s deployment claim, Windows/.NET GA, OpenSSL 3.5.9 FIPS validation, Check Point’s hybrid IKEv2 in R82 and TLS inspection status, and DigiCert’s ML‑DSA/OCSP notes are all supported by the cited items."
+   },
+   "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
+  }
+ }
+}

@@ -72,6 +72,43 @@
    "signals": [],
    "held": null,
    "sources": []
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "ai",
+   "by": "weekly run",
+   "earliest": "2035-07",
+   "likely": "2038-01",
+   "latest": "2041-01",
+   "labels": {
+    "fast": "Earliest",
+    "weighted": "Most likely",
+    "cautious": "Latest"
+   },
+   "text": {
+    "fast": "Resource estimates keep falling, with under one million noisy qubits for RSA-2048 and ECC-256 estimates near 1,200 logical qubits or fewer, but no hardware is near that scale, so a mid-2035 floor still looks right. (claude-opus-5-5) Resource estimates now put RSA‑2048 in under one week on fewer than one million noisy qubits and ECC‑256 near 1,200 logical qubits, while below‑threshold QEC has been reproduced across platforms, but there is still no demonstration of Shor at cryptographic scale. (gpt-5-2025-08-07)",
+    "weighted": "Below-threshold error correction is now shown on several platforms, yet logical qubit counts and the hardware gap to Shor at real key sizes still suggest about a decade more of scaling. (claude-opus-5-5) The central case remains 2038 because the gap from small below‑threshold memories and sub‑hundred‑qubit high‑fidelity devices to a machine that can run full cryptanalytic workloads is still large, and this week’s items are policy and implementation‑security signals rather than hardware progress. (gpt-5-2025-08-07)",
+    "cautious": "Cooling, control wiring and real-time decoding at the scale of millions of qubits are still open engineering problems, and these could delay things to around 2041. (claude-opus-5-5) A 2041 latest date still covers slower paths to million‑plus‑qubit systems and supporting infrastructure given that no machine can yet run the published RSA/ECC circuits. (gpt-5-2025-08-07)"
+   },
+   "opinions": [
+    {
+     "model": "claude-opus-5-5",
+     "earliest": "2035-07",
+     "likely": "2038-01",
+     "latest": "2041-01",
+     "reasoning": "This week's new signals are mostly side-channel and fault attacks on post-quantum schemes such as HQC, BIKE and ML-KEM. These concern how post-quantum algorithms are implemented, not when a quantum computer could break RSA or elliptic-curve cryptography, so they do not move the clock. The UK NCSC timeline (a migration plan by 2028, migration complete by 2035) is a policy deadline, not evidence about hardware. The US agencies' statement that recent AI advances do not pose an immediate threat to cryptography is a reassurance with no new technical result. My view still rests on the falling resource estimates from Gidney and from the elliptic-curve papers, and on the repeated below-threshold surface code results. Against these sits the very large gap between today's hardware and running Shor's algorithm at cryptographic size. I see no reason to change the present position this week."
+    },
+    {
+     "model": "gpt-5-2025-08-07",
+     "earliest": "2035-07",
+     "likely": "2038-01",
+     "latest": "2041-01",
+     "reasoning": "No new demonstrated hardware or algorithmic breakthroughs this week change the balance, so I keep the range unchanged. The reproducible below‑threshold surface‑code memories on superconducting and neutral‑atom platforms, and USTC’s independent result, show real progress in error correction, but only at modest scales. Trapped‑ion results like Quantinuum’s Helios demonstrate excellent gate and SPAM fidelities on ~100 qubits, yet remain far from the scale needed for cryptanalysis. On the algorithm side, resource estimates have improved markedly (e.g., under one week for RSA‑2048 with fewer than one million noisy qubits; reduced logical‑qubit counts for ECC‑256), but these are not demonstrations and lack independent replication of full counts. This week’s signals focus on PQC side‑channel risks and migration guidance (including NCSC’s 2028 plan/2035 completion and a US statement of no immediate and widespread quantum threat), which bear on preparedness but do not move the hardware timeline."
+    }
+   ],
+   "signals": [],
+   "held": null,
+   "sources": []
   }
  ]
 }

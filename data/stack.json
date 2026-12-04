@@ -1,4 +1,90 @@
 {
  "_readme": "Both AIs' view of each Stack component, oldest first (scripts/opinions.mjs). AI opinion, not checked by a person. model.json holds the original reading (v3.5, July 2026).",
- "history": []
+ "history": [
+  {
+   "date": "2026-12-04",
+   "models": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "Quantinuum's best result is 94 error-detected logical qubits and 48 error-corrected logical qubits, in separate experiments on a 98-qubit trapped-ion machine. Error detection is not full error correction, so the corrected figure matters more. Both remain far below the logical qubit counts in current RSA-2048 and ECC-256 estimates, and nothing this week moves the gauge.",
+       "signals": []
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 5,
+       "change": "same",
+       "why": "The largest published processors are still far short of the hundreds of thousands to a million qubits that current RSA-2048 estimates assume. IBM's larger machines are roadmap targets, not results. A Fermilab study finds today's way of cooling dilution refrigerators looks unattractive at future data-centre scale. That is an engineering hurdle, not a demonstrated change, so the gauge stays put.",
+       "signals": [
+        "sig-20261203-40600507"
+       ]
+      },
+      {
+       "name": "Error correction",
+       "gauge": 22,
+       "change": "same",
+       "why": "Below-threshold surface code memories have now been shown by Google, by USTC and on neutral atoms by Harvard and partners. Logical errors therefore fall as codes grow, on more than one platform. These are small codes storing few logical qubits, and logical error rates are still far above what a long factoring run needs. No new evidence this week.",
+       "signals": []
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "Quantinuum Helios has peer-reviewed single-qubit fidelity of 99.9975% and two-qubit fidelity of 99.921% across all pairs. That is better than the 0.1% gate error assumed in Gidney's estimate, but on a machine of about 100 qubits rather than a million. No new fidelity results this week.",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 6,
+       "change": "same",
+       "why": "No machine has run a deep fault-tolerant computation, and Shor's algorithm on real hardware has only honestly factored 21. Recent tests found noise overwhelms the structure of Shor circuits well before cryptographic sizes. Current estimates assume fast error-correction cycles held for about a week, which nobody has shown.",
+       "signals": []
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 15,
+       "change": "same",
+       "why": "Gidney's 2025 estimate of under one million noisy qubits for RSA-2048 remains the main reference point. Unreviewed qLDPC work claims under 100,000. A new paper gives an exact constant-adder circuit for Shor's modular arithmetic, a small refinement that does not change the overall resource counts. These are estimates for machines that do not exist, and no independent replication of the full counts has been published.",
+       "signals": [
+        "sig-20261203-6c5f85e6"
+       ]
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5-2025-08-07",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "Public results still show progress in encoded computation but no step-change since early 2026 that narrows the gap to cryptanalytic scale. There is no new, confirmed advance in the number or quality of error-corrected logical qubits that would move this gauge.",
+       "signals": []
+      },
+      {
+       "name": "Error correction",
+       "gauge": 22,
+       "change": "same",
+       "why": "Below‑threshold error correction has been demonstrated on multiple platforms, and supporting toolchains are maturing. But there is still no end‑to‑end, fault‑tolerant computation at cryptanalytic scale, so the gauge holds.",
+       "signals": []
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "Peer‑reviewed records for gate fidelities stand, with no new, validated leap this week. They remain insufficient for the depths needed in large, error‑corrected factoring runs.",
+       "signals": []
+      }
+     ]
+    }
+   ],
+   "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
+  }
+ ]
 }
