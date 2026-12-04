@@ -41,9 +41,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish; search = check sources, then search the web for sources for unsupported claims (AI, up to the budget), remove what has none, and publish; readiness = check sources, then rewrite vendors'' and organisations'' Readiness from their own and official pages (AI, up to the budget), and publish; rescore = Readiness for every vendor not yet done (80% of the budget), then both AIs re-score every vendor with checked evidence (the rest), and publish; deep = search the web topic by topic (agents/deep.json) for pages since the date below, read them with the same checks, redo Stack, the clock and the takeaways (AI, up to the budget), and publish'
+        description: 'full = check sources, read, ask the AIs, publish; dry = the same but publish nothing; collect = only list what would be read (no AI, no cost); sources = only check every claim''s sources and publish (no AI, no cost); quotes = check sources, then find supporting quotes (AI, up to the budget) and publish; search = check sources, then search the web for sources for unsupported claims (AI, up to the budget), remove what has none, and publish; readiness = check sources, then rewrite vendors'' and organisations'' Readiness from their own and official pages (AI, up to the budget), and publish; rescore = Readiness for every vendor not yet done (80% of the budget), then both AIs re-score every vendor with checked evidence (the rest), and publish; deep = search the web topic by topic (agents/deep.json) for pages since the date below, read them with the same checks, redo Stack, the clock and the takeaways (AI, up to the budget), and publish; reword = rewrite claims that say more than their sources (AI, up to the budget) and publish; restore = publish the data a failed run kept (run id below), after the page tests (no AI, no cost)'
         type: choice
-        options: [full, dry, collect, sources, quotes, search, readiness, rescore, research, deep, reword]
+        options: [full, dry, collect, sources, quotes, search, readiness, rescore, research, deep, reword, restore]
         default: full
       budget:
         description: 'Most the quote finder, the source search, the Readiness pass or the deep search may spend this run, in £ (quotes, search, readiness and deep modes; full mode uses £1 each). Never past the month''s cap.'
@@ -53,6 +53,9 @@ on:
         default: ''
       only:
         description: 'Research mode: the task ids to run (agents/research.json); reword mode: the data files to reword, e.g. vendors.json,orgs.json. Comma-separated; empty = all'
+        default: ''
+      run_id:
+        description: 'Restore mode only: the id of the failed run whose kept data (Artifacts: data-not-published) should be published'
         default: ''
 
 permissions:
@@ -117,6 +120,7 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: write   # commit data/ to main
+      actions: read     # restore mode: read a failed run's kept data
     env:
       MODE: ${{ github.event.inputs.mode || 'full' }}
     steps:
@@ -136,10 +140,24 @@ jobs:
         if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'collect'
         run: node scripts/vulns-new.mjs ${{ env.MODE == 'collect' && '--dry' || '' }}
       - name: Check every claim's sources (no AI)
-        if: env.MODE != 'collect' && env.MODE != 'dry'
+        if: env.MODE != 'collect' && env.MODE != 'dry' && env.MODE != 'restore'
         run: node scripts/sources-check.mjs
+      - name: Restore a failed run's kept data (no AI, no cost; the page tests below still decide)
+        if: env.MODE == 'restore'
+        uses: actions/download-artifact@v4
+        with:
+          name: data-not-published
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/restored
+      - name: Put the restored data in place (the run log on main already records that run's cost)
+        if: env.MODE == 'restore'
+        run: |
+          cp data/run.json /tmp/run.json
+          cp -r /tmp/restored/. data/
+          cp /tmp/run.json data/run.json
       - name: Read, ask the AIs, check (first, so the catch-up jobs below can never use up its share of the cap)
-        if: env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search' && env.MODE != 'readiness' && env.MODE != 'rescore' && env.MODE != 'research' && env.MODE != 'reword'
+        if: env.MODE != 'restore' && env.MODE != 'sources' && env.MODE != 'quotes' && env.MODE != 'search' && env.MODE != 'readiness' && env.MODE != 'rescore' && env.MODE != 'research' && env.MODE != 'reword'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -210,10 +228,10 @@ jobs:
           CHANGED=$(git status --porcelain | awk '{print $2}' | grep -v -E '^data/' || true)
           if [ -n "$CHANGED" ]; then echo "::error::Unexpected files changed: $CHANGED"; exit 1; fi
       - name: Page tests (nothing is published if these fail)
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword'
+        if: env.MODE == 'full' || env.MODE == 'restore' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword'
         run: cd tests && npm test
       - name: Commit and publish
-        if: env.MODE == 'full' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword'
+        if: env.MODE == 'full' || env.MODE == 'restore' || env.MODE == 'sources' || env.MODE == 'quotes' || env.MODE == 'search' || env.MODE == 'readiness' || env.MODE == 'rescore' || env.MODE == 'research' || env.MODE == 'deep' || env.MODE == 'reword'
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
           git config user.name "qday-weekly[bot]"

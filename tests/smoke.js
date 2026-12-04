@@ -16,6 +16,7 @@ const ONLY = arg('only');
 // data out changed nothing); '/?live' is the same page on the real data the weekly run writes.
 const PATHS = ONLY ? [ONLY] : ['/v3/', '/', '/?live'];
 const COMPARE = PATHS.includes('/v3/') && PATHS.includes('/');
+const REWORDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'reword.json'), 'utf8')).changes.map(c => c.before).filter(b => b && b.length > 12); } catch { return []; } })();
 const DEVICES = [
   { name: 'laptop', viewport: { width: 1440, height: 900 } },
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -145,6 +146,7 @@ const tabText = page => page.evaluate(() => {
     // Source badges: a confirmed claim shows its checked quote (escaped); the Sources pane explains the checks
     const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'claims.json'), 'utf8'));
     const c0 = reg.claims.find(c => c.id === 'vendors.json:[0].crypto');
+    delete c0.parts; delete c0.partsHash; delete c0.reworded;   // 5.9.0: a reworded claim shows its parts instead
     c0.status = 'confirmed'; c0.sources = [{ ...c0.sources[0], status: 'confirmed', quote: 'TEST quote <img src=x onerror=alert(1)>', checked: '2026-12-04' }];
     await page.route('**/data/claims.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(reg) }));
     await page.goto(base + '/'); await page.waitForTimeout(800);
@@ -530,7 +532,9 @@ const tabText = page => page.evaluate(() => {
       const rewritten = t => /double-tap to open its card · ransomware layer starts hidden/.test(t);
       // 5.8.0: Q-Day dates are shown to the quarter, so the archive's "1 Jan 2038" is "Q1 2038" now
       const MQ = { Jan: 1, Feb: 1, Mar: 1, Apr: 2, May: 2, Jun: 2, Jul: 3, Aug: 3, Sep: 3, Oct: 4, Nov: 4, Dec: 4 }, asQ = t => { const m = /^(?:\d{1,2} )?([A-Z][a-z]{2}) (\d{4})$/.exec(t); return m && MQ[m[1]] ? `Q${MQ[m[1]]} ${m[2]}` : null; };
-      const lost = v['/v3/'].filter(t => !all.includes(t) && !rewritten(t) && !(asQ(t) && all.includes(asQ(t))) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
+      // 5.9.0: claims reworded to say no more than their sources (data/reword.json) no longer read as the archive did
+      const reworded = t => REWORDED.some(b => b.includes(t) || t.includes(b));
+      const lost = v['/v3/'].filter(t => !all.includes(t) && !rewritten(t) && !reworded(t) && !(asQ(t) && all.includes(asQ(t))) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
       T(dev.name, 'compare', `${k.split(' ')[1]}: nothing from the archived page is lost`, lost.length === 0, lost.slice(0, 3).join(' | '));
     }
   }
