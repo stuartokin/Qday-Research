@@ -28,7 +28,7 @@ const TABS = ['clocks', 'trends', 'stack', 'plan', 'threats', 'vendors', 'exposu
 const DRAWN = {
   clocks: { scenario: 2, motion: 2 }, trends: { chartCollapse: 5, chartOutlook: 5, changelog: 3 }, stack: { stack: 4 },
   plan: { chartGantt: 5, regs: 3, nodes: 2, chartSizes: 3 }, threats: { chartVuln: 5, vulnList: 5, attackList: 5 },
-  vendors: { chartVendors: 5, chartOrgs: 5 }, exposure: { expQs: 8 }, learn: {},
+  vendors: { chartVendors: 5, chartOrgs: 5 }, exposure: { expQs: 4 }, learn: {},
 };
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.mp4': 'video/mp4', '.css': 'text/css' };
@@ -277,7 +277,7 @@ const tabText = page => page.evaluate(() => {
       showView('threats'); const row = document.querySelector('#threatFeed .tfi'); const det = row && row.querySelector('.tdet'); const hid = det ? getComputedStyle(det).display === 'none' : null; row && row.click(); const shown = det && getComputedStyle(det).display !== 'none'; row && row.click();
       const tb = document.querySelector('.tabbar').getBoundingClientRect();
       showView('clocks'); return { r, shut, open, shutAgain, tki, tkLab, tkWeek, tkAll, tkPlan, popTxt, chipTxt, chipVis, still: document.getElementById('ticker').classList.contains('still'), hid, shown, rail: tb.height > tb.width, w: innerWidth }; });
-    T(dev.name, 'dash', 'every tab opens with key numbers and drawn charts', ['clocks','trends','threats','vendors'].every(t => dsh.r[t] && dsh.r[t].tiles === 4) && dsh.r.clocks.svgs === 3 && dsh.r.threats.svgs === 2 && dsh.r.stack.svgs === 1 && dsh.r.vendors.heat > 0, JSON.stringify(dsh.r));
+    T(dev.name, 'dash', 'every tab opens with key numbers and drawn charts', ['trends','threats','vendors'].every(t => dsh.r[t] && dsh.r[t].tiles === 4) && dsh.r.clocks.tiles === 0 && dsh.r.clocks.svgs === 2 && dsh.r.trends.svgs === 2 && dsh.r.threats.svgs === 1 && dsh.r.stack.svgs === 1 && dsh.r.vendors.heat > 0, JSON.stringify(dsh.r));
     T(dev.name, 'ticker', '"This week" is a ticker; Read all opens the full text, Show less hides it', dsh.shut && dsh.open && dsh.shutAgain, JSON.stringify([dsh.shut, dsh.open, dsh.shutAgain]));
     T(dev.name, 'ticker', 'labelled AI summary, with the week\'s sentences and checked evidence; All shows more', /AI summary of checked sources/.test(dsh.tkLab) && dsh.tkWeek > 0 && dsh.tki > dsh.tkWeek && dsh.tkAll > dsh.tki, JSON.stringify([dsh.tki, dsh.tkWeek, dsh.tkAll]));
     T(dev.name, 'ticker', 'follows the tab: Plan shows deadlines only', dsh.tkPlan.every(b => b === 'Deadline'), dsh.tkPlan.join(','));
@@ -295,29 +295,53 @@ const tabText = page => page.evaluate(() => {
       showView('threats'); const hit = [...document.querySelectorAll('#dThYear .dhit')].find(h => /: [1-9]/.test(h.getAttribute('aria-label')));
       hit && hit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); const D = () => document.getElementById('ddrawer');
       r.drawer = D() && !D().hidden ? D().querySelectorAll('.ditem').length : 0; r.drawerLinks = D() ? D().querySelectorAll('.ditem b').length : 0; dDrawerClose();
-      const before = document.querySelectorAll('#dThYear .dbar').length; const lb = document.querySelector('#dThYear .dlegb button'); lb && lb.click();
-      r.toggled = document.querySelectorAll('#dThYear .dbar').length < before; document.querySelector('#dThYear .dlegb button[aria-pressed="false"]')?.click();
+      // the flaws strip follows the landscape's category chips; the landscape is at the top
+      const before = document.querySelectorAll('#dThYear .dbar').length; const cc = document.querySelector('#catFilter .catchip[data-c="proto"]') || document.querySelector('#catFilter .catchip'); cc && cc.click();
+      r.toggled = document.querySelectorAll('#dThYear .dbar').length < before; cc && cc.click();
+      const land = document.getElementById('chartVuln').closest('.chart'); r.landTop = !!(land.compareDocumentPosition(document.getElementById('dash-threats')) & Node.DOCUMENT_POSITION_FOLLOWING) && land.contains(document.getElementById('dThYear'));
+      r.repTitle = document.querySelector('#dash-threats .dcard .dt')?.textContent || '';
+      // the side panel: text size, keep open, move (remembered)
+      hit && hit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); D().querySelector('.dfs[data-f="1"]').click(); D().querySelector('.dpin').click();
+      document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); const ps = JSON.parse(localStorage.getItem('qday_panel') || '{}');
+      r.panel = !D().hidden && ps.pin === true && ps.fs > 1 && D().style.getPropertyValue('--dz') == ps.fs; D().querySelector('.dpin').click(); D().querySelector('.dfs[data-f="-1"]').click(); dDrawerClose(); localStorage.removeItem('qday_panel');
       document.querySelector('#dThMonth .dctl button[data-r="12"]')?.click(); r.range12 = document.querySelectorAll('#dThMonth .dhit').length; document.querySelector('#dThMonth .dctl button[data-r="6"]')?.click();
       showView('vendors'); document.querySelectorAll('#dHeat .hs')[0]?.click(); const first = document.querySelector('#dHeat .hc span')?.textContent; const col = [...document.querySelectorAll('#dHeat .hgrid')][0];
       r.sorted = !!first; document.querySelector('#dHeat .hs[data-c="-1"]')?.click();
       document.querySelector('#chartOrgs .secbar')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); r.sector = D() && !D().hidden ? D().querySelectorAll('.ditem').length : 0; dDrawerClose();
       showView('clocks'); goMosca(); r.mosca = curView() === 'exposure' && !!document.querySelector('#expQuick #moscaForm');
       const pick = (q, i) => document.querySelectorAll(`#expQs .eq[data-q="${q}"] .eopt`)[i].click();
-      pick('sector', 0); pick('country', 0); pick('life', 1); pick('agile', 0); pick('plan', 2); pick('inv', 2);
+      setAssess('tech'); [...document.querySelectorAll('#assessQs button[onclick^="pickAns"]')].filter(b => /pickAns\(\d+,0,/.test(b.getAttribute('onclick'))).forEach(b => b.click());
+      r.persona = document.querySelectorAll('#expPersona #assessQs .q, #expPersona #assessQs fieldset, #expPersona #assessQs > div').length; r.aY = aY;
+      pick('sector', 0); pick('country', 0); pick('life', 1); pick('hndl', 1);
       r.res = document.getElementById('expRes').innerText; r.stored = !!localStorage.getItem('qday_exposure');
       document.querySelector('#expRes button[data-act="apply"]').click(); r.x = +document.getElementById('mX').value; r.y = +document.getElementById('mY').value;
-      document.querySelector('#expRes button[data-act="clear"]').click(); r.cleared = /Answer the questions/.test(document.getElementById('expRes').innerText);
+      document.querySelector('#expRes button[data-act="clear"]').click(); r.cleared = /Choose who you are/.test(document.getElementById('expRes').innerText);
       r.learnTab = getComputedStyle(document.querySelector('.tab[data-v="learn"]')).display !== 'none'; r.learnMenu = getComputedStyle(document.querySelector('#hmenu .mlearn')).display !== 'none';
       showView('clocks'); await new Promise(f => setTimeout(f, 120)); r.tlW = document.getElementById('qtlSvg').getBoundingClientRect().width; r.boxW = tl.getBoundingClientRect().width; return r; });
     T(dev.name, 'clocks', 'the clocks come first, then the timeline, then the key numbers', v51.order, JSON.stringify(v51.order));
     T(dev.name, 'clocks', 'each clock has a ring and years left; the headroom gauge is filled', v51.rings === 2 && v51.ringTxt.every(t => /^\d+\.\d$/.test(t)) && v51.gauge > 0, JSON.stringify([v51.rings, v51.ringTxt, v51.gauge]));
     T(dev.name, 'charts', 'a bar opens its items (with sources) in the side panel', v51.drawer > 0 && v51.drawerLinks > 0, JSON.stringify([v51.drawer, v51.drawerLinks]));
-    T(dev.name, 'charts', 'legend switches a series off; range shows twelve months', v51.toggled && v51.range12 === 12, JSON.stringify([v51.toggled, v51.range12]));
+    T(dev.name, 'charts', 'a category chip filters the flaws strip too; range shows twelve months', v51.toggled && v51.range12 === 12, JSON.stringify([v51.toggled, v51.range12]));
+    T(dev.name, 'threats', 'the landscape is at the top with the flaws strip; reports chart renamed', v51.landTop && /papers, news, warnings/.test(v51.repTitle), JSON.stringify([v51.landTop, v51.repTitle]));
+    T(dev.name, 'charts', 'side panel: larger text and Keep open are remembered; a tap outside leaves it open', v51.panel, JSON.stringify(v51.panel));
     T(dev.name, 'charts', 'vendor grid sorts by a column; a sector opens its examples', v51.sorted && v51.sector > 0, JSON.stringify([v51.sorted, v51.sector]));
     T(dev.name, 'exposure', 'the Mosca test lives on Your exposure; the button goes there', v51.mosca);
-    T(dev.name, 'exposure', 'fuller check: result, deadline, actions; stored; applies X and Y; clears', /Exposure: /.test(v51.res) && /deadline/i.test(v51.res) && /Five things/i.test(v51.res) && v51.stored && v51.x === 4 && v51.y === 3 && v51.cleared, v51.res.slice(0, 120) + JSON.stringify([v51.x, v51.y, v51.cleared]));
+    T(dev.name, 'exposure', 'fuller check: result, deadline, actions; stored; applies X and Y; clears', /Exposure: /.test(v51.res) && /deadline/i.test(v51.res) && /Five things/i.test(v51.res) && v51.stored && v51.x === 4 && v51.y === v51.aY && v51.aY > 0 && v51.cleared && /Readiness level/.test(v51.res), v51.res.slice(0, 120) + JSON.stringify([v51.x, v51.y, v51.cleared]));
     T(dev.name, 'exposure', 'Learn is a tab from tablet up and in the menu on phones', v51.learnTab === (dev.viewport.width >= 700) && v51.learnMenu === (dev.viewport.width < 700), JSON.stringify([v51.learnTab, v51.learnMenu]));
     T(dev.name, 'clocks', 'the timeline is drawn at full width after coming back to Clocks', Math.abs(v51.tlW - v51.boxW) < 60, JSON.stringify([v51.tlW, v51.boxW]));
+    // 5.2: Clocks decluttered; scenario buttons in the clock; month precision; probability curve; page text size; tab name; weak sectors
+    const v52 = await page.evaluate(() => { const r = {}; showView('clocks'); const v = document.getElementById('view-clocks');
+      r.scenIn = !!v.querySelector('.cl.threat #scenario .sbtn'); r.qDate = document.getElementById('qDate').textContent;
+      r.prob = document.querySelectorAll('#dProb circle').length; r.read = document.querySelector('#dProb .dread')?.textContent || ''; r.sum = document.getElementById('dSumLine')?.textContent || '';
+      r.tab = document.querySelector('.tab[data-v="exposure"]').textContent.trim();
+      pageFs(1); r.zoom = document.querySelector('.appmain').style.zoom; r.fsStored = localStorage.getItem('qday_fs'); pageFs(0); r.zoomOff = document.querySelector('.appmain').style.zoom;
+      r.lowSec = secStats().filter(s => s.low).length; r.lowLast = (() => { const S = secStats(); const i = S.findIndex(s => s.low); return i < 0 || S.slice(i).every(s => s.low); })();
+      r.welcomed = !!localStorage.getItem('qday_welcomed'); return r; });
+    T(dev.name, 'clocks', 'scenario buttons sit inside the Q-Day clock; the date is a month', v52.scenIn && /^[A-Z][a-z]{2} \d{4}counting/.test(v52.qDate), v52.qDate);
+    T(dev.name, 'clocks', 'chance-by-year chart with survey points and a readout; one summary line under the timeline', v52.prob >= 4 && /about \d+%/.test(v52.read) && /checked items this month/.test(v52.sum), v52.read + ' | ' + v52.sum);
+    T(dev.name, 'page', 'A+ enlarges the whole page and is remembered; A resets', v52.zoom === '1.1' && v52.fsStored === '1.1' && v52.zoomOff === '', JSON.stringify([v52.zoom, v52.fsStored, v52.zoomOff]));
+    T(dev.name, 'page', 'the tab is called "Your Exposure"; the welcome is remembered after closing', v52.tab === 'Your Exposure' && v52.welcomed, JSON.stringify([v52.tab, v52.welcomed]));
+    T(dev.name, 'vendors', 'sectors resting on one view are marked and ranked last', v52.lowLast, JSON.stringify([v52.lowSec, v52.lowLast]));
     // every dated chart runs at least to the current year and shows a Today line (they follow the date, not the code)
     const today = await page.evaluate(() => { const out = {}; [['trends','chartCollapse'],['trends','chartOutlook'],['plan','chartGantt'],['threats','chartVuln']].forEach(([v, id]) => { showView(v); const s = document.getElementById(id); out[id] = { x1: +(s && s.dataset.x1), line: !!(s && s.querySelector('line.today')), lab: [...(s ? s.querySelectorAll('text.ai5') : [])].some(t => t.textContent.includes(String(new Date().getUTCFullYear()))) }; }); return out; });
     for (const [id, o] of Object.entries(today)) T(dev.name, 'charts', `${id} runs to the current year with a Today line`, o.x1 > new Date().getUTCFullYear() && o.line && o.lab, JSON.stringify(o));
@@ -367,7 +391,8 @@ const tabText = page => page.evaluate(() => {
       if (k.includes('pane:')) { const [a, b] = [v['/v3/'], v['/']]; let i = 0; while (i < a.length && a[i] === b[i]) i++;
         T(dev.name, 'compare', `${k.split(' ')[1]} reads the same as the archived page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`); continue; }
       if (!v['/v3/']) continue;
-      const lost = v['/v3/'].filter(t => !all.includes(t));
+      // 5.2: the Q-Day date is shown as a month ("Jan 2038", not "1 Jan 2038"), as the estimate is to the month
+      const lost = v['/v3/'].filter(t => !all.includes(t) && !(/^1 [A-Z][a-z]{2} \d{4}$/.test(t) && all.includes(t.slice(2))));
       T(dev.name, 'compare', `${k.split(' ')[1]}: nothing from the archived page is lost`, lost.length === 0, lost.slice(0, 3).join(' | '));
     }
   }

@@ -3,6 +3,32 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-04 — Version 5.2.0: tidier Clocks, fuller check by persona, a side panel you can move
+- **Welcome.** A slim card (title, one line, Start and Watch the demo), shown on the first visit only (still in the
+  ⋮ menu); the clock animation now plays when it closes, so it is no longer missed.
+- **Clocks.** The four number tiles are gone; one line under the timeline says how the estimate has moved and how
+  many checked items came in this month. The scenario buttons sit inside the Q-Day clock. Days are big, hours,
+  minutes and seconds smaller. The Q-Day date is a month ("Dec 2037"), counting to the start of that month. A slimmer
+  "Is your data at risk?" line. The title is one line on phones. New chart: **chance of Q-Day by each year** (the
+  Global Risk Institute's 2024 expert survey), with our estimate and the NCSC deadline marked and a readout of the
+  chance by each; between survey years the line is drawn straight and says so. "Evidence by month" and the donut
+  moved to Trends.
+- **Your Exposure** (renamed). The fuller check is by persona again: step 1, choose Executive (4 questions),
+  Technical (10) or Auditor (7), the existing wording; step 2, four shared questions (sector, plan, data
+  shelf-life, harvest-now). The result gives the readiness level, exposure, deadline, sector, suppliers and five
+  actions for that persona. The scoring is labelled as our own judgement, based on NCSC guidance and the Mosca test.
+- **Side panel** (opened from a chart): drag the ⠿ grip to move it, the corner to resize, A−/A+ for text size, and
+  "Keep open" so it stays and updates as you tap other bars; remembered in this browser; double-click the grip to
+  put it back. On phones it is a bottom sheet you drag taller or shorter.
+- **Threats.** The threat landscape is at the top, with "Serious flaws by year" as a thin strip under it on the
+  same years and following the same category chips; tap a year for its flaws. The reports chart is renamed
+  "Quantum threat reports (papers, news, warnings)" with a note that it is a different kind of threat.
+- **Readiness.** Sectors that rest on a single organisation (healthcare, energy) are grey, marked "one view only"
+  and kept out of the ranking; Your Exposure says so too.
+- **Text size** for the whole page (A−, A, A+ in the ⋮ menu), remembered.
+- Tests: 884 checks pass (new: persona flow, landscape order, strip filter, side panel memory, page text size,
+  tab name, month dates, probability chart, weak sectors).
+
 ## 2026-12-04 — Version 5.1.0: clocks first, charts you can open, Your exposure
 - **Clocks.** The two clocks come first and larger, each with a ring showing how much of the time since the first
   post-quantum standards (13 Aug 2024) has gone and the years left; a headroom gauge sits between them (teal when

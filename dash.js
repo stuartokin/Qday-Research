@@ -51,16 +51,40 @@ function dashWeek(){
 /* ---------- Clocks: key numbers, how the estimate moved, evidence by month, what it is about ---------- */
 function dashClocks(){
   const v=$('view-clocks');if(!v)return;const at=v.querySelector('.clocks');if(!at)return;
-  const yrs=(ymDate(clockNow.likely)-nTarget)/(864e5*365.25),mv=monthsBetween(clockFirst.likely,clockNow.likely);
+  const mv=monthsBetween(clockFirst.likely,clockNow.likely);
   const sig=(window.signals&&signals.signals)||[],thisM=new Date().toISOString().slice(0,7),inM=sig.filter(g=>String(g.date).slice(0,7)===thisM);
-  const html=dTiles([
-      {k:TX('dQdayLikely'),v:escH(fmtYM(clockNow.likely)),s:escH(dTX('dRange',{a:fmtYM(clockNow.earliest),b:fmtYM(clockNow.latest)})),cls:'thr'},
-      {k:TX('dHeadroom'),v:escH(dTX(yrs>=0?'dYrsPlus':'dYrsMinus',{n:Math.abs(yrs).toFixed(1)})),s:escH(TX('dHeadroomSub')),cls:yrs>=0?'':'alert'},
-      {k:TX('dMoved'),v:escH(mv===0?TX('dSame'):dTX(mv<0?'dEarlier':'dLater',{n:Math.abs(mv)})),s:escH(dTX('dSince',{d:fmt(clockFirst.date)}))},
-      {k:TX('dEvidence'),v:String(inM.length),s:escH(dTX('dEvidenceSub',{n:inM.filter(g=>g.direction==='closer').length}))}])+
-    `<div class="dgrid g3">${dCard('dClockHist',TX('dHistTitle'),TX('dHistSub'),'wide')}${dCard('dEvMonth',TX('dEvTitle'),TX('dEvSub'))}${dCard('dEvKind',TX('dKindTitle'),TX('dKindSub'))}</div>`;
-  dMount('clocks',html,null,at);
-  drawClockHist();drawEvMonth();drawEvKind();
+  // one line under the timeline in place of the old number tiles
+  const tl=$('qTimeline');if(tl){let p=$('dSumLine');if(!p){p=document.createElement('p');p.id='dSumLine';p.className='dsum';tl.appendChild(p);}
+    p.textContent=dTX('dSumLine',{m:mv===0?TX('dSame'):dTX(mv<0?'dEarlier':'dLater',{n:Math.abs(mv)}),d:fmt(clockFirst.date),n:inM.length,c:inM.filter(g=>g.direction==='closer').length});}
+  dMount('clocks',`<div class="dgrid g2">${dCard('dProb',TX('dProbTitle'),TX('dProbSub'))}${dCard('dClockHist',TX('dHistTitle'),TX('dHistSub'))}</div>`,null,at);
+  drawProb();drawClockHist();
+}
+// the chance of Q-Day by each year (expert survey), with our estimate and the NCSC deadline marked
+function probAt(y){const G=(window.griCurve||[]).slice().sort((a,b)=>a.y-b.y);if(!G.length)return null;if(y<G[0].y||y>G[G.length-1].y)return null;
+  for(let i=1;i<G.length;i++)if(y<=G[i].y){const a=G[i-1],b=G[i];return a.p+(b.p-a.p)*(y-a.y)/(b.y-a.y);}return G[G.length-1].p;}
+function drawProb(){
+  const G=(window.griCurve||[]).slice().sort((a,b)=>a.y-b.y);if(!G.length)return;
+  const c=DASH_C(),W=dW(560),H=innerWidth<700?250:230,L=40,R=16,T=18,B=34;const s=dSvg('dProb',W,H,TX('dProbTitle'));if(!s)return;
+  const x0=Math.min(Math.floor(NOW_Y),G[0].y),x1=Math.max(G[G.length-1].y,Math.ceil(ymY(clockNow.latest)))+1;
+  const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),py=p=>T+(100-p)/100*(H-T-B);
+  [0,25,50,75,100].forEach(p=>{s.appendChild(el('line',{x1:L,x2:W-R,y1:py(p),y2:py(p),stroke:c.line,'stroke-width':.6,opacity:.6}));dText(s,L-6,py(p)+4,dTX('dPct',{n:p}),{'text-anchor':'end'});});
+  yearTicks(x0,x1,W<500?6:2).forEach(t=>dText(s,px(t),H-B+16,t,{'text-anchor':'middle'}));
+  // our estimate (earliest..latest band, most likely line) and the NCSC deadline
+  const e=ymY(clockNow.earliest),l=ymY(clockNow.likely),h=ymY(clockNow.latest)+1/12,nd=nTarget.getUTCFullYear()+nTarget.getUTCMonth()/12;
+  s.appendChild(el('rect',{x:px(e),y:T,width:Math.max(2,px(h)-px(e)),height:H-T-B,fill:c.thr,opacity:.12}));
+  s.appendChild(el('line',{x1:px(l),x2:px(l),y1:T,y2:H-B,stroke:c.thr,'stroke-width':2}));dText(s,px(l)+4,T+10,TX('dProbOurs'),{fill:c.thr2,'font-weight':700});
+  s.appendChild(el('line',{x1:px(nd),x2:px(nd),y1:T,y2:H-B,stroke:c.def,'stroke-width':1.4,'stroke-dasharray':'4 4'}));dText(s,px(nd)-4,T+24,TX('dNcsc'),{fill:c.def2,'font-weight':700,'text-anchor':'end'});
+  // the survey points, joined by straight lines (in between is read off the line, not surveyed)
+  let d='';G.forEach((g,i)=>{d+=(i?'L':'M')+px(g.y)+' '+py(g.p)+' ';});
+  const ar=d+`L${px(G[G.length-1].y)} ${py(0)} L${px(G[0].y)} ${py(0)} Z`;s.appendChild(el('path',{d:ar,fill:c.def,opacity:.1}));
+  s.appendChild(el('path',{d,fill:'none',stroke:c.def2,'stroke-width':2.4,'stroke-linejoin':'round'}));
+  G.forEach(g=>{const p=el('circle',{cx:px(g.y),cy:py(g.p),r:5,fill:c.bg,stroke:c.def2,'stroke-width':2.4});s.appendChild(p);
+    dTipOn(p,s,`<b>${escH(dTX('dProbTip',{p:g.p,y:g.y}))}</b><br><small>${escH(TX('dProbSrc'))}</small>`);dKey(p,dTX('dProbTip',{p:g.p,y:g.y}),()=>{});
+    dText(s,px(g.y),py(g.p)-10,dTX('dPct',{n:g.p}),{'text-anchor':'middle',fill:c.ink,'font-weight':700});});
+  // the readout: chance by our most likely year and by the deadline, read off the line
+  const rl=probAt(l),rn=probAt(nd),box=$('dProb');
+  box.insertAdjacentHTML('beforeend',`<p class="dread">${[rl!=null?escH(dTX('dProbBy',{y:fmtYM(clockNow.likely),p:Math.round(rl)})):'',rn!=null?escH(dTX('dProbByNcsc',{y:Math.floor(nd),p:Math.round(rn)})):''].filter(Boolean).join(' · ')}</p>`+
+    dLegend([[c.def2,TX('dProbLeg')],[c.thr,TX('dLegLikely')],['rgba(255,158,61,.35)',TX('dLegRange')],[c.def,TX('dLegNcsc')]])+`<p class="dnote">${escH(TX('dProbNote'))}</p>`);
 }
 function drawClockHist(){
   const P=clock.positions,W=560,H=230,L=46,R=70,T=18,B=30,c=DASH_C();const s=dSvg('dClockHist',W,H,TX('dHistTitle'));if(!s)return;
@@ -117,7 +141,8 @@ function dashTrends(){
     {k:TX('dNeeded'),v:dNum(floor),s:escH(TX('dNeededSub')),cls:'thr'},
     {k:TX('dBuilt'),v:dNum(mb.y),s:escH(dTX('dBuiltSub',{y:mb.x}))},
     {k:TX('dGap'),v:'×'+dNum(floor/Math.max(1,mb.y)),s:escH(TX('dGapSub')),cls:'thr'},
-    {k:TX('dMeet'),v:isFinite(xr)?String(xr):'–',s:escH(TX('dMeetSub'))}]));
+    {k:TX('dMeet'),v:isFinite(xr)?String(xr):'–',s:escH(TX('dMeetSub'))}])+`<div class="dgrid g2">${dCard('dEvMonth',TX('dEvTitle'),TX('dEvSub'))}${dCard('dEvKind',TX('dKindTitle'),TX('dKindSub'))}</div>`);
+  drawEvMonth();drawEvKind();
 }
 
 /* ---------- Stack: every layer as one bar ---------- */
@@ -149,7 +174,12 @@ function dashThreats(){
     {k:TX('dThNew'),v:String(nv.length),s:escH(dTX('dThNewSub',{n:kev})),cls:nv.length?'thr':''},
     {k:TX('dThPqc'),v:String(th.filter(g=>g.threat==='pqc-attack').length),s:escH(TX('dThPqcSub'))},
     {k:TX('dThQc'),v:String(th.filter(g=>g.threat==='quantum-cryptanalysis').length),s:escH(TX('dThQcSub')),cls:'thr'}])+
-    `<div class="dgrid g2">${dCard('dThMonth',TX('dThMonthTitle'),TX('dThMonthSub'))}${dCard('dThYear',TX('dThYearTitle'),TX('dThYearSub'))}</div>`);
+    `<div class="dgrid g1">${dCard('dThMonth',TX('dThMonthTitle'),TX('dThMonthSub'))}</div>`);
+  // the landscape goes to the top, with the flaws-by-year strip under it on the same year axis
+  const land=$('chartVuln')&&$('chartVuln').closest('.chart'),dt=$('dash-threats');if(land&&dt&&land.nextElementSibling!==dt)dt.before(land);
+  if(land&&!$('dThYear')){const f=$('catFilter');const w=document.createElement('div');w.className='dstrip';
+    w.innerHTML=`<div class="dsh"><b>${escH(TX('dThYearTitle'))}</b><span>${escH(TX('dThYearSub'))}</span></div><div id="dThYear"></div>`;$('chartVuln').after(w);}
+  const m=$('dThMonth');if(m&&!m.parentElement.querySelector('.dnote'))m.insertAdjacentHTML('afterend',`<p class="dnote">${escH(TX('dThMonthNote'))}</p>`);
   drawThMonth();drawThYear();
 }
 function drawThMonth(){
@@ -159,11 +189,23 @@ function drawThMonth(){
     recs:(m,k)=>th.filter(g=>String(g.date).slice(0,7)===m&&g.threat===k),item:dSigItem,ranges:[[6,TX('dRange6')],[12,TX('dRange12')]]});
 }
 function drawThYear(){
-  const V=(window.vulns||[]),c=DASH_C(),cy=new Date().getUTCFullYear(),st=dState('dThYear',0),y0=st.range?cy-st.range+1:Math.min(...V.map(v=>v.year)),Y=[];for(let y=y0;y<=cy;y++)Y.push(y);
-  dBars({id:'dThYear',W:520,title:TX('dThYearTitle'),groups:Y.map((y,i)=>({k:y,lab:(y===cy||i%Math.ceil(Y.length/8)===0)?String(y):'',full:String(y),cur:y===cy})),
-    keys:Object.keys(catMeta).map(k=>[k,catMeta[k].color,catMeta[k].label]),recs:(y,k)=>V.filter(v=>v.year===y&&v.cat===k),
-    item:v=>({k:v.cat,date:String(v.year),badge:catMeta[v.cat]?catMeta[v.cat].label:v.cat,col:catMeta[v.cat]&&catMeta[v.cat].color,title:`${v.name} (${v.cve})`,url:v.url,src:v.cvss!=null?dTX('dCvss',{n:v.cvss}):'',text:v.desc}),
-    ranges:[[0,TX('dRangeAll')],[10,TX('dRange10')]]});
+  const box=$('dThYear'),cv=$('chartVuln');if(!box||!cv)return;
+  const V=(window.vulns||[]).filter(v=>!catOff[v.cat]),A=(window.vulns||[]).concat(window.attacks||[]),c=DASH_C();
+  // the same year axis as the landscape above (see drawVulnCluster in app.js)
+  const x0=Math.min(...A.map(v=>v.year))-1,x1=+cv.dataset.x1||new Date().getUTCFullYear()+1,W=540,H=78,L=42,R=18,T=6,B=18;
+  const s=dSvg('dThYear',W,H,TX('dThYearTitle'));if(!s)return;const cw=cv.getBoundingClientRect().width;if(cw>50){s.style.maxWidth=cw+'px';s.style.maxHeight='none';s.style.margin='0 auto';}
+  const px=x=>L+(x-x0)/(x1-x0)*(W-L-R),bw=Math.max(4,(W-L-R)/(x1-x0)*.62),cy=new Date().getUTCFullYear();
+  const by={};V.forEach(v=>{(by[v.year]=by[v.year]||[]).push(v);});const mx=Math.max(1,...Object.values(by).map(a=>a.length));
+  const py=n=>H-B-n/mx*(H-T-B);
+  s.appendChild(el('line',{x1:L,x2:W-R,y1:H-B,y2:H-B,stroke:c.line,'stroke-width':1}));dText(s,L-6,py(mx)+8,mx,{'text-anchor':'end','font-size':9});
+  for(let y=Math.ceil(x0);y<=x1;y++){const a=by[y]||[];if(!a.length)continue;let n=0;
+    Object.keys(catMeta).forEach(k=>{const m=a.filter(v=>v.cat===k).length;if(!m)return;
+      s.appendChild(el('rect',{x:px(y)-bw/2,y:py(n+m),width:bw,height:py(n)-py(n+m),fill:catMeta[k].color,rx:1.5,class:'dbar',opacity:y===cy?1:.85}));n+=m;});
+    const hit=el('rect',{x:px(y)-bw/2-3,y:T,width:bw+6,height:H-T-B,fill:'transparent',class:'dhit'});s.appendChild(hit);
+    const open=()=>dDrawer(dTX('dThYearDrw',{y}),Object.keys(catMeta).map(k=>({k,lab:catMeta[k].label,col:catMeta[k].color,
+      items:a.filter(v=>v.cat===k).map(v=>({date:String(v.year),badge:catMeta[k].label,title:`${v.name} (${v.cve})`,url:v.url,src:v.cvss!=null?dTX('dCvss',{n:v.cvss}):'',text:v.desc||v.affects||''}))})));
+    dTipOn(hit,s,`<b>${y}</b><br>${escH(dTX('dThYearTip',{n:a.length}))}`,open);dKey(hit,`${y}: ${a.length}`,open);}
+  yearTicks(x0,x1-.5,2).forEach(t=>dText(s,px(t),H-4,t,{'text-anchor':'middle','font-size':9}));
 }
 // the feed: one line per report, tap to open the detail
 function tfiTog(r){const open=!r.classList.contains('open');r.classList.toggle('open',open);r.setAttribute('aria-expanded',String(open));}
@@ -217,7 +259,7 @@ function dashLog(){['changelog','planNew'].forEach(id=>{const box=$(id);if(!box)
    public signals; organisations appear only as examples, with what they have said and the links, no score. ---------- */
 function secStats(){return Object.keys(orgSectors).map(k=>{const m=orgs.filter(o=>o.sec===k),sc=m.map(o=>o.score).sort((a,b)=>a-b);
   if(!sc.length)return null;const mid=sc.length%2?sc[(sc.length-1)/2]:(sc[sc.length/2-1]+sc[sc.length/2])/2;
-  return{k,lab:orgSectors[k].label,col:orgSectors[k].color,med:Math.round(mid),lo:sc[0],hi:sc[sc.length-1],n:m.length,m};}).filter(Boolean).sort((a,b)=>b.med-a.med);}
+  return{k,lab:orgSectors[k].label,col:orgSectors[k].color,med:Math.round(mid),lo:sc[0],hi:sc[sc.length-1],n:m.length,m,low:m.length<2};}).filter(Boolean).sort((a,b)=>(a.low-b.low)||(b.med-a.med));}
 function drawSectors(){const svg=$('chartOrgs');if(!svg||!window.orgs||!orgs.length)return;svg.innerHTML='';
   const c=DASH_C(),S=secStats(),narrow=innerWidth<700,W=narrow?360:540,L=narrow?112:170,R=narrow?30:40,T=26,RH=narrow?48:52,H=T+S.length*RH+10;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',TX('secAria'));
@@ -226,13 +268,14 @@ function drawSectors(){const svg=$('chartOrgs');if(!svg||!window.orgs||!orgs.len
     dText(svg,(x(a)+x(b))/2,T-10,bands[i]||'',{'text-anchor':'middle','font-size':narrow?7.5:9,'letter-spacing':narrow?'.04em':'.12em'});});
   S.forEach((s,i)=>{const y=T+i*RH+RH/2-4;
     dText(svg,L-8,y-2,narrow?s.lab.replace(/ & .*/,''):s.lab,{'text-anchor':'end','font-size':narrow?12:13,fill:c.ink,'font-family':'var(--sans,sans-serif)'});
-    dText(svg,L-8,y+14,dTX(s.n===1?'secOne':'secMany',{n:s.n}),{'text-anchor':'end','font-size':10});
-    svg.appendChild(el('rect',{x:x(0),y:y-9,width:x(s.med)-x(0),height:18,rx:6,fill:s.col,opacity:.85,class:'dbarh'}));
+    dText(svg,L-8,y+14,s.low?TX('secLowLab'):dTX(s.n===1?'secOne':'secMany',{n:s.n}),{'text-anchor':'end','font-size':10,fill:s.low?c.thr2:c.faint});
+    // a sector resting on a single view is shown grey and kept out of the ranking
+    svg.appendChild(el('rect',{x:x(0),y:y-9,width:x(s.med)-x(0),height:18,rx:6,fill:s.low?c.faint:s.col,opacity:s.low?.35:.85,class:'dbarh','stroke-dasharray':s.low?'3 3':null,stroke:s.low?c.faint:null}));
     if(s.hi>s.lo){svg.appendChild(el('line',{x1:x(s.lo),x2:x(s.hi),y1:y,y2:y,stroke:c.ink,'stroke-width':1.5,opacity:.7}));
       [s.lo,s.hi].forEach(v=>svg.appendChild(el('line',{x1:x(v),x2:x(v),y1:y-6,y2:y+6,stroke:c.ink,'stroke-width':1.5,opacity:.7})));}
     dText(svg,x(Math.max(s.med,s.hi))+8,y+4,String(s.med),{'font-size':13,'font-weight':700,fill:c.ink});
     const hit=el('rect',{x:0,y:y-RH/2+4,width:W,height:RH,fill:'transparent',class:'secbar'});svg.appendChild(hit);
-    const open=()=>secDrawer(s);dTipOn(hit,svg,`<b>${escH(s.lab)}</b><br>${escH(dTX('secTip',{m:s.med,lo:s.lo,hi:s.hi,n:s.n}))}`,open);dKey(hit,`${s.lab}: ${s.med}`,open);});
+    const open=()=>secDrawer(s);dTipOn(hit,svg,`<b>${escH(s.lab)}</b><br>${escH(dTX('secTip',{m:s.med,lo:s.lo,hi:s.hi,n:s.n}))}${s.low?'<br><small>'+escH(TX('secLowTip'))+'</small>':''}`,open);dKey(hit,`${s.lab}: ${s.med}`,open);});
   dGrow(svg);
   drawSecExamples(S);
 }
@@ -324,6 +367,8 @@ function heroBuild(){const v=$('view-clocks'),cl=v&&v.querySelector('.clocks');i
     r.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rb" cx="50" cy="50" r="${RING_R}"/><circle class="rf" cx="50" cy="50" r="${RING_R}" stroke-dasharray="${RING_C.toFixed(1)}" stroke-dashoffset="${RING_C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="crt"><b>–</b><span>${escH(TX('ringLeft'))}</span></div>`;
     const h=document.createElement('div'),t=document.createElement('div');h.className='clhead';t.className='clt';
     c.querySelector('.tag').before(h);h.append(t,r);['.tag','.sub','.date'].forEach(q=>{const e=c.querySelector(':scope>'+q);if(e)t.appendChild(e);});});
+  // the scenario buttons go inside the Q-Day clock, under its date
+  const sc=$('scenario'),th=cl.querySelector('.cl.threat .clhead');if(sc&&th){th.after(sc);sc.classList.add('inclock');sc.addEventListener('click',e=>e.stopPropagation());sc.addEventListener('keydown',e=>e.stopPropagation());}
   const b=$('buffer');if(b&&!b.querySelector('.hgauge')){const g=document.createElement('div');g.className='hgauge';g.setAttribute('aria-hidden','true');
     g.innerHTML='<i class="hn"></i><i class="hp"></i><b></b>';b.appendChild(g);const k=document.createElement('div');k.className='hgk';k.innerHTML=`<span>${escH(TX('gaugeLate'))}</span><span>${escH(TX('gaugeAhead'))}</span>`;b.appendChild(k);}
 }
@@ -375,7 +420,7 @@ function dBars(o){
   const ctl=(o.ranges?`<div class="dctl">${o.ranges.map(([n,lab])=>`<button type="button" data-r="${n}" aria-pressed="${st.range===n}">${escH(lab)}</button>`).join('')}</div>`:'')+
     (o.filter?`<div class="dfilt">${escH(o.filter.lab)} <button type="button" class="dfx">${escH(TX('dKindClear'))}</button></div>`:'');
   if(ctl)box.insertAdjacentHTML('afterbegin',ctl);box.insertAdjacentHTML('beforeend',leg);
-  const redraw=()=>{({dEvMonth:drawEvMonth,dThMonth:drawThMonth,dThYear:drawThYear})[o.id]();};
+  const redraw=()=>{({dEvMonth:drawEvMonth,dThMonth:drawThMonth})[o.id]();};
   box.querySelectorAll('.dlegb button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(st.hidden.has(k))st.hidden.delete(k);else if(o.keys.length-st.hidden.size>1)st.hidden.add(k);redraw();}));
   box.querySelectorAll('.dctl button').forEach(b=>b.addEventListener('click',()=>{st.range=+b.dataset.r;redraw();}));
   const fx=box.querySelector('.dfx');if(fx)fx.addEventListener('click',o.filter.clear);
@@ -396,21 +441,55 @@ function dDrawer(title,groups,sub){let d=$('ddrawer');
     d.addEventListener('click',e=>{if(e.target.closest('.dxc'))dDrawerClose();const f=e.target.closest('.dchip');if(f){d.querySelectorAll('.dchip').forEach(b=>b.setAttribute('aria-pressed',String(b===f)));
       const k=f.dataset.k;d.querySelectorAll('.ditem').forEach(it=>it.hidden=!!k&&it.dataset.k!==k);}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)dDrawerClose();});
-    document.addEventListener('pointerdown',e=>{if(!d.hidden&&!d.contains(e.target)&&!e.target.closest('.dhit,.dseg,.hcard,.secbar'))dDrawerClose();});}
+    document.addEventListener('pointerdown',e=>{if(!d.hidden&&!dPanel.pin&&!d.contains(e.target)&&!e.target.closest('.dhit,.dseg,.hcard,.secbar,.pt'))dDrawerClose();});
+    dPanelWire(d);}
   const all=groups.flatMap(g=>g.items.map(it=>({...it,k:g.k,col:it.col||g.col,glab:g.lab}))),n=all.length;
-  d.innerHTML=`<div class="dh"><div><b>${escH(title)}</b><small>${escH(sub||dTX(n===1?'drwOne':'drwCount',{n}))}</small></div><button type="button" class="dxc" aria-label="${escH(TX('drwClose'))}">×</button></div>`+
+  d.innerHTML=`<div class="dbar0"><button type="button" class="dgrip" aria-label="${escH(TX('drwGrip'))}" title="${escH(TX('drwGrip'))}">⠿</button><span class="dtools"><button type="button" class="dfs" data-f="-1" aria-label="${escH(TX('drwSmaller'))}">A−</button><button type="button" class="dfs" data-f="1" aria-label="${escH(TX('drwBigger'))}">A+</button>`+
+    `<button type="button" class="dpin" aria-pressed="${dPanel.pin}" title="${escH(TX('drwPinTip'))}">${escH(TX('drwPin'))}</button><button type="button" class="dxc" aria-label="${escH(TX('drwClose'))}">×</button></span></div>`+
+    `<div class="dh"><div><b>${escH(title)}</b><small>${escH(sub||dTX(n===1?'drwOne':'drwCount',{n}))}</small></div></div>`+
     (groups.filter(g=>g.items.length).length>1?`<div class="dchips"><button type="button" class="dchip" aria-pressed="true" data-k="">${escH(TX('drwAll'))}</button>${groups.filter(g=>g.items.length).map(g=>`<button type="button" class="dchip" aria-pressed="false" data-k="${escH(g.k)}"><i style="background:${g.col}"></i>${escH(g.lab)} ${g.items.length}</button>`).join('')}</div>`:'')+
     `<div class="dlist">${n?all.map(it=>`<div class="ditem" data-k="${escH(it.k)}"><div class="dm"><span class="dbad" style="--c:${it.col||'var(--defence)'}">${escH(it.badge||it.glab||'')}</span>${it.date?`<time>${escH(it.date)}</time>`:''}</div>`+
       `<b>${escH(it.title)}</b>${it.text?`<p>${escH(it.text)}</p>`:''}${it.url?`<a class="srclink" href="${safeUrl(it.url)}" target="_blank" rel="noopener">${escH(it.src||TX('tkSources'))} ↗</a>`:it.src?`<small>${escH(it.src)}</small>`:''}${it.extra||''}</div>`).join(''):`<p class="dnone">${escH(TX('drwNone'))}</p>`}</div>`;
-  d.hidden=false;requestAnimationFrame(()=>d.classList.add('open'));const b=d.querySelector('.dxc');if(b)b.focus({preventScroll:true});}
+  d.insertAdjacentHTML('beforeend','<span class="dres" aria-hidden="true"></span>');dPanelApply(d);
+  const was=!d.hidden;d.hidden=false;requestAnimationFrame(()=>d.classList.add('open'));const b=d.querySelector('.dxc');if(b&&!was)b.focus({preventScroll:true});}
+// the panel can be moved (drag the grip), resized (the corner), its text made larger or smaller, and kept open;
+// all remembered in this browser. Double-click the grip to put it back. Phones: a sheet dragged taller or shorter.
+const DP_KEY='qday_panel';let dPanel={pin:false,fs:1};try{dPanel=Object.assign(dPanel,JSON.parse(localStorage.getItem(DP_KEY)||'{}'));}catch(e){}
+const dpSave=()=>{try{localStorage.setItem(DP_KEY,JSON.stringify(dPanel));}catch(e){}};
+const dpPhone=()=>innerWidth<700;
+function dPanelApply(d){d=d||$('ddrawer');if(!d)return;d.style.setProperty('--dz',dPanel.fs);
+  const st=d.style;['left','top','right','bottom','width','height'].forEach(k=>st[k]='');
+  if(dpPhone()){if(dPanel.ph)st.height=Math.min(92,Math.max(25,dPanel.ph))+'vh';}
+  else if(dPanel.x!=null){const w=Math.min(dPanel.w||420,innerWidth-16),h=Math.min(dPanel.h||innerHeight-88,innerHeight-16);
+    st.width=w+'px';st.height=h+'px';st.left=Math.max(8,Math.min(innerWidth-w-8,dPanel.x))+'px';st.top=Math.max(8,Math.min(innerHeight-h-8,dPanel.y))+'px';st.right='auto';st.bottom='auto';}
+  const p=d.querySelector('.dpin');if(p)p.setAttribute('aria-pressed',String(!!dPanel.pin));d.classList.toggle('pinned',!!dPanel.pin);}
+function dPanelWire(d){
+  d.addEventListener('click',e=>{const f=e.target.closest('.dfs');if(f){dPanel.fs=Math.round(Math.min(1.6,Math.max(.8,dPanel.fs+(+f.dataset.f)*.1))*10)/10;dpSave();dPanelApply(d);}
+    if(e.target.closest('.dpin')){dPanel.pin=!dPanel.pin;dpSave();dPanelApply(d);}});
+  d.addEventListener('dblclick',e=>{if(e.target.closest('.dgrip')){['x','y','w','h','ph'].forEach(k=>delete dPanel[k]);dpSave();dPanelApply(d);}});
+  let drag=null;
+  d.addEventListener('pointerdown',e=>{const g=e.target.closest('.dgrip'),r=e.target.closest('.dres');if(!g&&!r)return;e.preventDefault();
+    const b=d.getBoundingClientRect();drag={g:!!g,sx:e.clientX,sy:e.clientY,b};try{e.target.setPointerCapture(e.pointerId);}catch(er){}});
+  d.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy,b=drag.b;
+    if(dpPhone()){dPanel.ph=Math.round((b.height-dy)/innerHeight*100);}
+    else if(drag.g){dPanel.x=b.left+dx;dPanel.y=b.top+dy;dPanel.w=b.width;dPanel.h=b.height;}
+    else{dPanel.x=b.left;dPanel.y=b.top;dPanel.w=Math.max(280,b.width+dx);dPanel.h=Math.max(220,b.height+dy);}
+    dPanelApply(d);});
+  const end=()=>{if(drag){drag=null;dpSave();}};d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
+  addEventListener('resize',()=>{if(!d.hidden)dPanelApply(d);});}
 function dDrawerClose(){const d=$('ddrawer');if(!d)return;d.classList.remove('open');d.hidden=true;}
 
+// text size for the whole page (⋮ menu), remembered in this browser
+function pageFsApply(){let z=1;try{z=+localStorage.getItem('qday_fs')||1;}catch(e){}const m=document.querySelector('.appmain');if(m)m.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=z;}
+function pageFs(d){let z=1;try{z=+localStorage.getItem('qday_fs')||1;}catch(e){}z=d===0?1:Math.round(Math.min(1.4,Math.max(.85,z+d*.1))*100)/100;
+  try{localStorage.setItem('qday_fs',String(z));}catch(e){}pageFsApply();dispatchEvent(new Event('resize'));}
+pageFsApply();
 /* ---------- start, and keep in step with the theme ---------- */
 function dashAll(){
   [heroBuild,()=>heroUpdate(false),dashWeek,buildChip,()=>buildTicker(((document.querySelector('.view.active')||{}).id||'view-clocks').slice(5)),dashClocks,heroOrder,dashMotion,dashTrends,dashStack,dashThreats,dashFeed,dashReady,dashSectors,dashLog].forEach(f=>{try{f();}catch(e){console.error('dash',f.name,e);}});
 }
 (function(){
-  const _dv=window.drawVulnCluster;if(_dv)window.drawVulnCluster=function(){_dv.apply(this,arguments);dashDeclutter($('chartVuln'));};
+  const _dv=window.drawVulnCluster;if(_dv)window.drawVulnCluster=function(){_dv.apply(this,arguments);dashDeclutter($('chartVuln'));try{drawThYear();}catch(e){}};
   const _tt=window.toggleTheme;if(_tt)window.toggleTheme=function(){_tt.apply(this,arguments);try{drawClockHist();drawEvMonth();drawEvKind();dashStack();drawThMonth();drawThYear();drawHeat();drawSectors();}catch(e){}};
   window.drawOrgs=drawSectors;window.showOrgInfo=showOrgExample;
   const _bm=window.buildMotion;if(_bm)window.buildMotion=function(){_bm.apply(this,arguments);dashMotion();};

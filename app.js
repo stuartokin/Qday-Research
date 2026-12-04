@@ -180,7 +180,7 @@ function tick(){
   const spin=performance.now()<_tlSpin;if(!spin)$('q_d').textContent=q.d;$('q_h').textContent=String(q.h).padStart(2,'0');$('q_m').textContent=String(q.m).padStart(2,'0');$('q_s').textContent=String(q.s).padStart(2,'0');
   if(!spin)$('n_d').textContent=n.d;$('n_h').textContent=String(n.h).padStart(2,'0');$('n_m').textContent=String(n.m).padStart(2,'0');$('n_s').textContent=String(n.s).padStart(2,'0');
   const len=Math.max(String(q.d).length,String(n.d).length);if(len!==lastLen){lastLen=len;fitDigits();}
-  if(q.d!==lastDay){lastDay=q.d;$('srCountdown').textContent='Estimated Q-Day '+fmt(qTarget)+', about '+q.d.toLocaleString('en-GB')+' days away. NCSC deadline '+n.d.toLocaleString('en-GB')+' days away.';}
+  if(q.d!==lastDay){lastDay=q.d;$('srCountdown').textContent='Estimated Q-Day '+fmtYM(clockNow[AXES[scen]])+', about '+q.d.toLocaleString('en-GB')+' days away. NCSC deadline '+n.d.toLocaleString('en-GB')+' days away.';}
 }
 function setBuffer(){
   const gap=Math.round((qTarget-nTarget)/864e5),b=$('buffer');
@@ -296,7 +296,7 @@ function setScenario(k){
   scen=k;qTarget=new Date(model.scenarios[k].date);
   document.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   $('qScenarioLabel').textContent=model.scenarios[k].label;
-  $('qDate').textContent=fmt(qTarget);$('scenText').textContent=model.scenarios[k].text;
+  $('qDate').innerHTML=escH(fmtYM(clockNow[AXES[scen]]))+'<small class="qdm">'+escH(TX('qDateNote'))+'</small>';$('scenText').textContent=model.scenarios[k].text;
   const zc=$('zChip');if(zc){const Z=model.scenarios[k].year-nowYear();zc.innerHTML='Z &#8776; <b>'+Z+' years</b> &#8212; this scenario puts Q-Day at <b>'+model.scenarios[k].year+'</b>';}
   setBuffer();tick();mosca();buildAnswer();if(tlShown)drawTimeline();syncURL();
 }
@@ -922,11 +922,11 @@ function closeIntro(){const ov=$('introOv'),v=$('introVid');clearTimeout(_introH
   try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
   ov.hidden=true;document.body.style.overflow='';}
 
-function showDemo(){$('wvidBtn').hidden=true;$('wvidWrap').hidden=false;const v=$('wvid');
+function showDemo(){if(window.startDemo)return startDemo();$('wvidBtn').hidden=true;$('wvidWrap').hidden=false;const v=$('wvid');
   const err=()=>{$('wvidErr').hidden=false;};
   v.addEventListener('error',err);const s=$('wvidSrc');if(s)s.addEventListener('error',err);
   try{v.load();const p=v.play();if(p&&p.catch)p.catch(()=>{});}catch(e){err();}}
-function closeWelcome(){$('welcome').classList.remove('open');setTimeout(()=>playClock(),120);const v=$('wvid');if(v&&!v.paused){try{v.pause();}catch(e){}}}
+function closeWelcome(){$('welcome').classList.remove('open');try{localStorage.setItem('qday_welcomed','1');}catch(e){}setTimeout(()=>playClock(),120);const v=$('wvid');if(v&&!v.paused){try{v.pause();}catch(e){}}}
 const vendOff={};
 vendors.forEach(v=>{v.score=v.s.reduce((a,b)=>a+b,0);v.tier=v.score>=75?'Leading':v.score>=50?'Advancing':v.score>=30?'Emerging':'Lagging';});
 // The drawer's sections live in data/text.json (no figures in code); {{name}} takes a live value
@@ -1147,7 +1147,7 @@ setFooters(null);
 fetch((document.documentElement.dataset.data||'data/')+'run.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const r=(j.runs||[])[0];if(r&&r.date)setFooters(r.date);}).catch(()=>{});
 if($('howMenuLbl'))$('howMenuLbl').textContent=TX('howItWorksLink');
 if(panes.applog&&TX('applogVersion')){const al=panes.applog;panes.applog=()=>al().replace('<div class="chglist">',fillTX('applogVersion',{v:TX('appVersion'),d:TX('appVersionDate')})+'<div class="chglist">');}
-[['qtlHead','tlHead'],['qReplay','tlReplay'],['moscaCta','moscaCta']].forEach(([i,k])=>{const e=$(i);if(e)e.textContent=TX(k);});
+[['wLine','wLine'],['wFine','wFine'],['qtlHead','tlHead'],['qReplay','tlReplay'],['moscaCta','moscaCta']].forEach(([i,k])=>{const e=$(i);if(e)e.textContent=TX(k);});
 {const ul=document.querySelector('#welcome ul');if(ul&&TX('tourMosca')){const li=document.createElement('li');li.className='ai5';li.innerHTML=TX('tourMosca');ul.insertBefore(li,ul.children[1]||null);}}
 applyTargetText();setScenario(scen);mosca();
 tick();setInterval(tick,1000);
@@ -1155,4 +1155,4 @@ requestAnimationFrame(fitDigits);addEventListener('resize',fitDigits);addEventLi
 setInterval(()=>document.querySelectorAll('.node .days').forEach(x=>{const i=+x.dataset.i;x.textContent=daysTo(model.ncsc[i].date).toLocaleString('en-GB')+' days left';}),6e4);
 if(_tab&&document.getElementById('view-'+_tab))showView(_tab);
 _navReady=true;
-showWelcome();
+try{if(!localStorage.getItem('qday_welcomed'))showWelcome();}catch(e){showWelcome();}   // first visit only (Stuart, 4 Dec 2026); the ⋮ menu brings it back

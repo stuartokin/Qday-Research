@@ -298,3 +298,49 @@
 .hmenu .mlearn{display:none}
 @media(max-width:699px){.tabbar .tab[data-v="learn"]{display:none}.hmenu .mlearn{display:flex}}
 @media print{body.printexp>*:not(.appmain){display:none!important}body.printexp .appmain>*:not(#view-exposure){display:none!important}body.printexp #view-exposure{display:block!important}body.printexp .appmain{margin:0}body.printexp #expQuick{display:none}}
+
+/* ---------- Clocks declutter (5.2) ---------- */
+.dsum{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.5}
+.dread{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:6px 2px 2px;font-weight:600}
+.dnote{font-size:11.5px;color:var(--faint);margin:6px 2px 0;line-height:1.5}
+/* scenario chips sit inside the Q-Day clock */
+.cl .scenario.inclock{justify-content:flex-start;margin:0 0 12px;gap:5px}
+.cl .scenario.inclock button{font-size:11px;padding:5px 9px;min-height:0}
+/* days big, hours/minutes/seconds smaller */
+.clocks.hero .counter{grid-template-columns:2fr 1fr 1fr 1fr;align-items:end}
+.clocks.hero .unit:not(:first-child) b{font-size:clamp(13px,3.4vw,20px)}
+.clocks.hero .unit:first-child b{font-size:clamp(22px,7vw,40px)}
+@media(min-width:1200px){.clocks.hero .unit:first-child b{font-size:clamp(34px,3.2vw,60px)}.clocks.hero .unit:not(:first-child) b{font-size:clamp(16px,1.4vw,26px)}}
+/* a slimmer "is your data at risk?" line */
+.mcta-wrap{margin:4px 0 12px}.mcta{font-size:12px;padding:6px 14px;border-radius:16px}
+@media(pointer:coarse){.mcta{min-height:38px}}
+.cl .date .qdm{display:block;font-size:10.5px;font-weight:500;color:var(--faint);margin-top:3px;letter-spacing:0}
+/* one-line title on phones */
+@media(max-width:699px){#view-clocks .hero-head h1{font-size:clamp(14px,4.6vw,20px);white-space:nowrap;margin-bottom:8px}}
+/* the side panel: move, resize, text size, keep open (5.2) */
+.ddrawer .dbar0{display:flex;align-items:center;gap:6px;padding:8px 10px 0 8px}
+.ddrawer .dgrip{cursor:grab;touch-action:none;font-size:18px;line-height:1;padding:4px 8px;border:0;background:transparent;color:var(--faint);border-radius:8px}
+.ddrawer .dgrip:active{cursor:grabbing}
+.ddrawer .dtools{margin-left:auto;display:flex;gap:5px;align-items:center}
+.ddrawer .dfs,.ddrawer .dpin{font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;min-height:30px}
+.ddrawer .dpin[aria-pressed="true"]{color:var(--defence-2);border-color:var(--defence)}
+.ddrawer .dxc{width:32px;height:32px;font-size:20px}
+.ddrawer .dh{padding-top:6px}
+.ddrawer .dlist{zoom:var(--dz,1)}
+.ddrawer .dres{position:absolute;right:2px;bottom:2px;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line2) 50%,var(--line2) 60%,transparent 60%,transparent 72%,var(--line2) 72%,var(--line2) 82%,transparent 82%);border-radius:0 0 14px 0}
+@media(max-width:699px){.ddrawer .dres{display:none}.ddrawer .dbar0{justify-content:flex-start}.ddrawer .dgrip{cursor:ns-resize;width:56px;font-size:20px;transform:rotate(90deg)}}
+@media(max-width:699px){.ddrawer[style*="height"]{max-height:none}}
+/* flaws-by-year strip under the threat landscape (5.2) */
+.dstrip{margin:4px 0 6px;border-top:1px solid var(--line2);padding-top:8px}
+.dstrip .dsh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-family:var(--mono);font-size:11px}
+.dstrip .dsh b{color:var(--ink);font-weight:600}.dstrip .dsh span{color:var(--faint)}
+.dstrip svg{width:100%;height:auto;display:block}
+.dgrid.g1 .dbody svg{max-height:280px}
+/* page text size in the ⋮ menu (5.2) */
+.hmenu .mfs{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--line2);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hmenu .mfs span{flex:1}
+.hmenu .mfs button{width:auto;min-width:38px;padding:6px 8px;justify-content:center;border:1px solid var(--line2);border-radius:8px}
+/* the slim welcome stays one narrow column on every screen (5.2) */
+.welcome .card.wslim{display:block;max-width:440px;width:calc(100% - 32px);grid-template-columns:none;padding:26px 24px 20px}
+.welcome .card.wslim>*{grid-column:auto;max-width:none}
+.eres .ematur{display:block;margin-top:2px;font-weight:500}

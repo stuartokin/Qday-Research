@@ -97,3 +97,8 @@
     the word-for-word tab comparison with v3. The check now asks that every piece of v3's text is still somewhere.
 38. **Redraw a chart when its tab comes back** (4 Dec 2026). The timeline was redrawn while Clocks was hidden (the
     Mosca sliders moved to another tab) and measured 0 wide; it is now redrawn on return to Clocks.
+39. **A welcome card hides whatever plays behind it** (4 Dec 2026). The clocks animated on load while the welcome
+    covered them, so nobody saw it. The welcome now shows on the first visit only and the animation starts on close.
+40. **Keep a "nothing lost" check honest when wording changes on purpose** (4 Dec 2026). Showing Q-Day as a month
+    made the v3 comparison fail on "1 Jan 2038". The check allows exactly that pattern (the same date without the
+    day) rather than being loosened in general.

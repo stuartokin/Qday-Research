@@ -109,6 +109,22 @@ The AIs are asked for the same format (RULES.md rule 11).
   `todayLine`. No chart may type a year for "now" or for the Q-Day band; `smoke.js` checks each dated chart reaches
   the current year with a Today line.
 
+### Version 5.2.0 changes
+- **Clocks** (`dashClocks` in `dash.js`): no tiles; `#dSumLine` under the timeline; `dProb` (chance by year from
+  `data/gri-curve.json`, `probAt` interpolates straight between survey years) and `dClockHist`. `heroBuild` moves
+  `#scenario` into the Q-Day clock (`.inclock`). `setScenario` shows the month (`fmtYM`) with `qDateNote`.
+- **Trends** (`dashTrends`): the four tiles, then "Evidence by month" and the donut (moved from Clocks).
+- **Threats** (`dashThreats`): moves the landscape `.chart` above `#dash-threats` and puts `#dThYear` (the strip,
+  `drawThYear`) inside it under `#chartVuln`, on the same x axis (`chartVuln.dataset.x1`) and honouring `catOff`;
+  redrawn by the `drawVulnCluster` wrapper, so the category chips filter both.
+- **Side panel** (`dDrawer`, `dPanelApply`, `dPanelWire`): state in localStorage `qday_panel` {x,y,w,h,ph,fs,pin};
+  text size via `zoom:var(--dz)` on `.dlist`; pinned = a tap outside does not close it.
+- **Page text size** (`pageFs` in `dash.js`, buttons `.mfs` in the ⋮ menu): `zoom` on `.appmain`, localStorage `qday_fs`.
+- **Weak sectors**: `secStats()` sets `low` when a sector has one organisation; drawn grey, sorted last.
+- **Welcome**: `qday_welcomed` in localStorage; `#wDemoBtn` calls `startDemo` when it exists (stage 2).
+- **Your Exposure**: persona questionnaire (`#assessBox`, app.js) is step 1 inside `#expPersona`; `exposure.json`
+  holds the four shared questions, levels and actions per persona (`persona`, `p`, `when`, `lvlMax`).
+
 ### Clocks hero, interactive charts, Your exposure (version 5.1.0)
 - **Clocks hero** (`heroBuild`, `heroOrder`, `heroUpdate` in `dash.js`): moves `.clocks` (and the scenario
   buttons) to the top, wraps each clock's tag/sub/date in `.clhead` with a `.cring` (SVG ring: share of time gone

@@ -23,7 +23,7 @@
   "not-text": 0,
   "link-broken": 0,
   "unchecked": 0,
-  "no-source": 0,
+  "no-source": 3,
   "withdrawn": 78,
   "site": 9,
   "assessment": 60
@@ -25044,6 +25044,64 @@
    },
    "site": true,
    "status": "site"
+  },
+  {
+   "id": "text.json:strings.vulnBubbleTip",
+   "file": "text.json",
+   "path": "strings.vulnBubbleTip",
+   "label": "Page text: vulnBubbleTip",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "{n} new serious flaws in the last 30 days",
+   "textHash": "0d25c8b5a722",
+   "figures": [
+    "30"
+   ],
+   "sources": [],
+   "since": "2026-12-04",
+   "remove": {
+    "blank": true
+   },
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.dProbSrc",
+   "file": "text.json",
+   "path": "strings.dProbSrc",
+   "label": "Page text: dProbSrc",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Global Risk Institute 2024 survey of 47 quantum experts (cumulative probability of a cryptographically relevant quantum computer)",
+   "textHash": "44dc7e46ca25",
+   "figures": [
+    "2024",
+    "47"
+   ],
+   "sources": [],
+   "since": "2026-12-04",
+   "remove": {
+    "blank": true
+   },
+   "status": "no-source"
+  },
+  {
+   "id": "text.json:strings.dProbNote",
+   "file": "text.json",
+   "path": "strings.dProbNote",
+   "label": "Page text: dProbNote",
+   "kind": "fact",
+   "origin": "Q-Day Research v3.5",
+   "text": "Between the survey years the line is drawn straight, so in-between values are read off the line, not surveyed. Survey: Global Risk Institute, 2024.",
+   "textHash": "d6c8103e6526",
+   "figures": [
+    "2024"
+   ],
+   "sources": [],
+   "since": "2026-12-04",
+   "remove": {
+    "blank": true
+   },
+   "status": "no-source"
   },
   {
    "id": "deadlines.json:deadlines[0].what",
