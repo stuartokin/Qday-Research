@@ -62,4 +62,11 @@ test('volume: a whole-year count must be in its quote, with the year in the quot
   assert.match(checkFound('volume', { year: 2023, count: 4000, quote: 'Leak sites listed 3,998 victims in 2023.' }, V), /count 4000 not in the quote/);
   assert.match(checkFound('volume', { year: 2021, count: 5243, quote: 'Last year, we observed 5,243 posts on leak sites.' }, V), /year 2021/);
   assert.match(checkFound('volume', { year: 2023, count: 0, quote: 'Leak sites listed 3,998 victims in 2023.' }, V), /positive whole number/);
+  // a yearly report whose address names its year: a table row counts for that year only
+  const T = { ok: true, date: '', text: 'Crime type Complaints Ransomware 3,156 Phishing 193,407. In 2023 there were 2,825.' };
+  const u = 'https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf';
+  assert.equal(checkFound('volume', { year: 2024, count: 3156, quote: 'Crime type Complaints Ransomware 3,156' }, T, { url: u, yearInUrl: true }), null);
+  assert.match(checkFound('volume', { year: 2024, count: 3156, quote: 'Crime type Complaints Ransomware 3,156' }, T, { url: u }), /year 2024/);
+  assert.match(checkFound('volume', { year: 2022, count: 3156, quote: 'Crime type Complaints Ransomware 3,156' }, T, { url: u, yearInUrl: true }), /year 2022/);
 });
+

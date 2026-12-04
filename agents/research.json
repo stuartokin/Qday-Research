@@ -64,7 +64,7 @@
    "search": "Cloudflare share of human HTTPS traffic using post-quantum key agreement, latest figure"
   },
   {
-   "id": "ransom-fbi", "kind": "volume", "company": "FBI IC3", "what": "ransomware complaints received by the FBI's Internet Crime Complaint Center (IC3)",
+   "id": "ransom-fbi", "kind": "volume", "yearInUrl": true, "company": "FBI IC3", "what": "ransomware complaints received by the FBI's Internet Crime Complaint Center (IC3)",
    "hosts": ["ic3.gov", "fbi.gov"],
    "urls": ["https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf", "https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
             "https://ic3.gov/annualreport/reports/2023_ic3report.pdf", "https://www.ic3.gov/media/pdf/annualreport/2022_ic3report.pdf",

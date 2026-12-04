@@ -36,7 +36,9 @@ const yearOf = d => String(d || '').slice(0, 4);
 const has = (quote, n) => numbersIn(quote).includes(String(n).replace(/,(?=\d{3}\b)/g, ''));
 
 // The script's own checks (pure; tested). Returns null when the item passes, else the reason.
-export function checkFound(kind, x, page) {
+// opts.yearInUrl: a yearly report whose address names its year ("2024_IC3Report.pdf") counts that year, so a table row
+// that does not repeat the year can still be checked; only for that one year, never the earlier years it compares.
+export function checkFound(kind, x, page, opts = {}) {
   const q = norm(x?.quote), text = norm(page?.text);
   if (q.length < 20) return 'quote too short';
   if (q.length > 600) return 'quote too long';
@@ -63,7 +65,8 @@ export function checkFound(kind, x, page) {
     if (!(x.year >= 2015 && x.year <= 2040)) return `year ${x.year} out of range`;
     if (!(Number.isInteger(x.count) && x.count > 0)) return `count ${x.count} not a positive whole number`;
     if (!has(x.quote, x.count)) return `count ${x.count} not in the quote`;
-    if (!has(x.quote, x.year) && yearOf(page.date) !== String(x.year + 1) && yearOf(page.date) !== String(x.year)) return `year ${x.year} not in the quote or the page date`;
+    const urlYear = opts.yearInUrl && (String(opts.url || '').match(/(?:^|[^\d])(20\d\d)(?=[^\d]|$)/g) || []).map(m => m.replace(/\D/g, '')).includes(String(x.year));
+    if (!has(x.quote, x.year) && !urlYear && yearOf(page.date) !== String(x.year + 1) && yearOf(page.date) !== String(x.year)) return `year ${x.year} not in the quote, the page date or its address`;
   } else return `unknown kind ${kind}`;
   return null;
 }
@@ -79,7 +82,7 @@ async function readOne({ task, url, page, ask, prompts, log }) {
   const A = await ask('claude', { job: 'research', system: prompts.extract, user, schema: SCHEMAS[kind] });
   if (A.error) { log(`${task.id}: ${A.error}`); return { kept: [], held: [{ url, reason: A.error }] }; }
   const found = (A.json[LIST[kind]] || []).slice(0, 20), passed = [];
-  for (const x of found) { const r = checkFound(kind, x, page); if (r) held.push({ url, item: x, reason: r }); else passed.push(x); }
+  for (const x of found) { const r = checkFound(kind, x, page, { url, yearInUrl: task.yearInUrl }); if (r) held.push({ url, item: x, reason: r }); else passed.push(x); }
   if (!passed.length) return { kept: [], held };
   const B = await ask('openai', { job: 'research-check', system: prompts.check, schema: CHECK,
     user: `Task: ${brief(task)}\nPage: ${url} (published ${page.date || 'unknown'})\n\n` + passed.map((x, i) => `Item ${i + 1}: ${JSON.stringify({ ...x, quote: undefined })}\nQuote: "${x.quote}"\nAround it: <document>${near(page, x.quote)}</document>`).join('\n\n') });

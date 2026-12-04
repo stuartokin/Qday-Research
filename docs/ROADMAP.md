@@ -62,7 +62,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 ## Next
 - **Ransomware volume (5.7.0, 4 Dec 2026):** tasks `ransom-fbi` (IC3 annual reports 2019–2025, PDFs) and
   `ransom-leak` (Emsisoft's yearly reports, RansomLook.io counts) dispatched by hand on 4 Dec; each shade appears
-  once three years are checked. If the IC3 PDFs cannot be read, the FBI's press releases are the fallback.
+  once three years are checked. First run (£0.26): leak-site 2023–2025 (5,422 / 6,034 / 8,835) and FBI 2019, 2021–2023;
+  FBI 2020, 2024 and 2025 sit in table rows without the year, so `yearInUrl` lets a report's own year count (rerun the
+  same day). If the IC3 PDFs cannot be read, the FBI's press releases are the fallback.
 - **Stage 4 results (first research run, 4 Dec 2026, £0.88 after a £0.80 run that failed one page test):** France
   (2027, 2030) and Singapore (2027, 2031, 2035) joined the Plan race. Canada found only its 2035 milestone and
   Germany only 2030 milestones (two different years are needed), Japan found nothing (no lead page) and India's PDF
