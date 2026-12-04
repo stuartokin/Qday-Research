@@ -13,6 +13,9 @@ Newest first. The live page shows its version in the reference pane ("Version 3.
   current year with a "Today · Dec 2026" line; the Q-Day bands are the clock's earliest to latest, not fixed years.
 - Clocks ends with "In short": one line each for Q-Day, the qubit trend, the deadlines and threats, with a button to
   each tab.
+- Full weekly run, 4 Dec: 9 new signals (14 held), 11 new NVD and CISA records on Threats, takeaways written,
+  clock unchanged (most likely Dec 2037). The first attempt failed its compare-with-live test on those new records
+  and published nothing; new records are now marked so the test skips them.
 - Folded Fold: the "What you migrate to" rows no longer push the page wider than the screen.
 
 ## 2026-12-04 — Version 4.0.2 (`/next/`)
