@@ -268,7 +268,7 @@
    "qdayImpact": 2,
    "qdayReasoning": "Two independent groups — Chevignard/Fouque/Schrottenloher (Inria/Univ Rennes, EUROCRYPT 2026) and Babbush et al. (Google Quantum AI / Stanford / Ethereum Foundation, arXiv:2603.28846, March 2026) — estimated ECC-256 discrete logarithm at under 1,200 logical qubits from different algorithmic angles; a July 2026 preprint (Luo et al., arXiv:2607.13816) reduces this further to 835 logical qubits using a space-efficient modular inversion circuit. Babbush et al. additionally map this to under 500,000 physical qubits in minutes on a surface-code superconducting architecture at 10^-3 error rate. Combined with Gidney 2025 reducing RSA-2048 physical qubits to under one million, the algorithmic cost of a CRQC has fallen substantially in 2025-2026 without any hardware advance. This is scored +2: the hardware gap remains enormous — current best machines hold tens of logical qubits against a requirement of hundreds to thousands — but the algorithmic gap has narrowed faster than most risk models assumed, which is a material signal to migration planners.",
    "evidence": {
-    "claim": "The largest number factored by Shor''s algorithm on real digital quantum hardware is 21, achieved with 10 qubits in 2012; numbers above 35 on digital QC rely on compile-time simplifications requiring prior knowledge of the answer, which Willsch et al. (NIC Symposium 2025, arXiv:2410.14397, Forschungszentrum Jülich) formally prove cause algorithm failure under noise. Bagourd et al. (ETH Zurich / armasuisse, arXiv:2512.15330, December 2025) experimentally ran Shor order-finding circuits on cloud superconducting processors and found that noise overwhelms algorithmic structure before cryptographically relevant integers are reached, confirming a substantial gap between current hardware and deployed key sizes. On the algorithmic side, the 2019 baseline (Gidney and Ekerå, arXiv:1905.09749, Quantum 5, 433) required 20 million physical qubits for RSA-2048 in 8 hours; Gidney 2025 (arXiv:2505.15917) reduces this to under one million in under one week under the same hardware assumptions. For ECC-256, Häner et al. (arXiv:2001.09580, PQCrypto 2020) set the 2,124 logical qubit baseline; Chevignard, Fouque and Schrottenloher (EUROCRYPT 2026, IACR eprint 2026/280) estimate 1,193 logical qubits; Luo et al. (arXiv:2607.13816, July 2026) subsequently claim 835 via a space-efficient circuit. None of these are demonstrations; all are resource estimates for future fault-tolerant machines. No machine capable of running these circuits exists.",
+    "claim": "Theoretical estimates suggest 2048-bit RSA keys could be broken using Shor's algorithm with fewer than a million noisy qubits, but such machines do not yet exist. Bagourd et al. experimentally ran Shor's algorithm on several cloud-based quantum computers using publicly available implementations. Willsch et al. study errors on digital quantum computers for which one can formally prove that Shor's factoring algorithm fails. Gidney and Ekerå estimated in 2019 that 2048-bit RSA integers could be factored in eight hours by a quantum computer with 20 million noisy qubits. Gidney later estimated that a 2048-bit RSA integer could be factored in less than a week with less than a million noisy qubits, under the same assumptions as in 2019. Häner et al. (PQCrypto 2020) estimated 2124 logical qubits for discrete logarithms on 256-bit elliptic curves over prime fields. Luo et al. estimate 835 logical qubits for a 256-bit prime-field curve, down from 1098 by Chevignard et al. (EUROCRYPT 2026) and 1175 by Babbush et al.",
     "level": "E3",
     "verified": "2026-08-19",
     "sources": [
@@ -1100,7 +1100,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "OWASP CycloneDX v1.6, published April 2024 and ratified as ECMA-424 by the Ecma General Assembly on 26 June 2024, formally introduced the Cryptographic Bill of Materials (CBOM) as a machine-readable standard for inventorying cryptographic assets, developed by IBM Research. The standard defines a cryptographic-asset component type covering algorithms, certificates, keys, and protocols. NIST NCCoE SP 1800-38B (Quantum Readiness: Cryptographic Discovery, December 2023) provides a government practice guide showing how discovery tools can produce cryptographic inventories to support PQC migration planning.",
+    "claim": "OWASP announced CycloneDX v1.6 on 9 Apr 2024, introducing the Cryptographic Bill of Materials (CBOM), developed by IBM Research. The CBOM serves as a structured framework for inventorying cryptographic assets, focused on preparing for the transition to post-quantum cryptography. NIST SP 1800-38B, Quantum Readiness: Cryptographic Discovery, is a preliminary draft offering a functional test plan that exercises cryptographic discovery tools to determine baseline capabilities.",
     "level": "E4",
     "verified": "2026-08-08",
     "sources": [
@@ -1398,7 +1398,7 @@
    "qdayImpact": 1,
    "qdayReasoning": "High-yield industrial fabrication is a necessary precondition for scaling quantum computers to millions of qubits. Without it, production bottlenecks constrain the path to a CRQC. Two independent European results now demonstrate the feasibility of the manufacturing supply chain, but neither by itself advances Q-Day.",
    "evidence": {
-    "claim": "Van Damme et al. (2024) at Imec demonstrated superconducting transmon qubits manufactured in a 300 mm CMOS pilot line using industrial methods (optical lithography and reactive-ion etching), achieving relaxation and coherence times exceeding 100 µs and a yield of 98.25% (393 of 400 qubits functional) across the wafer. Performance was comparable to laboratory-fabricated devices. Mayer et al. (Fraunhofer EMFT / TU Munich, arXiv:2505.08424, May 2025) separately demonstrated industry-grade CMOS-compatible fabrication on 200 mm wafers, achieving 99.7% Josephson junction yield (shorts and opens) across more than 10,000 junctions, 1.6% qubit frequency prediction accuracy, median T1 of up to 100 µs, and individual devices consistently approaching 200 µs in long-term cryogenic characterisation. The paper describes this as the best performance for superconducting qubits fabricated by industry-grade wafer-level subtractive processes. The Fraunhofer EMFT result is a preprint and has not been peer-reviewed.",
+    "claim": "Mayer et al. reported industry-grade fabrication of superconducting qubits on 200 mm wafers using CMOS-established processing methods. The Mayer et al. paper reports a Josephson junction fabrication yield of 99.7% (shorts and opens) across more than 10000 junctions and a qubit frequency prediction accuracy of 1.6%. In cryogenic characterisation, the qubits showed a median T1 of up to 100 µs, with individual devices consistently approaching 200 µs in long-term measurements. The paper describes the result as the best performance reported so far for superconducting qubits fabricated by industry-grade, wafer-level subtractive processes.",
     "level": "E4",
     "verified": "2026-08-16",
     "sources": [
@@ -1459,7 +1459,7 @@
    "qdayImpact": 2,
    "qdayReasoning": "HNDL makes Q-Day relevant earlier than its calendar date because data stolen today loses its confidentiality the moment a CRQC appears, regardless of when that happens. The formal acknowledgement by CISA/NSA/NIST that adversaries may already be conducting HNDL operations adds operational urgency to quantum-migration timelines. Impact scored +2 rather than +3 because no publicly confirmed live HNDL operation against a named target has been evidenced; the threat model is formally accepted but the actual collection rate is unknown.",
    "evidence": {
-    "claim": "The joint CISA/NSA/NIST factsheet \"Quantum-Readiness: Migration to Post-Quantum Cryptography\" (August 2023) formally states that adversaries may be collecting encrypted data now with the goal of decrypting it once quantum technology matures — the factsheet names this a \"harvest now, decrypt later\" threat — and urges critical-infrastructure organisations to begin migration planning immediately. This constitutes formal recognition of the threat model by the principal US technical authorities for cybersecurity and cryptographic standards.",
+    "claim": "The joint CISA, NSA and NIST factsheet \"Quantum-Readiness: Migration to Post-Quantum Cryptography\" (17 Aug 2023) encourages early planning for migration to post-quantum cryptographic standards, especially by organisations that support critical infrastructure. The factsheet warns that cyber threat actors could be targeting data today that would still require protection in the future, using a \"harvest now, decrypt later\" operation. CISA, NSA and NIST urge organisations to begin preparing now by creating quantum-readiness roadmaps, conducting inventories, applying risk assessments and engaging vendors.",
     "level": "E3",
     "verified": "2026-08-09",
     "sources": [
@@ -1530,7 +1530,7 @@
    "qdayImpact": -1,
    "qdayReasoning": "Widespread hybrid TLS deployment reduces the practical window of harvest-now-decrypt-later exposure for web traffic. With over 50% of human web traffic quantum-secured by end-2025, the value of current TLS interception for future quantum decryption is substantially reduced for data in transit through major CDNs. This does not eliminate the CRQC threat but reduces its harvest-now vector for a significant fraction of internet traffic.",
    "evidence": {
-    "claim": "IETF draft-ietf-tls-ecdhe-mlkem (active standard-track, adopted by TLS WG) specifies X25519MLKEM768 as a hybrid key agreement for TLS 1.3, combining ML-KEM-768 with X25519 ECDH. Chrome, Edge, and Firefox deploy this by default. Cloudflare measured 29% of human HTTPS traffic using hybrid PQC at start of 2025, rising to 52% by early December 2025 (Cloudflare Radar 2025 Year in Review, confirmed via heise.de, infoq.com, Cloudflare press release). The IETF draft is not yet a finalised RFC; it remains an Internet-Draft as of the verification date.",
+    "claim": "RFC 10024, formerly draft-ietf-tls-ecdhe-mlkem, was published as a Proposed Standard in August 2026. The standard defines hybrid key agreement mechanisms for TLS 1.3, including X25519MLKEM768, that combine ML-KEM with an ECDHE exchange. With X25519MLKEM768, the client's key share joins an ML-KEM-768 encapsulation key and an X25519 ephemeral share. Cloudflare says more than two-thirds of human-generated TLS traffic to Cloudflare is already protected by post-quantum cryptography.",
     "level": "E3",
     "verified": "2026-08-11",
     "sources": [
@@ -1659,7 +1659,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "CISA published a Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools in September 2024, mandating Federal Civilian Executive Branch agencies to deploy automated cryptographic discovery tools (ACDI). NIST SP 1800-38B (preliminary draft, December 2023) evaluated public-key application discovery tools in a lab with more than 28 industry collaborators and found that most required inventory data items cannot yet be collected automatically.",
+    "claim": "CISA published its Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools on 15 Aug 2024. The strategy aims to support the assessment of FCEB agencies' progress towards PQC adoption using automated cryptography discovery and inventory (ACDI) tools. CISA says most of the nine data items requested under M-23-02 cannot be detected or collected using currently available automated tools. CISA works with over 28 industry partners in the NIST NCCoE Migration to PQC project.",
     "level": "E2",
     "verified": "2026-08-11",
     "sources": [
@@ -1724,7 +1724,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "STMicroelectronics announced FIPS 140-3 certification of the ST33KTPM2X TPM family in October 2024, the first TPMs to receive this certification. The devices use LMS (SP800-208, a post-quantum hash-based signature scheme) to authenticate firmware updates, and support field firmware upgrades adding ML-KEM and ML-DSA (FIPS 203/204). The NIST CMVP security policy confirms FIPS 140-3 Level 1 module status. As of mid-2025, no vendor has obtained FIPS 140-3 Level 3 with PQC algorithm support combined; those submissions remain in process.",
+    "claim": "STMicroelectronics announced the industry's first FIPS 140-3 certified TPMs on 17 Sep 2024. The newly certified TPMs include the ST33KTPM2X, ST33KTPM2XSPI and ST33KTPM2XI2C. ST says each product supports secure firmware update to add new cryptographic algorithms like PQC. The NIST FIPS 140-3 security policy for the ST33KTPM2XSPI / ST33KTPM2XI2C covers a Security Level 1 module.",
     "level": "E2",
     "verified": "2026-08-11",
     "sources": [
@@ -1853,7 +1853,7 @@
    "qdayImpact": 0,
    "qdayReasoning": "A defence, not a capability. Changes exposure, not the date.",
    "evidence": {
-    "claim": "NIST published FIPS 203 as a finalised standard on 13 August 2024, intended as the primary standard for general encryption.",
+    "claim": "NIST released its first 3 finalised post-quantum encryption standards on 13 August 2024. FIPS 203 is intended as the primary standard for general encryption.",
     "level": "E4",
     "verified": "2026-08-04",
     "sources": [
@@ -2106,7 +2106,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "NIST selected HQC for standardisation on 11 March 2025, as reported in NIST IR 8545. HQC is a code-based KEM whose security rests on the quasi-cyclic moderate-density parity-check (QC-MDPC) decoding problem — a different mathematical foundation from ML-KEM's module-lattice problem. NIST selected it specifically as a portfolio hedge: if a structural attack against lattice-based key encapsulation is discovered, organisations need a code-based alternative unaffected by the same weakness. The NIST March 2025 news release states NIST 'plans to release a draft standard built around HQC for public comment in about a year' and will 'finalize the standard for release in 2027' following a 90-day comment period. HQC is not a general-use recommendation alongside ML-KEM; it is an explicit diversity hedge. HQC is not yet a published FIPS standard as of 2026-08-19.",
+    "claim": "NIST announced the selection of HQC on 11 Mar 2025. NIST's fourth-round status report says HQC is the only key-establishment algorithm that will be standardised. HQC is built around error-correcting codes, while ML-KEM is built around structured lattices. NIST chose HQC as a backup for ML-KEM, which could be important if a weakness were discovered in ML-KEM. NIST says organisations should continue to migrate to the standards it finalised in 2024. NIST plans to issue a draft HQC standard in about a year, with a finalised standard expected in 2027.",
     "level": "E4",
     "verified": "2026-08-19",
     "sources": [
@@ -2291,7 +2291,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "Lacroix et al. (Google Quantum AI, Nature 2025) demonstrate the colour code on a superconducting processor, showing logical error suppression scaling with code distance, transversal Clifford gates with 0.0027 added error per gate, magic state injection exceeding 99% fidelity, and lattice-surgery state teleportation between distance-3 colour codes.",
+    "claim": "Lacroix et al. demonstrate the colour code on a superconducting processor, achieving logical error suppression and performing logical operations. Transversal Clifford gates add an error of only 0.0027(3), and injected magic states reach fidelities exceeding 99% with post-selection. Logical states are teleported between distance-three colour codes using lattice surgery.",
     "level": "E4",
     "verified": "2026-08-08",
     "sources": [
@@ -2605,7 +2605,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "Dasu et al. (Quantinuum, February 2026) demonstrate beyond-break-even performance on a 98-qubit trapped-ion processor using high-rate iceberg codes, with up to 94 error-detected logical qubits (iceberg QED codes) and up to 48 error-corrected logical qubits (concatenated iceberg QEC codes) in separate experiments. Encoded algorithms outperform unencoded counterparts on GHZ state preparation, cycle benchmarking, and 3D XY-model dynamics.",
+    "claim": "Dasu et al. report computations that outperform their unencoded counterparts using iceberg error-detecting and concatenated iceberg error-correcting codes on the 98-qubit Quantinuum Helios trapped-ion processor. The benchmarks used between 48 and 94 logical qubits and include GHZ state preparation, QEC cycle benchmarking and a simulation of the three-dimensional XY model. The preprint was submitted on 25 Feb 2026.",
     "level": "E3",
     "verified": "2026-08-11",
     "sources": [
@@ -2824,7 +2824,7 @@
    "qdayImpact": 1,
    "qdayReasoning": "Decoding speed was a plausible hard blocker; evidence it is tractable removes a source of delay.",
    "evidence": {
-    "claim": "Higgott and Gidney (Quantum 9, 1600, Jan 2025) demonstrate Sparse Blossom, a variant of the minimum-weight perfect matching decoder that processes syndrome data for both X and Z bases of a distance-17 surface code in mean 0.62 µs per round on a single CPU core at 0.1% circuit-level depolarising noise — 97.4% of shots decoded below the 1 µs syndrome generation rate of superconducting hardware. Barber et al. (Nature Electronics 8, 84-91, Jan 2025) demonstrate the Collision Clustering decoder on FPGA and ASIC: FPGA decodes an 881-qubit surface code in 810 ns (above 1 MHz) using 4.5% of available logic LUTs; a 12 nm FinFET ASIC decodes a 1,057-qubit surface code in 240 ns at 0.06 mm² and 8 mW — within cryogenic power budgets. The Google Willow below-threshold experiment (Nature 638, 920-926, 2025) confirmed real-time decoding in a functioning system at 63 µs average latency at distance-5 over one million cycles. IBM's Relay-BP preprint (arXiv:2506.01779) argues improved belief propagation is sufficient for real-time decoding of bivariate-bicycle qLDPC quantum memory. Together these results establish that real-time decoding is tractable for surface codes and high-rate qLDPC codes at scales up to ~1,000 physical qubits; scaling to millions of physical qubits required for a CRQC remains an open engineering challenge.",
+    "claim": "Higgott and Gidney's Sparse Blossom paper paves the way to real-time CPU decoding of superconducting quantum computers. A preprint introduces Relay-BP, a heuristic decoder targeting real-time quantum circuit decoding for large-scale quantum computers. Relay-BP significantly outperforms BP+OSD+CS-10 for bivariate-bicycle codes and is comparable to min-weight-matching for surface codes.",
     "level": "E4",
     "verified": "2026-08-19",
     "sources": [
@@ -2915,7 +2915,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "Fowler, Mariantoni, Martinis and Cleland (Physical Review A 86, 032324, 2012; arXiv:1208.0928) provide the field-defining blueprint for surface code quantum computing on a 2D nearest-neighbour qubit lattice. The paper estimates size and speed of a surface code quantum computer, derives the ~1% error threshold, and describes the full gate set including logical qubit movement, braid transformations, and T-gate magic state injection. It is the primary reference for surface code architecture and is cited as foundation by every major QEC result on this board.",
+    "claim": "Fowler, Mariantoni, Martinis and Cleland's paper provides an introduction to surface code quantum computing. The paper estimates the size and speed of a surface code quantum computer and implements the surface code on a two-dimensional array of physical qubits. The paper describes how logical qubits are moved and braided, and the Hadamard, S and T operators that complete a universal gate set.",
     "level": "E1",
     "verified": "2026-08-11",
     "sources": [

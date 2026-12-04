@@ -9,7 +9,7 @@
    {
     "y": 2028,
     "l": "Discover & plan",
-    "d": "NCSC step 1: define your migration goals, build a full cryptographic inventory and identify your highest-priority systems."
+    "d": "NCSC: complete the discovery and assessment phase and create an initial migration plan identifying the highest-priority, earliest migration activities."
    },
    {
     "y": 2031,
@@ -106,7 +106,7 @@
    {
     "y": 2024,
     "l": "FIPS 203/204/205",
-    "d": "NIST published the first three finalised PQC standards — ML-KEM, ML-DSA and SLH-DSA — on 13 August 2024."
+    "d": "NIST released its first three finalised post-quantum encryption standards on 13 Aug 2024."
    },
    {
     "y": 2030,

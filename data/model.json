@@ -25,7 +25,7 @@
    "year": "2031",
    "title": "Migrate priorities",
    "date": "2031-12-31T23:59:59Z",
-   "info": "By the midpoint, the highest-priority migrations should be complete — the most critical systems and the longest-lived secrets — with infrastructure in place and the plan refined to finish on schedule.",
+   "info": "By 2031, organisations should carry out their early, highest-priority PQC migration activities and refine their plan into a thorough roadmap for completing migration.",
    "novice": "Plain terms: upgrade your most important and most sensitive systems first, and get set up to finish the rest.",
    "href": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
    "srcLabel": "NCSC guidance"
@@ -117,7 +117,7 @@
     ],
     [
      "2026",
-     "CISA PQC product-categories list published; NIST drafts PQC for PIV identity credentials"
+     "CISA PQC Product Categories List published on 23 Jan 2026."
     ]
    ],
    "href": "https://postquantum.com/security-pqc/us-pqc-regulatory-framework-2026/",
@@ -137,7 +137,7 @@
     ],
     [
      "2027",
-     "CBOM guidance & CISA-supported CNI migration plans under way"
+     "NIST pilot project for PQC migration on some of its own systems, to be completed by 31 Dec 2027."
     ]
    ],
    "href": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",

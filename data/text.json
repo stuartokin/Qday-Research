@@ -693,7 +693,7 @@
   "tlMoscaExposedShort": "Exposed by about {n} year{s}",
   "tlMoscaOkShort": "On track: {n} year{s} to spare",
   "tlMoscaLabShort": "Your data: X + Y from today",
-  "appVersion": "5.9.1",
+  "appVersion": "5.9.0",
   "appVersionDate": "4 Dec 2026",
   "footVersion": "Version {v} · updated weekly, last run {d} · written in a personal capacity and do not represent the position of any organisation I am engaged with",
   "footVersionNoRun": "Version {v} · updated weekly · written in a personal capacity and do not represent the position of any organisation I am engaged with",

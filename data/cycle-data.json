@@ -1,7 +1,7 @@
 [
  {
   "n": "Discover",
-  "d": "Build a cryptographic inventory (CBOM): every algorithm, key, certificate and protocol — you cannot migrate what you cannot see. EO 14412 makes CBOMs formal US policy; NCSC discovery phase runs to 2028.",
+  "d": "A US executive order makes each agency's PQC migration lead responsible for overseeing agency-wide cryptographic inventory management.",
   "u": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
   "s": "EO 14412"
  },
@@ -13,13 +13,13 @@
  },
  {
   "n": "Plan",
-  "d": "Prioritise long-lived and high-value systems, budget, and sequence suppliers — the core of the NCSC’s “next steps” guidance.",
+  "d": "The NCSC advises enterprise IT owners to ask their suppliers about their plans for supporting PQC in their products.",
   "u": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
   "s": "NCSC"
  },
  {
   "n": "Migrate",
-  "d": "Deploy hybrid schemes (classical + ML-KEM) first, then pure PQC — matching the deprecation clock in NIST IR 8547.",
+  "d": "Hybrid schemes are typically designed to remain secure if at least one of the component algorithms is secure.",
   "u": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
   "s": "NIST IR 8547"
  },

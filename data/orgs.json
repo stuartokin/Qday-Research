@@ -26,7 +26,7 @@
   "sec": "fin",
   "score": 76,
   "conf": "High",
-  "what": "Ranked #2 on the Quantum Innovation Index; piloted PQC-protected VPN tunnels securing tokenised-gold transactions; integrated QKD into FX trading trials; quantum team advises institutional clients.",
+  "what": "HSBC ranks #2 globally in the Quantum Innovation Index, behind JPMorgan Chase. HSBC's quantum team is frequently called in to advise major corporate and institutional clients exploring the technology.",
   "why": "Concrete pilots on real financial products (tokenised gold, FX) rather than lab-only work; strong public leadership voice on migration urgency.",
   "ev": [
    [
@@ -112,7 +112,7 @@
   "sec": "tel",
   "score": 60,
   "conf": "Medium",
-  "what": "Ran the first commercial trial of a quantum-secured metro network (London, with Toshiba), carrying encrypted production traffic over QKD-protected links; supports HSBC’s quantum trials.",
+  "what": "In Apr 2022, BT and Toshiba connected a three-node quantum-secured fibre ring across London over Openreach private fibre, with EY as the initial commercial customer.",
   "why": "Real infrastructure carrying real traffic; the UK’s flagship operator experiment, again QKD-led with PQC estate migration less visible publicly.",
   "ev": [
    [
@@ -154,7 +154,7 @@
   "sec": "def",
   "score": 70,
   "conf": "High",
-  "what": "Published its first Quantum Technologies Strategy naming the transition of Alliance cryptographic systems to quantum-safe cryptography as a strategic end-state, with PQC and QKD development encouraged across all domains.",
+  "what": "NATO published its first Quantum Technologies Strategy, pledging a quantum-ready Alliance and a shift to quantum-safe cryptography. NATO's strategy encourages the development of PQC and QKD across air, space, cyber, land and marine domains.",
   "why": "Elevates migration from best practice to alliance-level readiness objective — a signal that cascades into 30+ national defence ministries and their suppliers.",
   "ev": [
    [

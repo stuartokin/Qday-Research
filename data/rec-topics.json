@@ -17,7 +17,7 @@
   ]
  },
  "criticality": {
-  "t": "Map cryptography to the business services, partners and data it protects, then feed the inventory into your risk-assessment process to prioritise the highest-impact and longest-lived systems first — NCSC’s 2031 priority-migration milestone and the CISA/NSA/NIST risk-based approach.",
+  "t": "Identify your key services and the data you hold, including its expected lifetime and its value to an adversary, and map the systems that operate them. NCSC's milestones set 2031 for carrying out early, highest-priority PQC migration activities.",
   "l": [
    [
     "NCSC timelines",
@@ -52,7 +52,7 @@
   ]
  },
  "migrate": {
-  "t": "Produce a migration plan covering the whole estate and choose a route per system — in-place upgrade, re-platform, retire, run-to-end-of-life, or (explicitly) tolerate the risk. Use standardised, tested hybrid (traditional + PQC) where suitable, and adopt the NIST algorithms ML-KEM / ML-DSA / SLH-DSA.",
+  "t": "Produce a migration plan with timelines for each step in migrating each system. Options include in-place migration, which replaces vulnerable PKC components with PQC equivalents, or re-platforming to a platform that offers PQC compatibility. Except for the simplest systems, traditional PKC and PQC will likely need to co-exist for a while.",
   "l": [
    [
     "NCSC timelines",
@@ -65,7 +65,7 @@
   ]
  },
  "data": {
-  "t": "Identify data that must stay confidential for 5, 10 or 25+ years and protect it first. “Harvest now, decrypt later” means the deadline for long-lived secrets is effectively today, not 2035 — NCSC and CISA/NSA/NIST both single out long-secrecy-lifetime data as the priority.",
+  "t": "Record the data you hold, including its expected lifetime and its value to an adversary. NCSC sets a target date of 2035 for completing migration to post-quantum cryptography.",
   "l": [
    [
     "NCSC timelines",
@@ -91,7 +91,7 @@
   ]
  },
  "suppliers": {
-  "t": "Actively manage the supply chain: obtain each vendor’s and cloud provider’s published PQC roadmap, and write post-quantum readiness into new contracts and procurement (as Canada now mandates and CISA/NSA/NIST recommend). Buying non-PQC-ready technology today is buying a liability.",
+  "t": "A CISA, NSA and NIST factsheet recommends assessing the supply chain and engaging technology vendors to discuss PQC.",
   "l": [
    [
     "CISA/NSA/NIST factsheet",
@@ -104,7 +104,7 @@
   ]
  },
  "techready": {
-  "t": "Check that HSMs, load balancers, VPNs and identity platforms can run hybrid/PQC and handle larger key and signature sizes, and test interoperability before rollout. NCSC expects PQC-capable roots of trust and hybrid key exchange to mature through 2026–27.",
+  "t": "NCSC advises testing both the integration of PQC into individual systems and interoperability with other services. NCSC expected PQC hardware roots of trust such as HSMs to become available, with efficiency improving during 2026-27 as hardware acceleration is developed.",
   "l": [
    [
     "NCSC timelines",
