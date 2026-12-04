@@ -37,7 +37,7 @@ function dashWeek(){
     one.innerHTML=`<span class="tktxt">${escH(t.sentences[0].text)}</span>`+`<button class="tkmore" aria-expanded="false">${escH(dTX('weekMore',{n}))}</button>`;
     (box.querySelector('.aitk-h')||box.firstChild).after(one);box.classList.add('tkc');
     one.querySelector('.tkmore').addEventListener('click',e=>{const open=!box.classList.contains('open');box.classList.toggle('open',open);
-      e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?TX('weekLess'):dTX('weekMore',{n});});
+      e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?TX('weekLess'):dTX('weekMore',{n});if(!open)box.classList.remove('tkshow');});
   });
 }
 
@@ -222,15 +222,115 @@ function dashLog(){['changelog','planNew'].forEach(id=>{const box=$(id);if(!box)
     const t=()=>{const o=!r.classList.contains('open');r.classList.toggle('open',o);r.setAttribute('aria-expanded',String(o));};
     r.addEventListener('click',e=>{if(!e.target.closest('a'))t();});r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});});}
 
+/* ---------- Readiness: sectors, not named organisations. A sector's score is the middle of its organisations'
+   public signals; organisations appear only as examples, with what they have said and the links, no score. ---------- */
+function secStats(){return Object.keys(orgSectors).map(k=>{const m=orgs.filter(o=>o.sec===k),sc=m.map(o=>o.score).sort((a,b)=>a-b);
+  if(!sc.length)return null;const mid=sc.length%2?sc[(sc.length-1)/2]:(sc[sc.length/2-1]+sc[sc.length/2])/2;
+  return{k,lab:orgSectors[k].label,col:orgSectors[k].color,med:Math.round(mid),lo:sc[0],hi:sc[sc.length-1],n:m.length,m};}).filter(Boolean).sort((a,b)=>b.med-a.med);}
+function drawSectors(){const svg=$('chartOrgs');if(!svg||!window.orgs||!orgs.length)return;svg.innerHTML='';
+  const c=DASH_C(),S=secStats(),narrow=innerWidth<700,W=narrow?360:540,L=narrow?112:170,R=narrow?30:40,T=26,RH=narrow?48:52,H=T+S.length*RH+10;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',TX('secAria'));
+  const x=v=>L+v/100*(W-L-R),bands=TX('secBands').split(',');
+  [[0,20],[20,40],[40,65],[65,100]].forEach(([a,b],i)=>{svg.appendChild(el('rect',{x:x(a),y:T-4,width:x(b)-x(a),height:S.length*RH,fill:c.ink,opacity:i%2?.015:.04}));
+    dText(svg,(x(a)+x(b))/2,T-10,bands[i]||'',{'text-anchor':'middle','font-size':narrow?7.5:9,'letter-spacing':narrow?'.04em':'.12em'});});
+  S.forEach((s,i)=>{const y=T+i*RH+RH/2-4;
+    dText(svg,L-8,y-2,narrow?s.lab.replace(/ & .*/,''):s.lab,{'text-anchor':'end','font-size':narrow?12:13,fill:c.ink,'font-family':'var(--sans,sans-serif)'});
+    dText(svg,L-8,y+14,dTX(s.n===1?'secOne':'secMany',{n:s.n}),{'text-anchor':'end','font-size':10});
+    svg.appendChild(el('rect',{x:x(0),y:y-9,width:x(s.med)-x(0),height:18,rx:6,fill:s.col,opacity:.85}));
+    if(s.hi>s.lo){svg.appendChild(el('line',{x1:x(s.lo),x2:x(s.hi),y1:y,y2:y,stroke:c.ink,'stroke-width':1.5,opacity:.7}));
+      [s.lo,s.hi].forEach(v=>svg.appendChild(el('line',{x1:x(v),x2:x(v),y1:y-6,y2:y+6,stroke:c.ink,'stroke-width':1.5,opacity:.7})));}
+    dText(svg,x(Math.max(s.med,s.hi))+8,y+4,String(s.med),{'font-size':13,'font-weight':700,fill:c.ink});
+    const hit=el('rect',{x:0,y:y-RH/2+4,width:W,height:RH,fill:'transparent'});svg.appendChild(hit);
+    dTipOn(hit,svg,`<b>${escH(s.lab)}</b><br>${escH(dTX('secTip',{m:s.med,lo:s.lo,hi:s.hi,n:s.n}))}`,()=>{const e=document.getElementById('secx-'+s.k);if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});});});
+  drawSecExamples(S);
+}
+function drawSecExamples(S){const svg=$('chartOrgs');let box=$('secEx');
+  if(!box){box=document.createElement('div');box.id='secEx';box.className='ai5 secex';svg.after(box);
+    box.addEventListener('click',e=>{const b=e.target.closest('.secorg');if(b)showOrgInfo(b.dataset.org);});}
+  box.innerHTML=`<p class="seclab">${escH(TX('secExLab'))}</p>`+S.map(s=>`<div class="secrow" id="secx-${s.k}"><span class="secname" style="color:${s.col}">${escH(s.lab)}</span>`+
+    s.m.map(o=>`<button class="secorg" data-org="${escH(o.n)}">${escH(o.n)}</button>`).join('')+`</div>`).join('');
+}
+function showOrgExample(name){const o=orgs.find(x=>x.n===name);if(!o)return;const box=$('orgInfo'),col=orgSectors[o.sec].color;
+  const orig='<p style="margin:8px 0 6px">'+o.what+'</p>'+chk('orgs.json','['+orgs.indexOf(o)+'].what');
+  box.innerHTML='<button class="cox" onclick="closeCallout(\'orgInfo\')" aria-label="Close">×</button>'+
+    `<b style="color:${col}">${escH(o.n)}</b> <span class="vconf">${escH(orgSectors[o.sec].label)} · ${escH(TX('secExample'))}</span>`+
+    (readyBlock('org',o.n,orig)||orig)+'<div class="vevd">'+o.ev.map(e=>`<a class="srclink" href="${safeUrl(e[1])}" target="_blank" rel="noopener">${escH(e[0])} ↗</a>`).join('')+'</div>'+
+    verdictBlock('org',o.n)+`<p class="cnote">${escH(TX('secNoScore'))}</p>`;
+  box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function dashSectors(){const card=$('chartOrgs')&&$('chartOrgs').closest('.chart');if(!card)return;card.classList.add('seccard');
+  const h=card.querySelector('h3'),sub=card.querySelector('.csub'),hint=card.querySelector('.cathint');
+  if(h)h.textContent=TX('secTitle');const vl=document.querySelector('#view-vendors .vhead .lab');if(vl)vl.textContent=TX('secTabHead');if(sub)sub.textContent=TX('secSub');if(hint)hint.innerHTML=TX('secHint');
+  const vh=$('chartVendors')&&$('chartVendors').closest('.chart').querySelector('h3');
+  if(vh&&!vh.querySelector('.vpub')){const sp=document.createElement('span');sp.className='ai5 vpub';sp.textContent=TX('vendPublic');vh.insertBefore(sp,vh.querySelector('button'));}
+  drawSectors();}
+
+/* ---------- "This week" ticker under the header: the week's AI summary (from checked sources) and the newest checked
+   evidence. Follows the tab (or All); pauses on hover or focus; a still list for reduced motion; a swipe strip on phones. ---------- */
+let _tkAll=false,_tkPaused=false,_tkTab='clocks';
+const TK_TAB={attack:'threats',threat:'threats',deadline:'plan',estimate:'trends',hardware:'trends',survey:'trends',other:'trends'};
+function tkItems(tab){const T=(window.takeaways&&takeaways.tabs)||{},out=[],wk=Date.now()-7*864e5;
+  const tabs=_tkAll?Object.keys(T):[tab];
+  tabs.forEach(t=>((T[t]||{}).sentences||[]).forEach(x=>{const c=(x.cites||[]).find(c=>c.url);
+    out.push({kind:'week',lab:TX('tkKindWeek'),text:x.text,tab:t,url:c&&c.url,src:c?TX('tkSources'):'',date:(T[t]||{}).date,isNew:false});}));
+  newSignals(g=>_tkAll||tab==='clocks'||TK_TAB[g.kind]===tab).slice(0,_tkAll||tab==='clocks'?10:6).forEach(g=>{
+    out.push({kind:g.kind,lab:TX('tkKind_'+g.kind)||g.kind,text:g.title,tab:TK_TAB[g.kind],url:g.source&&g.source.url,src:g.source&&(g.source.publisher||g.source.title)||'',date:g.date,isNew:Date.parse(g.date)>=wk});});
+  return out;}
+function tkItemHTML(it,i){const tag=it.url?'a':'button',attr=it.url?`href="${safeUrl(it.url)}" target="_blank" rel="noopener"`:`type="button" data-tab="${escH(it.tab)}"`;
+  return `<${tag} class="tki tki-${escH(it.kind)}" ${attr}>${it.isNew?`<span class="tknew">${escH(TX('tkNew'))}</span>`:''}<span class="tkb">${escH(it.lab)}</span>`+
+    `<span class="tkt">${escH(it.text)}</span><span class="tks">${[it.src,it.date&&fmt(it.date)].filter(Boolean).map(escH).join(' · ')}</span></${tag}>`;}
+function buildTicker(tab){_tkTab=tab||_tkTab;const main=document.querySelector('.appmain');if(!main)return;
+  let box=$('ticker');
+  if(!box){box=document.createElement('div');box.id='ticker';box.className='ai5 ticker';box.setAttribute('role','region');box.setAttribute('aria-label',TX('tkHead'));main.prepend(box);
+    box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.tab){showView(b.dataset.tab);tkRead();}
+      else if(b.classList.contains('tkall')){_tkAll=!_tkAll;buildTicker();}
+      else if(b.classList.contains('tkpause')){_tkPaused=!_tkPaused;box.classList.toggle('paused',_tkPaused);b.setAttribute('aria-pressed',String(_tkPaused));b.textContent=TX(_tkPaused?'tkPlay':'tkPause');}
+      else if(b.classList.contains('tkread'))tkRead();});}
+  let it=tkItems(_tkTab);if(!it.length&&!_tkAll){_tkAll=true;it=tkItems(_tkTab);_tkAll=false;}
+  const still=reduceMotion()||innerWidth<700,list=it.map(tkItemHTML).join('');
+  const hasWeek=!!document.querySelector('#view-'+_tkTab+' .aitk');
+  box.classList.toggle('still',still);box.classList.toggle('paused',_tkPaused);
+  box.innerHTML=`<div class="tkhd"><span class="tklab">${escH(TX('tkHead'))}</span><small class="tkai">${escH(TX('tkAiLab'))}</small></div>`+
+    `<div class="tkview"><div class="tktrack">${list}${still?'':`<span class="tkdup" aria-hidden="true">${list}</span>`}</div></div>`+
+    `<div class="tkctl"><button type="button" class="tkall" aria-pressed="${_tkAll}">${escH(TX(_tkAll?'tkAllOn':'tkAllOff'))}</button>`+
+    (still?'':`<button type="button" class="tkpause" aria-pressed="${_tkPaused}">${escH(TX(_tkPaused?'tkPlay':'tkPause'))}</button>`)+
+    (hasWeek?`<button type="button" class="tkread">${escH(TX('tkReadAll'))}</button>`:'')+`</div>`;
+  box.querySelectorAll('.tkdup .tki').forEach(a=>a.setAttribute('tabindex','-1'));
+  if(!still){const tr=box.querySelector('.tktrack');requestAnimationFrame(()=>{tr.style.setProperty('--tkdur',Math.max(30,Math.round(tr.scrollWidth/2/45))+'s');});}
+}
+function tkRead(){const w=document.querySelector('#view-'+_tkTab+' .aitk');if(!w)return;w.classList.add('tkshow','open');
+  const m=w.querySelector('.tkmore');if(m){m.setAttribute('aria-expanded','true');m.textContent=TX('weekLess');}
+  w.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+/* ---------- header: the Q-Day status chip, with the full answer behind it ---------- */
+function buildChip(){const bar=document.querySelector('.appbar');if(!bar||typeof clockNow==='undefined'||!clockNow)return;
+  let chip=$('qChip'),pop=$('qPop');
+  if(!chip){const w=bar.querySelector('.wordmark'),tag=document.createElement('span');tag.className='ai5 htag';tag.innerHTML=TX('hTag');w.after(tag);
+    chip=document.createElement('button');chip.id='qChip';chip.type='button';chip.className='ai5 qchip';chip.setAttribute('aria-expanded','false');chip.setAttribute('aria-controls','qPop');tag.after(chip);
+    pop=document.createElement('div');pop.id='qPop';pop.className='ai5 qpop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label',TX('chipAI'));bar.after(pop);
+    const shut=()=>{pop.hidden=true;chip.setAttribute('aria-expanded','false');};
+    chip.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;chip.setAttribute('aria-expanded',String(o));});
+    document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))shut();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){shut();chip.focus();}});}
+  const gap=(qTarget-nTarget)/864e5/365.25,g=Math.abs(gap).toFixed(1),d=fmtYM(clockNow[AXES[scen]]);
+  chip.innerHTML=`<small>${escH(TX('chipAI'))}</small><b>${escH(dTX('chipQ',{d}))}</b><span class="qhd">${escH(dTX(gap>=0?'chipHead':'chipLate',{g}))}</span><span class="qi" aria-hidden="true">ⓘ</span>`;
+  const a=$('qAnswer');
+  pop.innerHTML=(a?a.innerHTML:'')+`<p class="qnot">${escH(TX('chipNot'))}</p><button type="button" class="disc" onclick="$('qPop').hidden=true;hmenuAct('how')">${escH(TX('chipHow'))}</button>`;
+}
+
 /* ---------- start, and keep in step with the theme ---------- */
 function dashAll(){
-  [dashWeek,dashClocks,dashMotion,dashTrends,dashStack,dashThreats,dashFeed,dashReady,dashLog].forEach(f=>{try{f();}catch(e){console.error('dash',f.name,e);}});
+  [dashWeek,buildChip,()=>buildTicker(((document.querySelector('.view.active')||{}).id||'view-clocks').slice(5)),dashClocks,dashMotion,dashTrends,dashStack,dashThreats,dashFeed,dashReady,dashSectors,dashLog].forEach(f=>{try{f();}catch(e){console.error('dash',f.name,e);}});
 }
 (function(){
   const _dv=window.drawVulnCluster;if(_dv)window.drawVulnCluster=function(){_dv.apply(this,arguments);dashDeclutter($('chartVuln'));};
-  const _tt=window.toggleTheme;if(_tt)window.toggleTheme=function(){_tt.apply(this,arguments);try{drawClockHist();drawEvMonth();drawEvKind();dashStack();drawThMonth();drawThYear();drawHeat();}catch(e){}};
+  const _tt=window.toggleTheme;if(_tt)window.toggleTheme=function(){_tt.apply(this,arguments);try{drawClockHist();drawEvMonth();drawEvKind();dashStack();drawThMonth();drawThYear();drawHeat();drawSectors();}catch(e){}};
+  window.drawOrgs=drawSectors;window.showOrgInfo=showOrgExample;
   const _bm=window.buildMotion;if(_bm)window.buildMotion=function(){_bm.apply(this,arguments);dashMotion();};
   const _bc=window.buildChangelog;if(_bc)window.buildChangelog=function(){_bc.apply(this,arguments);dashLog();};
   const _tf=window.drawThreatFeed;if(_tf)window.drawThreatFeed=function(){_tf.apply(this,arguments);dashFeed();};
+  const _sv=window.showView;if(_sv)window.showView=function(v){_sv.apply(this,arguments);if(v!==_tkTab)try{buildTicker(v);}catch(e){}};
+  const _ba=window.buildAnswer;if(_ba)window.buildAnswer=function(){_ba.apply(this,arguments);try{buildChip();}catch(e){}};
+  let _tkW=innerWidth;addEventListener('resize',()=>{if((_tkW<700)!==(innerWidth<700)){_tkW=innerWidth;buildTicker();try{drawSectors();}catch(e){}}});
   dashAll();if(threatsCharted)dashDeclutter($('chartVuln'));
 })();

@@ -70,7 +70,7 @@
 @media(max-width:400px){.hgrid .hc span{display:none}}
 
 /* ---------- Plan: the race is the picture ---------- */
-.pgrid{grid-template-columns:1.55fr 1fr}
+@media(min-width:901px){.pgrid{grid-template-columns:1.55fr 1fr}}
 .pstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:640px){.pstrip{grid-template-columns:repeat(3,78%)}}
 
@@ -113,3 +113,73 @@
 @media(min-width:1720px){:root{--appw:1580px}}
 @media(min-width:2200px){:root{--appw:1860px}}
 @media print{.appmain{margin-left:0}}
+
+/* ---------- Readiness: sectors, with organisations as examples ---------- */
+.secex{margin-top:12px}
+.seclab{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin:0 0 8px}
+.secrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line2)}
+.secname{font-family:var(--mono);font-size:11px;min-width:150px;font-weight:600}
+.secorg{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;min-height:32px}
+.secorg:hover{border-color:var(--defence)}
+.vpub{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint)}
+
+/* ---------- "This week" ticker ---------- */
+.ticker{display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:7px 10px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);min-width:0;max-width:var(--appw,none);margin-left:auto;margin-right:auto}
+.tkhd{flex:none;display:flex;flex-direction:column;line-height:1.15;padding-right:10px;border-right:1px solid var(--line2)}
+.tklab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--defence-2);font-weight:600}
+.tkai{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.tkview{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tktrack{display:flex;width:max-content;animation:tkmove var(--tkdur,80s) linear infinite}
+.tkdup{display:flex}
+.ticker:hover .tktrack,.ticker:focus-within .tktrack,.ticker.paused .tktrack{animation-play-state:paused}
+@keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tki{text-align:left;display:inline-flex;align-items:center;gap:8px;padding:5px 18px 5px 0;margin-right:6px;border:0;border-right:1px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer;min-height:34px}
+.tki:hover .tkt{text-decoration:underline}
+.tkb{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid rgba(70,212,196,.35);color:var(--defence-2);background:rgba(70,212,196,.08)}
+.tki-attack .tkb,.tki-threat .tkb{color:var(--threat-2);border-color:rgba(255,158,61,.35);background:rgba(255,158,61,.1)}
+.tki-estimate .tkb{color:#cdb6ff;border-color:rgba(180,140,255,.35);background:rgba(180,140,255,.1)}
+.tki-deadline .tkb{color:#f4d35e;border-color:rgba(244,211,94,.35);background:rgba(244,211,94,.08)}
+.tki-hardware .tkb{color:#7ab8ff;border-color:rgba(122,184,255,.35);background:rgba(122,184,255,.1)}
+.tknew{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--alert);color:#fff}
+.tks{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.tkctl{flex:none;display:flex;gap:6px}
+.tkctl button{font:inherit;font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;min-height:32px;white-space:nowrap}
+.tkctl button[aria-pressed="true"]{color:var(--defence-2);border-color:var(--defence)}
+.tkctl .tkread{color:var(--defence-2)}
+/* still: reduced motion (a list you can scroll) and phones (a strip you swipe) */
+.ticker.still .tktrack{animation:none;width:auto}
+.ticker.still .tkview{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin}
+.ticker.still .tki{scroll-snap-align:start}
+@media(prefers-reduced-motion:reduce){.tktrack{animation:none}}
+@media(max-width:699px){
+  .ticker{flex-wrap:wrap;gap:6px 10px;padding:8px 10px}
+  .tkhd{flex-direction:row;align-items:baseline;gap:8px;border-right:0;padding-right:0;flex:1}
+  .tkview{order:3;flex-basis:100%}
+  .tki{white-space:normal;flex:0 0 86%;align-items:flex-start;flex-wrap:wrap;gap:4px 8px;padding:6px 12px 6px 0}
+  .tkt{flex-basis:100%;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* the full "This week" text stays out of the way until "Read all" */
+.aitk:not(.tkshow){display:none!important}
+
+/* ---------- header: tagline and Q-Day chip ---------- */
+.htag{display:none;font-family:var(--disp);font-size:14px;font-weight:600;color:var(--muted);margin-left:14px;white-space:nowrap}
+.htag em{font-style:normal;color:var(--threat)}
+.qchip{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:inherit;font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,158,61,.4);background:rgba(255,158,61,.08);color:var(--ink);cursor:pointer;min-height:36px;white-space:nowrap}
+.qchip small{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.qchip b{color:var(--threat-2)}
+.qchip .qhd{color:var(--defence-2)}
+.qchip .qi{color:var(--faint)}
+.appbar .qchip+.sp{display:none}
+.qpop{position:fixed;z-index:60;top:64px;right:clamp(10px,3vw,40px);width:min(440px,calc(100vw - 20px));padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:var(--solid,#0d1417);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.qpop .qa1{margin:0 0 6px;font-size:14.5px;line-height:1.5}.qpop .qa1 b.q{color:var(--threat)}.qpop .qa1 b.d{color:var(--defence)}
+.qpop .qa2{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.qpop .qnot{margin:0 0 8px;font-weight:600;font-size:12.5px}
+@media(max-width:699px){.qchip small,.qchip .qhd{display:none}.qchip{font-size:11.5px;padding:5px 10px}.appbar .wordmark{white-space:nowrap}.appbar .wordmark span{display:none}}
+@media(max-width:360px){.qchip .qi{display:none}.appbar{gap:6px}}
+@media(min-width:1200px){
+  .htag{display:inline}
+  /* the header now carries the title and the answer: Clocks starts with the timeline */
+  #view-clocks .hero-head{display:none}
+  #view-clocks #qAnswer{display:none}
+}
+#view-clocks .hero-head .lede-row,#view-clocks #qAnswer{display:none}

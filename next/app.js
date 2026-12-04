@@ -790,24 +790,37 @@ function techList(g){return g.marks.map(m=>`<p><span class="tk">${m.y}</span> ·
   (g.url?`<p><a href="${safeUrl(g.url)}" target="_blank" rel="noopener">${escH(TX('openSource'))}: ${escH(g.body)} ↗</a></p>`:'');}
 function buildPlanTop(){
   const box=$('planTop');if(!box||!gantt.length)return;
-  const uk=gantt.find(g=>g.region==='UK')||gantt[0],end=uk.end,days=Math.max(0,Math.ceil((nTarget-Date.now())/864e5));
-  const marks=uk.marks.filter(m=>m.y<end);
-  // 1. key numbers
-  $('planTiles').innerHTML=
-    `<div class="ptile"><div class="k">${escH(fillTX('tileDeadline',{body:uk.body}))}</div><div class="v">${end}</div><div class="s">${escH(fillTX('tileDaysLeft',{n:days.toLocaleString('en-GB')}))}</div></div>`+
-    marks.slice(0,1).map(m=>`<div class="ptile"><div class="k">${escH(m.l)}</div><div class="v">${m.y}</div><div class="s">${escH(uk.body)}</div></div>`).join('')+
-    `<div class="ptile"><div class="k">${escH(TX('tileQday'))}</div><div class="v thr">${escH(fmtYM(clockNow.likely))}</div><div class="s">${escH(fillTX('tileQdaySub',{d:fmt(clockNow.date)}))}</div></div>`;
-  // 2. the plain sentence, a track from today to Q-Day, then the layers
-  const n=Math.round(QWIN.likely-(end+1)),nm=TX('rgPlainName_'+uk.region)||uk.region;
-  const head=n>=1?fillTX('planHeadline',{name:escH(nm),end,n,years:TX(n===1?'yearOne':'yearMany')}):fillTX('planHeadlineLate',{name:escH(nm),end,q:escH(fmtYM(clockNow.likely))});
+  buildRace();planPlain();
+}
+// The sentence, the track, the key numbers and the two layers follow the country picked in the race (or All)
+function planPlain(){
+  const g=gantt.find(x=>x.region===_raceSel),yrsTo=y=>Math.round(QWIN.likely-(y+1)),qd=escH(fmtYM(clockNow.likely));
+  const dl=y=>Math.max(0,Math.ceil((Date.UTC(y,11,31)-Date.now())/864e5)).toLocaleString('en-GB');
+  const tile=(k,v,sub,cls)=>`<div class="ptile"><div class="k">${escH(k)}</div><div class="v${cls?' '+cls:''}">${v}</div><div class="s">${escH(sub)}</div></div>`;
+  const qTile=tile(TX('tileQday'),qd,fillTX('tileQdaySub',{d:fmt(clockNow.date)}),'thr');
+  let head,who,track,explain,tech;
+  if(g){const end=g.end,n=yrsTo(end),wo=TX('rgWho_'+g.region)||rgName(g.region),first=g.marks.find(m=>m.y<end);
+    head=n>=1?fillTX('planHeadline',{who:escH(wo),end,n,years:TX(n===1?'yearOne':'yearMany')}):fillTX('planHeadlineLate',{who:escH(wo),end,q:qd});
+    who=`${escH(rgName(g.region))} · ${escH(g.body)}`;
+    $('planTiles').innerHTML=tile(fillTX('tileDeadline',{body:g.body}),end,fillTX('tileDaysLeft',{n:dl(end)}))+(first?tile(first.l,first.y,g.body):tile(TX('tileSteps'),g.marks.length,g.body))+qTile;
+    track=g.marks.map((m,i)=>({y:m.y,c:(m.y===end?'f ':'')+(i%2?'':'lo'),t:String(m.y)}));
+    explain=`<p>${escH(TX('rgExplain_'+g.region)||'')}</p><p>${escH(fillTX('planSteps',{body:g.body,steps:g.marks.map(m=>fillTX('countryBy',{l:m.l.toLowerCase(),y:m.y})).join(', ')}))}</p><p>${escH(TX('planExplain'))}</p>`;
+    tech=techList(g)+(g.region==='UK'?`<p>${escH(TX('planTechMore'))}</p>`:'');
+  }else{const ends=gantt.map(x=>x.end),cnt={};ends.forEach(e=>cnt[e]=(cnt[e]||0)+1);
+    const mode=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a-b)[0],firstG=gantt.slice().sort((a,b)=>a.end-b.end)[0],n=yrsTo(mode);
+    head=fillTX('planAllHead',{end:mode,n,years:TX(n===1?'yearOne':'yearMany'),first:escH(rgName(firstG.region)),firstEnd:firstG.end});
+    who=escH(TX('chipAll'));
+    $('planTiles').innerHTML=tile(TX('tileCommon'),mode,fillTX('tileCountries',{n:cnt[mode],all:gantt.length}))+tile(TX('tileEarliest'),firstG.end,rgName(firstG.region))+qTile;
+    track=gantt.slice().sort((a,b)=>a.end-b.end).map((x,i)=>({y:x.end,c:'f '+(i%2?'':'lo'),t:x.region+' '+x.end}));
+    explain=`<p>${escH(TX('planExplain'))}</p>`+gantt.map(x=>`<p><span class="tk">${escH(x.region)}</span> ${escH(TX('rgExplain_'+x.region)||'')}</p>`).join('');
+    tech=gantt.map(x=>`<p><span class="tk">${escH(x.region)}</span> · <b>${escH(x.body)}:</b> ${x.marks.map(m=>`${m.y} ${escH(m.l.toLowerCase())}`).join(' · ')}${x.url?` <a href="${safeUrl(x.url)}" target="_blank" rel="noopener">↗</a>`:''}</p>`).join('');}
+  // merge marks that share a year, so labels never sit on top of each other
+  const seen={};track=track.filter(p=>{if(seen[p.y]){seen[p.y].t+=' · '+p.t.replace(/\s*\d{4}$/,'');return false;}seen[p.y]=p;return true;});
   const a=NOW_Y,b=QWIN.likely+.3,pc=y=>Math.max(0,Math.min(100,(y-a)/(b-a)*100));
-  const pts=[{x:pc(a),c:'t',t:TX('trackToday')}].concat(uk.marks.map((m,i)=>({x:pc(m.y),c:(m.y===end?'f ':'')+(i%2?'':'lo'),t:(m.y===end?'':'')+m.y}))).concat([{x:pc(QWIN.likely),c:'q',t:TX('trackQday')}]);
+  const pts=[{x:pc(a),c:'t',t:TX('trackToday')}].concat(track.map(p=>({x:pc(p.y),c:p.c,t:p.t}))).concat([{x:pc(QWIN.likely),c:'q',t:TX('trackQday')}]);
   const mk=p=>`<div class="mk ${p.c}${p.x<8?' edge-l':p.x>92?' edge-r':''}" style="left:${p.x.toFixed(1)}%"><i></i><span>${escH(p.t)}</span></div>`;
-  $('planPlain').innerHTML=`<div class="plab"><span>${escH(TX('planPlainLab'))}</span><span>${escH(uk.body)}</span></div>`+
-    `<p class="phead">${head}</p><div class="ptrack" aria-hidden="true"><div class="rail"></div>${pts.map(mk).join('')}</div>`+
-    layerBox('planL',`<p>${escH(TX('planExplain'))}</p><p>${escH(fillTX('planSteps',{body:uk.body,steps:uk.marks.map(m=>fillTX('countryBy',{l:m.l.toLowerCase(),y:m.y})).join(', ')}))}</p>`,
-      techList(uk)+`<p>${escH(TX('planTechMore'))}</p>`);
-  buildRace();
+  $('planPlain').innerHTML=`<div class="plab"><span>${escH(TX('planPlainLab'))}</span><span id="planWho">${who}</span></div>`+
+    `<p class="phead">${head}</p><div class="ptrack" aria-hidden="true"><div class="rail"></div>${pts.map(mk).join('')}</div>`+layerBox('planL',explain,tech);
 }
 function buildRace(){
   const box=$('planRace');if(!box)return;
@@ -815,19 +828,10 @@ function buildRace(){
   const chip=(c,lab)=>`<button class="cc" aria-pressed="${_raceSel===c}" onclick="raceSel('${escH(c)}')">${c==='all'?'':`<i>${escH(c)}</i>`}${escH(lab)}</button>`;
   box.innerHTML=`<div class="plab"><span>${escH(TX('raceLab'))}</span></div><div class="cchips">${chip('all',TX('chipAll'))}${gantt.map(g=>chip(g.region,rgName(g.region))).join('')}`+
     `<button class="cc more" onclick="var e=$('planNew');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})">${escH(fresh?fillTX('chipMore',{n:fresh}):TX('chipMoreNone'))}</button></div>`+
-    `<div class="prace" id="raceSvg"></div><div class="rleg"><span><i class="m"></i>${escH(TX('legMilestone'))}</span><span><i class="p"></i>${escH(TX('legPast'))}</span><span><i class="f"></i>${escH(TX('legFinish'))}</span><span><i class="q"></i>${escH(TX('legQday'))}</span></div><div class="ccard" id="raceCard"></div>`;
-  drawRace();raceCard();
+    `<div class="prace" id="raceSvg"></div><div class="rleg"><span><i class="m"></i>${escH(TX('legMilestone'))}</span><span><i class="p"></i>${escH(TX('legPast'))}</span><span><i class="f"></i>${escH(TX('legFinish'))}</span><span><i class="q"></i>${escH(TX('legQday'))}</span></div>`;
+  drawRace();
 }
-function raceSel(c){_raceSel=c;document.querySelectorAll('#planRace .cc:not(.more)').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+c+"'"))));drawRace();raceCard();}
-function raceCard(){
-  const box=$('raceCard');if(!box)return;const g=gantt.find(x=>x.region===_raceSel);
-  if(!g){const ends=gantt.map(x=>x.end),cnt={};ends.forEach(e=>cnt[e]=(cnt[e]||0)+1);const mode=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a-b)[0];
-    const first=gantt.slice().sort((a,b)=>a.end-b.end)[0];
-    box.innerHTML=`<p class="cplain">${fillTX('raceAll',{end:mode,first:escH(rgName(first.region)),firstEnd:first.end})}</p>`;return;}
-  const plain=g.marks.map((m,i)=>fillTX('countryBy',{l:i?m.l.toLowerCase():m.l,y:m.y})).join(', ')+'.';
-  box.innerHTML=`<div class="f2"><i>${escH(g.region)}</i><b>${escH(rgName(g.region))} · ${escH(g.body)}</b></div><p class="cplain">${escH(plain)}</p>`+
-    layerBox('raceL',`<p>${escH(TX('rgExplain_'+g.region)||'')}</p>`,techList(g));
-}
+function raceSel(c){_raceSel=c;document.querySelectorAll('#planRace .cc:not(.more)').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+c+"'"))));drawRace();planPlain();}
 function drawRace(){
   const box=$('raceSvg');if(!box)return;box.innerHTML='';
   const W=Math.max(280,Math.floor(box.clientWidth||320)),narrow=W<480;

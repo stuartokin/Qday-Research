@@ -49,7 +49,7 @@ const T = (dev, p, name, ok, detail = '') => { ok ? pass++ : fail++; console.log
 const tabText = page => page.evaluate(() => {
   const v = document.querySelector('.view.active');
   const c = v.cloneNode(true);
-  c.querySelectorAll('.counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style]), #chartVuln text, #chartGantt text, #chartCollapse text, #chartOutlook text').forEach(x => x.remove());
+  c.querySelectorAll('.chart:has(#chartOrgs), #view-vendors .vhead .lab, .counter, .days, #bufVal, #bufNote, #srCountdown, .zchip, #zChip, #motion, #moscaMoved, .chk, .chksum, .ai5, .chkm, .srcrow, .minifoot:not([style]), #chartVuln text, #chartGantt text, #chartCollapse text, #chartOutlook text').forEach(x => x.remove());
   // dates are written "8 Jan 2034" on the new page; the live page's dates are compared after the same tidy-up
   return niceDateStr(c.innerText).replace(/\d[\d,]* days? (left|to go)/g, 'N days').replace(/\s+/g, ' ').trim();
 });
@@ -255,19 +255,31 @@ const tabText = page => page.evaluate(() => {
     // Plan, top: plain sentence, layers that open, one race row per country, chips that switch the card
     const pt = await page.evaluate(() => { showView('plan'); const r = { head: document.querySelector('#planPlain .phead')?.textContent || '', rows: document.querySelectorAll('#raceSvg g.rrow').length, tiles: document.querySelectorAll('#planTiles .ptile').length };
       const lb = document.querySelector('#planPlain .lb'); lb.click(); r.open = !document.getElementById('planLEx').hidden; lb.click(); r.closed = document.getElementById('planLEx').hidden;
-      raceSel('EU'); r.card = document.querySelector('#raceCard b')?.textContent || ''; raceSel('UK'); return r; });
+      raceSel('EU'); r.card = document.getElementById('planWho')?.textContent || ''; r.euHead = document.querySelector('#planPlain .phead')?.textContent || ''; r.euTile = document.querySelector('#planTiles .ptile .k')?.textContent || '';
+      raceSel('all'); r.allHead = document.querySelector('#planPlain .phead')?.textContent || ''; r.allTiles = document.querySelectorAll('#planTiles .ptile').length; raceSel('UK'); return r; });
     T(dev.name, 'plan', 'plain sentence, key numbers and one race row per country', /quantum-safe/.test(pt.head) && pt.tiles === 3 && pt.rows >= 5, JSON.stringify(pt).slice(0, 120));
     T(dev.name, 'plan', 'Explain it opens and closes; a country chip switches the card', pt.open && pt.closed && /European Union/.test(pt.card), pt.card);
+    T(dev.name, 'plan', 'the sentence and numbers follow the country; All compares them', /^EU member states/.test(pt.euHead) && /roadmap/.test(pt.euTile) && /Most plans/.test(pt.allHead) && pt.allTiles === 3, pt.euHead.slice(0, 40) + ' | ' + pt.allHead.slice(0, 40));
     // Dashboard layer (dash.js): key numbers and drawn charts on each tab, "This week" as one sentence, compact feed, rail on wide screens
     const dsh = await page.evaluate(() => { const r = {}; ['clocks','trends','stack','threats','vendors'].forEach(t => { showView(t); const d = document.getElementById('dash-' + t);
         r[t] = d ? { tiles: d.querySelectorAll('.dtile').length, svgs: [...d.querySelectorAll('svg')].filter(s => s.childElementCount > 3).length, heat: d.querySelectorAll('.hc').length } : null; });
-      showView('trends'); const wk = document.querySelector('#view-trends .aitk'); const btn = wk && wk.querySelector('.tkmore'); const shut = wk && getComputedStyle(wk.querySelector('p')).display === 'none';
-      btn && btn.click(); const open = wk && getComputedStyle(wk.querySelector('p')).display !== 'none'; btn && btn.click();
+      showView('trends'); const wk = document.querySelector('#view-trends .aitk'); const shut = wk && getComputedStyle(wk).display === 'none';
+      const tkr = document.getElementById('ticker'); const rd = tkr && tkr.querySelector('.tkread'); rd && rd.click(); const open = wk && getComputedStyle(wk).display !== 'none' && getComputedStyle(wk.querySelector('p')).display !== 'none';
+      const btn = wk && wk.querySelector('.tkmore'); btn && btn.click(); const shutAgain = wk && getComputedStyle(wk).display === 'none';
+      const tki = tkr ? tkr.querySelectorAll('.tktrack > .tki').length : 0, tkLab = tkr ? tkr.textContent : '', tkWeek = tkr ? tkr.querySelectorAll('.tktrack > .tki-week').length : 0;
+      tkr && tkr.querySelector('.tkall').click(); const tkAll = tkr ? tkr.querySelectorAll('.tktrack > .tki').length : 0; tkr && tkr.querySelector('.tkall').click();
+      showView('plan'); const tkPlan = [...document.querySelectorAll('#ticker .tktrack > .tki:not(.tki-week) .tkb')].map(b => b.textContent);
+      const chip = document.getElementById('qChip'), pop = document.getElementById('qPop'); chip && chip.click(); const popTxt = pop && !pop.hidden ? pop.textContent : ''; chip && chip.click();
+      const chipTxt = chip ? chip.innerText : '', chipVis = chip ? chip.getBoundingClientRect().width > 0 : false;
       showView('threats'); const row = document.querySelector('#threatFeed .tfi'); const det = row && row.querySelector('.tdet'); const hid = det ? getComputedStyle(det).display === 'none' : null; row && row.click(); const shown = det && getComputedStyle(det).display !== 'none'; row && row.click();
       const tb = document.querySelector('.tabbar').getBoundingClientRect();
-      showView('clocks'); return { r, shut, open, hid, shown, rail: tb.height > tb.width, w: innerWidth }; });
+      showView('clocks'); return { r, shut, open, shutAgain, tki, tkLab, tkWeek, tkAll, tkPlan, popTxt, chipTxt, chipVis, still: document.getElementById('ticker').classList.contains('still'), hid, shown, rail: tb.height > tb.width, w: innerWidth }; });
     T(dev.name, 'dash', 'every tab opens with key numbers and drawn charts', ['clocks','trends','threats','vendors'].every(t => dsh.r[t] && dsh.r[t].tiles === 4) && dsh.r.clocks.svgs === 3 && dsh.r.threats.svgs === 2 && dsh.r.stack.svgs === 1 && dsh.r.vendors.heat > 0, JSON.stringify(dsh.r));
-    T(dev.name, 'dash', '"This week" shows one sentence and opens to the full text', dsh.shut && dsh.open, JSON.stringify([dsh.shut, dsh.open]));
+    T(dev.name, 'ticker', '"This week" is a ticker; Read all opens the full text, Show less hides it', dsh.shut && dsh.open && dsh.shutAgain, JSON.stringify([dsh.shut, dsh.open, dsh.shutAgain]));
+    T(dev.name, 'ticker', 'labelled AI summary, with the week\'s sentences and checked evidence; All shows more', /AI summary of checked sources/.test(dsh.tkLab) && dsh.tkWeek > 0 && dsh.tki > dsh.tkWeek && dsh.tkAll > dsh.tki, JSON.stringify([dsh.tki, dsh.tkWeek, dsh.tkAll]));
+    T(dev.name, 'ticker', 'follows the tab: Plan shows deadlines only', dsh.tkPlan.every(b => b === 'Deadline'), dsh.tkPlan.join(','));
+    T(dev.name, 'ticker', 'moves on laptop and tablet, a still swipe strip on phones', dsh.still === (dsh.w < 700), JSON.stringify([dsh.still, dsh.w]));
+    T(dev.name, 'header', 'Q-Day chip shows the date (and headroom from tablet up); its panel has the answer', dsh.chipVis && /Q-Day \w{3} \d{4}/.test(dsh.chipTxt) && (dsh.w < 700 || /headroom/.test(dsh.chipTxt)) && /NCSC deadline/.test(dsh.popTxt) && /Estimates, not predictions/.test(dsh.popTxt), dsh.chipTxt + ' | ' + dsh.popTxt.slice(0, 80));
     T(dev.name, 'dash', 'threat feed: one line each, a tap opens the detail', dsh.hid === null || (dsh.hid && dsh.shown), JSON.stringify([dsh.hid, dsh.shown]));
     T(dev.name, 'dash', 'tabs are a rail on the left from laptop width, a bar below on smaller screens', dsh.rail === (dsh.w >= 1200), JSON.stringify([dsh.rail, dsh.w]));
     // every dated chart runs at least to the current year and shows a Today line (they follow the date, not the code)
