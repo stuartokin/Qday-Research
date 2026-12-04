@@ -4,7 +4,7 @@
    "date": "2026-12-04",
    "sentences": [
     {
-     "text": "This site's Q-Day estimate is earliest Apr 2035, most likely Dec 2037 and latest Jan 2041, against a first estimate of Jan 2038.",
+     "text": "This site's Q-Day estimate is most likely Dec 2037, with an earliest date of Mar 2035 and a latest of Jan 2041. That is earlier than its first estimate of Jan 2038.",
      "cites": [
       {
        "id": "clock",
@@ -14,37 +14,42 @@
      ]
     },
     {
-     "text": "Recent preprints lower the paper cost of breaking RSA-2048: one design fits under one million physical qubits and factors in 2.7 days, another brings it below one billion Toffolis. These are estimates, not demonstrations.",
+     "text": "Recent preprints keep lowering the estimated cost of breaking RSA-2048. One compiler search cuts expected Toffoli gates by up to 78.6% and brings them below one billion. Alice & Bob estimate 22,593 physical cat qubits over 3.14 days. These are paper estimates, not machines.",
      "cites": [
-      {
-       "id": "sig-20261101-0941be42",
-       "url": "https://arxiv.org/pdf/2611.08907",
-       "title": "Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048"
-      },
       {
        "id": "sig-20261101-bc5939aa",
        "url": "https://arxiv.org/pdf/2611.31158",
        "title": "Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Optimisation"
+      },
+      {
+       "id": "sig-20261029-972bb8e0",
+       "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
+       "title": "Alice & Bob Estimates 22,593 Qubits to Break RSA-2048"
       }
      ]
     },
     {
-     "text": "US agencies said this week that recent AI-driven discoveries do not present an immediate and widespread threat to cryptography in use. No break of RSA or elliptic curves was shown.",
+     "text": "Hardware progress is real but small in scale. Google's magic state cultivation cut errors by a factor of 40, but it is a proof of principle and not a large fault-tolerant machine.",
      "cites": [
       {
-       "id": "sig-20261202-01606885",
-       "url": "https://gizmodo.com/nsa-urges-immediate-encryption-upgrades-following-discoveries-by-ai-companies-2000848325",
-       "title": "NSA Issues Vague Warning About AI and Encryption"
+       "id": "sig-20261017-b29886ca",
+       "url": "https://phys.org/news/2026-10-quantum-magic-state-cleanup-errors.html",
+       "title": "Quantum magic state cleanup cuts errors 40-fold in first successful hardware run"
       }
      ]
     },
     {
-     "text": "The UK NCSC timeline still asks large organisations for a migration plan by 2028 and complete migration by 2035.",
+     "text": "Deadlines are unchanged. NIST backs US federal migration by 2030 for key establishment and 2031 for signatures, and the NCSC repeats its focus on 2031 for high-priority systems.",
      "cites": [
       {
-       "id": "sig-20261202-6c2a6520",
-       "url": "https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/",
-       "title": "NSA Calls for “Immediate” Transition to Post-Quantum Cryptography"
+       "id": "sig-20261027-df05d15a",
+       "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+       "title": "NIST Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards"
+      },
+      {
+       "id": "sig-20261201-616bb1b8",
+       "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+       "title": "NCSC statement on recent post-quantum cryptography research"
       }
      ]
     }
@@ -52,7 +57,7 @@
    "by": "claude-opus-5-5",
    "review": {
     "model": "gpt-5-2025-08-07",
-    "reason": "All statements match the cited items: the site’s clock values, the two preprint estimates (framed as estimates), the US agencies’ assessment of no immediate widespread threat and no RSA/ECC break, and the NCSC migration timeline."
+    "reason": "Every claim matches the cited items, including the site’s clock, the preprint resource estimates, Google’s cultivation result, and the unchanged deadlines. It clearly states that the big RSA-2048 reductions are paper estimates, not hardware."
    },
    "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
   },
@@ -60,7 +65,7 @@
    "date": "2026-12-04",
    "sentences": [
     {
-     "text": "Estimates of the physical qubits needed to break RSA-2048 have fallen from about a billion, to 20 million, to less than a million.",
+     "text": "Published estimates of the qubits needed to break RSA-2048 have fallen from about a billion to 20 million, and then to under a million noisy qubits.",
      "cites": [
       {
        "id": "collapse.json:required[0]",
@@ -80,7 +85,22 @@
      ]
     },
     {
-     "text": "Built machines remain far smaller: IBM's Condor processor has 1,121 qubits.",
+     "text": "Newer preprints go lower still on paper: Alice & Bob estimate 22,593 cat qubits for RSA-2048, and a shared-lookup design fits under one million physical qubits and factors in 2.7 days. None of this has been shown on hardware.",
+     "cites": [
+      {
+       "id": "sig-20261029-972bb8e0",
+       "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
+       "title": "Alice & Bob Estimates 22,593 Qubits to Break RSA-2048"
+      },
+      {
+       "id": "sig-20261101-0941be42",
+       "url": "https://arxiv.org/pdf/2611.08907",
+       "title": "Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048"
+      }
+     ]
+    },
+    {
+     "text": "Machines actually built remain far smaller; IBM's Condor processor had 1,121 qubits.",
      "cites": [
       {
        "id": "collapse.json:builtReported[4]",
@@ -90,17 +110,7 @@
      ]
     },
     {
-     "text": "A newer Alice & Bob preprint estimates RSA-2048 could fall to 22,593 cat qubits in 3.14 days, but it assumes hardware not yet built at this scale.",
-     "cites": [
-      {
-       "id": "sig-20261029-972bb8e0",
-       "url": "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/",
-       "title": "Alice & Bob Estimates 22,593 Qubits to Break RSA-2048"
-      }
-     ]
-    },
-    {
-     "text": "A 2024 survey of 47 experts put the chance of a cryptographically relevant quantum computer at 34% by 2034 and 55% by 2039.",
+     "text": "Experts surveyed by the Global Risk Institute put the chance of a cryptographically relevant quantum computer at 34% by 2034 and 55% by 2039.",
      "cites": [
       {
        "id": "gri-curve.json:[1]",
@@ -118,7 +128,7 @@
    "by": "claude-opus-5-5",
    "review": {
     "model": "gpt-5-2025-08-07",
-    "reason": "The qubit estimates (≈1 billion → 20 million → <1 million), IBM’s 1,121‑qubit Condor, the Alice & Bob 22,593‑qubit/3.14‑day projection with unbuilt hardware assumptions, and the 34%/55% expert probabilities are all supported by the items."
+    "reason": "The historical qubit estimates, newer paper estimates (Alice & Bob and shared lookups), IBM’s 1,121‑qubit Condor figure, and the GRI probabilities are all supported by the cited items, and the text notes that the newer results are not hardware."
    },
    "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
   },
@@ -126,18 +136,13 @@
    "date": "2026-12-04",
    "sentences": [
     {
-     "text": "The best public count is still 94 logical qubits made from 98 physical qubits, far short of what an attack would need.",
+     "text": "Gate quality is strong: Helios showed 99.9975% single-qubit and 99.921% two-qubit fidelity in peer-reviewed work. Error correction is improving, with colour codes below threshold on Helios and magic state cultivation on Willow.",
      "cites": [
       {
-       "id": "model.json:components[0].detail",
-       "url": "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
-       "title": "Quantinuum"
-      }
-     ]
-    },
-    {
-     "text": "Error correction moved most: Quantinuum showed colour codes below threshold, and Google's magic state cultivation cut errors by a factor of 40. Both are small demonstrations.",
-     "cites": [
+       "id": "model.json:components[3].detail",
+       "url": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
+       "title": "Nature / Sandia 2026"
+      },
       {
        "id": "sig-20261016-0dfd73f7",
        "url": "https://arxiv.org/abs/2610.24077",
@@ -151,22 +156,22 @@
      ]
     },
     {
-     "text": "The best verified gate fidelities remain 99.921% two-qubit and 99.9975% single-qubit, on Quantinuum's Helios.",
+     "text": "This week brought new estimates and simulations rather than new hardware, so both AI reviews left the gauges broadly where they were, with logical qubits at 8 out of 100.",
      "cites": [
       {
-       "id": "model.json:components[3].detail",
-       "url": "https://phys.org/news/2026-06-helios-quantum-tops-fidelity-qubit.html",
-       "title": "Nature / Sandia 2026"
-      }
-     ]
-    },
-    {
-     "text": "Preprints cut RSA-2048 costs on paper, bringing factoring below one billion Toffolis, but none is a demonstration.",
-     "cites": [
+       "id": "stack:claude:Logical qubits",
+       "url": null,
+       "title": "AI view (Stack)"
+      },
       {
-       "id": "sig-20261101-bc5939aa",
-       "url": "https://arxiv.org/pdf/2611.31158",
-       "title": "Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Optimisation"
+       "id": "stack:openai:Logical qubits",
+       "url": null,
+       "title": "AI view (Stack)"
+      },
+      {
+       "id": "sig-20261204-20a1b6d5",
+       "url": "https://arxiv.org/abs/2612.05984",
+       "title": "Efficient and Addressable Magic State Cultivation on High-Rate Codes"
       }
      ]
     }
@@ -174,7 +179,7 @@
    "by": "claude-opus-5-5",
    "review": {
     "model": "gpt-5-2025-08-07",
-    "reason": "The 94 logical from 98 physical qubits, the colour‑code and magic‑state results as small demonstrations, the best verified fidelities, and the below‑billion‑Toffoli preprint (not a demonstration) are each supported by the cited sources."
+    "reason": "The Helios fidelities, below‑threshold colour‑code results, and Willow cultivation result are accurately reflected, and the gauge remaining at 8/100 is supported by both AI reviews and the new work being simulations rather than hardware."
    },
    "label": "AI-written summary of checked sources, not checked by a person. Every figure is checked against the cited quotes by a script; a second AI reviewed it for fairness."
   },

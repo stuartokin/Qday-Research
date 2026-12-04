@@ -1,6 +1,46 @@
 {
  "_readme": "What the weekly run has already read (so it is not read twice) and fingerprints of official pages.",
  "seen": [
+  "https://arxiv.org/abs/2612.04638",
+  "https://eprint.iacr.org/2026/3134",
+  "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+  "https://thequantuminsider.com/2026/12/04/creotech-quantum-pln-11-million-qkd-pqc-development/",
+  "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+  "https://blog.cloudflare.com/project-quantum-leap/",
+  "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
+  "https://arxiv.org/abs/2612.04690",
+  "https://eprint.iacr.org/2026/3130",
+  "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+  "https://thequantuminsider.com/2026/12/03/parityqc-and-partners-launch-copana-project-in-innsbruck/",
+  "https://www.schneier.com/blog/archives/2026/12/location-detection-using-quantum-mechanics.html",
+  "https://blog.cloudflare.com/pq-is-still-safe/",
+  "https://aws.amazon.com/blogs/security/make-post-quantum-cryptography-updates-routine-with-aws-lc/",
+  "https://arxiv.org/abs/2612.05246",
+  "https://eprint.iacr.org/2026/3129",
+  "https://thequantuminsider.com/2026/12/03/creotech-quantum-merqury-cybersecurity-qkd-integration-agreement/",
+  "https://arxiv.org/abs/2612.05430",
+  "https://eprint.iacr.org/2026/3108",
+  "https://arxiv.org/abs/2612.05462",
+  "https://eprint.iacr.org/2026/3117",
+  "https://arxiv.org/abs/2612.05468",
+  "https://eprint.iacr.org/2026/3116",
+  "https://arxiv.org/abs/2612.05531",
+  "https://eprint.iacr.org/2026/3113",
+  "https://arxiv.org/abs/2612.05901",
+  "https://eprint.iacr.org/2026/3112",
+  "https://arxiv.org/abs/2612.05937",
+  "https://eprint.iacr.org/2026/3111",
+  "https://arxiv.org/abs/2612.05984",
+  "https://eprint.iacr.org/2026/3109",
+  "https://arxiv.org/abs/2612.06040",
+  "https://eprint.iacr.org/2026/3103",
+  "https://arxiv.org/abs/2612.06046",
+  "https://eprint.iacr.org/2026/3090",
+  "https://arxiv.org/abs/2612.06106",
+  "https://eprint.iacr.org/2026/3104",
+  "https://arxiv.org/abs/2612.06234",
+  "https://arxiv.org/abs/2612.06288",
+  "https://arxiv.org/abs/2612.06305",
   "https://arxiv.org/pdf/2611.08907",
   "https://arxiv.org/pdf/2611.31158",
   "https://alice-bob.com/blog/our-estimate-for-factoring-rsa-2048-with-cat-qubits-pushing-the-frontier-between-size-and-speed/",
@@ -63,12 +103,12 @@
  "pages": {
   "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
    "fingerprint": "89c1c6b497ce79a1",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "changed": null
   },
   "https://csrc.nist.gov/projects/post-quantum-cryptography": {
    "fingerprint": "8cabd95bf3563e76",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "changed": null
   },
   "https://csrc.nist.gov/pubs/ir/8547/ipd": {
@@ -78,7 +118,7 @@
   },
   "https://www.cisa.gov/quantum": {
    "fingerprint": "9238db50f9d594a7",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "changed": null
   }
  }

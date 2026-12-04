@@ -216,6 +216,140 @@
     }
    ],
    "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
+  },
+  {
+   "date": "2026-12-04",
+   "models": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "The best public figures remain 94 error-detected and 48 error-corrected logical qubits on Quantinuum's 98-qubit processor. This is still far short of the roughly 1,000 or more logical qubits that RSA-2048 needs. The new evidence is about how many logical qubits an attack would need, not more of them built, so the gauge holds.",
+       "signals": []
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 5,
+       "change": "same",
+       "why": "No larger machine has been shown. The largest processors are still around 1,100 to 1,200 physical qubits. New estimates suggest an attack may need fewer qubits, but they are estimates rather than hardware. A Fermilab study shows cooling at data-centre scale is still an open engineering problem.",
+       "signals": [
+        "sig-20261203-40600507",
+        "sig-20261029-972bb8e0"
+       ]
+      },
+      {
+       "name": "Error correction",
+       "gauge": 24,
+       "change": "same",
+       "why": "Quantinuum's colour-code result on Helios shows strong error suppression with each step up in code distance. Google has shown magic state cultivation on Willow. Both are real progress. A new preprint cuts the cost of magic state preparation further, but it is theory and not yet shown on hardware. The real-time decoding claim is marked disputed, so the gauge stays where it was.",
+       "signals": [
+        "sig-20261016-0dfd73f7",
+        "sig-20261017-b29886ca",
+        "sig-20261204-20a1b6d5",
+        "sig-20260825-f8a516de"
+       ]
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "The verified best remains Quantinuum Helios: 99.9975% single-qubit and 99.921% two-qubit fidelity, peer-reviewed. No new hardware fidelity record appeared in this week's evidence. The gauge holds.",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 6,
+       "change": "same",
+       "why": "No machine has run a deep, error-corrected computation anywhere near the days-long run an attack would need. Estimates of runtimes from about 16 hours to a few days are on paper only, for machines that do not exist. The gauge holds.",
+       "signals": [
+        "sig-20261101-0941be42"
+       ]
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 17,
+       "change": "same",
+       "why": "Several preprints keep lowering the estimated cost of breaking RSA-2048. One compiler search claims fewer than one billion Toffoli gates. Alice & Bob estimate 22,593 cat qubits. These are unreviewed estimates, and the review giving the widest range of figures is disputed. The trend points closer, but this was already counted last time, so the gauge stays.",
+       "signals": [
+        "sig-20261101-bc5939aa",
+        "sig-20261101-0941be42",
+        "sig-20261029-972bb8e0",
+        "sig-20261203-6c5f85e6",
+        "sig-20261027-5c034642"
+       ]
+      }
+     ]
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5-2025-08-07",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "Recent large‑scale logical performance remains limited: \"No machine capable of running these circuits exists.\" Quantinuum’s latest scaling result reports \"up to 94 error-detected logical qubits (iceberg QED codes) and up to 48 error-corrected logical qubits (concatenated iceberg QEC codes) in separate experiments,\" and below‑threshold operation has been shown on Helios with \"logical error rates as low as $5_{-2}^{+4}\\times 10^{-6}$\" and \"error suppression by over an order of magnitude, $\\Lambda=12_{-2}^{+3}$, with each successive increase in code distance.\"",
+       "signals": [
+        "sig-20261016-0dfd73f7"
+       ]
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 5,
+       "change": "same",
+       "why": "Cooling and infrastructure constraints at future scales remain challenging: \"In particular, the precooling of 3He/4He dilution refrigerators to liquid helium temperatures using present cryocooler technology appears increasingly unattractive at future superconducting qubit-based quantum data center scales.\" And at the application level, \"No machine capable of running these circuits exists.\"",
+       "signals": [
+        "sig-20261203-40600507"
+       ]
+      },
+      {
+       "name": "Error correction",
+       "gauge": 25,
+       "change": "same",
+       "why": "Hardware‑level QEC continues to strengthen: Quantinuum \"achieve logical error rates as low as $5_{-2}^{+4}\\times 10^{-6}$, and demonstrate error suppression by over an order of magnitude, $\\Lambda=12_{-2}^{+3}$, with each successive increase in code distance.\" Multiple platforms now meet the key criterion: \"Three independent demonstrations across two hardware modalities establish below-threshold QEC as a platform-agnostic result.\"",
+       "signals": [
+        "sig-20261016-0dfd73f7"
+       ]
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "Component‑level fidelities remain high: \"The Omega chipset demonstrated >99% fidelities for state preparation and measurement (99.98%), Hong-Ou-Mandel interference (99.50%), two-qubit fusion gates (99.22%), and chip-to-chip interconnects over 42 m of fibre (99.72%) — all conditional on photon detection and not accounting for optical loss.\" State‑preparation quality has also improved, yielding \"refined magic states with a fidelity of at least approximately 99.99%.\"",
+       "signals": [
+        "sig-20261017-b29886ca"
+       ]
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 7,
+       "change": "up",
+       "why": "Resource and runtime optimisations continue to cut space‑time costs: \"Relative to Gidney’s 2025 baseline … bringing RSA-2048 factoring below one billion Toffolis for the first time,\" and shared‑lookup designs show concrete runtime trade‑offs where a 1,450‑qubit circuit \"factors in 2.7 days\" while a 2,925‑qubit circuit \"finishes in 16 hours.\" This week further reduces bottlenecks in state injection: \"Our protocol reduces the space-time volume per magic state by factors of 3.0 to 31 (megaquop) and 1.7 to 42 (gigaquop) relative to previous cultivation protocols.\"",
+       "signals": [
+        "sig-20261101-bc5939aa",
+        "sig-20261101-0941be42",
+        "sig-20261204-20a1b6d5"
+       ]
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 18,
+       "change": "same",
+       "why": "Compiler and circuit advances are substantive but incremental: \"Relative to Gidney’s 2025 baseline … cuts the minimum qubit–Toffoli product by 70.1% and lowers expected factoring Toffolis by up to 78.6% … bringing RSA-2048 factoring below one billion Toffolis for the first time,\" while results also show that \"minimizing Toffoli count does not automatically minimize physical runtime.\" Foundational plumbing progresses with exact primitives: \"We give an exact circuit that performs this addition modulo $2^n$ on an $n$-qubit register. It uses one dirty ancilla and $O(n)$ NOT, CNOT, and Toffoli gates.\"",
+       "signals": [
+        "sig-20261101-bc5939aa",
+        "sig-20261101-0941be42",
+        "sig-20261203-6c5f85e6"
+       ]
+      }
+     ]
+    }
+   ],
+   "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
   }
  ]
 }

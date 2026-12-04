@@ -172,6 +172,51 @@
      "date": "2026-11-01"
     }
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "ai",
+   "by": "weekly run",
+   "earliest": "2035-03",
+   "likely": "2037-12",
+   "latest": "2041-01",
+   "labels": {
+    "fast": "Earliest",
+    "weighted": "Most likely",
+    "cautious": "Latest"
+   },
+   "text": {
+    "fast": "Resource estimates for RSA-2048 and elliptic-curve attacks keep falling and below-threshold error correction is now shown on several platforms, but no machine is near the scale needed, so a CRQC before spring 2035 still looks very unlikely. (claude-opus-5-5) A new preprint reports cheaper magic state preparation on high‑rate error‑correcting codes, adding to recent cultivation and compiler advances that reduce overheads, so the earliest plausible date moves slightly closer. (gpt-5-2025-08-07)",
+    "weighted": "Steady algorithmic gains, including a new preprint on cheaper magic state preparation on high-rate codes, nudge the central estimate slightly earlier, while the hardware gap to large-scale fault tolerance remains large. (claude-opus-5-5) Despite steady progress in error correction and resource optimisation, there is still no demonstration that closes the hardware gap to cryptographic‑scale Shor’s, so the central estimate stays put. (gpt-5-2025-08-07)",
+    "cautious": "Scaling to hundreds of thousands of physical qubits with real-time decoding, cooling and fabrication at that size is unproven, so a late outcome around 2041 stays plausible. (claude-opus-5-5) Standards and government guidance this week emphasise migration planning rather than an imminent break, and absent decisive hardware results I keep a conservative outer bound unchanged. (gpt-5-2025-08-07)"
+   },
+   "opinions": [
+    {
+     "model": "claude-opus-5-5",
+     "earliest": "2035-04",
+     "likely": "2037-11",
+     "latest": "2041-01",
+     "reasoning": "Most of this week's new items are deadlines, migration plans and warnings: the NCSC repeating its 2031 and 2035 targets, Cloudflare bringing its full post-quantum target forward to 2027, and assessments that new quantum lattice attacks do not threaten ML-KEM or ML-DSA. Under the rules these do not move the clock, though the US agencies' statement and Cloudflare's acceleration show concern is rising. The one new technical item is a preprint reporting that magic state preparation on high-rate codes needs between 1.7 and 42 times less space-time volume than earlier cultivation protocols; it is a paper result, not a demonstration, but it adds to a year of falling cost estimates, including sub-billion-Toffoli RSA-2048 compilations and Google's demonstration of magic state cultivation on Willow. Hardware evidence remains strong but small: below-threshold surface codes on superconducting and neutral-atom machines, and Quantinuum's colour codes with error suppression well beyond the surface-code results. Against that, the largest honest Shor factoring on real hardware is still 21, and nothing near a million-qubit or even hundred-thousand-qubit fault-tolerant machine exists. I therefore move the likely date back by one month only, and keep the earliest and latest unchanged."
+    },
+    {
+     "model": "gpt-5-2025-08-07",
+     "earliest": "2035-03",
+     "likely": "2037-12",
+     "latest": "2041-01",
+     "reasoning": "This week’s preprint on cheaper magic state preparation for high‑rate codes reduces the space–time cost per magic state relative to prior cultivation protocols, which directly lowers non‑Clifford overheads; I treat this as incremental but real progress and nudge the earliest date forward (sig-20261204-20a1b6d5). It aligns with recent advances in magic‑state cultivation on superconducting hardware and compiler/resource‑estimation work that has been compressing the costs of RSA‑2048 and ECC circuits, although none of these are demonstrations of a full cryptanalytic run. At the same time, experiments continue to show a substantial hardware gap to cryptographic‑scale Shor’s: order‑finding circuits are overwhelmed by noise and demonstrations that rely on compile‑time simplifications fail under realistic noise, so I do not shift the central estimate. Multiple independent below‑threshold surface‑code results across distinct platforms confirm that quantum error correction is viable in principle, but scaling to the required sizes and reliabilities is unproven engineering. Official statements from NCSC and industry this week concern PQC migration timelines and assessments of other quantum attacks, and do not indicate an earlier arrival of a cryptographically relevant quantum computer, so the likely and latest dates remain unchanged."
+    }
+   ],
+   "signals": [
+    "sig-20261204-20a1b6d5"
+   ],
+   "held": null,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.05984",
+     "title": "Efficient and Addressable Magic State Cultivation on High-Rate Codes",
+     "date": "2026-12-04"
+    }
+   ]
   }
  ]
 }

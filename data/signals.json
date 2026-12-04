@@ -678,6 +678,273 @@
    },
    "checked": "2026-12-04",
    "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261202-af89ddb5",
+   "date": "2026-12-02",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "NCSC repeats its PQC migration deadline after NSA advisory",
+   "summary": "The NCSC says organisations with high value data or critical systems should complete the highest priority PQC migration actions by 1st January 2031. It does not change its timelines or say any cryptography is broken.",
+   "why": "It restates the UK government's deadline for moving away from quantum-vulnerable public-key cryptography.",
+   "source": {
+    "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+    "title": "NCSC advises urgent action on migration to post-quantum cryptography",
+    "publisher": "NCSC news",
+    "date": "2026-12-02",
+    "quote": "organisations with high value data, running critical systems, or with complex technical dependencies, should be working towards the NCSC's advised timelines to post-quantum cryptography (PQC) migration , with a particular focus on completing the highest priority actions by 1st January 2031."
+   },
+   "about": [
+    "mig-discovery",
+    "hybrid-tls-mlkem"
+   ],
+   "threat": "warning",
+   "meaning": "The UK deadline is unchanged, so planners should keep to it; the statement gives no new evidence on when a quantum computer could break RSA or ECC.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The NCSC statement references an NSA advisory and reiterates its existing PQC migration timeline, including completing highest priority actions by 1st January 2031, without claiming any cryptography is broken."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261203-c180cfc7",
+   "date": "2026-12-03",
+   "direction": "none",
+   "kind": "other",
+   "title": "Cloudflare brings its full post-quantum target forward from 2029 to 2027",
+   "summary": "Cloudflare says it will finish moving all systems off RSA and elliptic curves in 2027 instead of 2029, citing AI-accelerated research and the US joint statement. This is a company plan, not evidence of a quantum advance.",
+   "why": "A major internet provider is speeding up its retirement of quantum-vulnerable cryptography.",
+   "source": {
+    "url": "https://blog.cloudflare.com/project-quantum-leap/",
+    "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+    "publisher": "Cloudflare blog",
+    "date": "2026-12-03",
+    "quote": "Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027."
+   },
+   "about": [
+    "mig-crypto-agility",
+    "hybrid-tls-mlkem"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The excerpt explicitly says Cloudflare is accelerating its plan from 2029 to 2027 citing AI-accelerated research and a US joint statement, which is a company migration timeline and not evidence of a quantum advance."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261201-b0981416",
+   "date": "2026-12-01",
+   "direction": "none",
+   "kind": "attack",
+   "title": "NCSC says new theoretical quantum attack on lattice problem does not threaten ML-KEM or ML-DSA",
+   "summary": "The NCSC says recent research presents a theoretical quantum attack on a problem underlying lattice-based post-quantum cryptography. It judges that the resources needed are far beyond any realistic future computer, so ML-KEM and ML-DSA are not threatened.",
+   "why": "Confidence in the replacement algorithms underpins any migration away from RSA and elliptic curves.",
+   "source": {
+    "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+    "title": "NCSC statement on recent post-quantum cryptography research",
+    "publisher": "NCSC news",
+    "date": "2026-12-01",
+    "quote": "While this is significant theoretical work, it does not represent a threat to the standardised and deployed lattice-based post-quantum cryptography algorithms ML-KEM and ML-DSA. The research presents a theoretical quantum attack, but the resources needed to turn this into a practical cryptographic attack are enormous and far beyond the capabilities of any realistic future computer."
+   },
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "The NCSC's view is that the post-quantum standards remain sound and migration plans should continue; the research does not show a practical break.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The NCSC statement says the research is a theoretical quantum attack and not a threat to ML-KEM/ML-DSA, requiring resources far beyond any realistic future computer, which is relevant but does not move Q‑Day, and no data point was offered."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261201-616bb1b8",
+   "date": "2026-12-01",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "NCSC keeps its advice unchanged, with a focus on 2031 for high-priority systems",
+   "summary": "The NCSC says its migration advice is unchanged and organisations should focus on 2031 for migrating high-priority systems and services. It is a restated timeline, not a new deadline.",
+   "why": "A national authority's migration timeline sets the pace for moving off quantum-vulnerable cryptography.",
+   "source": {
+    "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+    "title": "NCSC statement on recent post-quantum cryptography research",
+    "publisher": "NCSC news",
+    "date": "2026-12-01",
+    "quote": "They should continue preparing to migrate to post-quantum cryptography in line with our recommended timelines , including a focus on 2031 for migrating high-priority systems and services."
+   },
+   "about": [
+    "mig-crypto-agility",
+    "mig-discovery"
+   ],
+   "threat": "warning",
+   "meaning": "UK organisations should keep planning to 2031 for priority systems; this does not say when a quantum computer will arrive.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The NCSC states its advice remains unchanged and to focus on 2031 for high‑priority migrations, which is guidance rather than a new deadline and does not change Q‑Day timing."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261201-daf37e09",
+   "date": "2026-12-01",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "Cloudflare brings forward its fully post-quantum target from 2029 to 2027",
+   "summary": "Cloudflare says that, based on its own risk analysis and an NSA joint statement, it now aims to be fully post-quantum by 2027 rather than 2029. This is a company timeline, not a demonstrated advance in quantum hardware.",
+   "why": "A major Internet provider shortening its migration deadline shows how seriously the quantum threat to RSA and elliptic curves is being taken.",
+   "source": {
+    "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+    "title": "Post-quantum cryptography is still safe",
+    "publisher": "Cloudflare blog",
+    "date": "2026-12-01",
+    "quote": "Dec. 3, 2026: Based on our own risk analysis and the NSA’s joint statement, we have accelerated our timeline to be fully post-quantum from 2029 to 2027."
+   },
+   "about": [
+    "crqc",
+    "hybrid-tls-mlkem"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The quote directly confirms Cloudflare moved its fully post-quantum target from 2029 to 2027 based on its risk analysis and the NSA joint statement; this is a relevant migration timeline but not hardware progress, and no data point was claimed."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261201-2fcaec65",
+   "date": "2026-12-01",
+   "direction": "none",
+   "kind": "attack",
+   "title": "Anthropic's quantum lattice algorithms judged impractical against ML-KEM and ML-DSA",
+   "summary": "Cloudflare reviews new quantum algorithms for the lattice problems behind ML-KEM and ML-DSA, and says they would need billions of logical qubits and be slower than classical attacks. The work does not break deployed post-quantum cryptography.",
+   "why": "It confirms that RSA and elliptic curves remain the near-term quantum target, while the lattice-based replacements are not shown to be weakened in practice.",
+   "source": {
+    "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+    "title": "Post-quantum cryptography is still safe",
+    "publisher": "Cloudflare blog",
+    "date": "2026-12-01",
+    "quote": "The algorithms require a quantum computer of humongous size, with at least billions of logical quantum bits (qubits) for a straightforward implementation. In comparison, today’s quantum computers have of the order of thousands of qubits, and a 10× to 100× scaling is necessary to break classical cryptography. Which means quantum computers are far more likely to break elliptic curves and RSA before lattices."
+   },
+   "about": [
+    "pqc-fips-203",
+    "pqc-fips-204",
+    "crqc"
+   ],
+   "threat": "pqc-attack",
+   "meaning": "This is a theoretical attack on the new standards that does not threaten them in practice, so it is no reason to delay moving from RSA and elliptic curves to ML-KEM and ML-DSA.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "Cloudflare’s review says Anthropic’s lattice-focused quantum algorithms would require billions of logical qubits and still be slower than classical attacks, so they pose no practical threat to ML-KEM/ML-DSA and do not move the Q‑Day timeline."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261204-3b31800e",
+   "date": "2026-12-04",
+   "direction": "none",
+   "kind": "other",
+   "title": "Lab test finds some TLS scanners miss or misreport ML-KEM key exchange",
+   "summary": "A lab dataset tested four open-source TLS scanners against servers whose post-quantum key exchange behaviour was known. One scanner series does not test for ML-KEM groups, and none falsely reported hybrid or pure ML-KEM support. This concerns migration tooling only and says nothing about when a quantum computer could break RSA or elliptic curves.",
+   "why": "Organisations rely on such scanners to check their move to post-quantum key exchange before Q-Day, so gaps in the scanners can hide unmigrated servers.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.05462",
+    "title": "A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-04",
+    "quote": "SSLyze 6.x does not test for ML-KEM groups, as its 7.0.0 release notes indicate; no scanner gave a false-positive answer on hybrid or pure ML-KEM support"
+   },
+   "about": [
+    "hybrid-tls-mlkem",
+    "mig-discovery",
+    "pqc-fips-203"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The excerpt reports that SSLyze 6.x omitted ML-KEM group testing and that no scanner gave a false-positive on hybrid or pure ML-KEM, with some wrong answers noted for pqaudit 0.3.0, and this is about migration tooling rather than when a quantum computer could break RSA or elliptic curves."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261204-20a1b6d5",
+   "date": "2026-12-04",
+   "direction": "closer",
+   "kind": "estimate",
+   "title": "Cheaper magic state preparation on high-rate error-correcting codes",
+   "summary": "A preprint reports a protocol that cuts the space-time volume per magic state by factors of 3.0 to 31 (megaquop) and 1.7 to 42 (gigaquop) compared with earlier cultivation protocols. These are simulations under a noise model, not a hardware demonstration.",
+   "why": "Magic states are a main cost in running Shor's algorithm fault-tolerantly, so cheaper preparation lowers the overhead of a code-breaking machine.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.05984",
+    "title": "Efficient and Addressable Magic State Cultivation on High-Rate Codes",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-04",
+    "quote": "Our protocol reduces the space-time volume per magic state by factors of $3.0$ to $31$ (megaquop) and $1.7$ to $42$ (gigaquop) relative to previous cultivation protocols."
+   },
+   "about": [
+    "qec-qldpc-bivariate-bicycle",
+    "algo-resource-estimation",
+    "crqc"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The preprint shows simulated reductions in space-time volume per magic state on high-rate codes, lowering the overhead for large fault-tolerant computation relevant to cryptanalysis, though it is not a hardware demonstration."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261129-77ccafa2",
+   "date": "2026-11-29",
+   "direction": "none",
+   "kind": "other",
+   "title": "Audit finds gaps between FALCON's security proof and its specification",
+   "summary": "A preprint shows that FALCON, and some ML-DSA variants, do not sample exactly as their security proofs assume, and proposes a fix for FALCON's Gaussian sampler. It does not show a practical attack on either scheme.",
+   "why": "FALCON and ML-DSA are the lattice signatures organisations are moving to before Q-Day, so the strength of their proofs matters.",
+   "source": {
+    "url": "https://eprint.iacr.org/2026/3113",
+    "title": "It Works in Practice, But Does It Work in Theory? An Audit of Lattice-Based Signatures",
+    "publisher": "IACR ePrint",
+    "date": "2026-11-29",
+    "quote": "FALCON is not exact, nor are the ML-DSA variants that use a hyperball or a discrete Gaussian nonce, and the gap is not finite precision alone: the algorithm the FALCON specification prescribes already approximates the one the proof analyzes, even under exact arithmetic."
+   },
+   "about": [
+    "pqc-fips-206-falcon",
+    "pqc-fips-204"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The preprint shows specification–proof gaps for FALCON and some ML-DSA variants and proposes a sampler fix without presenting an attack, which bears on PQC readiness but not on quantum-breaking capability or timelines."
+   },
+   "checked": "2026-12-04",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
   }
  ]
 }

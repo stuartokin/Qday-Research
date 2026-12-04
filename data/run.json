@@ -13,6 +13,540 @@
    "monthGBP": null,
    "capGBP": 1,
    "notes": [
+    "Readiness: 0 done, 0 sentences held back, 0 waiting; cost £0.00 (budget £1.00)."
+   ],
+   "calls": []
+  },
+  {
+   "date": "2026-12-04",
+   "job": "source search",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+   ],
+   "costGBP": 0.7057,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Searched for sources for 20 claims (30 web searches); 46 still waiting; cost £0.71 (budget £1)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 57849,
+     "out": 890,
+     "searches": 6,
+     "costGBP": 0.1477
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 40285,
+     "out": 1209,
+     "searches": 6,
+     "costGBP": 0.1221
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 47269,
+     "out": 1276,
+     "searches": 6,
+     "costGBP": 0.1338
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 48098,
+     "out": 1704,
+     "searches": 6,
+     "costGBP": 0.1386
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 48342,
+     "out": 1122,
+     "searches": 6,
+     "costGBP": 0.1343
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 7611,
+     "out": 301,
+     "costGBP": 0.0292
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "quote finder",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "costGBP": 0.8096,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Asked about 121 claims."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10153,
+     "out": 738,
+     "costGBP": 0.0443
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8616,
+     "out": 566,
+     "costGBP": 0.0366
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12466,
+     "out": 723,
+     "costGBP": 0.0515
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15663,
+     "out": 617,
+     "costGBP": 0.06
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12153,
+     "out": 554,
+     "costGBP": 0.0478
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 14352,
+     "out": 570,
+     "costGBP": 0.055
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15326,
+     "out": 724,
+     "costGBP": 0.0606
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12493,
+     "out": 796,
+     "costGBP": 0.0527
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9015,
+     "out": 731,
+     "costGBP": 0.0405
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8755,
+     "out": 933,
+     "costGBP": 0.0429
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10179,
+     "out": 713,
+     "costGBP": 0.044
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 9266,
+     "out": 567,
+     "costGBP": 0.0387
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 4639,
+     "out": 423,
+     "costGBP": 0.0216
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 5779,
+     "out": 298,
+     "costGBP": 0.0233
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13952,
+     "out": 765,
+     "costGBP": 0.0569
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 11382,
+     "out": 421,
+     "costGBP": 0.0432
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 13686,
+     "out": 822,
+     "costGBP": 0.0569
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 6804,
+     "out": 701,
+     "costGBP": 0.033
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "read": 40,
+   "signals": 9,
+   "held": 14,
+   "verdicts": 5,
+   "stack": true,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "gpt-5"
+   ],
+   "costGBP": 1.3822,
+   "monthGBP": 30.8929,
+   "capGBP": 35,
+   "warning": "Over 75% of the monthly cap",
+   "stopped": null,
+   "notes": [
+    "threat search: 0 pages proposed, 0 new and read (5 searches)",
+    "takeaways: 3 tabs written (clocks, trends, stack), 5 held"
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "threat search",
+     "in": 34121,
+     "out": 725,
+     "searches": 5,
+     "costGBP": 0.1004
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 16630,
+     "out": 2431,
+     "costGBP": 0.0921
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 12445,
+     "out": 1678,
+     "costGBP": 0.0667
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 16764,
+     "out": 1299,
+     "costGBP": 0.0744
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 13765,
+     "out": 940,
+     "costGBP": 0.0591
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 12868,
+     "out": 2250,
+     "costGBP": 0.0772
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 12758,
+     "out": 1244,
+     "costGBP": 0.0607
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 9966,
+     "out": 1051,
+     "costGBP": 0.0487
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1428,
+     "out": 1926,
+     "costGBP": 0.0168
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1440,
+     "out": 1488,
+     "costGBP": 0.0133
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1687,
+     "out": 2685,
+     "costGBP": 0.0232
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1621,
+     "out": 899,
+     "costGBP": 0.0088
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1505,
+     "out": 2730,
+     "costGBP": 0.0233
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1480,
+     "out": 799,
+     "costGBP": 0.0079
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1337,
+     "out": 1874,
+     "costGBP": 0.0163
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1681,
+     "out": 2112,
+     "costGBP": 0.0186
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1777,
+     "out": 2375,
+     "costGBP": 0.0208
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1762,
+     "out": 1275,
+     "costGBP": 0.012
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1573,
+     "out": 1988,
+     "costGBP": 0.0175
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1516,
+     "out": 1835,
+     "costGBP": 0.0162
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1491,
+     "out": 2128,
+     "costGBP": 0.0185
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "second",
+     "in": 1677,
+     "out": 1511,
+     "costGBP": 0.0138
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "clock",
+     "in": 13042,
+     "out": 728,
+     "costGBP": 0.0534
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "clock",
+     "in": 8342,
+     "out": 3182,
+     "costGBP": 0.0338
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "verdicts",
+     "in": 7201,
+     "out": 1310,
+     "costGBP": 0.044
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "verdict second opinion",
+     "in": 1532,
+     "out": 2107,
+     "costGBP": 0.0184
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "verdict second opinion",
+     "in": 1141,
+     "out": 1185,
+     "costGBP": 0.0106
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "verdicts",
+     "in": 4212,
+     "out": 857,
+     "costGBP": 0.0272
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "stack",
+     "in": 10819,
+     "out": 1161,
+     "costGBP": 0.0532
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "stack",
+     "in": 6891,
+     "out": 7021,
+     "costGBP": 0.0631
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "takeaways",
+     "in": 45133,
+     "out": 4409,
+     "costGBP": 0.215
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "takeaways review",
+     "in": 7093,
+     "out": 6282,
+     "costGBP": 0.0573
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "readiness",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [],
+   "costGBP": 0,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
     "Readiness: 0 done, 0 sentences held back, 0 waiting; cost £0.00 (budget £1.00).",
     "Not published: a test failed after this run, so only its cost is recorded."
    ],

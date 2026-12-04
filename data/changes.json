@@ -4,6 +4,108 @@
   {
    "date": "2026-12-04",
    "kind": "signal",
+   "ref": "sig-20261202-af89ddb5",
+   "text": "New evidence (none): NCSC repeats its PQC migration deadline after NSA advisory"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261203-c180cfc7",
+   "text": "New evidence (none): Cloudflare brings its full post-quantum target forward from 2029 to 2027"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261201-b0981416",
+   "text": "New evidence (none): NCSC says new theoretical quantum attack on lattice problem does not threaten ML-KEM or ML-DSA"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261201-616bb1b8",
+   "text": "New evidence (none): NCSC keeps its advice unchanged, with a focus on 2031 for high-priority systems"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261201-daf37e09",
+   "text": "New evidence (none): Cloudflare brings forward its fully post-quantum target from 2029 to 2027"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261201-2fcaec65",
+   "text": "New evidence (none): Anthropic's quantum lattice algorithms judged impractical against ML-KEM and ML-DSA"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261204-3b31800e",
+   "text": "New evidence (none): Lab test finds some TLS scanners miss or misreport ML-KEM key exchange"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261204-20a1b6d5",
+   "text": "New evidence (closer): Cheaper magic state preparation on high-rate error-correcting codes"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
+   "ref": "sig-20261129-77ccafa2",
+   "text": "New evidence (none): Audit finds gaps between FALCON's security proof and its specification"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Cloudflare",
+   "text": "Cloudflare: announced only (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:AWS",
+   "text": "AWS: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:F5",
+   "text": "F5: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Keyfactor",
+   "text": "Keyfactor: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "verdict",
+   "ref": "vendor:Check Point",
+   "text": "Check Point: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "takeaways",
+   "ref": "2026-12-04",
+   "text": "This week's takeaways rewritten: clocks, trends, stack."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "stack",
+   "ref": "2026-12-04",
+   "text": "Stack: both AIs gave their view of each part."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "clock",
+   "ref": "2026-12-04",
+   "text": "Clock reconsidered by both AIs; most likely date unchanged (2037-12)."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "signal",
    "ref": "sig-20261101-0941be42",
    "text": "New evidence (closer): RSA-2048 circuits with shared lookups need fewer Toffoli gates"
   },

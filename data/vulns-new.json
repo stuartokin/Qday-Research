@@ -1,5 +1,228 @@
 {
  "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept 90 days (scripts/vulns-new.mjs, no AI). desc is the official record's own words.",
- "updated": null,
- "items": []
+ "updated": "2026-12-04",
+ "showDays": 30,
+ "items": [
+  {
+   "name": "CVE-2026-144304",
+   "cve": "CVE-2026-144304",
+   "year": 2026,
+   "date": "2026-12-03",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. From 2019.03.09 until 2026.10.18, the certifi root certificate store included emSign root certificates with intermediates revoked after key compromise. An attacker able to intercept network traffic and present a certificate chaining through the compromised hierarchy …",
+   "quote": "Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. From 2019.03.09 until 2026.10.18, the certifi",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144304",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2025-15660",
+   "cve": "CVE-2025-15660",
+   "year": 2026,
+   "date": "2026-12-03",
+   "cvss": 9.6,
+   "cat": "proto",
+   "cwes": [
+    "CWE-338"
+   ],
+   "affects": "See the record",
+   "desc": "A use of cryptographically weak pseudo-random number generator (PRNG) in the redis of Synology MailPlus Server before 4.0.0-21657 and 4.0.0-31657 allows adjacent attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.",
+   "quote": "A use of cryptographically weak pseudo-random number generator (PRNG) in the redis of Synology MailPlus Server before 4.0.0-21657 and 4.0.0-31657 allows adjacent attackers to read or write arbitrary",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-15660",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2026-142239",
+   "cve": "CVE-2026-142239",
+   "year": 2026,
+   "date": "2026-12-02",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-321"
+   ],
+   "affects": "See the record",
+   "desc": "SimpleSAMLphp SAML2 library before 5.0.14, 6.1.11, 6.2.9, 6.3.5, and 7.0.0-rc6 contains a signature verification bypass in HTTPRedirect::receive(), which checks signatures against a public test key. Remote unauthenticated attackers can sign SAMLRequest or SAMLResponse query strings with the publicly distributed private key to forge LogoutRequests or AuthnRequests attributed to trusted peers.",
+   "quote": "SimpleSAMLphp SAML2 library before 5.0.14, 6.1.11, 6.2.9, 6.3.5, and 7.0.0-rc6 contains a signature verification bypass in HTTPRedirect::receive(), which checks signatures against a public test key.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142239",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "Cesanta Mongoose",
+   "cve": "CVE-2026-141471",
+   "year": 2026,
+   "date": "2026-12-01",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "Cesanta Mongoose",
+   "desc": "Mongoose is an embedded web server and network library. From 7.17 until 7.24, Mongoose's MG_TLS_BUILTIN client in src/tls_builtin.c can accept an attacker-controlled server certificate chain when configured with a single DER CA certificate and processing a peer-provided chain, because mg_tls_verify_cert_signature() can return a negative issuer-key parsing result that callers negate as though verification succeeded. …",
+   "quote": "Mongoose is an embedded web server and network library. From 7.17 until 7.24, Mongoose's MG_TLS_BUILTIN client in src/tls_builtin.c can accept an attacker-controlled server certificate chain when",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141471",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2026-81068",
+   "cve": "CVE-2026-81068",
+   "year": 2026,
+   "date": "2026-11-30",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
+   "quote": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. An unauthenticated local attacker could potentially exploit",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81068",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2026-137018",
+   "cve": "CVE-2026-137018",
+   "year": 2026,
+   "date": "2026-11-30",
+   "cvss": 9.8,
+   "cat": "pki",
+   "cwes": [
+    "CWE-287",
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to base version 0.25.0 and vault version 0.33.0, Enclave OS Mini's verify_oidc_token function in builds without the wasm feature decoded a JWT payload without verifying its signature. Issuer, audience, and expiration checks therefore evaluated attacker-controlled claims, allowing a remote unauthenticated caller to …",
+   "quote": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to base version 0.25.0 and vault version 0.33.0, Enclave OS Mini's verify_oidc_token function in",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137018",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "Rejetto HTTP File Server (HFS)",
+   "cve": "CVE-2026-61500",
+   "year": 2026,
+   "date": "2026-07-13",
+   "cvss": 9.3,
+   "cat": "proto",
+   "cwes": [
+    "CWE-338"
+   ],
+   "affects": "Rejetto HTTP File Server (HFS)",
+   "desc": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+   "quote": "Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during",
+   "fix": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or …",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+   "src": "CISA KEV and NVD",
+   "kev": true,
+   "kevAdded": "2026-11-30",
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2026-138378",
+   "cve": "CVE-2026-138378",
+   "year": 2026,
+   "date": "2026-11-29",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "react-native-pure-jwt before 3.1.1 on Android contains a signature verification bypass vulnerability that allows unauthenticated attackers to forge tokens because RNPureJwtModule decode() calls JJWT parse() without algorithm pinning. Attackers can craft a token with header alg none and an empty signature to have arbitrary claims accepted as verified, forging identities or roles.",
+   "quote": "react-native-pure-jwt before 3.1.1 on Android contains a signature verification bypass vulnerability that allows unauthenticated attackers to forge tokens because RNPureJwtModule decode() calls JJWT",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138378",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2026-127163",
+   "cve": "CVE-2026-127163",
+   "year": 2026,
+   "date": "2026-11-27",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Improper certificate validation in websocket connections in Canonical pylxd before 2.4.3 allows a network attacker to read command stdin and spoof command output via impersonating a remote LXD endpoint.",
+   "quote": "Improper certificate validation in websocket connections in Canonical pylxd before 2.4.3 allows a network attacker to read command stdin and spoof command output via impersonating a remote LXD",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127163",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "CVE-2026-122093",
+   "cve": "CVE-2026-122093",
+   "year": 2026,
+   "date": "2026-11-25",
+   "cvss": 9.1,
+   "cat": "proto",
+   "cwes": [
+    "CWE-327"
+   ],
+   "affects": "See the record",
+   "desc": "Strong::Random versions through 0.96 for Perl allow every later rand output to be predicted from three earlier ones. The generator keeps its state in a single number. Each call multiplies the state by a factor derived from it, and the returned digits encode that factor, so three consecutive outputs determine the state however the generator was seeded. Outputs are also biased: the first digit after the decimal point …",
+   "quote": "Strong::Random versions through 0.96 for Perl allow every later rand output to be predicted from three earlier ones. The generator keeps its state in a single number. Each call multiplies the state",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122093",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  },
+  {
+   "name": "Oracle Jdk",
+   "cve": "CVE-2026-114820",
+   "year": 2026,
+   "date": "2026-10-24",
+   "cvss": 9.1,
+   "cat": "proto",
+   "cwes": [
+    "CWE-327"
+   ],
+   "affects": "Oracle Jdk; Oracle Jre; Oracle Autonomous Health Framework",
+   "desc": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE). Supported versions that are affected are Oracle Java SE: 8u511-b32, 8u511-perf-b32, 11.0.33.0.2, 17.0.21.0.2, 21.0.13.0.2, 25.0.5.0.2, 27.0.1.0.2; Oracle GraalVM for JDK: 17.0.21.0.2 and 21.0.13.0.2; Oracle GraalVM Enterprise Edition: 21.3.20.0.2. Easily exploitable …",
+   "quote": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE). Supported versions that are affected are Oracle Java SE:",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114820",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-04"
+  }
+ ]
 }

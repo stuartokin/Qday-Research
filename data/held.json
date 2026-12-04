@@ -3,6 +3,118 @@
  "held": [
   {
    "date": "2026-12-04",
+   "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
+   "title": "AWS backs new NSA guidance urging companies to adopt post-quantum cryptography",
+   "quote": "Amazon joined with other leading technology companies to voice support for new guidance from the National Security Agency (NSA) urging companies to adopt post-quantum cryptography (PQC). We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://arxiv.org/abs/2612.06046",
+   "title": "Quantum square-free factoring algorithm uses half the qubits and Toffoli gates",
+   "quote": "Building on earlier works by Li et al. (2012) and Kahanamoku-Meyer et al. (2025) we have designed an improved factoring algorithm with half as many qubits and half as many Toffoli gates. Based on a simple analysis of fault-tolerant superconducting architectures, we expect quantum advantage for factoring numbers with about 960 bits and a square-free part of up to 320 bits: existing classical methods may take several years while quantum architectures need under an hour to under a day and about 1900 logical qubits.",
+   "reason": "quote not found word for word in the source; figure not in the source: 2048",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://arxiv.org/abs/2612.06106",
+   "title": "Benchmark tests whether AI agents can carry out post-quantum migrations",
+   "quote": "We present PQCMigrate-Bench, a benchmark of 22 tasks built from real-world PQC changes in 17 open-source repositories spanning nine programming languages. GLM 5.3 Flash resolved 50% of the tasks and GPT-6.2 Sol resolved 55%.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+   "title": "NSA urges immediate PQC move after AI firms disclose new cryptographic discoveries",
+   "quote": "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.",
+   "reason": "second AI (gpt-5-2025-08-07): the source does not support it: It is a government warning relevant to Q‑Day and supports NSA urging immediate PQC and AI‑disclosed crypto issues plus data harvesting, but the excerpt does not mention CISA so the summary is not fully supported.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+   "title": "Unverified report that the P-256 elliptic curve has been weakened",
+   "quote": "I just heard from a reliable source that ECC P-256 was broken. (Remember that cryptographers have a different definition of “broken” than normal people do.)",
+   "reason": "second AI (gpt-5-2025-08-07): not about Q-Day: The excerpt is an unverified rumour from Schneier that P-256 is “broken” with no quantum link or details, and it does not show any commenter disputing the NSA guidance.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://eprint.iacr.org/2026/3111",
+   "title": "New Fukuoka MQ Challenge record solved on commodity GPUs",
+   "quote": "Evaluating eight of 31 guesses in approximately 96 hours recovered a verified 78/78 root at $x_{38}=18$.",
+   "reason": "second AI (gpt-5-2025-08-07): not about Q-Day: The paper documents a classical GPU record on an MQ challenge (n=39, m=78) with “approximately 96 hours” and pending leaderboard confirmation, which is not about quantum capability to break RSA/ECC, and parts of the summary (e.g., “toy-sized,” breaking no standardised scheme) are not stated in the excerpt.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://eprint.iacr.org/2026/3104",
+   "title": "Proof that ML-KEM decryption failures are as rare as the standard assumed",
+   "quote": "These bounds match the heuristic values up to one bit. We follow the approach of Qayyum and Bezzateev, extended by Duriez and Tommasini, who obtained a comparable bound for ML-KEM-768.",
+   "reason": "second AI (gpt-5-2025-08-07): not about Q-Day: This is a correctness proof for ML-KEM in FIPS 203 (not an attack or deadline) and does not bear on when a quantum computer could break RSA/ECC.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": "https://arxiv.org/abs/2612.06234",
+   "title": "Grover's algorithm gives little practical help in cracking passwords, paper finds",
+   "quote": "Under the hardware assumptions and circuit implementations considered, the earliest crossover at which a Grover-based attack outperforms a single classical GPU occurs at a uniform search-space size of 59.5 bits.",
+   "reason": "second AI (gpt-5-2025-08-07): not about Q-Day: The paper models Grover-based password cracking (symmetric) and reports a 59.5-bit crossover versus a single GPU as quoted, but it does not address breaking RSA or elliptic curves, so it is out of Q‑Day scope and no data point was proposed.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Fortinet: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (stack): The best public logical-qubit result is still Quantinuum's 94 logical qubits made from 98 physical qubits, far short of what an attack on RSA-2048 would need.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 2048",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (vendors): Checks on Keyfactor, Check Point and F5 found no change this week, and IBM's update could not be assessed from the pages available.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 5",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (plan)",
+   "quote": null,
+   "reason": "second AI: The UK milestones are correct, but the assertion that the timeline is ‘unchanged’ is not supported by the milestone items cited for that sentence; it relies on the separate NCSC statement cited later.",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (threats)",
+   "quote": null,
+   "reason": "second AI: Specific points about AI disclosures, lattice‑attack impracticality, and implementation attacks are supported, but the broad claim that ‘Most real‑world failures remain classical bugs’ is not substantiated by the two example vulnerabilities cited.",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
+   "url": null,
+   "title": "Takeaway (vendors)",
+   "quote": null,
+   "reason": "no review (no answer); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-04",
    "url": "https://www.manilatimes.net/2026/12/02/tmt-newswire/pr-newswire/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding/2482069",
    "title": "Quantinuum runs fault-tolerant logical computation guided by real-time GPU decoding",
    "quote": "The decoding framework reduced the effective logical error rate from 10.79% to 0.719% per operation layer, an approximately 15-fold improvement.",

@@ -36,6 +36,21 @@
     "by": "claude-opus-5-5",
     "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
     "agreed": true
+   },
+   {
+    "date": "2026-12-04",
+    "verdict": "no change",
+    "summary": "The changed page is the EJBCA 9.4 release blog dated December 15, 2025. It repeats ML-DSA key support across HSMs from Thales, Utimaco, Entrust and others, which this site already records. It shows nothing new about Keyfactor's PQC work this week.",
+    "source": {
+     "url": "https://www.keyfactor.com/blog/whats-new-in-keyfactor-ejbca-9-4-quantum-safe-planet-scale-appliance-ready/",
+     "title": "What’s New in Keyfactor EJBCA 9.4: Quantum-Safe, Planet-Scale, and Appliance-Ready | Keyfactor",
+     "date": "2026-12-04",
+     "quote": "EJBCA 9.4 expands support for quantum-safe cryptography with broader ML-DSA key support across the industry’s leading HSMs, including:",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
    }
   ],
   "vendor:Check Point": [
@@ -68,6 +83,21 @@
      "title": "Quantum-Safe Cybersecurity with Check Point",
      "date": "2026-12-04",
      "quote": "From R82 Check Point delivers Post-Quantum Hybrid Key Exchange in the R82 release . Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
+   },
+   {
+    "date": "2026-12-04",
+    "verdict": "no change",
+    "summary": "The page restates what this site already records: hybrid ML-KEM IKEv2 key exchange for site-to-site VPNs in R82, and quantum-safe TLS inspection in R82.10, which is still in Early Availability. It says remote access VPNs still use classical key exchange, but gives no date or plan for changing that.",
+    "source": {
+     "url": "https://blog.checkpoint.com/innovation/quantum-safe-cyber-security-current-capabilities-and-the-road-ahead/",
+     "title": "Quantum-Safe Cybersecurity with Check Point",
+     "date": "2026-12-04",
+     "quote": "Quantum-safe key exchange (QSKE) implements hybrid IKEv2 key exchange , combining classical Diffie-Hellman with ML-KEM to ensure sessions remain secure even if classical algorithms are compromised in the future.",
      "from": "own page (changed this week)"
     },
     "by": "claude-opus-5-5",
@@ -110,6 +140,65 @@
      "model": "gpt-5-2025-08-07",
      "verdict": "moved forward",
      "reason": "The article states “F5’s BIG-IP TMOS 17.5.1 introduces support for post-quantum cryptographic algorithms, positioning your network security ahead of the quantum curve,” and describes a hybrid TLS setup where “the actual TLS handshake would use ML-KEM for establishing quantum-safe session keys.”"
+    },
+    "agreed": true
+   },
+   {
+    "date": "2026-12-04",
+    "verdict": "no change",
+    "summary": "The changed page is a DevCentral article dated 5 August 2025 on hybrid ML-KEM support in BIG-IP TMOS 17.5.1. This was already recorded; the passage shows nothing new this week.",
+    "source": {
+     "url": "https://community.f5.com/kb/technicalarticles/future-proofing-your-network-enabling-quantum-ciphers-on-f5-big-ip-tmos-17-5-1/342586",
+     "title": "Future-Proofing Your Network: Enabling Quantum Ciphers on F5 BIG-IP TMOS 17.5.1 - DevCentral",
+     "date": "2026-12-04",
+     "quote": "F5’s BIG-IP TMOS 17.5.1 introduces support for post-quantum cryptographic algorithms, positioning your network security ahead of the quantum curve.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
+   }
+  ],
+  "vendor:Cloudflare": [
+   {
+    "date": "2026-12-04",
+    "verdict": "announced only",
+    "summary": "Cloudflare has brought forward its target to be fully post-quantum from 2029 to 2027, citing its own risk analysis and the joint NSA, CISA and ONCD statement. It also says 73% of browser-generated connections to Cloudflare are post-quantum encrypted today. The 2027 date is a plan, and the passages do not show the remaining work done.",
+    "source": {
+     "url": "https://blog.cloudflare.com/project-quantum-leap/",
+     "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+     "date": "2026-12-03",
+     "quote": "Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027.",
+     "from": "feed"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "second": {
+     "model": "gpt-5-2025-08-07",
+     "verdict": "announced only",
+     "reason": "“Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027.” While it notes “73% of browser-generated connections to Cloudflare are post-quantum encrypted today,” it also says “those connections still use classical certificates to prove who’s on the other end,” so the remaining work is not yet done."
+    },
+    "agreed": true
+   }
+  ],
+  "vendor:AWS": [
+   {
+    "date": "2026-12-04",
+    "verdict": "moved forward",
+    "summary": "AWS says a significant majority of its API endpoints already support post-quantum cryptography and that it is speeding up the rest. AWS-LC was the first library to include ML-KEM in a FIPS 140-3 validation. The ML-DSA modules (FIPS 4.0 and 5.0) have been submitted to NIST but are not yet shown as validated.",
+    "source": {
+     "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
+     "title": "Accelerating the adoption of post-quantum cryptography",
+     "date": "2026-12-03",
+     "quote": "We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration.",
+     "from": "feed"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "second": {
+     "model": "gpt-5-2025-08-07",
+     "verdict": "moved forward",
+     "reason": "AWS states concrete deployment: “We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration.” It also says, “This has included building post-quantum cryptography into many of the services to make it easy for them to adopt,” indicating implementation, not just plans."
     },
     "agreed": true
    }
