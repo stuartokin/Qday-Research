@@ -16,6 +16,9 @@
     "muted": "Sound is off: press Sound on to hear the tour.",
     "voice": "Voice: {v}",
     "voiceFail": "Your browser did not play the voice ({why}), so the tour carries on with captions. Check the device\u2019s sound, or try another browser.",
+    "voiceLabel": "Voice",
+    "voiceAuto": "Automatic (British natural voice)",
+    "voiceDefault": "{v} did not play, so this step uses the browser\u2019s default voice. The next step tries it again.",
   "end": "Demo finished. Replay it from the ⋮ menu."
  },
  "steps": [

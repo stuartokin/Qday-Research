@@ -3,6 +3,16 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-05 — Version 5.9.4: choose the tour's voice
+- **The tour keeps the natural voice.** Edge's online natural voices often fail on the first sentence while they
+  connect, and 5.9.2 then switched to the plain default voice for the rest of the visit. Now a failed sentence is tried
+  again with the same voice, then with the default voice for that step only, and the next step starts with the natural
+  voice again. The bar says when a step fell back.
+- **Voice list on the tour bar**: pick any English voice the browser offers (natural voices first), remembered on the
+  device; "Automatic" picks a British natural voice. Fits the phone screen.
+- Five new rig checks (retry and keep, fall back for one step, next step tries again, the list sets and remembers the
+  voice, the bar fits a phone).
+
 ## 2026-12-05 — Version 5.9.3: Your exposure tidy-up
 - **Question cards fit their box** on wide screens (Stuart's 1899-wide window): the weight row wraps instead of
   pushing the card out, and the grid fits as many columns as there is room for. Each question is numbered once (the

@@ -5,14 +5,21 @@
   if(!window.demo||!demo.steps)return;
   const U=demo.ui,S=demo.steps,KEY='qday_demo';
   const ux=(k,o)=>o?String(U[k]||'').replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m):(U[k]||'');
-  let pref={mute:false,rate:1};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  let pref={mute:false,rate:1,voice:''};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref));}catch(e){}};
   const SY=('speechSynthesis' in window)?window.speechSynthesis:null;
-  let i=0,on=false,paused=false,timer=null,safety=null,raf=0,voice=null,box=null,ring=null,utt=null,chain=0,noVoice=false;
+  let i=0,on=false,paused=false,timer=null,safety=null,raf=0,voice=null,box=null,ring=null,utt=null,chain=0;
 
-  function pickVoice(){if(!SY)return null;const v=SY.getVoices()||[];
-    return v.find(x=>/en[-_]GB/i.test(x.lang)&&/natural|neural|google/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
-  if(SY){voice=pickVoice();try{SY.addEventListener('voiceschanged',()=>{if(!noVoice)voice=pickVoice();});}catch(e){}}
+  // 5.9.4: the listener's own choice of voice (the bar's Voice list, remembered), else a British natural voice
+  function allVoices(){if(!SY)return[];try{return SY.getVoices()||[];}catch(e){return[];}}
+  function pickVoice(){const v=allVoices();if(!v.length)return null;
+    return (pref.voice&&v.find(x=>x.name===pref.voice))||v.find(x=>/en[-_]GB/i.test(x.lang)&&/natural|neural|google/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+  const vLabel=x=>x.name.replace(/^Microsoft\s+/,'').replace(/\s*-\s*English\s*/,' – ');
+  function voiceList(){const sel=box&&$('dmVoice');if(!sel)return;const nat=x=>/natural|neural/i.test(x.name)?0:1,gb=x=>/en[-_]GB/i.test(x.lang)?0:1;
+    const v=allVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>nat(a)-nat(b)||gb(a)-gb(b)||a.name.localeCompare(b.name));
+    sel.innerHTML=`<option value="">${escH(ux('voiceAuto'))}</option>`+v.map(x=>`<option value="${escH(x.name)}">${escH(vLabel(x))}</option>`).join('');
+    sel.value=pref.voice&&v.some(x=>x.name===pref.voice)?pref.voice:'';sel.closest('label').hidden=!v.length;}
+  if(SY){voice=pickVoice();try{SY.addEventListener('voiceschanged',()=>{voice=pickVoice();voiceList();});}catch(e){}}
 
   // live values for the sentences
   function vals(){const yr=(qTarget-nTarget)/864e5/365.25,nd=nTarget.getUTCFullYear()+nTarget.getUTCMonth()/12;
@@ -27,14 +34,15 @@
       `<button type="button" class="dmx" data-a="close" aria-label="${escH(ux('close'))}">×</button></div>`+
       `<p class="dmcap" id="dmCap" aria-live="polite"></p>`+
       `<div class="dmctl"><button type="button" data-a="back">‹ ${escH(ux('back'))}</button><button type="button" data-a="play" id="dmPlay"></button><button type="button" data-a="next">${escH(ux('next'))} ›</button>`+
-      `<button type="button" data-a="mute" id="dmMute"></button><label class="dmsp">${escH(ux('speed'))} <select id="dmRate">${(U.speeds||[]).map(([v,l])=>`<option value="${escH(v)}">${escH(l)}</option>`).join('')}</select></label></div>`+
+      `<button type="button" data-a="mute" id="dmMute"></button><label class="dmsp dmvo" hidden>${escH(ux('voiceLabel'))} <select id="dmVoice"></select></label><label class="dmsp">${escH(ux('speed'))} <select id="dmRate">${(U.speeds||[]).map(([v,l])=>`<option value="${escH(v)}">${escH(l)}</option>`).join('')}</select></label></div>`+
       `<p class="dmnote" id="dmNote"${SY?' hidden':''}>${SY?'':escH(ux('noVoice'))}</p>`;
     document.body.appendChild(box);
     ring=document.createElement('div');ring.className='demoring';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
     box.addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d){go(+d.dataset.k);return;}const b=e.target.closest('[data-a]');if(!b)return;
       const a=b.dataset.a;if(a==='close')stopDemo();else if(a==='back')go(Math.max(0,i-1));else if(a==='next')go(i+1);
       else if(a==='play'){paused?resume():pause();}else if(a==='mute'){pref.mute=!pref.mute;save();if(pref.mute&&SY)SY.cancel();note('');labels();if(!paused)go(i,true);}});
-    $('dmRate').addEventListener('change',e=>{pref.rate=+e.target.value||1;save();if(!paused)go(i,true);});}
+    $('dmRate').addEventListener('change',e=>{pref.rate=+e.target.value||1;save();if(!paused)go(i,true);});
+    $('dmVoice').addEventListener('change',e=>{pref.voice=e.target.value;save();voice=pickVoice();if(!paused)go(i,true);});voiceList();}
   function labels(){$('dmPlay').textContent=paused?'▶ '+ux('play'):'❚❚ '+ux('pause');$('dmMute').textContent=pref.mute?ux('unmute'):ux('mute');
     $('dmMute').setAttribute('aria-pressed',String(pref.mute));$('dmRate').value=String(pref.rate);}
   function place(){const s=S[i];if(!on||!s)return;const t=target(s);if(t){const r=t.getBoundingClientRect(),p=6;
@@ -59,12 +67,17 @@
     const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
     if(pref.mute)note(ux('muted'));
     if(SY&&!pref.mute){const my=chain,parts=sentences(txt);let n=0;
+      // 5.9.4: an online natural voice often fails while it connects, so a failed sentence is tried again with the
+      // same voice, then with the browser's default voice for the rest of this step only; the next step starts with
+      // the chosen voice again
+      let tries=0,useV=voice;
       const one=()=>{if(my!==chain)return;if(n>=parts.length){nxt();return;}
-        const u=new SpeechSynthesisUtterance(parts[n]);if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-GB';u.rate=pref.rate;
-        u.onstart=()=>{if(my===chain)note(voice?ux('voice',{v:voice.name}):'');};
-        u.onend=()=>{if(my===chain){n++;one();}};
-        u.onerror=e=>{if(my!==chain||/interrupted|canceled/.test(e.error||''))return;
-          if(voice&&!noVoice){noVoice=true;voice=null;one();return;}     // try the browser's default voice once
+        const u=new SpeechSynthesisUtterance(parts[n]);if(useV){u.voice=useV;u.lang=useV.lang;}else u.lang='en-GB';u.rate=pref.rate;
+        u.onstart=()=>{if(my===chain)note(useV?ux('voice',{v:useV.name}):voice?ux('voiceDefault',{v:voice.name}):'');};
+        u.onend=()=>{if(my===chain){n++;tries=0;one();}};
+        u.onerror=e=>{if(my!==chain||/interrupted|canceled/.test(e.error||''))return;tries++;
+          if(useV&&tries===1){timer=setTimeout(one,400);return;}          // the same voice once more, after a moment
+          if(useV){useV=null;one();return;}                               // then the browser's default voice
           note(ux('voiceFail',{why:e.error||'?'}));utt=null;clearTimeout(safety);timer=setTimeout(nxt,ms);};
         utt=u;try{SY.resume();}catch(e){}try{SY.speak(u);}catch(e){u.onerror({error:String(e&&e.message||e)});}};
       safety=setTimeout(()=>{if(my===chain)nxt();},ms*2+4000);
