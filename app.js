@@ -361,8 +361,8 @@ function resetQW1(i){delete aW[aMode][i];const inp=$('qwIn_'+i);if(inp)inp.value
 function toggleQwExp(i){const d=$('qwExp_'+i);if(d)d.hidden=!d.hidden;}
 function setQW(i,v){aW[aMode][i]=(+v)/100;const o=$('qwOut_'+i);if(o)o.textContent=fmtW(qw(i));const r=$('qwReset');if(r)r.hidden=!Object.keys(aW[aMode]).length;scoreAssess();}
 function resetQW(){aW[aMode]={};document.querySelectorAll('#assessQs .qwrow input').forEach((inp,i)=>{inp.value=Math.round(qdw(i)*100);});document.querySelectorAll('#assessQs .qwrow output').forEach((o,i)=>{o.textContent=fmtW(qdw(i));});const r=$('qwReset');if(r)r.hidden=true;scoreAssess();}
-function saveAns(){try{sessionStorage.setItem('qday_assess',JSON.stringify(aAns));}catch(e){}}
-function loadAns(){try{const s=sessionStorage.getItem('qday_assess');if(s){const o=JSON.parse(s);['exec','tech','auditor'].forEach(k=>{if(o&&o[k])aAns[k]=o[k];});}}catch(e){}}
+function saveAns(){try{sessionStorage.setItem('qday_assess2',JSON.stringify(aAns));}catch(e){}}
+function loadAns(){try{const s=sessionStorage.getItem('qday_assess2');if(s){const o=JSON.parse(s);['exec','tech','auditor'].forEach(k=>{if(o&&o[k])aAns[k]=o[k];});}}catch(e){}}
 function segId(k){return 'seg'+k[0].toUpperCase()+k.slice(1);}
 function setAssess(m){aMode=m;['exec','tech','auditor'].forEach(k=>$(segId(k)).classList.toggle('on',k===m));$('aNote').textContent=aNotes[m];const pk=$('aPick');if(pk)pk.hidden=true;const s2=$('aStep2');if(s2)s2.hidden=false;buildAssess();scoreAssess();}
 function buildAssess(){

@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-05: **5.11.0** persona questions rewritten from a review against specialists' frameworks (Exec 4,
+  Technical 8, Auditor 6), with "Don't know", "Why we ask" and three new actions.
 - 2026-12-05: **5.10.0** Your exposure redesigned (Stuart chose option A with the deadline ring, quick check folded
   into the timeline, Clocks left alone): one live result with an animated timeline beside the questions.
 - 2026-12-05: **5.9.2–5.9.5**: the tour's voice works in Stuart's Edge (Sonia, spoken as the energy app; Voice list on
@@ -116,6 +118,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-05 (Stuart): take all the question-review recommendations and both extras ("Don't know", "Why we ask").
 - 2026-12-05: Your exposure: option A (live result beside the questions) with the deadline ring; the quick Mosca
   test lives in the timeline (drag the bars); the Clocks tab does not show the personal deadline (Stuart).
 - 2026-12-04 (Stuart): from the review, do 1 (calmer clock), 2 (two Threats stories), 4 (Mosca headroom), 7 (more

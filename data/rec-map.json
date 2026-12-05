@@ -1,29 +1,29 @@
 {
  "exec": [
+  "governance",
   "inventory",
+  "suppliers",
   "agility",
-  "migrate",
   "data"
  ],
  "tech": [
   "inventory",
   "criticality",
+  "agility",
+  "agility",
   "keymgmt",
-  "agility",
-  "agility",
-  "algorithms",
-  "suppliers",
-  "data",
+  "keymgmt",
   "techready",
-  "governance"
+  "suppliers",
+  "data"
  ],
  "auditor": [
-  "inventory",
-  "criticality",
-  "agility",
-  "agility",
-  "migrate",
   "evidence",
+  "migrate",
+  "agility",
+  "suppliers",
+  "governance",
+  "techready",
   "data"
  ]
 }

@@ -1,35 +1,103 @@
 {
  "exec": [
   {
-   "dw": 1.4,
-   "wr": "Discovery is the single strongest predictor of migration time — every national playbook starts here, so it carries the heaviest default influence on Y.",
-   "q": "Can you say, today, everywhere RSA and ECC are used across your organisation?",
-   "dim": "ag",
+   "dw": 1.2,
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight. Weighted up: without a named owner and a budget, nothing else on this list moves.",
+   "q": "Who owns quantum readiness in your organisation?",
+   "why": "CISA, NSA and NIST advise an executive mandate and a dedicated team. Without an owner, nothing else moves.",
+   "dim": "mat",
    "o": [
     [
-     "No central inventory",
+     "Don't know",
      1
     ],
     [
-     "Partially — some systems known",
+     "No one",
+     1
+    ],
+    [
+     "IT, informally",
      2
     ],
     [
-     "Mostly — a maintained inventory",
+     "A named executive, no budget",
      3
     ],
     [
-     "Yes — complete, automated discovery",
+     "A named executive, with budget and board reporting",
+     5
+    ]
+   ]
+  },
+  {
+   "dw": 1.4,
+   "wr": "Discovery is the strongest predictor of migration time: every national playbook starts here, so it carries the heaviest default influence on Y.",
+   "q": "If your board asked tomorrow where RSA and elliptic-curve cryptography protect your most important services, could you answer within a week?",
+   "why": "The NCSC asks organisations to finish discovery by 2028. You cannot migrate what you cannot see.",
+   "dim": "ag",
+   "o": [
+    [
+     "Don't know",
+     1
+    ],
+    [
+     "No",
+     1
+    ],
+    [
+     "For some services",
+     2
+    ],
+    [
+     "Yes, from a maintained inventory",
+     4
+    ],
+    [
+     "Yes, within a day: discovery is automated",
+     5
+    ]
+   ]
+  },
+  {
+   "dw": 1,
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight.",
+   "q": "Of your five most important technology suppliers, how many have told you in writing when they will support post-quantum cryptography?",
+   "why": "CISA, NSA and NIST advise asking each supplier when and how they will deliver post-quantum updates. Their dates set yours.",
+   "dim": "mat",
+   "o": [
+    [
+     "Don't know",
+     1
+    ],
+    [
+     "None",
+     1
+    ],
+    [
+     "One or two",
+     2
+    ],
+    [
+     "Most",
+     3
+    ],
+    [
+     "All five, with dates",
      5
     ]
    ]
   },
   {
    "dw": 1.5,
-   "wr": "The most direct empirical measure of Y there is: replacing every key and certificate under pressure is a rehearsal of the migration itself.",
+   "wr": "The most direct measure of Y there is: replacing every key and certificate under pressure is a rehearsal of the migration itself.",
    "q": "If a critical crypto flaw were announced tomorrow, how long to replace every affected certificate, key and signature?",
+   "why": "Replacing everything under pressure is a rehearsal of the migration itself. How fast you could do it is your best guide to Y.",
    "dim": "ag",
    "o": [
+    [
+     "Don't know",
+     1
+    ],
     [
      "Months, or unknown",
      1
@@ -44,30 +112,6 @@
     ],
     [
      "Hours — largely automated",
-     5
-    ]
-   ]
-  },
-  {
-   "dw": 1,
-   "wr": "A strong signal, but partly forward-looking assertion rather than demonstrated speed — so it takes standard weight on Y.",
-   "q": "Can you prove critical systems can move to post-quantum crypto without major redesign or prolonged outages?",
-   "dim": "ag",
-   "o": [
-    [
-     "No — not assessed",
-     1
-    ],
-    [
-     "Some analysis done",
-     2
-    ],
-    [
-     "Plan exists, partly tested",
-     3
-    ],
-    [
-     "Yes — tested and hybrid-ready",
      5
     ]
    ]
@@ -101,33 +145,43 @@
   {
    "dw": 1.4,
    "wr": "Discovery is the strongest predictor of migration time; you cannot migrate what you cannot see. Heaviest default influence on Y.",
-   "q": "1 · Discovery — do you hold a complete cryptographic inventory (every key, cert and trust store)?",
+   "q": "Discovery — does your inventory cover cloud, third-party services, embedded and OT devices, and the crypto inside your own code?",
+   "why": "The NCSC asks for discovery across software and hardware by 2028. Inventories usually stop at servers and certificates; devices and code are where they fall short.",
    "dim": "ag",
    "o": [
+    [
+     "Don't know",
+     1
+    ],
     [
      "No inventory",
      1
     ],
     [
-     "Partial / manual",
+     "Servers and certificates only",
      2
     ],
     [
-     "Centrally maintained",
+     "Most of it, kept up to date",
      3
     ],
     [
-     "Automated, continuous",
+     "All of it, discovered automatically",
      5
     ]
    ]
   },
   {
    "dw": 1,
-   "wr": "Shapes the maturity level read-out only — it has no effect on X or Y, whatever the weight. Weight it to change how much it drives your maturity score.",
-   "q": "2 · Business criticality — do you know which services fail if public-key crypto breaks?",
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight.",
+   "q": "Business criticality — do you know which services fail if public-key crypto breaks?",
+   "why": "The NCSC's 2031 milestone is for your highest-priority systems. You need to know which they are.",
    "dim": "mat",
    "o": [
+    [
+     "Don't know",
+     1
+    ],
     [
      "Not mapped",
      1
@@ -141,17 +195,80 @@
      3
     ],
     [
-     "Fully mapped & maintained",
+     "Fully mapped, with dependencies",
+     5
+    ]
+   ]
+  },
+  {
+   "dw": 1.2,
+   "wr": "Above standard: every hard-coded algorithm is a code change, a test and a release, which is what makes migrations long.",
+   "q": "Crypto-agility — how much of your cryptography is hard-coded in applications, rather than set in configuration or a shared library you can swap?",
+   "why": "Every hard-coded algorithm is a code change, a test and a release. The NCSC advises choosing solutions with cryptographic agility.",
+   "dim": "ag",
+   "o": [
+    [
+     "Don't know",
+     1
+    ],
+    [
+     "Most of it is hard-coded",
+     1
+    ],
+    [
+     "A lot",
+     2
+    ],
+    [
+     "Some, and we are centralising it",
+     3
+    ],
+    [
+     "Little: algorithms are configuration",
+     5
+    ]
+   ]
+  },
+  {
+   "dw": 1.2,
+   "wr": "A concrete, measurable agility fact, harder evidence than self-assessment, so slightly above standard.",
+   "q": "Rotation — how long would it take to replace every internet-facing certificate?",
+   "why": "Public certificate lifetimes are due to fall to 47 days by 2029 (CA/Browser Forum), and post-quantum certificates will need issuing everywhere. Manual renewal won't keep up.",
+   "dim": "ag",
+   "o": [
+    [
+     "Don't know",
+     1
+    ],
+    [
+     "Months",
+     1
+    ],
+    [
+     "Weeks",
+     2
+    ],
+    [
+     "Days",
      4
+    ],
+    [
+     "Under a day, automated",
+     5
     ]
    ]
   },
   {
    "dw": 1.2,
    "wr": "Maturity-only (no X/Y effect), but weighted above standard because governed HSM/KMS estates are the backbone of every other capability here.",
-   "q": "3 · Key management — where do keys live and is the lifecycle defined?",
+   "q": "Key management — where do keys live and is the lifecycle defined?",
+   "why": "Keys you can't find or own can't be replaced. The NCSC expects hardware roots of trust (HSMs, secure boot) to support the new standards.",
    "dim": "mat",
    "o": [
+    [
+     "Don't know",
+     1
+    ],
     [
      "Mostly software, ad hoc",
      1
@@ -171,97 +288,88 @@
    ]
   },
   {
-   "dw": 1.2,
-   "wr": "A concrete, measurable agility fact — harder evidence than self-assessment, so slightly above standard influence on Y.",
-   "q": "4 · Agility — how long to rotate the TLS certificate estate?",
+   "dw": 1.3,
+   "wr": "A hard gate on Y: devices that cannot take a new root of trust must be replaced, not updated, which sets the pace of the whole migration.",
+   "q": "Signing roots — can your longest-lived signing keys (firmware, code signing, root CAs) be replaced in devices already in the field?",
+   "why": "A device that can't take a new root of trust stays exposed for the rest of its life, or has to be replaced.",
    "dim": "ag",
    "o": [
     [
-     "Weeks / manual",
+     "Don't know",
      1
     ],
     [
-     "Days",
+     "No — fixed at manufacture",
+     1
+    ],
+    [
+     "On some devices",
      2
     ],
     [
-     "Hours",
+     "On most, with a tested process",
      4
     ],
     [
-     "Minutes — automated (ACME)",
+     "Yes, and we have done it",
      5
     ]
    ]
   },
   {
    "dw": 1.1,
-   "wr": "Strong Y signal, but overlaps the rotation-time question — kept slightly lower to avoid double-counting the same capability.",
-   "q": "5 · Agility — could you rotate all internet-facing certificates within 24 hours?",
+   "wr": "Demonstrated rather than planned readiness, so slightly above standard; a trial is where middleboxes and old clients show up.",
+   "q": "Hybrid trial — have you run hybrid ML-KEM key exchange (for example X25519MLKEM768) anywhere real?",
+   "why": "Major browsers already offer hybrid ML-KEM. A trial finds the middleboxes, old clients and HSMs that break; the NCSC advises testing integration and interoperability.",
    "dim": "ag",
    "o": [
     [
-     "No",
+     "Don't know",
      1
     ],
     [
-     "With major effort",
+     "Not yet",
+     1
+    ],
+    [
+     "In a lab",
      2
     ],
     [
-     "Yes, most",
+     "On one live service",
      4
     ],
     [
-     "Yes, automated",
-     5
-    ]
-   ]
-  },
-  {
-   "dw": 0.9,
-   "wr": "Deprecated-algorithm hygiene correlates with agility but is an indirect proxy — slightly below standard influence on Y.",
-   "q": "6 · Algorithms — are deprecated algorithms (e.g. RSA-1024) still in production?",
-   "dim": "ag",
-   "o": [
-    [
-     "Unknown",
-     1
-    ],
-    [
-     "Likely, some",
-     2
-    ],
-    [
-     "No, but unverified",
-     3
-    ],
-    [
-     "No — verified; PQC/hybrid piloted",
+     "Widely in production",
      5
     ]
    ]
   },
   {
    "dw": 1,
-   "wr": "Maturity-only (no X/Y effect): supplier tracking shapes readiness posture rather than your own migration speed.",
-   "q": "7 · Suppliers — do you track your PKI / SaaS providers’ post-quantum roadmaps?",
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight.",
+   "q": "Suppliers — do your contracts and renewals require post-quantum support or crypto-agility?",
+   "why": "CISA, NSA and NIST advise engaging vendors on their post-quantum plans. A contract clause is the version that lasts.",
    "dim": "mat",
    "o": [
     [
-     "Not checked",
+     "Don't know",
      1
     ],
     [
-     "Aware of a few",
+     "No",
+     1
+    ],
+    [
+     "Asked informally",
      2
     ],
     [
-     "Tracked for key suppliers",
+     "In some new contracts",
      3
     ],
     [
-     "Contractual PQC readiness",
+     "A standard clause, with dates",
      5
     ]
    ]
@@ -289,197 +397,179 @@
      30
     ]
    ]
-  },
-  {
-   "dw": 1.3,
-   "wr": "A hard gate on Y: if HSMs, VPNs and load-balancers cannot do PQC, no amount of process shortens the timeline — weighted up accordingly.",
-   "q": "9 · Technology — are HSMs, VPNs, load-balancers and identity platforms hybrid/PQC-capable?",
-   "dim": "ag",
-   "o": [
-    [
-     "Unknown",
-     1
-    ],
-    [
-     "Mostly not",
-     2
-    ],
-    [
-     "Some, upgrade path exists",
-     3
-    ],
-    [
-     "Yes — interoperability tested",
-     5
-    ]
-   ]
-  },
-  {
-   "dw": 1.1,
-   "wr": "Maturity-only (no X/Y effect), weighted slightly up: accountable ownership is what converts intent into a funded programme.",
-   "q": "10 · Governance — named accountable exec, PQC programme and board oversight?",
-   "dim": "mat",
-   "o": [
-    [
-     "None",
-     1
-    ],
-    [
-     "Informal ownership",
-     2
-    ],
-    [
-     "Programme exists",
-     3
-    ],
-    [
-     "Board-reported programme",
-     5
-    ]
-   ]
   }
  ],
  "auditor": [
   {
    "dw": 1.4,
    "wr": "Discovery first: the strongest predictor of migration time, so the heaviest default influence on Y.",
-   "q": "Can you discover every cryptographic key across the estate?",
+   "q": "Could you show a cryptographic inventory that is dated, owned and reviewed in the last 12 months?",
+   "why": "Inventories go out of date within months. The date and the owner are the evidence that it is real.",
    "dim": "ag",
    "o": [
     [
-     "No reliable way",
+     "Don't know",
      1
     ],
     [
-     "Partial / manual",
+     "No inventory",
+     1
+    ],
+    [
+     "Exists, but out of date",
      2
     ],
     [
-     "Central inventory, periodic",
+     "Current, with an owner",
      3
     ],
     [
-     "Automated, continuous discovery",
+     "Current, owned and updated continuously",
      5
     ]
    ]
   },
   {
    "dw": 1.1,
-   "wr": "Maturity-only (no X/Y effect); dependency mapping weighted slightly up because it is what auditors find missing most often.",
-   "q": "Do you know where every certificate is used and what depends on it?",
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight. Weighted slightly up: a signed-off, dated plan is what supervisors ask for first.",
+   "q": "Could you show a migration plan, signed off by the board, with milestones lined up to your national deadlines?",
+   "why": "The NCSC's milestones: discovery and a plan by 2028, priority systems by 2031, everything by 2035.",
    "dim": "mat",
    "o": [
     [
-     "Largely unknown",
+     "Don't know",
      1
     ],
     [
-     "Some mappings",
+     "No plan",
+     1
+    ],
+    [
+     "Draft, not signed off",
      2
     ],
     [
-     "Documented for critical systems",
+     "Signed off, without dates",
      3
     ],
     [
-     "Full dependency mapping",
-     5
-    ]
-   ]
-  },
-  {
-   "dw": 1.2,
-   "wr": "Automation is demonstrated agility — above-standard influence on Y.",
-   "q": "Can you rotate keys and certificates automatically?",
-   "dim": "ag",
-   "o": [
-    [
-     "No — manual",
-     1
-    ],
-    [
-     "Some automation",
-     2
-    ],
-    [
-     "Most, automated",
-     4
-    ],
-    [
-     "Fully automated (e.g. ACME)",
+     "Signed off, dated and tracked",
      5
     ]
    ]
   },
   {
    "dw": 1.3,
-   "wr": "Incident-tested replacement speed is the closest real-world proxy for Y available to an auditor.",
-   "q": "Could you replace compromised keys within hours?",
+   "wr": "Replacing a root of trust is the migration in miniature: the closest real-world proxy for Y available to an auditor.",
+   "q": "Could you show the last time a root or intermediate CA was replaced, and the runbook that was used?",
+   "why": "Moving to post-quantum means replacing roots of trust. If it has never been done, it has never been tested.",
    "dim": "ag",
    "o": [
     [
-     "No — days or weeks",
+     "Don't know",
      1
     ],
     [
-     "With major effort",
-     2
-    ],
-    [
-     "Yes, for critical systems",
-     4
-    ],
-    [
-     "Yes, enterprise-wide",
-     5
-    ]
-   ]
-  },
-  {
-   "dw": 1.2,
-   "wr": "Direct migration readiness — above standard, though partly plan rather than proof.",
-   "q": "Can you migrate rapidly to post-quantum cryptography if required?",
-   "dim": "ag",
-   "o": [
-    [
-     "Not assessed",
+     "Never done",
      1
     ],
     [
-     "Analysis started",
+     "Done once, not documented",
      2
     ],
     [
-     "Plan in place",
+     "Documented, more than two years ago",
      3
     ],
     [
-     "Tested & hybrid-ready",
+     "Documented and rehearsed in the last year",
      5
     ]
    ]
   },
   {
    "dw": 1,
-   "wr": "Maturity-only (no X/Y effect): evidence quality shapes the maturity read-out.",
-   "q": "Can you demonstrate cryptographic agility with evidence, not assertion?",
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight.",
+   "q": "Could you show post-quantum or crypto-agility clauses in supplier contracts?",
+   "why": "CISA, NSA and NIST advise asking suppliers when and how they will deliver post-quantum updates. A clause turns the answer into a commitment.",
    "dim": "mat",
    "o": [
     [
-     "No evidence",
+     "Don't know",
      1
     ],
     [
-     "Informal",
+     "None",
+     1
+    ],
+    [
+     "Requested, not agreed",
      2
     ],
     [
-     "Documented",
+     "In some key contracts",
      3
     ],
     [
-     "Auditable, board-reported",
+     "Standard in new and renewed contracts",
+     5
+    ]
+   ]
+  },
+  {
+   "dw": 1,
+   "wr": "Shapes the readiness level only; it has no effect on X or Y, whatever the weight.",
+   "q": "Could you show a register of systems that cannot migrate in time, each accepted as a risk with an owner?",
+   "why": "Some systems will not make 2035; the NCSC accepts that a small set may be harder to migrate. Unlisted, they become the gap no one owns.",
+   "dim": "mat",
+   "o": [
+    [
+     "Don't know",
+     1
+    ],
+    [
+     "No",
+     1
+    ],
+    [
+     "Known informally",
+     2
+    ],
+    [
+     "Listed, without owners",
+     3
+    ],
+    [
+     "Listed, owned and reviewed",
+     5
+    ]
+   ]
+  },
+  {
+   "dw": 1.2,
+   "wr": "Tested change with a way back is demonstrated agility, above standard influence on Y.",
+   "q": "Could you show a post-quantum or hybrid change that was tested, and that it could be rolled back?",
+   "why": "The NCSC advises testing integration and interoperability. A way back matters if a new algorithm or implementation is found weak.",
+   "dim": "ag",
+   "o": [
+    [
+     "Don't know",
+     1
+    ],
+    [
+     "Nothing tested",
+     1
+    ],
+    [
+     "Lab tests only",
+     2
+    ],
+    [
+     "Tested live, no rollback plan",
+     3
+    ],
+    [
+     "Tested live, with a rehearsed rollback",
      5
     ]
    ]

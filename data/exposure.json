@@ -1,5 +1,5 @@
 {
- "_readme": "The 'Your Exposure' tab (exposure.js, 5.10: one live result beside the questions, a timeline you can drag). The check: the persona questionnaire (data/assess.json, unchanged) gives the readiness level and Y (migration time); the four shared questions here give sector, plan, X (w = exposure weight, x = years data must stay secret) and harvest-now risk. Exposure score = life w + hndl w + (5 - readiness level) + 2 if X + Y > Z. Actions: per persona, shown when their 'when' answers match and the readiness level is at most 'lvlMax'; first five by p. Answers stay on the reader's device.",
+ "_readme": "The 'Your Exposure' tab (exposure.js, 5.10: one live result beside the questions, a timeline you can drag). The check: the persona questionnaire (data/assess.json, rewritten in 5.11: each question has Don't know and a why line) gives the readiness level and Y (migration time); the four shared questions here give sector, plan, X (w = exposure weight, x = years data must stay secret) and harvest-now risk. Exposure score = life w + hndl w + (5 - readiness level) + 2 if X + Y > Z. Actions: per persona, shown when their 'when' answers match and the readiness level is at most 'lvlMax'; first five by p. Answers stay on the reader's device.",
  "ui": {
   "title": "Your Exposure",
   "intro": "Choose who you are and answer as many questions as you like: your result and timeline update as you go. Drag the ends of the bars to try your own figures (the quick Mosca test). Your answers stay on this device; nothing is sent anywhere.",
@@ -37,6 +37,7 @@
   "secPersona": "Your questions · {p}",
   "secPersonaNone": "Your questions: choose who you are above",
   "count": "{n} of {all}",
+  "whyAsk": "Why we ask:",
   "picked": "{n} chosen",
   "optional": "optional",
   "back": "Back",
@@ -263,6 +264,14 @@
   {
    "persona": "exec",
    "p": 4,
+   "step": "Exceptions",
+   "t": "Ask for a list of systems that cannot migrate by your deadline, each with an owner and a decision: replace, isolate or accept.",
+   "when": {},
+   "lvlMax": 5
+  },
+  {
+   "persona": "exec",
+   "p": 5,
    "step": "Suppliers",
    "t": "Make post-quantum plans and dates a condition in supplier contracts and renewals.",
    "when": {},
@@ -270,7 +279,7 @@
   },
   {
    "persona": "exec",
-   "p": 5,
+   "p": 6,
    "step": "Data",
    "t": "Ask which data must stay secret beyond Q-Day, and protect that first.",
    "when": {
@@ -284,7 +293,7 @@
   },
   {
    "persona": "exec",
-   "p": 6,
+   "p": 7,
    "step": "Deadline",
    "t": "Align the programme to your plan's deadline, and report progress against it each quarter.",
    "when": {},
@@ -292,7 +301,7 @@
   },
   {
    "persona": "exec",
-   "p": 7,
+   "p": 8,
    "step": "Watch",
    "t": "Revisit this check every six months, and watch this site's Q-Day estimate.",
    "when": {},
@@ -344,6 +353,14 @@
   {
    "persona": "tech",
    "p": 5,
+   "step": "Roots",
+   "t": "Test replacing a signing root (firmware, code signing or a CA) end to end, before you have to.",
+   "when": {},
+   "lvlMax": 5
+  },
+  {
+   "persona": "tech",
+   "p": 6,
    "step": "Certificates",
    "t": "Automate certificate issuance and renewal, ready for post-quantum signatures (ML-DSA) in your PKI.",
    "when": {},
@@ -351,7 +368,7 @@
   },
   {
    "persona": "tech",
-   "p": 6,
+   "p": 7,
    "step": "Test",
    "t": "Pilot ML-KEM and ML-DSA: performance, message sizes, older devices and middleboxes.",
    "when": {},
@@ -359,7 +376,7 @@
   },
   {
    "persona": "tech",
-   "p": 7,
+   "p": 8,
    "step": "Watch",
    "t": "Track vendor roadmaps for the products you depend on, and re-run this check every six months.",
    "when": {},
@@ -384,6 +401,14 @@
   {
    "persona": "auditor",
    "p": 3,
+   "step": "Exceptions",
+   "t": "Check there is a register of systems that cannot migrate in time, each with an accepted risk, an owner and a review date.",
+   "when": {},
+   "lvlMax": 5
+  },
+  {
+   "persona": "auditor",
+   "p": 4,
    "step": "Data",
    "t": "Check that data with a long secrecy need is identified and its protection prioritised.",
    "when": {
@@ -397,7 +422,7 @@
   },
   {
    "persona": "auditor",
-   "p": 4,
+   "p": 5,
    "step": "Suppliers",
    "t": "Obtain supplier attestations or roadmaps for post-quantum support, with dates.",
    "when": {},
@@ -405,7 +430,7 @@
   },
   {
    "persona": "auditor",
-   "p": 5,
+   "p": 6,
    "step": "Testing",
    "t": "Review test evidence for post-quantum algorithms and the fallback if a new algorithm is found weak.",
    "when": {},
@@ -413,7 +438,7 @@
   },
   {
    "persona": "auditor",
-   "p": 6,
+   "p": 7,
    "step": "Reporting",
    "t": "Report migration progress and residual quantum risk to the board each quarter.",
    "when": {},
@@ -421,7 +446,7 @@
   },
   {
    "persona": "auditor",
-   "p": 7,
+   "p": 8,
    "step": "Watch",
    "t": "Re-audit every six months against your plan's milestones.",
    "when": {},

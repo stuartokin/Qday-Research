@@ -1,5 +1,5 @@
 {
- "exec": "The three questions a CIO or CISO should be able to answer instantly — plus your data-confidentiality horizon.",
- "tech": "A deeper self-check across discovery, criticality, key management, agility, suppliers, technology and governance.",
+ "exec": "Four questions a board should be able to answer straight away: who owns it, where the crypto is, what suppliers have promised, and how fast you could move.",
+ "tech": "Eight questions on what makes migrations slow: discovery, hard-coded crypto, rotation, keys, signing roots in the field, a hybrid trial and supplier contracts.",
  "auditor": "Supervisors across the UK, EU and US are moving beyond “how often do you rotate keys?” to whether you can discover, rotate, replace and migrate at speed — demonstrable cryptographic agility against harvest-now-decrypt-later."
 }

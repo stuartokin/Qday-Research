@@ -3,6 +3,25 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-05 — Version 5.11.0: persona questions rewritten
+- **Shorter, sharper questions, based on what PQC specialists ask** (NCSC timelines, the CISA/NSA/NIST
+  quantum-readiness factsheet, the Dutch PQC Migration Handbook, the MITRE PQC Coalition roadmap, the QRAMM board brief):
+  - **Executive, 4**: who owns it; could you tell the board within a week where RSA and ECC protect your key services;
+    how many of your five main suppliers have given a PQC date in writing; how fast you could replace everything after a flaw.
+  - **Technical, 8 (was 10)**: discovery including cloud, third parties, embedded/OT and code; criticality;
+    hard-coded crypto; one rotation question (the two overlapped); key management; signing roots in devices in the
+    field; a hybrid ML-KEM trial; PQC clauses in contracts. Dropped: deprecated algorithms, governance (now Executive),
+    hybrid-capable kit (folded into the trial).
+  - **Auditor, 6 (was 6 plus data)**, now "Could you show…": a dated, owned inventory; a board-signed plan with dated
+    milestones; the last root CA replacement and its runbook; supplier clauses; a register of systems that cannot
+    migrate in time; a tested change with a rollback.
+- **"Don't know"** is the first answer to every question and scores as the lowest.
+- **"Why we ask"** under each question: one line on why it matters, with its source.
+- Three new actions: list the systems that cannot migrate (Executive), test replacing a signing root (Technical),
+  check the exceptions register (Auditor).
+- Answers saved under a new key (`qday_assess2`), so old answers don't land on the new questions.
+- Rig: question counts per persona, "Don't know" and "Why we ask" on every question, all "Don't know" scores Level 1.
+
 ## 2026-12-05 — Version 5.10.0: Your exposure, one live result
 - **One result beside the questions**, which stays in view as you scroll and builds as you answer: the verdict
   ("Exposed by 3.0 years" or "On track"), a timeline of your migration (Y) then your data's secret life (X) against

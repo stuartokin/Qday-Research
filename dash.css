@@ -528,6 +528,8 @@ body.hasmax .appmain,body.hasmax .view{transform:none!important;animation:none!i
 #view-exposure .aq.wopen .qwexp:not([hidden]){display:block}
 .qwbtn{all:unset;flex:none;font-family:var(--mono);font-size:10.5px;color:var(--faint);border:1px dashed var(--line2);border-radius:10px;padding:3px 8px;cursor:pointer;white-space:nowrap}
 .qwbtn:hover,.aq.wopen .qwbtn{color:var(--defence-2);border-color:var(--defence)}
+#view-exposure .aq .qwhy{margin:6px 0 2px 31px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+#view-exposure .aq .qwhy b{font-weight:600;color:var(--faint);margin-right:2px}
 .qwbtn:focus-visible{outline:2px solid var(--defence)}
 #view-exposure .reccall{font-size:10.5px;margin-top:4px}
 .estepnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;font-family:var(--mono);font-size:11px;color:var(--muted)}

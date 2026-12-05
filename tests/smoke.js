@@ -609,9 +609,26 @@ const tabText = page => page.evaluate(() => {
       o.yDrag = +mY.value; o.v2 = document.getElementById('erVb').textContent; o.own = JSON.parse(localStorage.getItem('qday_exposure') || '{}').own;
       const ap = document.querySelector('#expRes [data-act="apply"]'); o.applyShown = !ap.hidden; ap.click(); await w(600); o.yBack = +mY.value;
       o.hk = !!svg.querySelector('.erh[data-k="x"]'); return o; });
-    T('desktop-1899', 'exposure', 'data lifetime is asked once; the persona buttons count the questions shown', r.shelfShown === 0 && /9 questions/.test(r.label) && r.quickGone, JSON.stringify(r).slice(0, 300));
+    T('desktop-1899', 'exposure', 'data lifetime is asked once; the persona buttons count the questions shown', r.shelfShown === 0 && /8 questions/.test(r.label) && r.quickGone, JSON.stringify(r).slice(0, 300));
     T('desktop-1899', 'exposure', 'answers set X and Y; the result stays in view while scrolling the questions', r.x === 4 && r.y === r.aY && r.sticky && /Exposed by|On track/.test(r.v1), JSON.stringify(r).slice(0, 300));
     T('desktop-1899', 'exposure', 'dragging the end of the Y bar sets your own Y; "Use my answers" puts it back', r.yDrag < r.y && r.v2 !== r.v1 && r.own && r.own.y === r.yDrag && r.applyShown && r.yBack === r.y && r.hk && !errors.length, JSON.stringify(r).slice(0, 300) + errors.join(' | '));
+    await ctx.close(); }
+  // 5.11: the persona questions were rewritten (4 executive, 8 technical, 6 auditor): every one starts with "Don't know"
+  // (scored as the lowest answer) and has a "Why we ask" line; the actions include the new exceptions and signing-root steps
+  { const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_exposure'); } catch (e) {} });
+    await page.goto(base + '/?tab=exposure'); await page.waitForTimeout(900);
+    const r = await page.evaluate(async () => { const w = ms => new Promise(f => setTimeout(f, ms)), o = { n: {}, dk: {}, why: {} };
+      const tog = document.getElementById('expListTog'); if (tog && document.querySelector('.esteps')) tog.click();
+      for (const p of ['exec', 'tech', 'auditor']) { setAssess(p); await w(150);
+        const qs = [...document.querySelectorAll('#assessQs .aq:not(.eshelf)')];
+        o.n[p] = qs.length; o.dk[p] = qs.every(q => /^Don.t know$/.test(q.querySelector('.aopt').textContent.trim()));
+        o.why[p] = qs.every(q => /^Why we ask:\s+\S/.test((q.querySelector('.qwhy') || {}).textContent || '')); }
+      setAssess('tech'); assess.tech.forEach((q, i) => { if (q.dim !== 'shelf') pickAns(i, 0, q.o[0][1]); }); await w(300);
+      o.dkLvl = document.getElementById('lvlName').textContent; o.dkY = aY; return o; });
+    T('desktop-1280', 'exposure', 'persona questions: 4 executive, 8 technical, 6 auditor, each with "Don\'t know" and a "Why we ask" line', r.n.exec === 4 && r.n.tech === 8 && r.n.auditor === 6 && Object.values(r.dk).every(Boolean) && Object.values(r.why).every(Boolean) && !errors.length, JSON.stringify(r) + errors.join(' | '));
+    T('desktop-1280', 'exposure', '"Don\'t know" everywhere scores as the lowest level and the longest migration', /Unknown/.test(r.dkLvl) && r.dkY === 12, JSON.stringify(r));
     await ctx.close(); }
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));

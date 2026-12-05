@@ -295,6 +295,17 @@ The AIs are asked for the same format (RULES.md rule 11).
 - **Under 1100 px**: the result is a sticky strip (`.mini`: verdict and a small timeline; "Details" expands it) and
   the questions come one at a time (`.esteps`, `.ecur`, Back/Next, moves on when answered; "Show all questions").
 
+### Persona questions (version 5.11.0) — `data/assess.json`, `data/rec-map.json`
+- Executive 4, Technical 8, Auditor 6 shown, plus each persona's hidden `dim: "shelf"` question last (data lifetime
+  is asked in Your data). Each question: `q`, `why` (shown as "Why we ask:" by `decorate()` in exposure.js; label
+  `ui.whyAsk`), `dim` (`ag` drives Y and the level, `mat` the level only), `dw`/`wr` (default weight and its reason),
+  `o` (answers; the first is always "Don't know", value 1). `data/rec-map.json` gives each question, by position,
+  its "NCSC & international guidance" topic in `data/rec-topics.json` (checked claims). Keep the two in the same order.
+- Sources behind the set: NCSC timelines (discovery 2028, priority 2031, all 2035), CISA/NSA/NIST factsheet
+  (supplier roadmaps), Dutch PQC Migration Handbook, MITRE PQC Coalition roadmap, QRAMM board brief, IDC (inventories
+  go stale). The "why" lines are not in claims.json; keep them to what those sources say.
+- Saved answers: `sessionStorage.qday_assess2` (by question position; bump the key if the order changes).
+
 ### Clocks hero, interactive charts, Your exposure (version 5.1.0)
 - **Clocks hero** (`heroBuild`, `heroOrder`, `heroUpdate` in `dash.js`): moves `.clocks` (and the scenario
   buttons) to the top, wraps each clock's tag/sub/date in `.clhead` with a `.cring` (SVG ring: share of time gone

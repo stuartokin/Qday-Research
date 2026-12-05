@@ -56,6 +56,7 @@
     document.querySelectorAll('#assessQs .aq').forEach((q,i)=>{const d=assess[aMode][i];if(!d)return;
       if(d.dim==='shelf'){q.hidden=true;q.classList.add('eshelf');return;}
       const qn=q.querySelector('.qn');if(qn)qn.textContent=++n;
+      if(d.why&&!q.querySelector('.qwhy')){const p=document.createElement('p');p.className='qwhy';p.innerHTML=`<b>${escH(ux('whyAsk'))}</b> ${escH(d.why)}`;q.querySelector('.qt').after(p);}
       const qt=q.querySelector('.qt');if(qt&&!qt.querySelector('.qwbtn')){const b=document.createElement('button');b.type='button';b.className='qwbtn';b.dataset.i=i;
         b.setAttribute('aria-expanded','false');b.title=ux('weightTip');qt.appendChild(b);}
       wlab(i);});}
