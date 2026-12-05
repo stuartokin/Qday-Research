@@ -10,10 +10,16 @@
   const SY=('speechSynthesis' in window)?window.speechSynthesis:null;
   let i=0,on=false,paused=false,timer=null,safety=null,raf=0,voice=null,box=null,ring=null,utt=null,chain=0;
 
-  // 5.9.4: the listener's own choice of voice (the bar's Voice list, remembered), else a British natural voice
+  // 5.9.5: the listener's own choice (the bar's Voice list, remembered), else the best British voice, ranked as the
+  // energy app does (it speaks in Stuart's Edge): Sonia, Libby or Maisie first; "Multilingual" voices last, as Edge's
+  // Ada Multilingual would not speak for the page. Voices that fail are skipped for the rest of the visit.
+  const bad=new Set();
   function allVoices(){if(!SY)return[];try{return SY.getVoices()||[];}catch(e){return[];}}
-  function pickVoice(){const v=allVoices();if(!v.length)return null;
-    return (pref.voice&&v.find(x=>x.name===pref.voice))||v.find(x=>/en[-_]GB/i.test(x.lang)&&/natural|neural|google/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+  const FEMALE=/sonia|libby|maisie|hazel|susan|kate|serena|stephanie|female|woman/i,MALE=/ryan|thomas|george|daniel|oliver|arthur|male\b/i;
+  const score=x=>(/en[-_]GB/i.test(x.lang)?10:0)+(/multilingual/i.test(x.name)?-6:0)+(/natural|online|neural/i.test(x.name)?3:0)+(FEMALE.test(x.name)?2:MALE.test(x.name)?0:1);
+  function ranked(){const v=allVoices().filter(x=>/^en/i.test(x.lang)&&!bad.has(x.name)).sort((a,b)=>score(b)-score(a));
+    const own=pref.voice&&v.find(x=>x.name===pref.voice);return own?[own,...v.filter(x=>x!==own)]:v;}
+  function pickVoice(){return ranked()[0]||null;}
   const vLabel=x=>x.name.replace(/^Microsoft\s+/,'').replace(/\s*-\s*English\s*/,' – ');
   function voiceList(){const sel=box&&$('dmVoice');if(!sel)return;const nat=x=>/natural|neural/i.test(x.name)?0:1,gb=x=>/en[-_]GB/i.test(x.lang)?0:1;
     const v=allVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>nat(a)-nat(b)||gb(a)-gb(b)||a.name.localeCompare(b.name));
@@ -42,7 +48,7 @@
       const a=b.dataset.a;if(a==='close')stopDemo();else if(a==='back')go(Math.max(0,i-1));else if(a==='next')go(i+1);
       else if(a==='play'){paused?resume():pause();}else if(a==='mute'){pref.mute=!pref.mute;save();if(pref.mute&&SY)SY.cancel();note('');labels();if(!paused)go(i,true);}});
     $('dmRate').addEventListener('change',e=>{pref.rate=+e.target.value||1;save();if(!paused)go(i,true);});
-    $('dmVoice').addEventListener('change',e=>{pref.voice=e.target.value;save();voice=pickVoice();if(!paused)go(i,true);});voiceList();}
+    $('dmVoice').addEventListener('change',e=>{pref.voice=e.target.value;bad.delete(pref.voice);save();voice=pickVoice();if(!paused)go(i,true);});voiceList();}
   function labels(){$('dmPlay').textContent=paused?'▶ '+ux('play'):'❚❚ '+ux('pause');$('dmMute').textContent=pref.mute?ux('unmute'):ux('mute');
     $('dmMute').setAttribute('aria-pressed',String(pref.mute));$('dmRate').value=String(pref.rate);}
   function place(){const s=S[i];if(!on||!s)return;const t=target(s);if(t){const r=t.getBoundingClientRect(),p=6;
@@ -58,31 +64,28 @@
     const txt=say(i);$('dmCap').textContent=txt;$('dmStep').textContent=ux('step',{i:i+1,n:S.length});
     box.querySelectorAll('#dmDots button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);});
     labels();if(paused)return;speak(txt);}
-  // 5.9.2: speech that Chrome and Edge actually play. They drop speech started straight after cancel(), can stop a
-  // long utterance partway and fail silently on an online voice; so: a short pause after cancelling, one sentence at a
-  // time, a retry with the browser's default voice, and a note on the bar when the browser still will not speak.
+  // 5.9.5: speech as the energy app does it, which plays in Stuart's Edge: cancel, then queue every sentence of the
+  // step at once with the voice, its language and the speed (no pause, no resume). Short sentences, because a long
+  // utterance can stop partway. If a voice fails, the next best voice takes over (the bar says so) and the failed one
+  // is skipped for the rest of the visit; with none left, the captions carry on.
   function sentences(t){return (String(t).match(/[^.!?]+[.!?]+["')\]]*(?=\s|$)|[^.!?]+$/g)||[t]).map(x=>x.trim()).filter(Boolean);}
   function note(t){const n=$('dmNote');if(n){n.textContent=t||'';n.hidden=!t;}}
   function speak(txt){const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
     const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
-    if(pref.mute)note(ux('muted'));
-    if(SY&&!pref.mute){const my=chain,parts=sentences(txt);let n=0;
-      // 5.9.4: an online natural voice often fails while it connects, so a failed sentence is tried again with the
-      // same voice, then with the browser's default voice for the rest of this step only; the next step starts with
-      // the chosen voice again
-      let tries=0,useV=voice;
-      const one=()=>{if(my!==chain)return;if(n>=parts.length){nxt();return;}
-        const u=new SpeechSynthesisUtterance(parts[n]);if(useV){u.voice=useV;u.lang=useV.lang;}else u.lang='en-GB';u.rate=pref.rate;
-        u.onstart=()=>{if(my===chain)note(useV?ux('voice',{v:useV.name}):voice?ux('voiceDefault',{v:voice.name}):'');};
-        u.onend=()=>{if(my===chain){n++;tries=0;one();}};
-        u.onerror=e=>{if(my!==chain||/interrupted|canceled/.test(e.error||''))return;tries++;
-          if(useV&&tries===1){timer=setTimeout(one,400);return;}          // the same voice once more, after a moment
-          if(useV){useV=null;one();return;}                               // then the browser's default voice
-          note(ux('voiceFail',{why:e.error||'?'}));utt=null;clearTimeout(safety);timer=setTimeout(nxt,ms);};
-        utt=u;try{SY.resume();}catch(e){}try{SY.speak(u);}catch(e){u.onerror({error:String(e&&e.message||e)});}};
-      safety=setTimeout(()=>{if(my===chain)nxt();},ms*2+4000);
-      timer=setTimeout(one,180);return;}
-    timer=setTimeout(nxt,ms);}
+    if(pref.mute){note(ux('muted'));timer=setTimeout(nxt,ms);return;}
+    if(!SY){timer=setTimeout(nxt,ms);return;}
+    const parts=sentences(txt),first=voice;
+    const run=v=>{const my=++chain;let failed=false;
+      parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=pref.rate;
+        if(k===0)u.onstart=()=>{if(my===chain)note(!v?'':v!==first&&first?ux('voiceSwap',{v:first.name,w:v.name}):ux('voice',{v:v.name}));};
+        if(k===parts.length-1)u.onend=()=>{if(my===chain&&!failed)nxt();};
+        u.onerror=e=>{if(my!==chain||failed||/interrupted|canceled/.test(e.error||''))return;failed=true;
+          try{SY.cancel();}catch(x){}
+          if(v){bad.add(v.name);voice=pickVoice();voiceList();if(voice){run(voice);return;}}
+          note(ux('voiceFail',{why:e.error||'?'}));clearTimeout(safety);timer=setTimeout(nxt,ms);};
+        try{SY.speak(u);}catch(x){u.onerror({error:String(x&&x.message||x)});}});};
+    safety=setTimeout(()=>{if(on&&!paused)nxt();},ms*2+4000);
+    run(voice);}
   function pause(){paused=true;clear();labels();}
   function resume(){paused=false;labels();go(i,true);}
   function end(){clear();paused=true;labels();$('dmCap').textContent=ux('end');ring.style.opacity=0;}

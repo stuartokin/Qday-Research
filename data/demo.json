@@ -17,8 +17,8 @@
     "voice": "Voice: {v}",
     "voiceFail": "Your browser did not play the voice ({why}), so the tour carries on with captions. Check the device\u2019s sound, or try another browser.",
     "voiceLabel": "Voice",
+    "voiceSwap": "{v} did not play here, so the tour uses {w}.",
     "voiceAuto": "Automatic (British natural voice)",
-    "voiceDefault": "{v} did not play, so this step uses the browser\u2019s default voice. The next step tries it again.",
   "end": "Demo finished. Replay it from the ⋮ menu."
  },
  "steps": [

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voice test · Q-Day Observatory</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1214;color:#e6eef0;margin:0;padding:20px;max-width:900px}
+h1{font-size:20px;margin:0 0 6px}p{color:#9fb3b8;font-size:14px;margin:6px 0 14px}
+select,button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #2e4a50;background:#132226;color:#e6eef0}
+button{cursor:pointer;border-color:#3fd1b5}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:13px}td,th{border-bottom:1px solid #22363a;padding:7px 6px;text-align:left;vertical-align:top}
+.ok{color:#5be3a1;font-weight:600}.bad{color:#ff8a5c;font-weight:600}.wait{color:#9fb3b8}
+pre{white-space:pre-wrap;background:#132226;padding:10px;border-radius:8px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Voice test</h1>
+<p>This page tries one voice in several ways and shows which work. Choose the voice, press Run, listen, then send a screenshot of the table. Nothing is sent anywhere.</p>
+<label>Voice <select id="v"></select></label> <button id="run" type="button">Run the tests</button>
+<table><thead><tr><th>Test</th><th>Result</th><th>Detail</th></tr></thead><tbody id="out"></tbody></table>
+<pre id="env"></pre>
+<script>
+(function(){
+  const SY=window.speechSynthesis,$=id=>document.getElementById(id);
+  const env=$('env'),sel=$('v'),out=$('out');
+  if(!SY){env.textContent='This browser has no speechSynthesis.';return;}
+  function list(){const vs=SY.getVoices().filter(x=>/^en/i.test(x.lang));const keep=sel.value;
+    sel.innerHTML=vs.map(x=>'<option>'+x.name.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>').join('');
+    const nat=vs.find(x=>/natural/i.test(x.name)&&/GB/i.test(x.lang));sel.value=keep||(nat?nat.name:sel.value);
+    env.textContent='Browser: '+navigator.userAgent+'\nVoices: '+SY.getVoices().length+' in all, '+vs.length+' English';}
+  list();SY.addEventListener('voiceschanged',list);
+  const wait=ms=>new Promise(f=>setTimeout(f,ms));
+  // one attempt: resolves with what happened (started, finished, error) within a time limit
+  function attempt(text,opt){return new Promise(res=>{const vs=SY.getVoices(),v=vs.find(x=>x.name===sel.value);
+    const u=new SpeechSynthesisUtterance(text),t0=performance.now(),r={start:null,end:null,err:null};
+    if(opt.voice!==false&&v)u.voice=v;if(opt.lang)u.lang=v?v.lang:'en-GB';if(opt.rate)u.rate=opt.rate;
+    u.onstart=()=>{r.start=Math.round(performance.now()-t0);};
+    u.onend=()=>{r.end=Math.round(performance.now()-t0);res(r);};
+    u.onerror=e=>{r.err=e.error||'unknown';res(r);};
+    if(opt.resume)try{SY.resume();}catch(e){}
+    try{SY.speak(u);}catch(e){r.err='speak threw: '+e.message;res(r);}
+    setTimeout(()=>{if(!r.end&&!r.err){r.err='no answer after 12 s';try{SY.cancel();}catch(e){}res(r);}},12000);});}
+  const tests=[
+    ['1. Voice only, short word','Hello.',{}],
+    ['2. Voice and language','Hello again.',{lang:true}],
+    ['3. Voice, language and speed','This is the third test.',{lang:true,rate:1}],
+    ['4. As the tour does it (cancel, pause, resume)','This is the Q-Day Observatory.',{lang:true,rate:1,resume:true,cancel:180}],
+    ['5. Straight after cancel (no pause)','Testing straight after cancel.',{lang:true,cancel:0}],
+    ['6. Curly apostrophe and colon','The NCSC’s deadline: soon.',{lang:true}],
+    ['7. Same voice again, first test repeated','Hello.',{}],
+    ['8. No voice set (browser default)','Default voice.',{voice:false}]
+  ];
+  $('run').addEventListener('click',async()=>{out.innerHTML='';$('run').disabled=true;
+    for(const [name,text,opt] of tests){const tr=document.createElement('tr');tr.innerHTML='<td>'+name+'</td><td class="wait">running…</td><td></td>';out.appendChild(tr);
+      if(opt.cancel!=null){try{SY.cancel();}catch(e){}if(opt.cancel)await wait(opt.cancel);}
+      const r=await attempt(text,opt);
+      tr.children[1].className=r.err?'bad':'ok';tr.children[1].textContent=r.err?'failed':'played';
+      tr.children[2].textContent=r.err?('error: '+r.err+(r.start!=null?' (started at '+r.start+' ms)':'')):('started at '+r.start+' ms, finished at '+r.end+' ms');
+      await wait(400);}
+    $('run').disabled=false;});
+})();
+</script>
+</body>
+</html>

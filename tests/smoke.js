@@ -525,36 +525,42 @@ const tabText = page => page.evaluate(() => {
   // 5.9.2: the tour's voice, with a pretend speech engine (the rig's browser has none): speech starts a moment after
   // cancelling, one sentence at a time, the voice is named on the bar; a failing voice is retried with the default
   // voice once, then the bar says the browser did not play it and the captions carry on
-  // 5.9.4: a failed sentence is tried again with the same voice, then the default voice for that step only; the next
-  // step starts with the chosen voice again; the bar's Voice list sets and remembers the voice
-  for (const mode of ['ok', 'flaky', 'fail', 'pick']) {
+  // 5.9.5: the tour speaks as the energy app does (cancel, then every sentence queued at once); the automatic voice is
+  // Sonia, not Edge's "Multilingual" voice; a failing voice hands over to the next best for the rest of the visit; the
+  // bar's Voice list sets and remembers the voice
+  for (const mode of ['ok', 'fail', 'allfail', 'pick']) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(m => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_demo'); } catch (e) {}
-      const log = window.__tts = { spoke: [], cancelAt: 0, firstAt: 0 };
+      const log = window.__tts = { spoke: [] };
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
-      const vs = [{ name: 'Test Voice (Natural) - English (United Kingdom)', lang: 'en-GB' }, { name: 'Other Voice - English (United States)', lang: 'en-US' }];
-      let fails = 0;
-      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => vs, addEventListener() {}, resume() {}, cancel() { log.cancelAt = performance.now(); },
-        speak(u) { const t = performance.now(); if (!log.firstAt) log.firstAt = t; log.spoke.push({ text: u.text, voice: u.voice ? u.voice.name : null, gap: t - log.cancelAt });
-          const bad = m === 'fail' ? !!u.voice : m === 'flaky' ? fails++ === 0 : false;
-          setTimeout(() => { if (!bad) { u.onstart && u.onstart(); setTimeout(() => u.onend && u.onend(), 20); } else u.onerror && u.onerror({ error: 'synthesis-failed' }); }, 10); } } }); }, mode);
+      const vs = [{ name: 'Microsoft Ada Multilingual Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
+        { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' }, { name: 'Other Voice - English (United States)', lang: 'en-US' }];
+      let q = [], busy = false;
+      const next = () => { if (busy || !q.length) return; busy = true; const u = q.shift();
+        const bad = (m === 'fail' && u.voice && /Sonia/.test(u.voice.name)) || (m === 'allfail' && u.voice);
+        setTimeout(() => { if (bad) { busy = false; q = []; u.onerror && u.onerror({ error: 'synthesis-failed' }); return; }
+          u.onstart && u.onstart(); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => vs, addEventListener() {}, resume() { log.resumed = true; },
+        cancel() { const old = q; q = []; old.forEach(u => u.onerror && u.onerror({ error: 'canceled' })); },
+        speak(u) { log.spoke.push({ text: u.text, voice: u.voice ? u.voice.name : null }); q.push(u); next(); } } }); }, mode);
     await page.goto(base + '/'); await page.waitForFunction(() => typeof window.startDemo === 'function');
-    const r = await page.evaluate(async m => { const w = ms => new Promise(f => setTimeout(f, ms)); startDemo(); await w(m === 'fail' ? 1400 : 900);
+    const r = await page.evaluate(async m => { const w = ms => new Promise(f => setTimeout(f, ms)); startDemo(); await w(m === 'fail' ? 300 : 900);
       const n = document.getElementById('dmNote'), sel = document.getElementById('dmVoice');
-      const out = { spoke: __tts.spoke.slice(0, 5), note: n && !n.hidden ? n.textContent : '', cap: demoState().cap, opts: sel ? sel.options.length : 0, shown: sel ? !sel.closest('label').hidden : false };
-      if (m === 'fail') { __tts.spoke = []; document.querySelector('#demoBar [data-a="next"]').click(); await w(400); out.next = __tts.spoke.slice(0, 1); }
-      if (m === 'pick') { __tts.spoke = []; sel.value = sel.options[2].value; sel.dispatchEvent(new Event('change')); await w(600);
+      const out = { spoke: __tts.spoke.slice(0, 6), queued: __tts.spoke.length, resumed: !!__tts.resumed, note: n && !n.hidden ? n.textContent : '', cap: demoState().cap,
+        opts: sel ? sel.options.length : 0, shown: sel ? !sel.closest('label').hidden : false };
+      if (m === 'fail') { __tts.spoke = []; document.querySelector('#demoBar [data-a="next"]').click(); await w(300); out.next = __tts.spoke.slice(0, 1); }
+      if (m === 'pick') { __tts.spoke = []; sel.value = 'Other Voice - English (United States)'; sel.dispatchEvent(new Event('change')); await w(300);
         out.picked = __tts.spoke.slice(0, 1); out.saved = JSON.parse(localStorage.getItem('qday_demo') || '{}').voice; }
       stopDemo(); return out; }, mode);
-    const one = x => (x.text.match(/[.!?](\s|$)/g) || []).length <= 1, J = JSON.stringify(r).slice(0, 400);
-    if (mode === 'ok') T('laptop', 'tour voice', 'speaks a moment after cancelling, a sentence at a time, names the voice, and lists the voices',
-      r.spoke.length >= 2 && r.spoke[0].gap >= 100 && r.spoke.every(one) && /Voice: Test Voice/.test(r.note) && r.shown && r.opts === 3 && !errors.length, J);
-    if (mode === 'flaky') T('laptop', 'tour voice', 'a natural voice that fails once while connecting is tried again and kept',
-      r.spoke.length >= 3 && r.spoke[0].text === r.spoke[1].text && r.spoke.every(x => /Test Voice/.test(x.voice || '')) && /Voice: Test Voice/.test(r.note) && !errors.length, J);
-    if (mode === 'fail') { T('laptop', 'tour voice', 'a failing voice is tried twice, then the default voice; the bar says so and captions carry on',
-      r.spoke.length >= 3 && r.spoke[0].voice && r.spoke[1].voice && r.spoke[2].voice === null && /did not play/.test(r.note) && r.cap.length > 20 && !errors.length, J);
-      T('laptop', 'tour voice', 'the next step tries the chosen voice again', r.next && r.next[0] && /Test Voice/.test(r.next[0].voice || ''), J); }
+    const one = x => (x.text.match(/[.!?](\s|$)/g) || []).length <= 1, J = JSON.stringify({ ...r, spoke: r.spoke.map(x => (x.voice || "-").slice(10, 16)) }).slice(0, 500);
+    if (mode === 'ok') T('laptop', 'tour voice', 'speaks every sentence with Sonia (not the Multilingual voice), no resume, names the voice, lists the voices',
+      r.spoke.length >= 2 && r.spoke.every(one) && r.spoke.every(x => /Sonia/.test(x.voice || '')) && !r.resumed && /Voice: Microsoft Sonia/.test(r.note) && r.shown && r.opts === 4 && !errors.length, J);
+    if (mode === 'fail') { T('laptop', 'tour voice', 'a failing voice hands over to the next best voice, and the bar says so',
+      /Sonia/.test(r.spoke[0].voice || '') && r.spoke.some(x => /Ada/.test(x.voice || '')) && /Sonia.*did not play here.*Ada/.test(r.note) && !errors.length, J);
+      T('laptop', 'tour voice', 'the next step goes straight to the voice that worked', r.next && r.next[0] && /Ada/.test(r.next[0].voice || ''), J); }
+    if (mode === 'allfail') T('laptop', 'tour voice', 'when no voice plays, the bar says so and the captions carry on',
+      /did not play the voice \(synthesis-failed\)/.test(r.note) && r.cap.length > 20 && !errors.length, J);
     if (mode === 'pick') T('laptop', 'tour voice', 'choosing a voice on the bar uses it straight away and remembers it',
       r.picked[0] && r.picked[0].voice === 'Other Voice - English (United States)' && r.saved === 'Other Voice - English (United States)' && !errors.length, J);
     await ctx.close(); }
@@ -567,6 +573,18 @@ const tabText = page => page.evaluate(() => {
     const out = await page.evaluate(async () => { startDemo(); await new Promise(f => setTimeout(f, 800));
       const r = [...document.querySelectorAll('#demoBar, #demoBar *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => e.tagName + '.' + e.className); stopDemo(); return r; });
     T('phone', 'tour voice', 'the tour bar and its Voice list fit the screen', out.length === 0, out.slice(0, 4).join(' | '));
+    await ctx.close(); }
+  // voicetest.html: the voice test page runs every test with a pretend speech engine and reports each one
+  { const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+      const vs = [{ name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' }];
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => vs, addEventListener() {}, resume() {}, cancel() {},
+        speak(u) { setTimeout(() => { u.onstart && u.onstart(); setTimeout(() => u.onend && u.onend(), 10); }, 10); } } }); });
+    await page.goto(base + '/voicetest.html'); await page.click('#run');
+    await page.waitForFunction(() => !document.getElementById('run').disabled && document.querySelectorAll('#out tr').length > 0, null, { timeout: 15000 }).catch(() => {});
+    const r = await page.evaluate(() => [...document.querySelectorAll('#out tr td:nth-child(2)')].map(t => t.textContent));
+    T('laptop', 'voice test', 'the voice test page runs all its tests', r.length === 8 && r.every(x => x === 'played') && !errors.length, r.join(',') + errors.join(' | '));
     await ctx.close(); }
   // 5.9.3: Your exposure at Stuart's 1899-wide window: the question cards stay inside their box with a persona chosen,
   // and with no saved Mosca values Y starts at the years to the NCSC deadline, saying so under the scale

@@ -161,3 +161,9 @@
 59. **Squeezed layouts hide between the test devices** (4 Dec 2026). The rig's tablet (820 px) passed while the
     clock cards squeezed to a word a line at 760–1199 px and the header overflowed at 700–799 px. The rig now sweeps
     eight window widths from 661 to 1199 px.
+60. **Copy speech code that already works on Stuart's device** (5 Dec 2026). Two guessed fixes to the tour's voice
+    (pause after cancel, resume, retries) did not help in his Edge on Windows 11. The cause was the voice: picking the
+    first British natural voice chose Edge's "Ada Multilingual", which would not speak for the page. His energy app
+    (stuartokin/energy-resilience, `components/present/voice.ts`) works: it ranks Sonia/Libby first and queues every
+    sentence at once after cancel. The tour now does the same. `voicetest.html` (not linked) tries a voice several ways
+    and shows which work, for the next time a voice fails on a device we cannot test.

@@ -3,6 +3,13 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-05 — Version 5.9.5: the tour speaks like the energy app
+- **The automatic voice is Sonia (or Libby, Maisie), not Edge's "Ada Multilingual"**, which would not speak for the
+  page on Stuart's laptop. Voices are ranked as in the energy app, whose narration works in the same Edge.
+- **Speech as the energy app does it**: cancel, then every sentence of the step queued at once (no pause, no resume).
+- **A voice that fails hands over** to the next best voice for the rest of the visit, and the bar names both.
+- `voicetest.html` (not linked from the page): tries a chosen voice eight ways and shows which play, with the error.
+
 ## 2026-12-05 — Version 5.9.4: choose the tour's voice
 - **The tour keeps the natural voice.** Edge's online natural voices often fail on the first sentence while they
   connect, and 5.9.2 then switched to the plain default voice for the rest of the visit. Now a failed sentence is tried
