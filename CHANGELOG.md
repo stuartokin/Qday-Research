@@ -20,7 +20,9 @@ Newest first. The page shows its version at the foot of every tab and in the cha
 - The weekly source check re-checks every sentence's quote.
 - First run (4 Dec): 73 claims reworded, 19 left as they were, £5.87; stopped at the monthly cap. Its page tests then
   failed (they expected the old wording), so a no-cost **restore** mode was added to publish a failed run's kept data
-  after the tests pass.
+  after the tests pass; it keeps any data file a person changed since that run.
+- Second run (5 Dec, cap raised to £60 for December): 102 more reworded, 72 left as they were, £7.89. In all:
+  confirmed claims 140 → 314, partly checked 262 → 88.
 
 ## 2026-12-04 — Version 5.8.0: after the expert review (a calmer clock, two Threats stories, Mosca headroom, a Readiness gate)
 - **A calmer clock.** Q-Day dates are shown to the quarter (Q4 2037), not the month, everywhere on the page, the

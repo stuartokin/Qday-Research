@@ -151,4 +151,13 @@
 56. **When a claim says more than its source, fix the claim, not the search** (4 Dec 2026). Rewrite it sentence by
     sentence, each sentence with its own quote, and let a script and a second AI check each one; keep the old words
     in a log so nothing is lost silently.
-
+57. **A restore must not overwrite what a person changed since** (5 Dec 2026). Publishing a failed run's kept
+    `data/` put back an older `text.json`, so the live site said 5.9.0 after 5.9.1 shipped. The restore now keeps
+    main's copy of any data file changed by a non-bot commit since that run. Check the live version after every
+    publish, not just the local one.
+58. **Rewording changes wording the archive comparison expects** (4 Dec 2026). The "nothing from the archived page is
+    lost" check failed on every reworded claim. It now allows text whose old wording is logged in `data/reword.json`,
+    compared without punctuation and with months shortened ("Jul" vs "July").
+59. **Squeezed layouts hide between the test devices** (4 Dec 2026). The rig's tablet (820 px) passed while the
+    clock cards squeezed to a word a line at 760–1199 px and the header overflowed at 700–799 px. The rig now sweeps
+    eight window widths from 661 to 1199 px.

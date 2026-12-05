@@ -319,6 +319,11 @@ data points, word-for-word checks, second opinion, the clock, verdicts, Stack al
 pages' own dates. The run is logged with `job: 'deep'`, so the Monday run's "since" is unaffected. Spend: at most
 the budget, and never past the month's cap (the meter's cap is the lower of the two).
 
+**Restore mode** (`restore`, by hand, input `run_id`): publishes the data a failed run kept (Artifacts →
+data-not-published, 14 days) after the page tests, with no AI. It keeps main's `run.json` (which already records that
+run's cost) and main's copy of any data file a person changed since that run. Results of the first two runs: 175
+reworded, 72 left as they were (`data/reword.json` → notDone, with reasons).
+
 ## Claims and source checks (step 2, 3 Dec 2026)
 
 **`data/claims.json`** lists every factual claim in `data/` in one shape (501 at first): `id` (file + path into the

@@ -3,6 +3,11 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-05: **5.9.1** and the **rewording pass**: 175 claims reworded to say no more than their sources (two runs,
+  £5.87 + £7.89); 72 left as they were (the second AI did not agree or no passage supported them). Confirmed claims
+  140 → 314; partly checked 262 → 88. Clock cards side by side on tablets; header fits 661–860 px. Restore mode
+  (publish a failed run's kept data, no AI). Live site reachable from sessions (stuartokin.github.io and
+  horizonqltd.com allowed in the Default environment, 5 Dec 2026).
 - 2026-12-04: **5.8.0**: after the expert review: quarters and a monthly clock (preprints capped at 3 months), Q-Day
   definition beside the clock, Mosca headroom by data lifetime, two Threats stories, CNSA 2.0 label, ransomware tracker
   note, disclaimer on the share image, Readiness gate with right of reply, "rests on" line per tab, quote finder run.
@@ -63,9 +68,14 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   monthly cap; the main reading runs before the catch-up jobs; a run that fails its tests still records its cost.
 
 ## Next
-- **Partly checked claims (262):** the quote finder found nothing more on 4 Dec 2026 (£0.87). Next step is to reword
-  claims to what their sources say (biggest groups: vendors 69, attacks 48, vulns 35, evidence 25), a person's job
-  or a proposal for Stuart.
+- **Partly checked claims (88) and 72 claims the rewording left as they were** (`data/reword.json` → notDone, with
+  the reason). Most failed because the second AI judged a sentence unsupported by its quote. Next: better sources for
+  these (mode `search`), or a person's read. Re-running `reword` retries only claims not yet reworded.
+- **Rewording dropped some true detail** where the cited page did not carry it (e.g. Oracle's JDK 24 ML-KEM/ML-DSA,
+  JEP 496/497; the healthcare finding that no hospital group has announced a programme, which is the site's own
+  analysis). Ask Stuart whether such findings should come back as labelled assessments.
+- **Test rig against the live site:** `tests/smoke.js` has no `--url`; a separate live check was run on 5 Dec 2026.
+  Add a `--url` option so every release is checked on horizonqltd.com after it deploys.
 - **Right of reply (5.8.0):** replies arrive as GitHub issues titled "Vendor right of reply: …". Nothing answers them
   automatically: read each, check the source, then run mode `readiness` or `rescore` for that vendor.
 - **Clock:** next monthly review on or after 1 Jan 2027 (the weekly run notes it until then).
@@ -127,6 +137,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
+- **Article (Dec 2026):** pack sent 4 Dec (Word document, images, video, post, timing). Needs Richard Horne's exact
+  NCSC quote pasted in, and DJ's cover image. Suggested posting: Tue 8 Dec 08:00 UK.
+- **Healthcare and similar findings lost in the rewording:** bring back as labelled assessments? (asked 5 Dec 2026)
 - **LinkedIn link:** done by switching over; link https://stuartokin.github.io/Qday-Research/.
 - **Quantum Observatory retirement (asked 4 Dec 2026):** replace its page with one pointing here, remove its hub
   card, archive the repo (read-only)? Waiting on Stuart.
