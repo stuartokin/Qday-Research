@@ -8,11 +8,11 @@
   let pref={mute:false,rate:1};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref));}catch(e){}};
   const SY=('speechSynthesis' in window)?window.speechSynthesis:null;
-  let i=0,on=false,paused=false,timer=null,safety=null,raf=0,voice=null,box=null,ring=null,utt=null;
+  let i=0,on=false,paused=false,timer=null,safety=null,raf=0,voice=null,box=null,ring=null,utt=null,chain=0,noVoice=false;
 
   function pickVoice(){if(!SY)return null;const v=SY.getVoices()||[];
     return v.find(x=>/en[-_]GB/i.test(x.lang)&&/natural|neural|google/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
-  if(SY){voice=pickVoice();try{SY.addEventListener('voiceschanged',()=>{voice=pickVoice();});}catch(e){}}
+  if(SY){voice=pickVoice();try{SY.addEventListener('voiceschanged',()=>{if(!noVoice)voice=pickVoice();});}catch(e){}}
 
   // live values for the sentences
   function vals(){const yr=(qTarget-nTarget)/864e5/365.25,nd=nTarget.getUTCFullYear()+nTarget.getUTCMonth()/12;
@@ -28,12 +28,12 @@
       `<p class="dmcap" id="dmCap" aria-live="polite"></p>`+
       `<div class="dmctl"><button type="button" data-a="back">‹ ${escH(ux('back'))}</button><button type="button" data-a="play" id="dmPlay"></button><button type="button" data-a="next">${escH(ux('next'))} ›</button>`+
       `<button type="button" data-a="mute" id="dmMute"></button><label class="dmsp">${escH(ux('speed'))} <select id="dmRate">${(U.speeds||[]).map(([v,l])=>`<option value="${escH(v)}">${escH(l)}</option>`).join('')}</select></label></div>`+
-      (SY?'':`<p class="dmnote">${escH(ux('noVoice'))}</p>`);
+      `<p class="dmnote" id="dmNote"${SY?' hidden':''}>${SY?'':escH(ux('noVoice'))}</p>`;
     document.body.appendChild(box);
     ring=document.createElement('div');ring.className='demoring';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
     box.addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d){go(+d.dataset.k);return;}const b=e.target.closest('[data-a]');if(!b)return;
       const a=b.dataset.a;if(a==='close')stopDemo();else if(a==='back')go(Math.max(0,i-1));else if(a==='next')go(i+1);
-      else if(a==='play'){paused?resume():pause();}else if(a==='mute'){pref.mute=!pref.mute;save();if(pref.mute&&SY)SY.cancel();labels();if(!paused)go(i,true);}});
+      else if(a==='play'){paused?resume():pause();}else if(a==='mute'){pref.mute=!pref.mute;save();if(pref.mute&&SY)SY.cancel();note('');labels();if(!paused)go(i,true);}});
     $('dmRate').addEventListener('change',e=>{pref.rate=+e.target.value||1;save();if(!paused)go(i,true);});}
   function labels(){$('dmPlay').textContent=paused?'▶ '+ux('play'):'❚❚ '+ux('pause');$('dmMute').textContent=pref.mute?ux('unmute'):ux('mute');
     $('dmMute').setAttribute('aria-pressed',String(pref.mute));$('dmRate').value=String(pref.rate);}
@@ -41,7 +41,7 @@
       Object.assign(ring.style,{left:(r.left-p)+'px',top:(r.top-p)+'px',width:(r.width+2*p)+'px',height:(r.height+2*p)+'px',opacity:r.width?1:0});}
     else ring.style.opacity=0;raf=requestAnimationFrame(place);}
   function target(s){const q=String(s.el||'').split(',').map(x=>x.trim());for(const x of q){const e=document.querySelector(x);if(e&&e.getBoundingClientRect().width)return e;}return null;}
-  function clear(){clearTimeout(timer);clearTimeout(safety);if(SY){try{SY.cancel();}catch(e){}}utt=null;}
+  function clear(){chain++;clearTimeout(timer);clearTimeout(safety);if(SY){try{SY.cancel();}catch(e){}}utt=null;}
   function go(k,again){clear();if(k>=S.length){end();return;}i=k;const s=S[i];
     if(typeof curView==='function'&&curView()!==s.tab)showView(s.tab);
     // let the tab draw, then bring the part into view under the header
@@ -50,11 +50,25 @@
     const txt=say(i);$('dmCap').textContent=txt;$('dmStep').textContent=ux('step',{i:i+1,n:S.length});
     box.querySelectorAll('#dmDots button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);});
     labels();if(paused)return;speak(txt);}
+  // 5.9.2: speech that Chrome and Edge actually play. They drop speech started straight after cancel(), can stop a
+  // long utterance partway and fail silently on an online voice; so: a short pause after cancelling, one sentence at a
+  // time, a retry with the browser's default voice, and a note on the bar when the browser still will not speak.
+  function sentences(t){return (String(t).match(/[^.!?]+[.!?]+["')\]]*(?=\s|$)|[^.!?]+$/g)||[t]).map(x=>x.trim()).filter(Boolean);}
+  function note(t){const n=$('dmNote');if(n){n.textContent=t||'';n.hidden=!t;}}
   function speak(txt){const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
     const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
-    if(SY&&!pref.mute){try{utt=new SpeechSynthesisUtterance(txt);if(voice){utt.voice=voice;utt.lang=voice.lang;}else utt.lang='en-GB';utt.rate=pref.rate;
-        const me=utt;utt.onend=()=>{if(utt===me)nxt();};utt.onerror=()=>{if(utt===me){utt=null;timer=setTimeout(nxt,ms);}};SY.speak(utt);
-        safety=setTimeout(()=>{if(utt===me)nxt();},ms*2+4000);return;}catch(e){}}
+    if(pref.mute)note(ux('muted'));
+    if(SY&&!pref.mute){const my=chain,parts=sentences(txt);let n=0;
+      const one=()=>{if(my!==chain)return;if(n>=parts.length){nxt();return;}
+        const u=new SpeechSynthesisUtterance(parts[n]);if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-GB';u.rate=pref.rate;
+        u.onstart=()=>{if(my===chain)note(voice?ux('voice',{v:voice.name}):'');};
+        u.onend=()=>{if(my===chain){n++;one();}};
+        u.onerror=e=>{if(my!==chain||/interrupted|canceled/.test(e.error||''))return;
+          if(voice&&!noVoice){noVoice=true;voice=null;one();return;}     // try the browser's default voice once
+          note(ux('voiceFail',{why:e.error||'?'}));utt=null;clearTimeout(safety);timer=setTimeout(nxt,ms);};
+        utt=u;try{SY.resume();}catch(e){}try{SY.speak(u);}catch(e){u.onerror({error:String(e&&e.message||e)});}};
+      safety=setTimeout(()=>{if(my===chain)nxt();},ms*2+4000);
+      timer=setTimeout(one,180);return;}
     timer=setTimeout(nxt,ms);}
   function pause(){paused=true;clear();labels();}
   function resume(){paused=false;labels();go(i,true);}

@@ -522,6 +522,27 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'removed', 'no script errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
+  // 5.9.2: the tour's voice, with a pretend speech engine (the rig's browser has none): speech starts a moment after
+  // cancelling, one sentence at a time, the voice is named on the bar; a failing voice is retried with the default
+  // voice once, then the bar says the browser did not play it and the captions carry on
+  for (const mode of ['ok', 'fail']) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(m => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_demo'); } catch (e) {}
+      const log = window.__tts = { spoke: [], cancelAt: 0, firstAt: 0 };
+      window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+      const v = { name: 'Test Voice (Natural) - English (United Kingdom)', lang: 'en-GB' };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [v], addEventListener() {}, resume() {}, cancel() { log.cancelAt = performance.now(); },
+        speak(u) { const t = performance.now(); if (!log.firstAt) log.firstAt = t; log.spoke.push({ text: u.text, voice: u.voice ? u.voice.name : null, gap: t - log.cancelAt });
+          setTimeout(() => { if (m === 'ok') { u.onstart && u.onstart(); setTimeout(() => u.onend && u.onend(), 20); } else u.onerror && u.onerror({ error: 'synthesis-failed' }); }, 10); } } }); }, mode);
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.startDemo === 'function');
+    const r = await page.evaluate(async () => { const w = ms => new Promise(f => setTimeout(f, ms)); startDemo(); await w(900);
+      const n = document.getElementById('dmNote'); const out = { spoke: __tts.spoke.slice(0, 4), note: n && !n.hidden ? n.textContent : '', cap: demoState().cap }; stopDemo(); return out; });
+    if (mode === 'ok') T('laptop', 'tour voice', 'speaks a moment after cancelling, a sentence at a time, and names the voice',
+      r.spoke.length >= 2 && r.spoke[0].gap >= 100 && r.spoke.every(x => (x.text.match(/[.!?](\s|$)/g) || []).length <= 1) && /Voice: Test Voice/.test(r.note) && !errors.length, JSON.stringify(r).slice(0, 300));
+    else T('laptop', 'tour voice', 'a failing voice is retried with the default voice, then the bar says so and captions carry on',
+      r.spoke.length === 2 && r.spoke[0].voice && r.spoke[1].voice === null && /did not play the voice \(synthesis-failed\)/.test(r.note) && r.cap.length > 20 && !errors.length, JSON.stringify(r).slice(0, 300));
+    await ctx.close(); }
   // 5.9.1: every window width between phone and laptop: never wider than the screen, the menu reachable, the name on one line
   { const ctx = await browser.newContext({ viewport: { width: 700, height: 800 } }); const page = await ctx.newPage();
     await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); } catch (e) {} });

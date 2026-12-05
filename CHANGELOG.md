@@ -3,6 +3,13 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-05 — Version 5.9.2: the tour's voice
+- **The guided tour speaks again** (Stuart heard nothing). It uses the browser's own voice, and Chrome and Edge were
+  dropping it: speech started straight after cancelling the last step is often ignored, long sentences can stop
+  partway, and an online "Natural" voice could fail with no sign. Now: a short pause after cancelling, one sentence at
+  a time, a retry with the browser's default voice, and a line on the tour bar naming the voice, or saying the
+  browser did not play it (with the reason), or that sound is off. Two new rig checks with a pretend speech engine.
+
 ## 2026-12-04 — Version 5.9.1: clocks on tablets
 - **Clock cards no longer squeezed** on screens 661–1199 px wide (tablets, an iPad held sideways, small laptop
   windows): the two clocks sit side by side and the headroom box goes full width below them. Before, three columns

@@ -13,6 +13,9 @@
   "step": "{i} of {n}",
   "speeds": [["0.75", "0.75×"], ["1", "1×"], ["1.25", "1.25×"], ["1.5", "1.5×"]],
   "noVoice": "This browser has no voice: captions only.",
+    "muted": "Sound is off: press Sound on to hear the tour.",
+    "voice": "Voice: {v}",
+    "voiceFail": "Your browser did not play the voice ({why}), so the tour carries on with captions. Check the device\u2019s sound, or try another browser.",
   "end": "Demo finished. Replay it from the ⋮ menu."
  },
  "steps": [
