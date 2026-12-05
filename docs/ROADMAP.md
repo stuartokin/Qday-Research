@@ -3,6 +3,9 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-05: **5.9.2–5.9.5**: the tour's voice works in Stuart's Edge (Sonia, spoken as the energy app; Voice list on
+  the tour bar; failing voice hands over; `voicetest.html`). **5.9.3** Your exposure: question cards fit their box and
+  are numbered once, Mosca Y starts at the years to the NCSC deadline (as the Clocks headroom), clearer wording.
 - 2026-12-05: **5.9.1** and the **rewording pass**: 175 claims reworded to say no more than their sources (two runs,
   £5.87 + £7.89); 72 left as they were (the second AI did not agree or no passage supported them). Confirmed claims
   140 → 314; partly checked 262 → 88. Clock cards side by side on tablets; header fits 661–860 px. Restore mode
@@ -137,6 +140,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
+- **Your exposure, proofs (5 Dec 2026):** 3) hide the weight sliders behind "Adjust weights"; 5) a result strip at the
+  top of the tab. Send proof images before building. (Items 1, 2 and 4 are done in 5.9.3.)
 - **Article (Dec 2026):** pack sent 4 Dec (Word document, images, video, post, timing). Needs Richard Horne's exact
   NCSC quote pasted in, and DJ's cover image. Suggested posting: Tue 8 Dec 08:00 UK.
 - **Healthcare and similar findings lost in the rewording:** bring back as labelled assessments? (asked 5 Dec 2026)

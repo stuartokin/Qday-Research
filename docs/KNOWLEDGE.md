@@ -243,8 +243,16 @@ The AIs are asked for the same format (RULES.md rule 11).
 - Loaded after `exposure.js`. `startDemo(from)`, `stopDemo()`, `demoState()`. Each step: `tab`, `el` (CSS
   selectors, first visible wins), `t` (sentence; `{qday}`, `{earliest}`, `{latest}`, `{ncsc}`, `{head}`, `{pNcsc}`,
   `{cross}`, `{nPlans}`, `{nFlaws}`, `{nVend}` filled by `vals()` from the live page).
-- Voice: `speechSynthesis`, an en-GB voice if the browser has one; the next step follows the end of speech (with a
-  safety timer), or a timer by word count when muted or with no voice. Mute and speed kept in localStorage `qday_demo`.
+- Voice (5.9.5, copied from the energy app, which works in Stuart's Edge): `speechSynthesis`. Voices are ranked
+  en-GB first, Sonia/Libby/Maisie first, "Multilingual" voices last (Edge's Ada Multilingual would not speak for the
+  page); the bar's Voice list overrides the ranking. Each step: cancel, then every sentence queued at once with voice,
+  lang and rate (no pause, no resume). A voice that errors is skipped for the rest of the visit and the next best takes
+  over (`voiceSwap` note); with none left, `voiceFail` and the captions carry on. The next step follows the end of the
+  last sentence (with a safety timer), or a timer by word count when muted or with no voice. Mute, speed and voice kept
+  in localStorage `qday_demo`. The line under the caption (`#dmNote`) names the voice in use: ask Stuart for it first.
+- `voicetest.html` (not linked): tries a chosen voice eight ways (voice only, with language, as the tour does it,
+  straight after cancel, punctuation, default voice) and shows which play, with the error. Use it when a voice fails on
+  a device the rig cannot test (the rig's browser has no voices; its checks use a pretend speech engine).
 - The highlight is `.demoring` (fixed, follows the element every frame); the bar is `#demoBar`.
 - The hub card's video: record with Playwright (`recordVideo`, 1600×900, muted, speed 1.25), then in the hub
   `bash tools/make_media.sh qday-research <recording.webm> "3.5:200" 48 8`.
