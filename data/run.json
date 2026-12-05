@@ -12,6 +12,1138 @@
     "claude-opus-5-5",
     "gpt-5"
    ],
+   "costGBP": 7.8926,
+   "monthGBP": null,
+   "capGBP": 10,
+   "notes": [
+    "Reworded 102 of 174 claims; 72 left as they were; cost £7.89."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 10647,
+     "out": 3963,
+     "costGBP": 0.0975
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1482,
+     "out": 3576,
+     "costGBP": 0.0301
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9984,
+     "out": 4656,
+     "costGBP": 0.1064
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1136,
+     "out": 2036,
+     "costGBP": 0.0174
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7672,
+     "out": 3195,
+     "costGBP": 0.0757
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1335,
+     "out": 2293,
+     "costGBP": 0.0197
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7572,
+     "out": 2252,
+     "costGBP": 0.0603
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1157,
+     "out": 2856,
+     "costGBP": 0.024
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9439,
+     "out": 1627,
+     "costGBP": 0.0562
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1290,
+     "out": 3054,
+     "costGBP": 0.0257
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9622,
+     "out": 3667,
+     "costGBP": 0.0895
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1354,
+     "out": 1928,
+     "costGBP": 0.0168
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 11248,
+     "out": 6098,
+     "costGBP": 0.1336
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1410,
+     "out": 2148,
+     "costGBP": 0.0186
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8931,
+     "out": 2373,
+     "costGBP": 0.0665
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1435,
+     "out": 2644,
+     "costGBP": 0.0226
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9139,
+     "out": 5433,
+     "costGBP": 0.1162
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1500,
+     "out": 2584,
+     "costGBP": 0.0222
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7777,
+     "out": 2616,
+     "costGBP": 0.0667
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1148,
+     "out": 2282,
+     "costGBP": 0.0194
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9186,
+     "out": 1090,
+     "costGBP": 0.0468
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1036,
+     "out": 1212,
+     "costGBP": 0.0107
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 11021,
+     "out": 5806,
+     "costGBP": 0.1282
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1358,
+     "out": 2133,
+     "costGBP": 0.0184
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 10522,
+     "out": 2823,
+     "costGBP": 0.0788
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1582,
+     "out": 2797,
+     "costGBP": 0.024
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8824,
+     "out": 3573,
+     "costGBP": 0.0854
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8727,
+     "out": 4061,
+     "costGBP": 0.0929
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1168,
+     "out": 1659,
+     "costGBP": 0.0144
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 10134,
+     "out": 3690,
+     "costGBP": 0.0915
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1641,
+     "out": 2352,
+     "costGBP": 0.0205
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7554,
+     "out": 3159,
+     "costGBP": 0.0747
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7564,
+     "out": 1538,
+     "costGBP": 0.0488
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1421,
+     "out": 1697,
+     "costGBP": 0.015
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8682,
+     "out": 3189,
+     "costGBP": 0.0788
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1817,
+     "out": 3234,
+     "costGBP": 0.0277
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 5765,
+     "out": 1893,
+     "costGBP": 0.0487
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1132,
+     "out": 1449,
+     "costGBP": 0.0127
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 6706,
+     "out": 3013,
+     "costGBP": 0.0697
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1423,
+     "out": 2760,
+     "costGBP": 0.0235
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8461,
+     "out": 3561,
+     "costGBP": 0.0841
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1200,
+     "out": 1729,
+     "costGBP": 0.015
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 5333,
+     "out": 2640,
+     "costGBP": 0.0593
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1586,
+     "out": 2474,
+     "costGBP": 0.0214
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7506,
+     "out": 3469,
+     "costGBP": 0.0795
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 4648,
+     "out": 1019,
+     "costGBP": 0.0312
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 6793,
+     "out": 3410,
+     "costGBP": 0.0763
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1105,
+     "out": 763,
+     "costGBP": 0.0072
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8821,
+     "out": 2612,
+     "costGBP": 0.07
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1232,
+     "out": 1531,
+     "costGBP": 0.0135
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8957,
+     "out": 5007,
+     "costGBP": 0.1088
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1523,
+     "out": 2459,
+     "costGBP": 0.0212
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 12037,
+     "out": 5933,
+     "costGBP": 0.1334
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 4466,
+     "out": 1412,
+     "costGBP": 0.0369
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8544,
+     "out": 3059,
+     "costGBP": 0.0763
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1821,
+     "out": 2466,
+     "costGBP": 0.0215
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7964,
+     "out": 4731,
+     "costGBP": 0.1012
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2048,
+     "out": 2165,
+     "costGBP": 0.0194
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8819,
+     "out": 5529,
+     "costGBP": 0.1167
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2494,
+     "out": 3596,
+     "costGBP": 0.0313
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8032,
+     "out": 3937,
+     "costGBP": 0.0887
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1290,
+     "out": 2293,
+     "costGBP": 0.0196
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9768,
+     "out": 2949,
+     "costGBP": 0.0784
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1074,
+     "out": 1923,
+     "costGBP": 0.0165
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8501,
+     "out": 3635,
+     "costGBP": 0.0854
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1840,
+     "out": 3419,
+     "costGBP": 0.0292
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7732,
+     "out": 2159,
+     "costGBP": 0.0593
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1196,
+     "out": 2712,
+     "costGBP": 0.0229
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 4694,
+     "out": 1032,
+     "costGBP": 0.0315
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 5716,
+     "out": 1505,
+     "costGBP": 0.0424
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1204,
+     "out": 1898,
+     "costGBP": 0.0164
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7431,
+     "out": 3986,
+     "costGBP": 0.0876
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1252,
+     "out": 3107,
+     "costGBP": 0.0261
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8610,
+     "out": 2827,
+     "costGBP": 0.0728
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1054,
+     "out": 668,
+     "costGBP": 0.0064
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7834,
+     "out": 3914,
+     "costGBP": 0.0877
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8064,
+     "out": 3415,
+     "costGBP": 0.0804
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1502,
+     "out": 1704,
+     "costGBP": 0.0151
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 4315,
+     "out": 1998,
+     "costGBP": 0.0458
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 10832,
+     "out": 6395,
+     "costGBP": 0.137
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2249,
+     "out": 5308,
+     "costGBP": 0.0447
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9674,
+     "out": 4419,
+     "costGBP": 0.1017
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2303,
+     "out": 3438,
+     "costGBP": 0.0298
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 10379,
+     "out": 3240,
+     "costGBP": 0.0851
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1766,
+     "out": 3246,
+     "costGBP": 0.0277
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8508,
+     "out": 5125,
+     "costGBP": 0.1092
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2076,
+     "out": 3345,
+     "costGBP": 0.0288
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 11585,
+     "out": 5109,
+     "costGBP": 0.1188
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2342,
+     "out": 2443,
+     "costGBP": 0.0219
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8676,
+     "out": 6514,
+     "costGBP": 0.132
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2387,
+     "out": 4970,
+     "costGBP": 0.0421
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8517,
+     "out": 4581,
+     "costGBP": 0.1006
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2001,
+     "out": 3483,
+     "costGBP": 0.0299
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9946,
+     "out": 6692,
+     "costGBP": 0.1389
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2160,
+     "out": 2938,
+     "costGBP": 0.0257
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9989,
+     "out": 4710,
+     "costGBP": 0.1073
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1792,
+     "out": 3998,
+     "costGBP": 0.0338
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8961,
+     "out": 3862,
+     "costGBP": 0.0905
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1800,
+     "out": 3638,
+     "costGBP": 0.0309
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 10016,
+     "out": 3670,
+     "costGBP": 0.0908
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1881,
+     "out": 3225,
+     "costGBP": 0.0277
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7702,
+     "out": 4146,
+     "costGBP": 0.091
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2175,
+     "out": 3252,
+     "costGBP": 0.0282
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8492,
+     "out": 2771,
+     "costGBP": 0.0715
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1845,
+     "out": 3156,
+     "costGBP": 0.0271
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 6002,
+     "out": 2587,
+     "costGBP": 0.0606
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1752,
+     "out": 2958,
+     "costGBP": 0.0254
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8059,
+     "out": 4357,
+     "costGBP": 0.0955
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1912,
+     "out": 2168,
+     "costGBP": 0.0193
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 6572,
+     "out": 3034,
+     "costGBP": 0.0696
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1954,
+     "out": 3751,
+     "costGBP": 0.032
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7355,
+     "out": 3107,
+     "costGBP": 0.0732
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1472,
+     "out": 3770,
+     "costGBP": 0.0316
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7999,
+     "out": 3625,
+     "costGBP": 0.0836
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1790,
+     "out": 3165,
+     "costGBP": 0.0271
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9030,
+     "out": 3261,
+     "costGBP": 0.0811
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1600,
+     "out": 2957,
+     "costGBP": 0.0253
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 13229,
+     "out": 5611,
+     "costGBP": 0.1321
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2701,
+     "out": 2998,
+     "costGBP": 0.0267
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 11530,
+     "out": 7927,
+     "costGBP": 0.1637
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1709,
+     "out": 2724,
+     "costGBP": 0.0235
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8678,
+     "out": 4795,
+     "costGBP": 0.1045
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2544,
+     "out": 4140,
+     "costGBP": 0.0357
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9898,
+     "out": 3797,
+     "costGBP": 0.0924
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 2035,
+     "out": 2874,
+     "costGBP": 0.025
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9340,
+     "out": 3377,
+     "costGBP": 0.0839
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1230,
+     "out": 1373,
+     "costGBP": 0.0122
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 9142,
+     "out": 6182,
+     "costGBP": 0.1282
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1976,
+     "out": 3113,
+     "costGBP": 0.0269
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 5782,
+     "out": 2134,
+     "costGBP": 0.0526
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1399,
+     "out": 3119,
+     "costGBP": 0.0264
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7724,
+     "out": 3656,
+     "costGBP": 0.0832
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1683,
+     "out": 5477,
+     "costGBP": 0.0455
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 8758,
+     "out": 2205,
+     "costGBP": 0.0633
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1674,
+     "out": 3572,
+     "costGBP": 0.0302
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7982,
+     "out": 3062,
+     "costGBP": 0.0745
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1473,
+     "out": 3830,
+     "costGBP": 0.0321
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "reword",
+     "in": 7955,
+     "out": 3117,
+     "costGBP": 0.0753
+    },
+    {
+     "provider": "openai",
+     "model": "gpt-5",
+     "job": "reword-check",
+     "in": 1904,
+     "out": 2913,
+     "costGBP": 0.0252
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "job": "rewording",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5",
+    "gpt-5"
+   ],
    "costGBP": 5.874,
    "monthGBP": null,
    "capGBP": 6,

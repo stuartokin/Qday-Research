@@ -1,6 +1,6 @@
 {
  "inventory": {
-  "t": "Start with discovery. Build and maintain a cryptographic inventory — effectively a Cryptographic Bill of Materials (CBOM) — covering every algorithm, key, certificate and protocol across IT and OT. NCSC, CISA/NSA/NIST and the EU all treat this as the essential first step: you cannot prioritise, protect or migrate what you cannot see.",
+  "t": "Any PQC migration needs to start with building a clear understanding of your current estate. NCSC advises mapping your systems and having processes for identifying and managing your software and hardware assets. The CISA, NSA and NIST factsheet includes steps to prepare a useful cryptographic inventory.",
   "l": [
    [
     "NCSC timelines",
@@ -39,7 +39,7 @@
   ]
  },
  "agility": {
-  "t": "Prioritise cryptographic agility — changing algorithms without re-engineering systems. NCSC advises choosing solutions that readily support alternative algorithm suites; automate certificate and key lifecycle (e.g. ACME) so you can rotate or replace at scale in hours, not weeks. Supervisors increasingly treat demonstrable agility as the core capability.",
+  "t": "NCSC advises seeking solutions that offer cryptographic agility, the ability to readily support alternative suites of cryptographic algorithms. New PQC systems may also need to support traditional public key algorithms as an option during the migration period.",
   "l": [
    [
     "NCSC timelines",
@@ -126,7 +126,7 @@
   ]
  },
  "evidence": {
-  "t": "Be ready to demonstrate cryptographic agility with evidence, not assertion: a current inventory, automated rotation you can show, tested migration playbooks and board reporting. UK, EU and US supervisors are converging on precisely these questions.",
+  "t": "Prepare a cryptographic inventory, as CISA, NSA and NIST recommend. The NCSC advises considering the agility of your systems in future.",
   "l": [
    [
     "NCSC timelines",

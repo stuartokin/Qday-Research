@@ -16,7 +16,7 @@
    "year": "2028",
    "title": "Discover & plan",
    "date": "2028-12-31T23:59:59Z",
-   "info": "NCSC’s first checkpoint: define migration goals, complete a full discovery of where cryptography is used, and build a prioritised plan — engaging suppliers on the PQC support you will need.",
+   "info": "By 2028, NCSC says organisations should define migration goals, carry out a full discovery exercise and build an initial plan for migration.",
    "novice": "Plain terms: find every place you rely on vulnerable encryption, and write the plan to replace it.",
    "href": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
    "srcLabel": "NCSC guidance"
@@ -34,7 +34,7 @@
    "year": "2035",
    "title": "Complete",
    "date": "2035-12-31T23:59:59Z",
-   "info": "The end state: migration to PQC complete across all systems, services and products, with PQC the new default and broader cyber resilience improved along the way.",
+   "info": "From 2031 to 2035, NCSC says organisations should complete migration to PQC for all systems, services and products.",
    "novice": "Plain terms: everything is quantum-safe.",
    "href": "https://www.ncsc.gov.uk/news/pqc-migration-roadmap-unveiled",
    "srcLabel": "NCSC roadmap"
@@ -113,7 +113,7 @@
     ],
     [
      "2030–31",
-     "OMB M-26-15 five-phase civilian timeline (to 2035); Dept of War sets department-wide PQC key-establishment (2030) and signature (2031) gates"
+     "DoW sets department-wide 2030/2031 PQC gates for all defence systems. NSS must use CNSA 2.0 algorithms by 31 Dec 2031."
     ],
     [
      "2026",
@@ -129,7 +129,7 @@
    "milestones": [
     [
      "2030",
-     "Federal high-value systems: PQC key establishment; contractors PQC-FIPS via FAR"
+     "HVAs: PQC key establishment. Contractors: PQC FIPS via proposed FAR rule."
     ],
     [
      "2031",

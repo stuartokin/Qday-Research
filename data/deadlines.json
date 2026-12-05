@@ -9,7 +9,7 @@
    "date": "2024-08-13",
    "kind": "published",
    "status": "met",
-   "what": "NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) as final standards — the point from which migration could begin against a fixed target.",
+   "what": "NIST finalised FIPS 203 (ML-KEM) for general encryption. FIPS 204 (ML-DSA) is for digital signatures. FIPS 205 (SLH-DSA) is also for digital signatures.",
    "plain": "The replacement algorithms became official, so there was finally something definite to migrate to.",
    "about": [
     "pqc-fips-203",
@@ -35,7 +35,7 @@
    "date": "2026-09-21",
    "kind": "deadline",
    "status": "upcoming",
-   "what": "NIST CMVP will move all remaining active FIPS 140-2 validated cryptographic module certificates to Historical status on September 21, 2026. Per the NIST FIPS 140-3 transition page: \"FIPS 140-2 modules can remain active for 5 years after validation or until September 21, 2026, when the FIPS 140-2 validations will be moved to the historical list. Even on the historical list, CMVP supports the purchase and use of these modules for existing systems.\" New procurements should require FIPS 140-3 validated modules.",
+   "what": "FIPS 140-2 modules can remain active for 5 years after validation or until 21 Sep 2026, when FIPS 140-2 validations will be moved to the historical list. Even on the historical list, CMVP supports the purchase and use of these modules for existing systems.",
    "plain": "From 21 September 2026, every cryptographic module validated only under FIPS 140-2 is listed as Historical by NIST. Federal agencies and their suppliers should not cite these certificates in new procurements; only FIPS 140-3 validated modules qualify. Existing deployments may continue, but new contracts must specify 140-3 validation.",
    "about": [
     "mig-hardware-roots",
@@ -138,7 +138,7 @@
    "date": "2028-12-31",
    "kind": "deadline",
    "status": "upcoming",
-   "what": "Define migration goals, complete a full discovery of where cryptography is used, and build a prioritised plan — engaging suppliers on the post-quantum support you will need.",
+   "what": "By 2028, define migration goals, carry out a full discovery of services and infrastructure that depend on cryptography, and build an initial migration plan.",
    "plain": "Find every place you rely on vulnerable encryption, and write the plan to replace it.",
    "about": [
     "mig-discovery",
@@ -315,7 +315,7 @@
    "date": "2031-12-31",
    "kind": "deadline",
    "status": "upcoming",
-   "what": "The most critical systems and the longest-lived secrets migrated, with infrastructure in place and the plan refined to finish on schedule.",
+   "what": "By 2031, carry out early, highest-priority PQC migration activities and refine the plan into a thorough roadmap for completing migration.",
    "plain": "Upgrade your most important and most sensitive systems first, and get set up to finish the rest.",
    "about": [
     "mig-crypto-agility",
@@ -389,7 +389,7 @@
    "date": "2035-12-31",
    "kind": "deadline",
    "status": "upcoming",
-   "what": "Migration complete across all systems, services and products, with post-quantum cryptography the default.",
+   "what": "From 2031 to 2035, complete migration to PQC for all systems, services and products.",
    "plain": "Everything is quantum-safe.",
    "about": [
     "mig-crypto-agility",

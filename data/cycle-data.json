@@ -31,7 +31,7 @@
  },
  {
   "n": "Monitor",
-  "d": "Watch certificate estates, algorithm deprecations and cryptanalysis — and stay agile enough to swap algorithms again. This cycle is a loop, not a project.",
+  "d": "Seek cryptographic agility: the ability to readily support alternative algorithm suites. Use metrics to gauge how far migration has got.",
   "u": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
   "s": "NCSC timelines"
  }

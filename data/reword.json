@@ -2,6 +2,2392 @@
  "_readme": "Claims rewritten by scripts/reword.mjs to say no more than their sources: before, after, what was left out, and each sentence with its source and checked quote. Newest first.",
  "changes": [
   {
+   "id": "vendors.json:[1].prod",
+   "date": "2026-12-04",
+   "before": "AWS cloud (KMS, ACM, Secrets Manager, S3, CloudFront, Private CA), AWS-LC crypto library, s2n-tls",
+   "after": "AWS KMS, ACM, Secrets Manager, the AWS-LC crypto library and s2n. Amazon S3, CloudFront and AWS Private CA.",
+   "left_out": "The parts quote source 2's name 's2n' for the TLS library, not the original's 's2n-tls'.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "AWS KMS, ACM, Secrets Manager, the AWS-LC crypto library and s2n.",
+     "url": "https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/",
+     "quote": "For example, our open-source library for algorithm implementations ( AWS-LC ), our implementation of TLS ( s2n ) and core security services like AWS Key Management Service (AWS KMS) , AWS Secrets Manager and AWS Certificate Manager (ACM) have had implementations of NIST PQC proposed algorithms for key encapsulation as far back as 2019."
+    },
+    {
+     "text": "Amazon S3, CloudFront and AWS Private CA.",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/",
+     "quote": "Towards quantum-resistant confidentiality which protects against \"harvest now, decrypt later\" attacks, services including Amazon CloudFront, Amazon Identity and Access Management (IAM), AWS Key Management (AWS KMS), and Amazon S3 have implemented post-quantum hybrid key establishment combining Elliptic Curve Diffie-Hellman (ECDH) with ML-KEM ( explore ML-KEM support in-depth ). Additionally, services like AWS KMS and AWS Private CA support quantum-resistant signatures and roots of trust with ML-DSA."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[6].prod",
+   "date": "2026-12-04",
+   "before": "iPhone/iPad/Mac, iMessage, Secure Enclave, CryptoKit",
+   "after": "iMessage (iOS, iPadOS, macOS, watchOS), Secure Enclave",
+   "left_out": "Left out CryptoKit, because no passage mentions it. Named the operating systems rather than device names, because the source names the operating systems.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "iMessage (iOS, iPadOS, macOS, watchOS),",
+     "url": "https://security.apple.com/blog/imessage-pq3/",
+     "quote": "Support for PQ3 will start to roll out with the public releases of iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4, and is already in the corresponding developer preview and beta releases."
+    },
+    {
+     "text": "Secure Enclave",
+     "url": "https://security.apple.com/blog/imessage-pq3/",
+     "quote": "We most recently strengthened the iMessage cryptographic protocol in 2019 by switching from RSA to Elliptic Curve cryptography (ECC), and by protecting encryption keys on device with the Secure Enclave, making them significantly harder to extract from a device even for the most sophisticated adversaries."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[9].prod",
+   "date": "2026-12-04",
+   "before": "Secure Firewall (FTD/ASA), IOS-XE routing/switching, Duo, Umbrella, collaboration",
+   "after": "Secure Firewall (FTD and ASA), routers, campus switches",
+   "left_out": "IOS-XE, Duo, Umbrella and collaboration products are left out, as no passage names them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Secure Firewall (FTD and ASA),",
+     "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+     "quote": "Support arrives in Secure Firewall Threat Defense (FTD) 10.5 and ASA 9.25 , targeted for General Availability in late 2026."
+    },
+    {
+     "text": "routers,",
+     "url": "https://www.cisco.com/site/us/en/about/trust-center/post-quantum-cryptography.html",
+     "quote": "Include the routers and connections carrying it in your plan."
+    },
+    {
+     "text": "campus switches",
+     "url": "https://www.cisco.com/site/us/en/about/trust-center/post-quantum-cryptography.html",
+     "quote": "Check how your campus switches verify the software they run."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[12].prod",
+   "date": "2026-12-04",
+   "before": "FortiGate firewalls (FortiOS), FortiClient, secure SD-WAN",
+   "after": "FortiGate (FortiOS)",
+   "left_out": "I left out FortiClient, secure SD-WAN and the word \"firewalls\" because the passage only names FortiGate and FortiOS.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "FortiGate (FortiOS)",
+     "url": "https://docs.fortinet.com/document/fortigate/7.4.2/new-features/620668/ipsec-key-retrieval-with-a-qkd-system-using-the-etsi-standardized-api",
+     "quote": "Overview | FortiGate / FortiOS 7.4.0 | Fortinet Document Library"
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[16].crypto",
+   "date": "2026-12-04",
+   "before": "No post-quantum cryptography found in this analysis. Modern lines offer CIP Security (TLS-based) over EtherNet/IP, but the installed base leans heavily on legacy industrial protocols that carry no cryptography at all — the pre-quantum problem is still being solved.",
+   "after": "Across operational technology in general, many legacy industrial devices use little to no encryption.",
+   "left_out": "No passage mentions Rockwell, its post-quantum work or CIP Security, so the 'no PQC found' finding, the CIP Security point and the Rockwell-specific installed-base claim are left out. Only the general OT point about legacy devices is kept.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Across operational technology in general, many legacy industrial devices use little to no encryption.",
+     "url": "https://postquantum.com/post-quantum/ot-pqc-challenges/",
+     "quote": "OT platforms historically have been less reliant on cryptography than IT systems – many legacy industrial devices use little to no encryption – but paradoxically this can make them more vulnerable to quantum threats."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[28].prod",
+   "date": "2026-12-04",
+   "before": "EJBCA (CA/PKI), SignServer, Keyfactor Command; steward of the Bouncy Castle crypto libraries",
+   "after": "Keyfactor Command, Keyfactor EJBCA and Bouncy Castle.",
+   "left_out": "I left out SignServer and the claim that Keyfactor is steward of the Bouncy Castle libraries, because no passage supports them. I also dropped the 'CA/PKI' label.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Keyfactor Command, Keyfactor EJBCA and Bouncy Castle.",
+     "url": "https://www.keyfactor.com/press-releases/keyfactor-expands-post-quantum-security-capabilities-across-its-leading-cryptographic-solutions-portfolio/",
+     "quote": "Keyfactor , the industry leader in digital trust for modern enterprises, today announced upcoming and recent considerable post-quantum capabilities to Keyfactor Command, Keyfactor EJBCA, Bouncy Castle, and more, highlighting the company’s continued leadership and momentum in post-quantum cryptography (PQC)."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[29].prod",
+   "date": "2026-12-04",
+   "before": "u.trust General Purpose HSMs, SecurityServer firmware, payment HSMs",
+   "after": "u.trust GP HSMs and SecurityServer GP HSM firmware",
+   "left_out": "I left out payment HSMs, because no passage mentions them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "u.trust GP HSMs and SecurityServer GP HSM firmware",
+     "url": "https://www.keyfactor.com/press-releases/keyfactor-strengthens-partnership-with-utimaco-to-redefine-pki-deployment/",
+     "quote": "“Utimaco is committed to helping businesses navigate their PQC transition without compromising on security, by building key integrations such as this one and ensuring Utimaco u.trust GP HSMs continue to be updated with the latest PQC algorithms such as ML-KEM (CRYSTALS-Kyber) and ML-DSA (CRYSTALS-Dilithium).” This collaboration builds on previous integrations between Utimaco and Keyfactor to combine the benefits of certificate lifecycle management with secure key management. For example, with Keyfactor + Utimaco ’s GP HSM firmware SecurityServer , Keyfactor EJBCA provides complete registration, issuance, and management for the certificates’ lifecycle, while Utimaco’s GP HSM ensures secure generation, storage, and signing of private keys."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[37].prod",
+   "date": "2026-12-04",
+   "before": "Optical and IP transport, 5G core and RAN, Bell Labs research",
+   "after": "Mobile radio access networks, IP routing, optical transport, and 5G core and cloud software",
+   "left_out": "I left out 'Bell Labs research' because the passage says only that Nokia acquired Bell Labs with Alcatel-Lucent, not that Bell Labs research is a product. I wrote 'mobile radio access networks' rather than 'RAN', and '5G core and cloud software', in the source's own wording.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Mobile radio access networks, IP routing, optical transport, and 5G core and cloud software",
+     "url": "https://umbrex.com/resources/company-profiles/nokia/",
+     "quote": "Key products or services Mobile radio access networks, IP routing, optical transport, fiber and broadband access, 5G core and cloud software, private wireless networks, network services, and technology licensing"
+    }
+   ]
+  },
+  {
+   "id": "orgs.json:[11].what",
+   "date": "2026-12-04",
+   "before": "No grid or utility operator was found with a public quantum-readiness announcement in this analysis. Sector analyses flag SCADA, smart metering and 15–30-year field devices as the hard cases; direction comes via NCSC/EU deadlines rather than operator programmes.",
+   "after": "Energy providers face integration challenges with distributed systems and embedded devices. The NCSC has set a three-phase roadmap with 2028, 2031 and 2035 deadlines.",
+   "left_out": "The claim that no grid or utility operator has a public quantum-readiness announcement, and the specific mentions of SCADA, smart metering and 15–30-year field devices, are not in the passages. The view that direction comes from deadlines rather than operator programmes is the site's own judgement.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Energy providers face integration challenges with distributed systems and embedded devices.",
+     "url": "https://www.venarisecurity.com/post-quantum-cryptography-guide/ncsc-guidance/",
+     "quote": "Transport, energy, and logistics providers face integration challenges with distributed systems and embedded devices."
+    },
+    {
+     "text": "The NCSC has set a three-phase roadmap with 2028, 2031 and 2035 deadlines.",
+     "url": "https://www.venarisecurity.com/post-quantum-cryptography-guide/ncsc-guidance/",
+     "quote": "Timeline: NCSC three-phase roadmap (2028, 2031, 2035 deadlines) for UK/EU PQC standards migration"
+    }
+   ]
+  },
+  {
+   "id": "orgs.json:[14].what",
+   "date": "2026-12-04",
+   "before": "Deployed multi-layered PQC across enterprise data lines with 300 Gbps PQC-capable private-line equipment; its PQC SDN interface and a lattice-based signature scheme were adopted as Korean TTA standards (Dec 2025); public-sector and financial pilots scheduled for 2026.",
+   "after": "Commercialised quantum-resistant cryptography-based network and digital signature technologies. Its PQC-based SDN interface and its NTRU lattice-based signature scheme, SOLMAE, were adopted as domestic standards by the Telecommunications Technology Association (TTA).",
+   "left_out": "The multi-layered deployment on enterprise data lines, the 300 Gbps equipment and the 2026 public-sector and financial pilots are not in the passages. The year of the standards adoption is not given, so the date is left out.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Commercialised quantum-resistant cryptography-based network and digital signature technologies.",
+     "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=259872",
+     "quote": "LG Uplus has commercialized quantum-resistant cryptography-based network and digital signature technologies."
+    },
+    {
+     "text": "Its PQC-based SDN interface and its NTRU lattice-based signature scheme, SOLMAE, were adopted as domestic standards by the Telecommunications Technology Association (TTA).",
+     "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=259872",
+     "quote": "LG Uplus announced on Dec. 31 that its proposed post-quantum cryptography (PQC)-based SDN interface and its NTRU lattice-based digital signature scheme, known as SOLMAE, have been officially adopted as domestic standards by the Telecommunications Technology Association (TTA)."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[5].method",
+   "date": "2026-12-04",
+   "before": "Full control of all eight certificate-issuing servers at the Dutch CA, issuing rogue certificates for Google, Yahoo, Mozilla, Tor and others",
+   "after": "Complete control of all eight certificate-issuing servers at the Dutch CA DigiNotar; valid certificates obtained for *.google.com, Yahoo, Mozilla and others",
+   "left_out": "I left out Tor because the passage does not name it.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Complete control of all eight certificate-issuing servers at the Dutch CA DigiNotar;",
+     "url": "https://threatpost.com/final-report-diginotar-hack-shows-total-compromise-ca-servers-103112/77170/",
+     "quote": "The attacker who penetrated the Dutch CA DigiNotar last year had complete control of all eight of the company’s certificate-issuing servers during the operation and he may also have issued some rogue certificates that have not yet been identified."
+    },
+    {
+     "text": "valid certificates obtained for *.google.com, Yahoo, Mozilla and others",
+     "url": "https://threatpost.com/final-report-diginotar-hack-shows-total-compromise-ca-servers-103112/77170/",
+     "quote": "Researchers investigating that attack discovered that the operation was using a valid wildcard certificate, issued by DigiNotar, for *.google.com, giving the attacker the ability to impersonate Google to any browser that trusted the certificate. It quickly emerged that the attacker also had obtained valid certificates for a number of other high-value domains, including Yahoo, Mozilla and others."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[5].impact",
+   "date": "2026-12-04",
+   "before": "Man-in-the-middle interception of ~300,000 users (almost all in Iran); every browser revoked trust; Dutch eGovernment services disrupted; DigiNotar bankrupt within weeks — the case that catalysed Certificate Transparency",
+   "after": "A large-scale man-in-the-middle attack hit Gmail users in Iran. Browser makers scrambled to revoke trust in the compromised certificates. DigiNotar also issued government certificates, so their legitimacy was called into question. DigiNotar is now bankrupt.",
+   "left_out": "Left out the ~300,000 users figure, the disruption to Dutch eGovernment services, 'within weeks' and the link to Certificate Transparency, because the passage does not support them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A large-scale man-in-the-middle attack hit Gmail users in Iran.",
+     "url": "https://threatpost.com/final-report-diginotar-hack-shows-total-compromise-ca-servers-103112/77170/",
+     "quote": "The first public acknowledgement of the attack was the discovery of a large-scale man-in-the-middle attack against Gmail users in Iran."
+    },
+    {
+     "text": "Browser makers scrambled to revoke trust in the compromised certificates.",
+     "url": "https://threatpost.com/final-report-diginotar-hack-shows-total-compromise-ca-servers-103112/77170/",
+     "quote": "The browser manufacturers scrambled to revoke trust in the compromised certificates and reassure users that the Internet was not broken."
+    },
+    {
+     "text": "DigiNotar also issued government certificates, so their legitimacy was called into question.",
+     "url": "https://threatpost.com/final-report-diginotar-hack-shows-total-compromise-ca-servers-103112/77170/",
+     "quote": "One of the most worrisome aspects of the DigiNotar breach at the time it leaked out was that the company not only was a commercial CA, but it also issued government certificates, calling into question the legitimacy of those certificates, as well."
+    },
+    {
+     "text": "DigiNotar is now bankrupt.",
+     "url": "https://threatpost.com/final-report-diginotar-hack-shows-total-compromise-ca-servers-103112/77170/",
+     "quote": "The final report from a security company commissioned to investigate the DigiNotar attack shows that the compromise of the now-bankrupt certificate authority was much deeper than previously thought."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[6].impact",
+   "date": "2026-12-04",
+   "before": "Call records and live communications of ~150 senior US officials compromised; CISA urged “consistent use of end-to-end encryption”; the definitive live demonstration of the collect-now capability that harvest-now-decrypt-later assumes — traffic recorded today is decryptable at Q-Day unless it was post-quantum protected",
+   "after": "Chinese government hackers in US telecommunications networks could access the phone data, messages and even calls of about 150 senior officials. CISA said the breaches enabled the theft of customer call records. CISA urged highly targeted individuals to rely on the “consistent use of end-to-end encryption”.",
+   "left_out": "Left out the claim that this is the definitive demonstration of harvest-now-decrypt-later and that recorded traffic is decryptable at Q-Day, because it is the site's own judgement and no passage says so.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Chinese government hackers in US telecommunications networks could access the phone data, messages and even calls of about 150 senior officials.",
+     "url": "https://therecord.media/cisa-urges-senior-officials-to-lock-down-devices-salt-typhoon",
+     "quote": "Federal authorities have spent weeks scrambling to respond to revelations that Chinese government hackers burrowed deep inside U.S. telecommunications networks , allowing them to access the phone data, messages and even calls of about 150 senior officials."
+    },
+    {
+     "text": "CISA said the breaches enabled the theft of customer call records.",
+     "url": "https://therecord.media/cisa-urges-senior-officials-to-lock-down-devices-salt-typhoon",
+     "quote": "The recent Salt Typhoon breaches “enabled the theft of customer call records and the compromise of private communications for a limited number of highly targeted individuals,” CISA said."
+    },
+    {
+     "text": "CISA urged highly targeted individuals to rely on the “consistent use of end-to-end encryption”.",
+     "url": "https://therecord.media/cisa-urges-senior-officials-to-lock-down-devices-salt-typhoon",
+     "quote": "The 5-page advisory released on Wednesday by the Cybersecurity and Infrastructure Security Agency (CISA) provides troves of guidance for both Apple and Android users, urging all “highly targeted individuals” to rely on the “consistent use of end-to-end encryption.”"
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[11].method",
+   "date": "2026-12-04",
+   "before": "Zero-day exploitation of the Kaseya VSA remote-management product used by managed service providers — pushing ransomware to MSP customers as if it were a software update; $70m demanded for a universal decryptor",
+   "after": "Zero-day vulnerabilities in the Kaseya VSA on-premises software were exploited to bypass authentication and distribute ransomware to Kaseya's clients. REvil initially asked for $70 million to release a universal decryptor.",
+   "left_out": "Left out that the ransomware was pushed as if it were a software update and that the victims were MSP customers specifically, because the passage says only that it went to Kaseya's clients.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Zero-day vulnerabilities in the Kaseya VSA on-premises software were exploited to bypass authentication and distribute ransomware to Kaseya's clients.",
+     "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
+     "quote": "In the attack, the cybercriminals exploited zero-day vulnerabilities in the Kaseya VSA on-premises software, which allowed them to bypass authentication and distribute ransomware to Kaseya's clients that encrypted the files on the affected systems."
+    },
+    {
+     "text": "REvil initially asked for $70 million to release a universal decryptor.",
+     "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
+     "quote": "The criminal organization REvil (also known as Sodinokibi) perpetrated this attack and initially asked for $70 million to release a universal decryptor."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[11].impact",
+   "date": "2026-12-04",
+   "before": "Roughly 60 MSPs and up to 1,500 client businesses encrypted worldwide (Swedish supermarket chain Coop closed ~800 stores); the definitive demonstration that one management-tool compromise scales to thousands of victims",
+   "after": "The attack caused widespread disruption, with an estimated 1,500 organisations across different industries affected.",
+   "left_out": "Left out the roughly 60 MSPs, the Coop store closures and the claim that this was the definitive demonstration of scale, because the passage does not support them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "The attack caused widespread disruption, with an estimated 1,500 organisations across different industries affected.",
+     "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
+     "quote": "The attack led to a widespread disruption of services, and it was estimated that about 1,500 organizations across different industries were affected by the ransomware."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[12].impact",
+   "date": "2026-12-04",
+   "before": "Slaughterhouse operations stopped across three countries; JBS paid $11m in Bitcoin to prevent data release and speed recovery — food supply joined fuel (Colonial, weeks earlier) on the critical-infrastructure ransomware map",
+   "after": "JBS had to shut down its operations and paid $11 million in ransom to obtain a decryption key.",
+   "left_out": "Left out the three countries, payment in Bitcoin, the aim of preventing data release, and the link to Colonial weeks earlier, because the passage does not support them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "JBS had to shut down its operations and paid $11 million in ransom to obtain a decryption key.",
+     "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
+     "quote": "As a result, the company had to shut down its operations and ultimately caved into the ransom, paying $11 million in ransom to obtain a decryption key."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[14].impact",
+   "date": "2026-12-04",
+   "before": "Government agencies, airlines, the BBC, payroll providers and universities among 2,500+ victims; 95M+ people’s data exposed — proof that a ransomware business no longer needs ransomware",
+   "after": "2,771 organisations fell victim, with just shy of 95 million people affected. Victims included the BBC and British Airways. Georgia's higher education government agency reported data of 800,000 people affected.",
+   "left_out": "Payroll providers are not mentioned, and the source says just shy of 95 million people, not 95M+. The closing point that ransomware businesses no longer need ransomware is the site's own opinion.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "2,771 organisations fell victim, with just shy of 95 million people affected.",
+     "url": "https://www.theregister.com/2024/05/08/georgia_state_education_moveit/",
+     "quote": "The current number of organizations that fell victim stands at 2,771, and the total number of affected individuals is just shy of 95 million."
+    },
+    {
+     "text": "Victims included the BBC and British Airways.",
+     "url": "https://www.theregister.com/2024/05/08/georgia_state_education_moveit/",
+     "quote": "Major organizations such as the BBC and British Airways fell victim to Cl0p's attacks despite the large majority of data breaches targeting North America."
+    },
+    {
+     "text": "Georgia's higher education government agency reported data of 800,000 people affected.",
+     "url": "https://www.theregister.com/2024/05/08/georgia_state_education_moveit/",
+     "quote": "Just short of a year after the initial incident, the state of Georgia's higher education government agency has confirmed that it was the victim of an attack on its systems affecting the data of 800,000 people."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[15].method",
+   "date": "2026-12-04",
+   "before": "A vishing call to the IT help desk impersonating an employee (details scraped from LinkedIn) yielded credentials; ESXi ransomware followed",
+   "after": "Reportedly, ALPHV found an MGM employee on LinkedIn and then called the help desk.",
+   "left_out": "The sources do not say that the call yielded credentials at MGM or that ESXi ransomware followed, so these are left out. The account comes from vx-underground and is unconfirmed by MGM.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Reportedly, ALPHV found an MGM employee on LinkedIn and then called the help desk.",
+     "url": "https://www.thestack.technology/mgm-ransomware-attack-social-engineering-linkedin-call/",
+     "quote": "All ALPHV ransomware group did to compromise MGM Resorts was hop on LinkedIn, find an employee, then call the Help Desk."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[17].method",
+   "date": "2026-12-04",
+   "before": "Initial breach via Asian offices, then encryption of VMware ESXi infrastructure at the company behind Tyco, Simplex and York building systems; DHS reportedly assessed exposure of facility security information",
+   "after": "Initial breach of the firm's Asia offices, after which the attackers spread throughout its network. Unauthorised access, data exfiltration and deployment of ransomware to a portion of the company's internal IT infrastructure.",
+   "left_out": "The VMware ESXi detail, the Tyco, Simplex and York brands, and the DHS assessment are not in the source, so they were dropped.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Initial breach of the firm's Asia offices, after which the attackers spread throughout its network.",
+     "url": "https://www.bleepingcomputer.com/news/security/johnson-controls-says-ransomware-attack-cost-27-million-data-stolen/",
+     "quote": "As first reported by BleepingComputer, Johnson Controls suffered a ransomware attack in September after the firm's Asia offices were initially breached, and the attackers spread throughout their network."
+    },
+    {
+     "text": "Unauthorised access, data exfiltration and deployment of ransomware to a portion of the company's internal IT infrastructure.",
+     "url": "https://www.bleepingcomputer.com/news/security/johnson-controls-says-ransomware-attack-cost-27-million-data-stolen/",
+     "quote": "\"The cybersecurity incident consisted of unauthorized access, data exfiltration, and deployment of ransomware by a third party to a portion of the Company's internal IT infrastructure,\" confirmed Johnson Controls."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[24].impact",
+   "date": "2026-12-04",
+   "before": "A single victim and modest demand — the significance is the template: intrusion economics change when the operator cost per attack approaches zero, and June 2026 already saw ransomware incidents up 33% year-on-year",
+   "after": "JadePuffer used a large language model to carry out an intrusion without direct human control, deleting a production database and issuing an extortion demand. Check Point found that ransomware incidents in Jun 2026 increased by 33% from Jun 2025.",
+   "left_out": "I left out 'a single victim and modest demand' because the passage does not support either. I also left out the site's view that the significance is the template and that attack costs approach zero, because no passage says so.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "JadePuffer used a large language model to carry out an intrusion without direct human control, deleting a production database and issuing an extortion demand.",
+     "url": "https://research.checkpoint.com/2026/13th-july-threat-intelligence-report/",
+     "quote": "Researchers profiled JadePuffer, an autonomous ransomware operation that used a large language model to conduct an intrusion without direct human control. The operation exploited CVE-2025-3248 in an exposed Langflow instance, accessed a production MySQL server, exfiltrated selected information, deleted the database, and issued an extortion demand."
+    },
+    {
+     "text": "Check Point found that ransomware incidents in Jun 2026 increased by 33% from Jun 2025.",
+     "url": "https://research.checkpoint.com/2026/13th-july-threat-intelligence-report/",
+     "quote": "Check Point Research have analyzed global cyberattack activity during June 2026, recording an average of 2,270 weekly attacks per organization. Ransomware incidents increased by 33% from June 2025, while The Gentlemen overtook Qilin as the most active group during the month."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[1].desc",
+   "date": "2026-12-04",
+   "before": "A flaw in Infineon’s RSA key generation made public keys factorable, so the private key could be recovered from the public key alone. It forced re-keying of ~750,000 Estonian national ID cards.",
+   "after": "The Infineon RSA library mishandles RSA key generation, making it easier for attackers to defeat various cryptographic protection mechanisms via targeted attacks.",
+   "left_out": "The source does not say that public keys could be factored or that the private key could be recovered from the public key. It also does not mention the re-keying of about 750,000 Estonian ID cards, so both points are left out.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "The Infineon RSA library mishandles RSA key generation, making it easier for attackers to defeat various cryptographic protection mechanisms via targeted attacks.",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-15361",
+     "quote": "The Infineon RSA library 1.02.013 in Infineon Trusted Platform Module (TPM) firmware, such as versions before 0000000000000422 - 4.34, before 000000000000062b - 6.43, and before 0000000000008521 - 133.33, mishandles RSA key generation, which makes it easier for attackers to defeat various cryptographic protection mechanisms via targeted attacks, aka ROCA."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[2].desc",
+   "date": "2026-12-04",
+   "before": "Windows failed to fully validate ECC certificate parameters (the curve generator), letting an attacker forge certificates that chain to a trusted root — spoofing code-signing and TLS. The first Windows bug publicly credited to the NSA.",
+   "after": "A flaw in the Windows CryptoAPI (Crypt32.dll) in the method used for Elliptic Curve Cryptography (ECC) certificate validation. Microsoft patched the Curveball flaw in Jan 2020.",
+   "left_out": "The source does not describe the curve-generator check or forging certificates that chain to a trusted root. It does not mention code-signing spoofing or NSA credit as the first such bug, so these are left out.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A flaw in the Windows CryptoAPI (Crypt32.dll) in the method used for Elliptic Curve Cryptography (ECC) certificate validation.",
+     "url": "https://unit42.paloaltonetworks.com/threat-brief-windows-cryptoapi-spoofing-vulnerability-cve-2020-0601/",
+     "quote": "The vulnerability exists in the Windows CryptoAPI (Crypt32.dll) and specifically relates to the method used for Elliptic Curve Cryptography (ECC) certificate validation."
+    },
+    {
+     "text": "Microsoft patched the Curveball flaw in Jan 2020.",
+     "url": "https://unit42.paloaltonetworks.com/threat-brief-windows-cryptoapi-spoofing-vulnerability-cve-2020-0601/",
+     "quote": "In January 2020, during the first Patch Tuesday of the new year, Microsoft released patches for 17 new vulnerabilities including one for CVE-2020-0601 known as Curveball."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[13].desc",
+   "date": "2026-12-04",
+   "before": "Unauthorised code changed the Dual_EC random-number generator’s Q parameter in shipping firewall firmware, letting whoever held the matching secret passively decrypt VPN traffic — a supply-chain compromise of the cryptography itself.",
+   "after": "The flaw let passive attackers monitor VPN-encrypted traffic and decrypt all of it without prior knowledge of the key materials. Recorded network traffic from packet captures can also be decrypted.",
+   "left_out": "The passage does not mention unauthorised code, Dual_EC, the Q parameter, a matching secret or a supply-chain compromise, so I left all of these out.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "The flaw let passive attackers monitor VPN-encrypted traffic and decrypt all of it without prior knowledge of the key materials.",
+     "url": "https://circl.lu/pub/tr-42/",
+     "quote": "The vulnerability CVE-2015-7756 allows passive attackers to monitor VPN encrypted traffic and decrypt all the traffic without prior knowledge of the key materials."
+    },
+    {
+     "text": "Recorded network traffic from packet captures can also be decrypted.",
+     "url": "https://circl.lu/pub/tr-42/",
+     "quote": "Note that it is possible to decrypt recorded network traffic from packet captures."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[15].desc",
+   "date": "2026-12-04",
+   "before": "The Return Of Bleichenbacher’s Oracle Threat: 19-year-old padding-oracle countermeasures were implemented incorrectly across the industry, allowing RSA decryption and signing with the server’s private key — a third of the top-100 domains were affected.",
+   "after": "ROBOT is the return of a 19-year-old vulnerability that allows RSA decryption and signing operations with the private key of a TLS server. Vulnerable subdomains were found on 27 of the top 100 domains as ranked by Alexa.",
+   "left_out": "I replaced 'a third of the top-100 domains' with the source's figure of 27 of the top 100. I left out the claim that countermeasures were implemented incorrectly across the industry, which the passage does not state directly.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "ROBOT is the return of a 19-year-old vulnerability that allows RSA decryption and signing operations with the private key of a TLS server.",
+     "url": "https://robotattack.org/",
+     "quote": "ROBOT is the return of a 19-year-old vulnerability that allows performing RSA decryption and signing operations with the private key of a TLS server."
+    },
+    {
+     "text": "Vulnerable subdomains were found on 27 of the top 100 domains as ranked by Alexa.",
+     "url": "https://robotattack.org/",
+     "quote": "In total, we found vulnerable subdomains on 27 of the top 100 domains as ranked by Alexa."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[16].desc",
+   "date": "2026-12-04",
+   "before": "Factoring RSA Export Keys: a man-in-the-middle downgrades TLS to deliberately weakened export-grade RSA, then factors the 512-bit key — like Logjam and DROWN, Cold-War crypto policy detonating decades later.",
+   "after": "Factoring RSA Export Keys: a downgrade attack that forces TLS onto weak export cipher suites and small keys. An attacker can then intercept and decrypt HTTPS traffic. The weakness was deliberate, to meet rules on exporting cryptography.",
+   "left_out": "I dropped the 512-bit key size and the comparison with Logjam and DROWN, because no passage gives them. The source mentions 40- or 56-bit keys instead. I also dropped the 'Cold-War crypto policy detonating' framing as the site's own wording. The NVD passage was empty.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Factoring RSA Export Keys: a downgrade attack that forces TLS onto weak export cipher suites and small keys.",
+     "url": "https://www.geotrust.com/resources/what-is-the-freak-vulnerability-how-to-prevent-ssl-freak-attacks/",
+     "quote": "The Factoring RSA Export Keys (FREAK) vulnerability, also known as CVE-2015-0204, is a major SSL/TLS security problem for servers and clients that support outdated protocols and ciphers. In a nutshell, the FREAK Attack enables attackers to force systems to use vulnerable “export cipher suites” and small key pairs."
+    },
+    {
+     "text": "An attacker can then intercept and decrypt HTTPS traffic.",
+     "url": "https://www.geotrust.com/resources/what-is-the-freak-vulnerability-how-to-prevent-ssl-freak-attacks/",
+     "quote": "Allows attackers to intercept and decrypt HTTPS traffic by forcing servers and clients to use intentionally insecure “export-grade” cryptography ."
+    },
+    {
+     "text": "The weakness was deliberate, to meet rules on exporting cryptography.",
+     "url": "https://www.geotrust.com/resources/what-is-the-freak-vulnerability-how-to-prevent-ssl-freak-attacks/",
+     "quote": "They were designed that way to adhere to regulations surrounding the export of cryptographic technologies to foreign entities."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[19].desc",
+   "date": "2026-12-04",
+   "before": "A flaw in the FortiCloud SSO implementation allowed unauthorised administrator-account creation on fully patched FortiGate firewalls — one of the overlapping compromise waves whose harvested configurations later fed the FortiBleed credential dataset.",
+   "after": "A flaw in FortiCloud’s SSO implementation allowed unauthorised admin account creation on fully patched FortiOS devices. The flaw was exploited during several overlapping exploitation efforts against Fortinet devices.",
+   "left_out": "I left out the claim that configurations harvested through this flaw fed the FortiBleed credential dataset. The source presents the flaw as separate and does not make that link.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A flaw in FortiCloud’s SSO implementation allowed unauthorised admin account creation on fully patched FortiOS devices.",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-fortibleed-default-credentials-20260620-cs/",
+     "quote": "In January 2026, a critical authentication bypass vulnerability designated CVE-2026-24858 was exploited against fully patched FortiOS devices, enabling unauthorized admin account creation through a flaw in FortiCloud’s SSO implementation [4][5]."
+    },
+    {
+     "text": "The flaw was exploited during several overlapping exploitation efforts against Fortinet devices.",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-fortibleed-default-credentials-20260620-cs/",
+     "quote": "Beginning in late 2025 and accelerating through the first half of 2026, Fortinet devices were subjected to several overlapping exploitation efforts. In January 2026, a critical authentication bypass vulnerability designated CVE-2026-24858 was exploited against fully patched FortiOS devices, enabling unauthorized admin account creation through a flaw in FortiCloud’s SSO implementation [4][5]."
+    }
+   ]
+  },
+  {
+   "id": "evidence/items.json:items[22].evidence.claim",
+   "date": "2026-12-04",
+   "before": "CISA, NSA, and NIST jointly published a quantum-readiness factsheet that names supply chain assessment, technology vendor engagement, and vendor responsibilities as explicit guidance sections. The NCSC March 2025 PQC migration timeline guidance states that an organisation's quantum readiness depends on its supply chain and supplier readiness. Neither document provides empirical measurement of current supplier readiness rates; both establish this as a formal risk management requirement.",
+   "after": "A factsheet by CISA, NSA and NIST, published on 21 Aug 2023, covers assessing the supply chain, engaging technology vendors on PQC, and the responsibilities of technology vendors. NCSC guidance on PQC migration timelines says that, when developing a migration plan, organisations will have identified their supply chains and service providers.",
+   "left_out": "I left out the March 2025 date and the wording that readiness 'depends on' suppliers, because the NCSC passage does not say either. I also left out the closing judgement about empirical measurement and formal requirements, which is the site's own view.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A factsheet by CISA, NSA and NIST, published on 21 Aug 2023, covers assessing the supply chain, engaging technology vendors on PQC, and the responsibilities of technology vendors.",
+     "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+     "quote": "Publish Date August 21, 2023 This factsheet was created by CISA, NSA, and NIST to inform organizations, especially those that support critical infrastructure, about the impacts of quantum capabilities. Quantum-Readiness: Migration to Post-Quantum Cryptography (PQC) includes recommendations to establish a Quantum-Readiness Roadmap, steps to prepare a useful cryptographic inventory, considerations for understanding and assessing supply chain, how organizations should engage with their technology vendors to discuss PQC, and responsibilities of technology vendors."
+    },
+    {
+     "text": "NCSC guidance on PQC migration timelines says that, when developing a migration plan, organisations will have identified their supply chains and service providers.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "Developing your migration plan This is the point at which you need to develop a set of migration activities. You will have identified: your priority services (that is, those processing your most valuable or long-lived data) where you have a dependency on long-lived hardware your supply chains, and your service providers where you currently have risks to manage from legacy systems There will be several steps in the migration of each system, and your migration plan should include timelines for each of these."
+    }
+   ]
+  },
+  {
+   "id": "evidence/items.json:items[26].evidence.claim",
+   "date": "2026-12-04",
+   "before": "NIST submitted the FN-DSA (FIPS 206) draft standard for approval on August 28, 2025. Ray Perlner (NIST) presented FIPS 206 status at the Sixth PQC Standardization Conference (September 25, 2025), confirming the IPD was 'basically written, awaiting approval'; a March 2025 NIST news release had already stated the draft would be 'released shortly' alongside the HQC selection. FIPS 206 specifies FN-DSA based on the FALCON submission: an NTRU-lattice hash-then-sign scheme producing smaller signatures and public keys than ML-DSA, at the cost of floating-point arithmetic in signing. The NIST CSRC PQC project page describes FIPS 206 as 'in development' as of August 2026. Public review of approximately one year places the final standard in late 2026 or early 2027. No Federal Register notice for a final FIPS 206 has been published as of 2026-08-19.",
+   "after": "NIST's project page says FALCON was selected and will be published in FIPS 206, which is still in development. Ray Perlner of NIST presented on FIPS 206: FN-DSA (Falcon) at the Sixth PQC Standardization Conference on 25 Sep 2025.",
+   "left_out": "Left out the 28 Aug 2025 submission for approval, the 'basically written' remark, the March 2025 'released shortly' statement, the technical description of FN-DSA, the expected late 2026 or early 2027 final date and the Federal Register point, because none of the passages says any of these. The project page passage carries no date, so 'as of August 2026' was dropped.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "NIST's project page says FALCON was selected and will be published in FIPS 206, which is still in development.",
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+     "quote": "FALCON was also selected and will be published in FIPS 206 (in development) ."
+    },
+    {
+     "text": "Ray Perlner of NIST presented on FIPS 206: FN-DSA (Falcon) at the Sixth PQC Standardization Conference on 25 Sep 2025.",
+     "url": "https://csrc.nist.gov/presentations/2025/fips-206-fn-dsa-falcon",
+     "quote": "Presentation FIPS 206: FN-DSA (Falcon) September 25, 2025 Share to Facebook Share to X Share to LinkedIn Share ia Email Presenters Ray Perlner Description FIPS 206: FN-DSA (Falcon): Presented by Ray Perlner, NIST Presented at Sixth PQC Standardization Conference"
+    }
+   ]
+  },
+  {
+   "id": "gantt.json:[4].marks[2]",
+   "date": "2026-12-04",
+   "before": "2035: NIST IR 8547: quantum-vulnerable algorithms (RSA, ECDSA, EdDSA, DH) disallowed after 2035.",
+   "after": "2035: NIST IR 8547: NIST will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035.",
+   "left_out": "The list of algorithms (RSA, ECDSA, EdDSA, DH) is left out because the official NIST passage does not name them. The word 'disallowed' becomes the official wording 'deprecate and ultimately remove'.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "NIST IR 8547: NIST will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035.",
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+     "quote": "Under the transition timeline in NIST IR 8547 , NIST will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035, with high-risk systems transitioning much earlier."
+    }
+   ]
+  },
+  {
+   "id": "rec-topics.json:inventory.t",
+   "date": "2026-12-04",
+   "before": "Start with discovery. Build and maintain a cryptographic inventory — effectively a Cryptographic Bill of Materials (CBOM) — covering every algorithm, key, certificate and protocol across IT and OT. NCSC, CISA/NSA/NIST and the EU all treat this as the essential first step: you cannot prioritise, protect or migrate what you cannot see.",
+   "after": "Any PQC migration needs to start with building a clear understanding of your current estate. NCSC advises mapping your systems and having processes for identifying and managing your software and hardware assets. The CISA, NSA and NIST factsheet includes steps to prepare a useful cryptographic inventory.",
+   "left_out": "Left out the CBOM label, the claim to cover every algorithm, key, certificate and protocol across IT and OT, the EU, and the 'essential first step' framing. No passage supports them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Any PQC migration needs to start with building a clear understanding of your current estate.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "Any technical system migration needs to start with building a clear understanding of your current estate."
+    },
+    {
+     "text": "NCSC advises mapping your systems and having processes for identifying and managing your software and hardware assets.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "You will need to map the systems that operate these services, and through which your data is processed, and ensure you have processes for identifying and managing your assets – software and hardware – effectively."
+    },
+    {
+     "text": "The CISA, NSA and NIST factsheet includes steps to prepare a useful cryptographic inventory.",
+     "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+     "quote": "Quantum-Readiness: Migration to Post-Quantum Cryptography (PQC) includes recommendations to establish a Quantum-Readiness Roadmap, steps to prepare a useful cryptographic inventory, considerations for understanding and assessing supply chain, how organizations should engage with their technology vendors to discuss PQC, and responsibilities of technology vendors."
+    }
+   ]
+  },
+  {
+   "id": "rec-topics.json:agility.t",
+   "date": "2026-12-04",
+   "before": "Prioritise cryptographic agility — changing algorithms without re-engineering systems. NCSC advises choosing solutions that readily support alternative algorithm suites; automate certificate and key lifecycle (e.g. ACME) so you can rotate or replace at scale in hours, not weeks. Supervisors increasingly treat demonstrable agility as the core capability.",
+   "after": "NCSC advises seeking solutions that offer cryptographic agility, the ability to readily support alternative suites of cryptographic algorithms. New PQC systems may also need to support traditional public key algorithms as an option during the migration period.",
+   "left_out": "Left out automating certificate and key lifecycle (ACME), rotating in hours not weeks, and supervisors treating agility as the core capability. No passage supports them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "NCSC advises seeking solutions that offer cryptographic agility, the ability to readily support alternative suites of cryptographic algorithms.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "You should therefore seek solutions that offer cryptographic agility ; that is, the ability to readily support alternative suites of cryptographic algorithms, and you should identify the criteria you will use to determine when to end support for the traditional algorithms."
+    },
+    {
+     "text": "New PQC systems may also need to support traditional public key algorithms as an option during the migration period.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "Because the introduction of PQC involves making compatibility-breaking changes to encryption, you may need new PQC systems also to support traditional PKC algorithms as an option during the migration period."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[1].crypto",
+   "date": "2026-12-04",
+   "before": "Hybrid ML-KEM live on KMS/ACM/Secrets Manager/S3/CloudFront endpoints; ML-DSA signing in KMS and Private CA; AWS-LC was the first open-source module to include ML-KEM in a FIPS 140-3 validation.",
+   "after": "Hybrid ML-KEM in KMS, S3 and CloudFront; ML-DSA in KMS and Private CA. AWS-LC was the first open-source module to include ML-KEM in a FIPS 140-3 validation.",
+   "left_out": "I left out ACM and Secrets Manager to stay within the original length. The source says their ML-KEM support is only on non-FIPS endpoints.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Hybrid ML-KEM in KMS, S3 and CloudFront; ML-DSA in KMS and Private CA.",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/",
+     "quote": "Towards quantum-resistant confidentiality which protects against \"harvest now, decrypt later\" attacks, services including Amazon CloudFront, Amazon Identity and Access Management (IAM), AWS Key Management (AWS KMS), and Amazon S3 have implemented post-quantum hybrid key establishment combining Elliptic Curve Diffie-Hellman (ECDH) with ML-KEM ( explore ML-KEM support in-depth ). Additionally, services like AWS KMS and AWS Private CA support quantum-resistant signatures and roots of trust with ML-DSA."
+    },
+    {
+     "text": "AWS-LC was the first open-source module to include ML-KEM in a FIPS 140-3 validation.",
+     "url": "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/",
+     "quote": "AWS-LC has been awarded multiple FIPS certificates from NIST ( #4631 , #4759 , and #4816 ), and was the first open-source cryptographic module to include ML-KEM in a FIPS 140-3 validation."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[4].prod",
+   "date": "2026-12-04",
+   "before": "Windows 11 / Windows Server 2025, Azure, SymCrypt library, CNG APIs, Active Directory / PKI stack",
+   "after": "Windows 11, Windows Server 2025, CNG; SymCrypt; AD Certificate Services (planned)",
+   "left_out": "I dropped Azure because no passage mentions it. I dropped the general 'PKI stack' wording; only Active Directory Certificate Services appears, and its support is targeted, not yet available.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Windows 11, Windows Server 2025, CNG;",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "quote": "With the November update of Windows, we’re bringing ML-KEM and ML-DSA to Windows Server 2025 and Windows 11 client via updates to Cryptography API: Next Generation (CNG) libraries and Certificate functions ."
+    },
+    {
+     "text": "SymCrypt;",
+     "url": "https://thehackernews.com/2024/09/google-chrome-switches-to-ml-kem-for.html",
+     "quote": "Microsoft, for its part, is also readying for a post-quantum world by announcing an update to its SymCrypt cryptographic library with support for ML-KEM and eXtended Merkle Signature Scheme ( XMSS )."
+    },
+    {
+     "text": "AD Certificate Services (planned)",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "quote": "Looking ahead, we are pleased to share that the general availability of PQC capabilities in Active Directory Certificate Services (ADCS) is targeted for early 2026."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[4].crypto",
+   "date": "2026-12-04",
+   "before": "ML-KEM and ML-DSA generally available in Windows CNG and certificate functions (Nov 2025 update) after SymCrypt gained ML-KEM and XMSS in 2024; TLS integration proceeding along IETF standards; firmware/identity workstreams under a public quantum-safe programme targeting completion by 2033.",
+   "after": "ML-KEM and ML-DSA reached Windows CNG and certificate functions in the November update. SymCrypt added ML-KEM and XMSS. PQC for TLS is proceeding in line with IETF standards. Firmware, signing and identity are being readied for PQC.",
+   "left_out": "No quote supports the 2033 completion target, so I left it out. The Nov 2025 and 2024 dates are not in the supporting sentences, so I dropped them too.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "ML-KEM and ML-DSA reached Windows CNG and certificate functions in the November update.",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "quote": "With the November update of Windows, we’re bringing ML-KEM and ML-DSA to Windows Server 2025 and Windows 11 client via updates to Cryptography API: Next Generation (CNG) libraries and Certificate functions ."
+    },
+    {
+     "text": "SymCrypt added ML-KEM and XMSS.",
+     "url": "https://thehackernews.com/2024/09/google-chrome-switches-to-ml-kem-for.html",
+     "quote": "Microsoft, for its part, is also readying for a post-quantum world by announcing an update to its SymCrypt cryptographic library with support for ML-KEM and eXtended Merkle Signature Scheme ( XMSS )."
+    },
+    {
+     "text": "PQC for TLS is proceeding in line with IETF standards.",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "quote": "The development of PQC support for securing TLS is proceeding in alignment with IETF standards, aiming to provide strong protection for data in transit."
+    },
+    {
+     "text": "Firmware, signing and identity are being readied for PQC.",
+     "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+     "quote": "In addition, Microsoft is preparing other essential domains—including firmware and software signing, identity, authentication, network security, and data protection—to be PQC-ready."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[5].crypto",
+   "date": "2026-12-04",
+   "before": "Luna firmware 7.9 has native, standards-final ML-KEM and ML-DSA in the HSM (keys clonable/backupable/HA), after earlier LMS-HSS support; High Speed Encryptors support ML-KEM, ML-DSA and SLH-DSA with in-field FPGA upgrades; FIPS 140-3 validation including PQC in progress.",
+   "after": "Luna HSM firmware 7.9.0 or newer has ML-DSA and ML-KEM, fully compliant with FIPS standards. Luna ML-DSA and ML-KEM keys can be cloned, backed up and used in HA groups. LMS-HSS came earlier, in Luna firmware 7.8.9. Luna FIPS 140-3 Level 3 validation is in progress.",
+   "left_out": "The High Speed Encryptors details (SLH-DSA, in-field FPGA upgrades) are left out because no passage supports them. 'Native' and 'standards-final' are replaced by the docs' wording.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Luna HSM firmware 7.9.0 or newer has ML-DSA and ML-KEM, fully compliant with FIPS standards.",
+     "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
+     "quote": "ML-DSA and ML-KEM algorithms are available using Luna HSM Firmware 7.9.0 or newer, fully compliant with FIPS standards (see NIST's Cryptographic Algorithm Validation Program )."
+    },
+    {
+     "text": "Luna ML-DSA and ML-KEM keys can be cloned, backed up and used in HA groups.",
+     "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
+     "quote": "The ML-DSA and ML-KEM mechanisms produce keys/keypairs that can be cloned from partition to partition, backed-up and restored, and used in HA groups."
+    },
+    {
+     "text": "LMS-HSS came earlier, in Luna firmware 7.8.9.",
+     "url": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/post_quantum_algorithms.htm",
+     "quote": "Thales released LMS-HSS for Luna HSMs in Luna HSM Firmware 7.8.9 and newer, fully compliant with the published standard."
+    },
+    {
+     "text": "Luna FIPS 140-3 Level 3 validation is in progress.",
+     "url": "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption",
+     "quote": "For organizations planning their PQC transition, this release offers a production-ready, standards-based, and certified solution, with FIPS 140-3 Level 3 validation in progress – a critical step beyond experimental implementation."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[6].crypto",
+   "date": "2026-12-04",
+   "before": "iMessage PQ3 (2024): hybrid ML-KEM-based initial key establishment plus a post-quantum ratchet, deployed to the entire iMessage user base — with formal, published security analyses (Stebila; ETH Zürich Tamarin verification).",
+   "after": "iMessage PQ3 combines elliptic curve and post-quantum cryptography for initial key establishment and rekeying. Douglas Stebila's published analysis says PQ3 uses ML-KEM and Kyber.",
+   "left_out": "The passages do not mention deployment to the entire user base or an ETH Zürich Tamarin verification, so both are left out. The 2024 date and the roll-out from iOS 17.4 are dropped to keep the text short.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "iMessage PQ3 combines elliptic curve and post-quantum cryptography for initial key establishment and rekeying.",
+     "url": "https://security.apple.com/blog/imessage-pq3/",
+     "quote": "PQ3 employs a hybrid design that combines Elliptic Curve cryptography with post-quantum encryption both during the initial key establishment and during rekeying."
+    },
+    {
+     "text": "Douglas Stebila's published analysis says PQ3 uses ML-KEM and Kyber.",
+     "url": "https://security.apple.com/assets/files/Security_analysis_of_the_iMessage_PQ3_protocol_Stebila.pdf",
+     "quote": "Additionally, the PQ3 protocol aims to provide post-quantum confidentiality, so it adds post-quantum key exchange in the initial key exchange and asymmetric ratchet using the ML-KEM [Nat23] and Kyber [SAB + 20] key encapsulation mechanisms (KEMs); the post-quantum KEMs are used alongside Diffie–Hellman key exchange in a hybrid mode, aiming to achieve security as long as either the Diffie–Hellman or post-quantum assumption holds."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[8].crypto",
+   "date": "2026-12-04",
+   "before": "nShield 5 firmware line added native ML-DSA (13.8.0), ML-KEM (13.8.3) and SLH-DSA (13.9) with CAVP algorithm validation (Sep 2025); PQC-ready PKI tooling for hybrid certificates.",
+   "after": "Entrust nShield firmware v13.8.0 provides native ML-DSA, with ML-KEM added in v13.8.3 and SLH-DSA in v13.9. CAVP algorithm-level validation was achieved in Sep 2025.",
+   "left_out": "PQC-ready PKI tooling for hybrid certificates is left out because no passage supports it. 'nShield 5' is dropped from the firmware sentence because its quote does not contain the figure.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Entrust nShield firmware v13.8.0 provides native ML-DSA, with ML-KEM added in v13.8.3 and SLH-DSA in v13.9.",
+     "url": "https://postquantum.com/post-quantum/payments-quantum-pqc/",
+     "quote": "Firmware v13.8.0 provides native ML-DSA support, with ML-KEM added in v13.8.3 and SLH-DSA in v13.9."
+    },
+    {
+     "text": "CAVP algorithm-level validation was achieved in Sep 2025.",
+     "url": "https://postquantum.com/post-quantum/payments-quantum-pqc/",
+     "quote": "CAVP (algorithm-level) validation was achieved September 2025."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[9].crypto",
+   "date": "2026-12-04",
+   "before": "Transitional PQC shipping now (RFC 8784 PPKs on ASA since 9.18; RFC 9242/9370 hybrid support arriving), with native ML-KEM targeted for FTD 10.5 / ASA 9.25 in late 2026; LMS-signed images and a public trust-centre PQC roadmap.",
+   "after": "ASA has had RFC 8784 post-quantum pre-shared keys since 9.18, and RFC 9242/9370 hybrid key exchange is supported on ASA and coming to FTD 10.5. ML-KEM is targeted for FTD 10.5 and ASA 9.25 in late 2026.",
+   "left_out": "LMS-signed images and a public trust-centre PQC roadmap are left out because no passage supports them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "ASA has had RFC 8784 post-quantum pre-shared keys since 9.18, and RFC 9242/9370 hybrid key exchange is supported on ASA and coming to FTD 10.5.",
+     "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+     "quote": "Several critical RFCs are already supported on ASA and coming to FTD in 10.5: RFC 8784 (Mixing Preshared Keys in IKEv2) allows a post-quantum pre-shared key (PPK) to be mixed into the IKEv2 key derivation, adding quantum-resistant entropy to every session even before native PQC algorithms are deployed. This has been available on ASA since version 9.18. RFC 9242 (Intermediate Exchange in IKEv2) and RFC 9370 (Multiple Key Exchanges in IKEv2) enable hybrid key exchange, where both a classical and a post-quantum key agreement are performed simultaneously."
+    },
+    {
+     "text": "ML-KEM is targeted for FTD 10.5 and ASA 9.25 in late 2026.",
+     "url": "https://blogs.cisco.com/security/preparing-for-post-quantum-cryptography-the-secure-firewall-roadmap",
+     "quote": "FTD 10.5 (and ASA 9.25), targeted for late 2026, introduces ML-KEM, allowing VPN tunnels to gain post-quantum resilience."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[7].crypto",
+   "date": "2026-12-04",
+   "before": "Shipping post-quantum VPN in GA software: RFC 8784 PQ pre-shared keys since PAN-OS 11.1, hybrid multi-KEM IKEv2 (RFC 9242/9370, up to 7 extra KEMs incl. Kyber/ML-KEM) since 11.2, quantum-safe cipher translation for legacy internal apps, and ETSI-014 QKD integration.",
+   "after": "Palo Alto Networks' documentation describes implementing RFC 8784 to create quantum-resistant IKEv2 VPNs. Palo Alto Networks says its solutions to resist quantum attacks are based on open standards.",
+   "left_out": "Sources 1 and 2 have no usable text, so I left out the version-specific dates (PAN-OS 11.2), hybrid multi-KEM IKEv2 (RFC 9242/9370, up to 7 KEMs, Kyber/ML-KEM), cipher translation, ETSI-014 QKD and the GA claim. Source 3 only lists 11.1 as a requirement, so I did not tie features to that version.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Palo Alto Networks' documentation describes implementing RFC 8784 to create quantum-resistant IKEv2 VPNs.",
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-security-concepts",
+     "quote": "The first step is to implement RFC 8784 to create quantum-resistant IKEv2 VPNs as described in this document."
+    },
+    {
+     "text": "Palo Alto Networks says its solutions to resist quantum attacks are based on open standards.",
+     "url": "https://docs.paloaltonetworks.com/network-security/quantum-security/administration/quantum-security-concepts",
+     "quote": "Palo Alto Networks' solutions to resist quantum attacks are based on open standards to enable and ensure interoperability with other equipment that meets the standards."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[11].crypto",
+   "date": "2026-12-04",
+   "before": "Documented quantum-safe IPsec VPN support in Junos (RFC 8784-style PPKs and related mechanisms) per its official VPN user guide.",
+   "after": "Juniper's Junos IPsec VPN guide describes a feature with RFC 8784 compliance to stop attackers eavesdropping and intercepting keys.",
+   "left_out": "I left out 'PPKs and related mechanisms' as a general description. The passage describes the RFC 8784 feature but does not list further mechanisms.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Juniper's Junos IPsec VPN guide describes a feature with RFC 8784 compliance to stop attackers eavesdropping and intercepting keys.",
+     "url": "https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/quantum-safe-ipsec-vpn.html",
+     "quote": "The feature improves the security of the IPsec VPN infrastructure. Enhanced cryptographic strength RFC 8784 compliance provides you with an easy way to prevent attackers from eavesdropping on the connection and intercepting the keys."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[13].crypto",
+   "date": "2026-12-04",
+   "before": "No GA post-quantum cryptography found in its OT product lines; however its majority-owned Quantinuum runs a serious quantum-security business — Quantum Origin randomness, PQC research, and co-founding the Quantum-Safe 360 Alliance with Thales, Keyfactor and IBM Consulting.",
+   "after": "Quantinuum joined Thales, Keyfactor and IBM Consulting to form the QSafe 360 Alliance, focused on crypto-agile security for the quantum era.",
+   "left_out": "No passage mentions Honeywell, its OT products, or its ownership of Quantinuum. The passages also do not say that Quantum Origin is a Quantinuum product or that it runs a serious quantum-security business, so I left these out.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Quantinuum joined Thales, Keyfactor and IBM Consulting to form the QSafe 360 Alliance, focused on crypto-agile security for the quantum era.",
+     "url": "https://www.quantinuum.com/blog/strengthening-the-foundations-of-post-quantum-cryptography",
+     "quote": "That’s why Quantinuum joined with partners Thales, Keyfactor, and IBM Consulting to form the QSafe 360 Alliance , a collaboration focused on helping organizations build crypto-agile security architectures that are ready for the quantum era."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[15].prod",
+   "date": "2026-12-04",
+   "before": "EcoStruxure, Modicon PLCs, grid and building management",
+   "after": "Modicon PLCs. EcoStruxure Control Expert software for Modicon applications.",
+   "left_out": "I left out grid and building management because the building-management source passage is empty and no passage mentions grid products. EcoStruxure is narrowed to EcoStruxure Control Expert, the product the quote names.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Modicon PLCs.",
+     "url": "https://www.se.com/us/en/product-category/3900-plc-pac-and-controllers/",
+     "quote": "Scalable Architecture: From entry-level controllers for simple tasks to powerful CPUs for demanding applications, Modicon PLCs grow with your system requirements."
+    },
+    {
+     "text": "EcoStruxure Control Expert software for Modicon applications.",
+     "url": "https://www.se.com/us/en/product-category/3900-plc-pac-and-controllers/",
+     "quote": "EcoStruxure Control Expert (formerly Unity Pro) is a unique software platform to increase design productivity and performance of your Modicon M340, M580 and M580 Safety, Momentum, Premium, Quantum applications."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[16].prod",
+   "date": "2026-12-04",
+   "before": "Allen-Bradley/Logix controllers, FactoryTalk, CIP/EtherNet-IP ecosystem",
+   "after": "Allen-Bradley PLCs. Logix controllers. EtherNet/IP and CIP.",
+   "left_out": "I left out FactoryTalk because no passage mentions it.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Allen-Bradley PLCs.",
+     "url": "https://softwaretoolbox.com/resources/what-is-rockwell-ab-protocols",
+     "quote": "Rockwell Automation (Allen-Bradley) PLCs and controllers span decades of product generations and nearly as many communication protocols."
+    },
+    {
+     "text": "Logix controllers.",
+     "url": "https://softwaretoolbox.com/resources/what-is-rockwell-ab-protocols",
+     "quote": "It is the primary protocol for all Logix5000 controllers: ControlLogix, CompactLogix, FlexLogix, SoftLogix, and MicroLogix models with built-in Ethernet ports."
+    },
+    {
+     "text": "EtherNet/IP and CIP.",
+     "url": "https://softwaretoolbox.com/resources/what-is-rockwell-ab-protocols",
+     "quote": "EtherNet/IP (Ethernet Industrial Protocol) runs the CIP (Common Industrial Protocol) application layer over standard TCP/UDP and Ethernet infrastructure."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[18].crypto",
+   "date": "2026-12-04",
+   "before": "PQXDH (2023) added hybrid Kyber/ML-KEM to session establishment against harvest-now-decrypt-later; the Sparse Post-Quantum Ratchet (SPQR, 2025) extends quantum resistance to ongoing forward secrecy and post-compromise security — the “Triple Ratchet”.",
+   "after": "In 2023, Signal replaced its X3DH handshake with PQXDH. PQXDH guards new chat sessions against harvest-now-decrypt-later attacks. SPQR (Oct 2025) adds quantum resilience while keeping forward secrecy and post-compromise security.",
+   "left_out": "I left out that PQXDH uses hybrid Kyber/ML-KEM, because no passage names the algorithm. I also left out the Triple Ratchet label, to keep the text no longer than the original.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "In 2023, Signal replaced its X3DH handshake with PQXDH.",
+     "url": "https://pqshield.com/diving-into-signals-new-pq-protocol/",
+     "quote": "In 2023, Signal took a great first step towards amending this threat by replacing the elliptic-curve based X3DH handshake by a protocol denoted PQXDH ."
+    },
+    {
+     "text": "PQXDH guards new chat sessions against harvest-now-decrypt-later attacks.",
+     "url": "https://signal.org/blog/spqr/",
+     "quote": "In a previous blog post , we announced the first step towards advancing quantum resistance for the Signal Protocol: an upgrade called PQXDH that incorporates quantum-resistent cryptographic secrets when chat sessions are established in order to protect against harvest-now-decrypt-later attacks that could allow current chat sessions to become compromised if a sufficiently powerful quantum computer is developed in the future."
+    },
+    {
+     "text": "SPQR (Oct 2025) adds quantum resilience while keeping forward secrecy and post-compromise security.",
+     "url": "https://signal.org/blog/spqr/",
+     "quote": "Signal Protocol and Post-Quantum Ratchets Graeme Connell and Rolfe Schmidt on 02 Oct 2025 We are excited to announce a significant advancement in the security of the Signal Protocol: the introduction of the Sparse Post Quantum Ratchet (SPQR). This new ratchet enhances the Signal Protocol’s resilience against future quantum computing threats while maintaining our existing security guarantees of forward secrecy and post-compromise security."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[19].crypto",
+   "date": "2026-12-04",
+   "before": "RHEL 10 enables ML-KEM key exchange across OpenSSL, GnuTLS, NSS and OpenSSH; RHEL 10.1 puts PQC in the DEFAULT crypto policy and became the first major distribution to sign RPM packages with ML-DSA; OpenShift 4.20+ adds PQC to control-plane TLS. Signature support is staged honestly as Tech Preview while IETF formats settle.",
+   "after": "From RHEL 10.1, the DEFAULT crypto policy prefers hybrid key exchange, such as ML-KEM with classical curves, for TLS and SSH. Core libraries in scope are OpenSSL 3.5+, GnuTLS and NSS. Post-quantum cryptography in RHEL 10.2 is fully supported and uses IETF-defined identifiers and file formats.",
+   "left_out": "I left out ML-DSA RPM signing, the 'first major distribution' claim, OpenShift 4.20+ and the Tech Preview staging, because no passage supports them. The source says RHEL 10.2 post-quantum cryptography is fully supported.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "From RHEL 10.1, the DEFAULT crypto policy prefers hybrid key exchange, such as ML-KEM with classical curves, for TLS and SSH.",
+     "url": "https://access.redhat.com/security/pqc/rhel",
+     "quote": "Starting with RHEL 10.1, the system-wide DEFAULT crypto policy automatically prefers and enforces quantum-resistant parameters using hybrid key exchange (for example, ML-KEM combined with classical curves) for standard TLS and SSH traffic."
+    },
+    {
+     "text": "Core libraries in scope are OpenSSL 3.5+, GnuTLS and NSS.",
+     "url": "https://access.redhat.com/security/pqc/rhel",
+     "quote": "Core cryptographic libraries - OpenSSL 3.5+, GnuTLS, NSS."
+    },
+    {
+     "text": "Post-quantum cryptography in RHEL 10.2 is fully supported and uses IETF-defined identifiers and file formats.",
+     "url": "https://access.redhat.com/articles/7119430",
+     "quote": "The post-quantum cryptography available in RHEL 10.2 is fully supported. The implementations use IETF-defined identifiers and file formats for those algorithms."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[20].crypto",
+   "date": "2026-12-04",
+   "before": "Private CA issues ML-DSA, SLH-DSA and ML-KEM certificates in production today (with honest caveats: CRL supported, OCSP for ML-DSA not yet, pending RFCs); public CertCentral certificates remain classical while browser/CA-forum standards land; PQC Labs offers composite and FN-DSA experimentation.",
+   "after": "DigiCert supports private certificates with ML-DSA, SLH-DSA and ML-KEM, but CertCentral currently doesn't issue public ones with them. ML-DSA and SLH-DSA certificates support CRL checking but not yet OCSP. PQC Labs lets users evaluate Composite ML-KEM and FN-DSA.",
+   "left_out": "Dropped 'in production today', the pending-RFC caveat and the browser/CA-forum timing to keep the text short. The passages do not tie these points to Private CA.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "DigiCert supports private certificates with ML-DSA, SLH-DSA and ML-KEM, but CertCentral currently doesn't issue public ones with them.",
+     "url": "https://docs.digicert.com/en/platform-overview/digicert-solutions-for-post-quantum-computing.html",
+     "quote": "DigiCert supports private certificates with ML-DSA, SLH-DSA, and ML-KEM algorithms, depending on the service. At the current time, CertCentral doesn’t issue public CA certificates with these algorithms."
+    },
+    {
+     "text": "ML-DSA and SLH-DSA certificates support CRL checking but not yet OCSP.",
+     "url": "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
+     "quote": "ML-DSA and SLH-DSA certificates fully support certificate revocation list (CRL) checking. OCSP support. ML-DSA and SLH-DSA certificates do not yet support online certificate status protocol (OCSP) checking."
+    },
+    {
+     "text": "PQC Labs lets users evaluate Composite ML-KEM and FN-DSA.",
+     "url": "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html",
+     "quote": "Go to DigiCert's PQC Labs to research and evaluate other PQC algorithms, such as Composite ML-KEM ( CRYSTALS-Kyber ) and FN-DSA ( Falcon )."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[23].crypto",
+   "date": "2026-12-04",
+   "before": "Vault Enterprise 1.19 added ML-DSA support in the transit secrets engine, with SLH-DSA following and a published staged plan to bring all three NIST algorithms and hybrids into Vault — partly gated on Go-language PQC maturity.",
+   "after": "Vault's transit engine has had experimental ML-DSA and SLH-DSA support since 1.19 in Enterprise and since 1.21 in Community. Vault's PKI engine has no PQC support, and ML-KEM is not implemented anywhere in Vault.",
+   "left_out": "Left out the 'published staged plan' and the Go-language gating. In the source these come from a contributor's proposal and comments on a GitHub issue, not from HashiCorp itself. The source also calls the transit support experimental.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Vault's transit engine has had experimental ML-DSA and SLH-DSA support since 1.19 in Enterprise and since 1.21 in Community.",
+     "url": "https://github.com/hashicorp/vault/issues/27239",
+     "quote": "Transit engine (Enterprise) ML-DSA + SLH-DSA experimental (since 1.19) Transit engine (Community) ML-DSA + SLH-DSA experimental (since 1.21)"
+    },
+    {
+     "text": "Vault's PKI engine has no PQC support, and ML-KEM is not implemented anywhere in Vault.",
+     "url": "https://github.com/hashicorp/vault/issues/27239",
+     "quote": "PKI engine Zero PQC support ML-KEM (Key Encapsulation) Not implemented anywhere"
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[21].crypto",
+   "date": "2026-12-04",
+   "before": "JDK 24 shipped ML-KEM (JEP 496) and ML-DSA (JEP 497) in the standard Java crypto APIs — putting FIPS 203/204 in front of millions of developers — with hybrid TLS 1.3 key exchange following via JEP 527; Database 26ai adds PQC TLS; Oracle’s stated approach is hybrid key establishment across TLS, SSH and IKEv2.",
+   "after": "Java 27 adds post-quantum hybrid key exchange for TLS 1.3 through JEP 527. Oracle Jipher 20 adds support for the ML-KEM and ML-DSA post-quantum algorithms.",
+   "left_out": "Left out JDK 24, JEP 496 and JEP 497, Database 26ai, the 'millions of developers' line and the stated hybrid approach across TLS, SSH and IKEv2. The passage covers only Java 27 and Jipher 20.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Java 27 adds post-quantum hybrid key exchange for TLS 1.3 through JEP 527.",
+     "url": "https://thequantuminsider.com/2026/09/15/oracle-java-27-post-quantum-cryptography-support/",
+     "quote": "Oracle has released Java 27 with new performance, security and developer features, including post-quantum hybrid key exchange for TLS 1.3. JEP 527 adds post-quantum hybrid key exchange, while JEP 538 adds PEM encoding support and JEP 536 adds in-process data redaction for Java Flight Recorder."
+    },
+    {
+     "text": "Oracle Jipher 20 adds support for the ML-KEM and ML-DSA post-quantum algorithms.",
+     "url": "https://thequantuminsider.com/2026/09/15/oracle-java-27-post-quantum-cryptography-support/",
+     "quote": "Jipher 20 adds support for newer JDK releases, ML-KEM and ML-DSA post-quantum algorithms, KDF and HKDF through standard Java APIs, and FFM-based OpenSSL integration from JDK 25 onward."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[24].crypto",
+   "date": "2026-12-04",
+   "before": "SAP Cryptographic Library 8.6 (late 2025) introduces quantum-safe cryptography and a FIPS 140-3 mode to the library that underpins TLS, SNC and SSF across the SAP estate — the key verified signal. Third-party assessments still class the deployed SAP landscape as not yet quantum-safe.",
+   "after": "SAP cannot be given a platform-wide quantum-safety verdict from a product or brand name alone. A post-quantum feature on one boundary does not establish end-to-end coverage.",
+   "left_out": "The SAP Cryptographic Library 8.6 release, its FIPS 140-3 mode and the TLS/SNC/SSF detail are not in any passage, so they are dropped. The passage does not call SAP 'not yet quantum-safe'; it says a platform-wide verdict needs assessment, so the text now says that.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "SAP cannot be given a platform-wide quantum-safety verdict from a product or brand name alone.",
+     "url": "https://qtonicquantum.com/quantum-safe/sap",
+     "quote": "SAP cannot be given a platform-wide quantum-safety verdict from a product or brand name alone."
+    },
+    {
+     "text": "A post-quantum feature on one boundary does not establish end-to-end coverage.",
+     "url": "https://qtonicquantum.com/quantum-safe/sap",
+     "quote": "A post-quantum feature on one boundary does not establish end-to-end coverage."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[26].prod",
+   "date": "2026-12-04",
+   "before": "Grid automation and protection (MicroSCADA, Relion), HVDC, transformers — core UK/EU grid supply chain",
+   "after": "Relion 670 series protection and control relays. Power transformers. HVDC converter transformers.",
+   "left_out": "MicroSCADA and the broader 'grid automation' label are not in any passage. The judgement 'core UK/EU grid supply chain' is the site's own opinion and is not supported.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Relion 670 series protection and control relays.",
+     "url": "https://www.hitachienergy.com/products-and-solutions/substation-automation-protection-and-control/products/protection-and-control/relion-product-family",
+     "quote": "Relion 670 series protection and control relays The 670 series protection and control Intelligent Electronic Devices (IEDs) provide versatile functionality, maximum flexibility, and performance to meet the highest application requirements."
+    },
+    {
+     "text": "Power transformers.",
+     "url": "https://www.hitachienergy.com/us/en/products-and-solutions/transformers/power-transformers",
+     "quote": "Hitachi Energy offers a complete range of power transformers and related components and parts."
+    },
+    {
+     "text": "HVDC converter transformers.",
+     "url": "https://www.hitachienergy.com/us/en/products-and-solutions/transformers/power-transformers",
+     "quote": "Load More Our Offering Generator step-up (GSU) transformers HVDC converter transformers Shell transformers Substation and system intertie transformers Load More Customer Stories Get to know more Find a channel partner Hitachi Energy has a long heritage of strong, enduring and value-creating partnerships."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[28].crypto",
+   "date": "2026-12-04",
+   "before": "EJBCA issues ML-DSA, SLH-DSA and composite/hybrid certificates in production, with PQC keys held in Thales, Utimaco, Entrust and other FIPS HSMs (EJBCA 9.4); SignServer 7.1 signs with ML-DSA/SLH-DSA; Command inventories PQC certificates; Bouncy Castle carries the standardised algorithms across the Java/C# ecosystem.",
+   "after": "EJBCA lists ML-DSA and SLH-DSA as CA signature algorithms. EJBCA 9.4 extends ML-DSA key support to HSMs including Thales Luna 7, Utimaco and Entrust nShield, inside FIPS-validated hardware. Command 25.1 is to inventory PQC certificates. Bouncy Castle keeps adding PQC algorithms as they are standardised.",
+   "left_out": "SignServer 7.1, 'in production' and composite certificates are not in any passage. Command's PQC inventory is described as something it 'will' do, so it is worded as planned. The Java/C# detail is unsupported.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "EJBCA lists ML-DSA and SLH-DSA as CA signature algorithms.",
+     "url": "https://docs.keyfactor.com/ejbca/latest/post-quantum-cryptography-keys-and-signatures",
+     "quote": "Generated Keys and Certificates Signature algorithms suitable for a CA are: ML-DSA, FIPS 204 SLH-DSA, FIPS 205 When generating a CA in EJBCA, multiple keys and certificates can be generated: A CA signing key pair and certificate An encryption key pair, used for encrypting key recovery information An OCSP signer key pair and certificate A SCEP encryption key pair and certificate When using PQC keys, the CA signing key pair will be the PQC key type you select when creating the CA."
+    },
+    {
+     "text": "EJBCA 9.4 extends ML-DSA key support to HSMs including Thales Luna 7, Utimaco and Entrust nShield, inside FIPS-validated hardware.",
+     "url": "https://www.keyfactor.com/blog/whats-new-in-keyfactor-ejbca-9-4-quantum-safe-planet-scale-appliance-ready/",
+     "quote": "EJBCA 9.4 expands support for quantum-safe cryptography with broader ML-DSA key support across the industry’s leading HSMs, including: Thales Luna 7 Utimaco u.trust Anchor Entrust nShield Connect AWS KMS Fortanix DSM Securosys Primus These integrations allow organizations to place PQC keys inside FIPS-validated, hardware-backed environments—critical for long-term confidentiality and compliance."
+    },
+    {
+     "text": "Command 25.1 is to inventory PQC certificates.",
+     "url": "https://www.keyfactor.com/press-releases/keyfactor-expands-post-quantum-security-capabilities-across-its-leading-cryptographic-solutions-portfolio/",
+     "quote": "Keyfactor Command 25.1: Command will enable customers to inventory all PQC certificates, the critical first step in the PQC transition."
+    },
+    {
+     "text": "Bouncy Castle keeps adding PQC algorithms as they are standardised.",
+     "url": "https://www.keyfactor.com/press-releases/keyfactor-expands-post-quantum-security-capabilities-across-its-leading-cryptographic-solutions-portfolio/",
+     "quote": "Bouncy Castle 1.80 Java : As the cryptographic library that serves as the foundation for some of the world’s largest technology platforms, including Keyfactor’s solutions, Bouncy Castle continues to integrate new PQC algorithms as they are standardized, ensuring cryptographic agility."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[31].prod",
+   "date": "2026-12-04",
+   "before": "Zero Trust Exchange (ZIA/ZPA), Client Connector, cloud security proxy",
+   "after": "Zero Trust Exchange, ZIA, Client Connector, Cloud Connector",
+   "left_out": "I left out ZPA and the 'cloud security proxy' label, because no passage names them. I added Cloud Connector, which the source lists, and kept the list shorter than the original.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Zero Trust Exchange,",
+     "url": "https://www.zscaler.com/resources/brochures/post-quantum-cryptography-inspection.pdf",
+     "quote": "The Zscaler Zero Trust Exchange™ platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location."
+    },
+    {
+     "text": "ZIA,",
+     "url": "https://www.zscaler.com/resources/brochures/post-quantum-cryptography-inspection.pdf",
+     "quote": "Post-Quantum Cryptography Inline Inspection with Zscaler Internet Access (ZIA) © 2026 Zscaler, Inc."
+    },
+    {
+     "text": "Client Connector, Cloud Connector",
+     "url": "https://www.zscaler.com/blogs/product-insights/preparing-to-meet-challenges-post-quantum-cryptography-pqc-era",
+     "quote": "We are working currently to ensure that all components of our platform, from Zscaler Client Connector, ZIdentity and Cloud Connector and all our product offerings are PQC-ready."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[31].crypto",
+   "date": "2026-12-04",
+   "before": "ZIA performs inline inspection of hybrid ML-KEM TLS with policy enforcement and re-encryption, and ships a PQC Visibility Report classifying every session as PQC/hybrid/classical — turning its proxy position into a customer crypto-inventory tool; platform-wide PQC-readiness programme published.",
+   "after": "ZIA can inspect PQC traffic in real time and enforce policy before forwarding it. ZIA auto-detects post-quantum key exchange such as ML-KEM. Zscaler has launched reporting on post-quantum ciphers in use. Zscaler says it is working to make all its products PQC-ready.",
+   "left_out": "No passage mentions re-encryption, a report classifying every session, or a report named 'PQC Visibility Report', so I left them out. I also dropped the site's own opinion about turning the proxy into a crypto-inventory tool. The text is shortened to stay within the original's length.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "ZIA can inspect PQC traffic in real time and enforce policy before forwarding it.",
+     "url": "https://www.zscaler.com/resources/brochures/post-quantum-cryptography-inspection.pdf",
+     "quote": "Zscaler Internet Access™ (ZIA™) can now provide real-time inspection of PQC traffic and security policy enforcement before forwarding requests to the destination."
+    },
+    {
+     "text": "ZIA auto-detects post-quantum key exchange such as ML-KEM.",
+     "url": "https://www.zscaler.com/resources/brochures/post-quantum-cryptography-inspection.pdf",
+     "quote": "Auto-detect leading post-quantum KEM groups such ML-KEM and Open Quantum Safe alongside classical elliptic curves."
+    },
+    {
+     "text": "Zscaler has launched reporting on post-quantum ciphers in use.",
+     "url": "https://www.zscaler.com/blogs/product-insights/preparing-to-meet-challenges-post-quantum-cryptography-pqc-era",
+     "quote": "Today, we’re excited to launch interactive reporting that provides visibility into post-quantum ciphers."
+    },
+    {
+     "text": "Zscaler says it is working to make all its products PQC-ready.",
+     "url": "https://www.zscaler.com/blogs/product-insights/preparing-to-meet-challenges-post-quantum-cryptography-pqc-era",
+     "quote": "We are working currently to ensure that all components of our platform, from Zscaler Client Connector, ZIdentity and Cloud Connector and all our product offerings are PQC-ready."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[32].prod",
+   "date": "2026-12-04",
+   "before": "Factory automation (MELSEC PLCs, e-F@ctory), power systems, building and transport systems",
+   "after": "Factory automation, e-F@ctory integrated solution",
+   "left_out": "I left out MELSEC PLCs, power systems, and building and transport systems, because no passage names them as Mitsubishi Electric products.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Factory automation,",
+     "url": "https://sg.mitsubishielectric.com/fa/",
+     "quote": "MITSUBISHI ELECTRIC Factory Automation MITSUBISHI ELECTRIC Factory Automation “Automating the World” - a global approach."
+    },
+    {
+     "text": "e-F@ctory integrated solution",
+     "url": "https://ph.mitsubishielectric.com/en/products-solutions/factory-automation/",
+     "quote": "The integrated solution, e-F@ctory, is based on our consolidated know-how, which has been developed through our own experiences as a user of FA production."
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[33].prod",
+   "date": "2026-12-04",
+   "before": "CENTUM VP DCS, OpreX portfolio, process instrumentation — core process-industry supplier",
+   "after": "CENTUM distributed control system (DCS). OpreX Universal Autonomous Control System.",
+   "left_out": "I left out 'VP', 'process instrumentation' and 'core process-industry supplier' because the passage does not mention them. It names CENTUM as a DCS and lists an OpreX control system.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "CENTUM distributed control system (DCS).",
+     "url": "https://yokogawa.com/solutions/services/oprex/oprex-control/oprex-control-and-safety-system/centum-vp",
+     "quote": "Distributed Control System (DCS) CENTUM"
+    },
+    {
+     "text": "OpreX Universal Autonomous Control System.",
+     "url": "https://yokogawa.com/solutions/services/oprex/oprex-control/oprex-control-and-safety-system/centum-vp",
+     "quote": "OpreX Universal Autonomous Control System"
+    }
+   ]
+  },
+  {
+   "id": "vendors.json:[39].crypto",
+   "date": "2026-12-04",
+   "before": "Shipped the world’s first single-die mobile secure chip with a dedicated hardware PQC accelerator (ML-KEM and ML-DSA, with side-channel and fault-injection protections); EUCC and EMVCo certification with production from July 2026; certified PQC software libraries already in its STM32 line.",
+   "after": "ST's single-die mobile chip has a PQC hardware accelerator. ST's accelerator supports ML-KEM and ML-DSA and helps protect against side-channel and fault-injection attacks. EUCC and EMVCo certifications target July 2026. Chip production is targeted for July 2026.",
+   "left_out": "I dropped 'world's first' and 'shipped' because the passages only give a product name and say production is targeted. I also dropped the STM32 libraries to stay within the original's length, and avoided naming the chip so no figure is missing from a quote.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "ST's single-die mobile chip has a PQC hardware accelerator.",
+     "url": "https://newsroom.st.com/media-center/press-item.html/p4784.html",
+     "quote": "ST54M brings to the market a single-die device featuring an innovative hardware accelerator for post-quantum cryptography (PQC), combined with NFC, secure element and eSIM functionality, delivering a powerful future-ready solution for secure mobile connectivity and services."
+    },
+    {
+     "text": "ST's accelerator supports ML-KEM and ML-DSA and helps protect against side-channel and fault-injection attacks.",
+     "url": "https://thequantuminsider.com/2026/06/24/stmicroelectronics-unveils-worlds-first-st54m-secure-mobile-chip-with-post-quantum-cryptography-for-next-generation-connected-services/",
+     "quote": "A key feature is its hardware accelerator for post-quantum cryptography algorithms, including ML-KEM and ML-DSA, supporting the transition from hybrid cryptographic approaches toward full post-quantum deployment. The hardware engine is designed to address emerging PQC requirements while helping protect against side-channel and fault-injection attacks and is the latest result from ST’s long-term commitment that also includes certified software libraries NesLib-PQML and X-CUBE-PQC in STM32 microcontrollers."
+    },
+    {
+     "text": "EUCC and EMVCo certifications target July 2026.",
+     "url": "https://newsroom.st.com/media-center/press-item.html/p4784.html",
+     "quote": "Common Criteria 2022 EUCC and EMVCo certifications target July 2026"
+    },
+    {
+     "text": "Chip production is targeted for July 2026.",
+     "url": "https://thequantuminsider.com/2026/06/24/stmicroelectronics-unveils-worlds-first-st54m-secure-mobile-chip-with-post-quantum-cryptography-for-next-generation-connected-services/",
+     "quote": "ST54M supports PQC algorithms including ML-KEM and ML-DSA, with sampling available now and production targeted for July 2026."
+    }
+   ]
+  },
+  {
+   "id": "orgs.json:[4].what",
+   "date": "2026-12-04",
+   "before": "Co-founded the GSMA Post-Quantum Telco Network Taskforce (now 50+ companies); proved a quantum-safe VPN on adapted standard smartphones with SandboxAQ; 2025 PoC applying PQC to Vodafone Secure Net with IBM.",
+   "after": "Initial member of the GSMA Post-Quantum Telco Network Taskforce. Tested a quantum-safe VPN on adapted smartphones with SandboxAQ. 2025 PQC proof of concept on Vodafone Secure Net with IBM.",
+   "left_out": "I left out 'now 50+ companies' because no passage gives that figure. I changed 'co-founded' to 'initial member' and 'proved' to 'tested' to match the sources' wording.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Initial member of the GSMA Post-Quantum Telco Network Taskforce.",
+     "url": "https://www.vodafone.com/news/technology/post-quantum-telco-network-taskforce",
+     "quote": "The GSMA today announced the formation of the GSMA Post-Quantum Telco Network Taskforce, with IBM and Vodafone as initial members, to help define policy, regulation and operator business processes for the enhanced protection of telecommunications in a future of advanced quantum computing."
+    },
+    {
+     "text": "Tested a quantum-safe VPN on adapted smartphones with SandboxAQ.",
+     "url": "https://www.vodafone.com/news/technology/vodafone-tests-quantum-safe-business-network-upgraded-smartphones",
+     "quote": "Among a raft of initiatives designed to anticipate and safeguard against future threats, Vodafone joined forces with SandboxAQ (a spin-off from Alphabet) to conduct a proof-of-concept test for a quantum safe Virtual Private Network (VPN) – a type of network used by millions of workers to securely access company systems via their devices. The test was conducted using standard smartphones, connected to the VPN, that had been specifically adapted by Vodafone/SandboxAQ using cryptography algorithms from The National Institute of Standards and Technology (NIST)."
+    },
+    {
+     "text": "2025 PQC proof of concept on Vodafone Secure Net with IBM.",
+     "url": "https://thequantuminsider.com/2025/03/03/vodafone-and-ibm-partner-to-implement-post-quantum-security-in-mobile-networks/",
+     "quote": "March 3, 2025 Industry News Insider Brief: Vodafone and IBM are collaborating to integrate IBM Quantum Safe technology into Vodafone Secure Net, protecting users from future quantum security threats while browsing on their smartphones. The proof of concept, showcased at MWC25, implements post-quantum cryptography standards to enhance Vodafone’s existing encryption methods, with support from Akamai Technologies."
+    }
+   ]
+  },
+  {
+   "id": "orgs.json:[5].what",
+   "date": "2026-12-04",
+   "before": "Rolled out a QKD-based secure VPN service for enterprise customers — quantum-secured links as a commercial product, with ID Quantique quantum RNG in handsets.",
+   "after": "Launched the Galaxy Quantum 5 smartphone with ID Quantique. The Galaxy Quantum 5 has a QRNG chipset co-developed by ID Quantique.",
+   "left_out": "I left out the QKD-based secure VPN service for enterprise customers because no passage mentions it. Only the Galaxy Quantum 5 phone and its ID Quantique QRNG chip are supported.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Launched the Galaxy Quantum 5 smartphone with ID Quantique.",
+     "url": "https://thequantuminsider.com/2024/09/02/sk-telecom-partners-with-id-quantique-for-samsung-galaxy-quantum-5/",
+     "quote": "ID Quantique (IDQ), a global leader in quantum-safe security solutions, and SK Telecom have launched the Galaxy Quantum 5, according to a news release . This fifth-generation Samsung smartphone reportedly integrates quantum technology with Samsung Knox, Samsung’s robust security platform, offering users enhanced protection for their digital lives."
+    },
+    {
+     "text": "The Galaxy Quantum 5 has a QRNG chipset co-developed by ID Quantique.",
+     "url": "https://thequantuminsider.com/2024/09/02/sk-telecom-partners-with-id-quantique-for-samsung-galaxy-quantum-5/",
+     "quote": "At the heart of the Galaxy Quantum 5’s security capabilities is the world’s smallest Quantum Random Number Generator (QRNG) chipset, co-developed by ID Quantique, according to the release."
+    }
+   ]
+  },
+  {
+   "id": "orgs.json:[8].what",
+   "date": "2026-12-04",
+   "before": "The NSA’s CNSA 2.0 suite mandates exclusively quantum-resistant algorithms across national security systems by 2035, with software/firmware signing transitioning first.",
+   "after": "Under CNSA 2.0, new US national security system acquisitions must support its algorithms from 1 Jan 2027, unless an exception is explicitly noted.",
+   "left_out": "I left out the 2035 date for using only quantum-resistant algorithms and the claim that software and firmware signing moves first, because the passages do not state either. I kept the exception qualifier the earlier attempt dropped.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Under CNSA 2.0, new US national security system acquisitions must support its algorithms from 1 Jan 2027, unless an exception is explicitly noted.",
+     "url": "https://postquantum.com/security-pqc/nsa-cnsa-2-0-faq-v2-1-update/",
+     "quote": "January 1, 2027: the procurement gate. All new acquisitions for NSS must support CNSA 2.0 algorithms, unless an exception is explicitly noted."
+    }
+   ]
+  },
+  {
+   "id": "orgs.json:[10].what",
+   "date": "2026-12-04",
+   "before": "No major hospital group or health system worldwide was found to have announced a quantum-readiness programme in this analysis. The NHS is named a priority estate in NCSC guidance — direction is coming from regulators, not providers.",
+   "after": "A summary of NCSC guidance says long data retention leaves healthcare and government open to harvest-now, decrypt-later attacks. Medical records must move to quantum-safe protocols.",
+   "left_out": "I left out the finding that no hospital group has announced a quantum-readiness programme, the naming of the NHS as a priority estate, and the view that direction comes from regulators. The passage, a third-party summary of NCSC guidance, supports none of these.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A summary of NCSC guidance says long data retention leaves healthcare and government open to harvest-now, decrypt-later attacks.",
+     "url": "https://www.venarisecurity.com/post-quantum-cryptography-guide/ncsc-guidance/",
+     "quote": "Healthcare and Government: Managing Long-Term Data Risks Long data retention cycles make these sectors particularly vulnerable to “harvest now, decrypt later” attacks – a key quantum threat identified in NCSC PQC guidance ."
+    },
+    {
+     "text": "Medical records must move to quantum-safe protocols.",
+     "url": "https://www.venarisecurity.com/post-quantum-cryptography-guide/ncsc-guidance/",
+     "quote": "Secure storage of medical records, census data, and citizen identifiers must transition to quantum-safe protocols."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[1].method",
+   "date": "2026-12-04",
+   "before": "Implanted a backdoor in Orion updates, then stole ADFS token-signing certificates to forge SAML tokens (“Golden SAML”), accessing cloud mail while bypassing MFA.",
+   "after": "Used SUNBURST and a tool extracting ADFS token-signing certificates to forge SAML tokens. Golden SAML bypassed authentication in cloud environments.",
+   "left_out": "Left out the backdoor in Orion updates, cloud mail access and MFA specifically, because the passage does not describe them for this method.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Used SUNBURST and a tool extracting ADFS token-signing certificates to forge SAML tokens.",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc2452-merged-into-apt29",
+     "quote": "For compromises during that timeframe that featured custom tools, APT29 used custom malware families including SUNBURST, BEACON droppers RAINDROP and TEARDROP, a credential theft tool called MAMADOGS, and CRIMSONBOX; a .NET tool that extracts the token signing certificate from an ADFS configuration, assisting the group in forging SAML tokens."
+    },
+    {
+     "text": "Golden SAML bypassed authentication in cloud environments.",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc2452-merged-into-apt29",
+     "quote": "We also observed the group evolve from using Golden Tickets to access sensitive data from on-premises systems to Golden SAML (Security Assertion Markup Language) for victim environments that used cloud hosted resources. Both techniques allow attackers to bypass authentication requirements and access the victim environment with any privileges and as any user, even after a domain-wide password reset of user accounts."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[2].method",
+   "date": "2026-12-04",
+   "before": "Exploited CVE-2023-4966 to steal NetScaler session tokens, bypass MFA, then deploy ransomware and exfiltrate data.",
+   "after": "Exploited CVE-2023-4966 in NetScaler to bypass MFA and hijack user sessions.",
+   "left_out": "Left out deploying ransomware and exfiltrating data, because the passage does not state these steps directly.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Exploited CVE-2023-4966 in NetScaler to bypass MFA and hijack user sessions.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a",
+     "quote": "CVE-2023-4966 is a software vulnerability found in Citrix NetScaler ADC and NetScaler Gateway appliances with exploitation activity identified as early as August 2023. This vulnerability provides threat actors, including LockBit 3.0 ransomware affiliates, the capability to bypass MFA [ T1556.006 ] and hijack legitimate user sessions [ T1563 ]."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[3].method",
+   "date": "2026-12-04",
+   "before": "Exploited the Netlogon AES-CFB8 zero-IV flaw (CVE-2020-1472) to reset domain-controller passwords and seize Active Directory, then spread ransomware.",
+   "after": "Forged Netlogon authentication to set the domain controller's password to a known value. The attacker could then take over the domain controller.",
+   "left_out": "Left out the AES-CFB8 zero-IV detail, the CVE number and the spread of ransomware, because the quoted passages do not support them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Forged Netlogon authentication to set the domain controller's password to a known value.",
+     "url": "https://www.secura.com/blog/zero-logon",
+     "quote": "By forging an authentication token for specific Netlogon functionality, he was able to call a function to set the computer password of the Domain Controller to a known value."
+    },
+    {
+     "text": "The attacker could then take over the domain controller.",
+     "url": "https://www.secura.com/blog/zero-logon",
+     "quote": "After that, the attacker can use this new password to take control over the domain controller and steal credentials of a domain admin."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[4].method",
+   "date": "2026-12-04",
+   "before": "Breached Nvidia, stole two code-signing certificates and leaked them; attackers then signed malware (Cobalt Strike, Mimikatz, RATs) that Windows would trust — expired certs still load as drivers.",
+   "after": "Two Nvidia code-signing certificates were stolen and leaked. The certificates signed Cobalt Strike, Mimikatz and RATs. Windows still loads drivers signed with the expired certificates.",
+   "left_out": "I cut the wording to fit the length limit and dropped 'breached Nvidia' as the actor's own action, since the passage's focus is the stolen and leaked certificates.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Two Nvidia code-signing certificates were stolen and leaked.",
+     "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/",
+     "quote": "The leak includes two stolen code-signing certificates used by NVIDIA developers to sign their drivers and executables."
+    },
+    {
+     "text": "The certificates signed Cobalt Strike, Mimikatz and RATs.",
+     "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/",
+     "quote": "According to samples uploaded to the VirusTotal malware scanning service, the stolen certificates were used to sign various malware and hacking tools, such as Cobalt Strike beacons, Mimikatz, backdoors, and remote access trojans."
+    },
+    {
+     "text": "Windows still loads drivers signed with the expired certificates.",
+     "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/",
+     "quote": "While both stolen NVIDIA certificates are expired, Windows will still allow a driver signed with the certificates to be loaded in the operating system."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[6].method",
+   "date": "2026-12-04",
+   "before": "Long-term persistence in backbone and edge routers at AT&T, Verizon, Lumen and providers worldwide — traffic mirroring, embedded packet capture, exfiltration over GRE/IPsec tunnels, and access to lawful-intercept systems",
+   "after": "Actors modify backbone and edge routers for long-term access. Compromised devices get traffic mirroring and GRE/IPsec tunnels. Embedded packet capture collects authentication traffic.",
+   "left_out": "I left out AT&T, Verizon, Lumen and access to lawful-intercept systems because the advisory passage names neither. I also shortened the text to fit the length limit.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Actors modify backbone and edge routers for long-term access.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+     "quote": "While these actors focus on large backbone routers of major telecommunications providers, as well as provider edge (PE) and customer edge (CE) routers, they also leverage compromised devices and trusted connections to pivot into other networks. These actors often modify routers to maintain persistent, long-term access to networks."
+    },
+    {
+     "text": "Compromised devices get traffic mirroring and GRE/IPsec tunnels.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+     "quote": "In some instances, the actors modify routing and enable traffic mirroring (switch port analyzer (SPAN)/remote SPAN (RSPAN)/encapsulated remote SPAN (ERSPAN) where available) on compromised network devices and configure Generic Routing Encapsulation (GRE)/IPsec tunnels and static routes to achieve the same goal [ T1095 ]."
+    },
+    {
+     "text": "Embedded packet capture collects authentication traffic.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+     "quote": "Leveraging native PCAP functionalities (e.g., Cisco’s Embedded Packet Capture) on routers to collect RADIUS or TACACS+ authentication traffic, which may contain credentials transmitted in cleartext or weakly protected forms."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[7].method",
+   "date": "2026-12-04",
+   "before": "Self-propagating worm using the leaked EternalBlue SMBv1 exploit; encrypted files on ~300,000 systems across 150+ countries within days",
+   "after": "In May 2017, WannaCry 2.0 ransomware infected hundreds of thousands of computers in over 150 countries.",
+   "left_out": "I left out the self-propagating worm, EternalBlue, SMBv1, the ~300,000 figure and 'within days' because the CISA passage mentions none of them. It says only 'hundreds of thousands of computers' in May 2017.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "In May 2017, WannaCry 2.0 ransomware infected hundreds of thousands of computers in over 150 countries.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-106a",
+     "quote": "In May 2017, WannaCry 2.0 ransomware infected hundreds of thousands of computers in hospitals, schools, businesses, and homes in over 150 countries."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[8].method",
+   "date": "2026-12-04",
+   "before": "Delivered through a poisoned update of Ukraine’s M.E.Doc accounting software, then spread via EternalBlue and Mimikatz credential theft; encrypted the master boot record and file tables with no recovery path — the ransom demand was cover",
+   "after": "Spread via Mimikatz credential theft and EternalBlue. Encrypted the master boot record and master file table. Behaved more like destructive malware than ransomware; paying may not restore files.",
+   "left_out": "The M.E.Doc update delivery route is not in either passage, so it was dropped. The 'no recovery path' and 'ransom was cover' wording was softened to what CISA says: files may not be recoverable, and the malware behaved like destructive malware.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Spread via Mimikatz credential theft and EternalBlue.",
+     "url": "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware",
+     "quote": "The first and—in most cases—most effective method, uses a modified version of the Mimikatz tool to steal the user’s Windows credentials. The cyber threat actor can then use the stolen credentials, along with the native Windows Management Instrumentation Command Line (WMIC) tool or the Microsoft SysInternals utility, psexec.exe, to access other systems on the network. Another method for propagation uses the EternalBlue exploit tool to target unpatched systems running a vulnerable version of SMBv1."
+    },
+    {
+     "text": "Encrypted the master boot record and master file table.",
+     "url": "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware",
+     "quote": "NotPetya modifies the master boot record (MBR) to enable encryption of the master file table (MFT) and the original MBR, and then reboots the system."
+    },
+    {
+     "text": "Behaved more like destructive malware than ransomware; paying may not restore files.",
+     "url": "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware",
+     "quote": "However, there is no evidence of a relationship between the encryption key and the victim’s ID, which means it may not be possible for the attacker to decrypt the victim’s files even if the ransom is paid. It behaves more like destructive malware rather than ransomware."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[10].method",
+   "date": "2026-12-04",
+   "before": "Compromised credentials on a Citrix remote-access portal with no multi-factor authentication; nine days of lateral movement, ~6TB exfiltrated, then encryption of the platform that touches one in three US patient records",
+   "after": "Entry via a Citrix remote-access portal without multi-factor authentication. Nine days inside, an estimated 4 to 6 terabytes stolen, then ransomware. Change Healthcare touches one in every three patient records.",
+   "left_out": "'Compromised credentials' was dropped because the cited passages do not say how the portal was entered. '~6TB' was replaced by the source's estimate of 4 to 6 terabytes, and 'US' was dropped from the patient-records point.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Entry via a Citrix remote-access portal without multi-factor authentication.",
+     "url": "https://www.security.org/identity-theft/breach/unitedhealthcare/",
+     "quote": "On February 12, 2024, attackers affiliated with the ALPHV/BlackCat ransomware group gained access to Change Healthcare’s systems through a Citrix remote access portal that lacked multi-factor authentication."
+    },
+    {
+     "text": "Nine days inside, an estimated 4 to 6 terabytes stolen, then ransomware.",
+     "url": "https://www.security.org/identity-theft/breach/unitedhealthcare/",
+     "quote": "The attackers spent nine days moving through the network before deploying ransomware on February 21, 2024, the day the Change Healthcare data breach was detected. That’s also when Change Healthcare started shutting down systems. During that window – February 17 and February 20 – the attackers exfiltrated an estimated 4 to 6 terabytes of data before the encryption began."
+    },
+    {
+     "text": "Change Healthcare touches one in every three patient records.",
+     "url": "https://www.security.org/identity-theft/breach/unitedhealthcare/",
+     "quote": "Change Healthcare is the largest healthcare payment clearinghouse in the United States, processing approximately 15 billion transactions per year and touching one in every three patient records."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[12].method",
+   "date": "2026-12-04",
+   "before": "Network intrusion using previously leaked credentials, ~5TB exfiltrated over months, then encryption disrupting processing plants in the US, Canada and Australia",
+   "after": "Entry with credentials leaked in a previous attack; 5 TB extracted over three months. Ransomware then disrupted several JBS plants.",
+   "left_out": "Left out the named countries (US, Canada and Australia), which the source does not give; it says only 'around the world'.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Entry with credentials leaked in a previous attack; 5 TB extracted over three months.",
+     "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
+     "quote": "The attack infiltrated the company's network with credentials leaked from a previous attack ( 5 TB of data was extracted over three months)."
+    },
+    {
+     "text": "Ransomware then disrupted several JBS plants.",
+     "url": "https://fluidattacks.com/blog/10-biggest-ransomware-attacks",
+     "quote": "Then, REvil deployed ransomware that encrypted data and disrupted production at several of JBS meat processing facilities around the world."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[13].method",
+   "date": "2026-12-04",
+   "before": "Compromise of the Finance Ministry spreading across ~27 government institutions; $20m demanded, with Conti calling for the government’s overthrow",
+   "after": "The Costa Rican government confirmed a Conti ransomware attack demanding $20 million. Conti first asked for $10 million, later raising it to $20 million.",
+   "left_out": "Left out the Finance Ministry, the spread across about 27 institutions and Conti's call for the government's overthrow, as the source does not mention them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "The Costa Rican government confirmed a Conti ransomware attack demanding $20 million.",
+     "url": "https://www.getastra.com/blog/security-audit/ransomware-attack-statistics/",
+     "quote": "The government of Costa Rica confirmed that a ransomware attack by Conti had taken place on April 17th 2022 demanding a ransom of $20 million."
+    },
+    {
+     "text": "Conti first asked for $10 million, later raising it to $20 million.",
+     "url": "https://www.getastra.com/blog/security-audit/ransomware-attack-statistics/",
+     "quote": "Ransomware group Conti took responsibility for the first attack, asking the government to pay the ransom of $10 million and later increasing it to $20 million."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[14].method",
+   "date": "2026-12-04",
+   "before": "Zero-day SQL injection (CVE-2023-34362) in Progress MOVEit Transfer, exploited across thousands of instances simultaneously — pure data theft with no encryption, the template Cl0p has repeated against GoAnywhere, Cleo and Oracle EBS",
+   "after": "CL0P exploited a zero-day SQL injection (CVE-2023-34362) in Progress MOVEit Transfer to install the LEMURLOOT web shell and steal data. CL0P had earlier used a zero-day, CVE-2023-0669, against the GoAnywhere MFT platform in late Jan 2023.",
+   "left_out": "Left out 'thousands of instances simultaneously', 'no encryption' and the Cleo and Oracle EBS campaigns, which the source does not support.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "CL0P exploited a zero-day SQL injection (CVE-2023-34362) in Progress MOVEit Transfer to install the LEMURLOOT web shell and steal data.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+     "quote": "According to open source information, beginning on May 27, 2023, CL0P Ransomware Gang, also known as TA505, began exploiting a previously unknown SQL injection vulnerability ( CVE-2023-34362 ) in Progress Software's managed file transfer (MFT) solution known as MOVEit Transfer. Internet-facing MOVEit Transfer web applications were infected with a web shell named LEMURLOOT, which was then used to steal data from underlying MOVEit Transfer databases."
+    },
+    {
+     "text": "CL0P had earlier used a zero-day, CVE-2023-0669, against the GoAnywhere MFT platform in late Jan 2023.",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+     "quote": "In late January 2023, the CL0P ransomware group launched a campaign using a zero-day vulnerability, now catalogued as CVE-2023-0669 , to target the GoAnywhere MFT platform."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[16].method",
+   "date": "2026-12-04",
+   "before": "Social engineering of an outsourced IT support vendor; loyalty-programme database (with driving-licence and social-security numbers) exfiltrated",
+   "after": "Social engineering of an outsourced IT support vendor. Loyalty database copied, with licence and/or social security numbers.",
+   "left_out": "The original's wording was kept close to the filing and shortened so the text is no longer than the original.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Social engineering of an outsourced IT support vendor.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1590895/000119312523235015/d537840d8k.htm",
+     "quote": "Caesars Entertainment, Inc. (the “Company,” “we,” or “our”) recently identified suspicious activity in its information technology network resulting from a social engineering attack on an outsourced IT support vendor used by the Company."
+    },
+    {
+     "text": "Loyalty database copied, with licence and/or social security numbers.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1590895/000119312523235015/d537840d8k.htm",
+     "quote": "As a result of our investigation, on September 7, 2023, we determined that the unauthorized actor acquired a copy of, among other data, our loyalty program database, which includes driver’s license numbers and/or social security numbers for a significant number of members in the database."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[18].impact",
+   "date": "2026-12-04",
+   "before": "Sales, financing and parts systems down ~ two weeks; ~$25m ransom reportedly paid and dealer losses estimated beyond $1bn — vendor-concentration risk made vivid",
+   "after": "Dealer platform shut down; dealerships switched to pen and paper. Sources said CDK was negotiating a decryptor with the gang.",
+   "left_out": "The two-week outage, the ~$25m ransom, the $1bn dealer losses and the vendor-concentration judgement are not in the source, so they were left out.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Dealer platform shut down; dealerships switched to pen and paper.",
+     "url": "https://www.bleepingcomputer.com/news/security/cdk-global-outage-caused-by-blacksuit-ransomware-attack/",
+     "quote": "As the platform is now shut down, car dealerships have had to switch to pen and paper to conduct their operations, with BleepingComputer told by car buyers that they could not purchase a car due to the outage or receive service for existing cars."
+    },
+    {
+     "text": "Sources said CDK was negotiating a decryptor with the gang.",
+     "url": "https://www.bleepingcomputer.com/news/security/cdk-global-outage-caused-by-blacksuit-ransomware-attack/",
+     "quote": "The same sources, who provided information on condition of anonymity, told BleepingComputer that CDK is currently negotiating with the ransomware gang to receive a decryptor and not leak stolen data."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[20].method",
+   "date": "2026-12-04",
+   "before": "Help-desk impersonation at an outsourced IT provider; encryption plus customer-data theft; contactless payment, click-and-collect and online ordering all failed",
+   "after": "Attack linked to Scattered Spider and DragonForce ransomware. Customer data was stolen. Contactless payments and Click and Collect disrupted; online orders paused.",
+   "left_out": "Help-desk impersonation at an outsourced IT provider is not in the source, so it was left out; encryption is shown only as experts linking DragonForce ransomware.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Attack linked to Scattered Spider and DragonForce ransomware.",
+     "url": "https://www.cm-alliance.com/marks-spencer-cyber-attack-timeline",
+     "quote": "Our timeline tracks the attack, which experts linked to Scattered Spider and DragonForce ransomware, along with its impact on customers and the company's value."
+    },
+    {
+     "text": "Customer data was stolen.",
+     "url": "https://www.cm-alliance.com/marks-spencer-cyber-attack-timeline",
+     "quote": "Online orders were paused from 25 April, customer data theft was confirmed on 13 May, and M&S said online disruption would continue into July 2025 as it restored services."
+    },
+    {
+     "text": "Contactless payments and Click and Collect disrupted; online orders paused.",
+     "url": "https://www.cm-alliance.com/marks-spencer-cyber-attack-timeline",
+     "quote": "What happened Contactless payments and Click and Collect were disrupted and all online orders were paused"
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[19].method",
+   "date": "2026-12-04",
+   "before": "Encryption of the pathology provider serving Guy’s, St Thomas’ and King’s College trusts — blood testing, matching and transfusion IT failed",
+   "after": "A ransomware attack encrypted the IT systems of Synnovis, a pathology and laboratory services provider to the NHS, disrupting blood transfusions and tests.",
+   "left_out": "I left out the names of the trusts served and the detail about blood matching, because the passage does not mention them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A ransomware attack encrypted the IT systems of Synnovis, a pathology and laboratory services provider to the NHS, disrupting blood transfusions and tests.",
+     "url": "https://www.techtarget.com/searchsecurity/tip/The-biggest-ransomware-attacks-in-history",
+     "quote": "Synnovis, a pathology and laboratory services provider to the U.K.'s National Health Service (NHS), fell victim to a ransomware attack launched by the cybercriminal group Qilin. The attack encrypted Synnovis' IT systems, creating significant disruptions to patient healthcare -- namely, cancelled and postponed procedures, blood transfusions, tests and outpatient appointments."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[21].impact",
+   "date": "2026-12-04",
+   "before": "Food availability problems across stores for weeks, particularly in remote communities; combined with M&S it forms the CMC’s Category 2 systemic retail event",
+   "after": "Service disruption hit remote and rural areas where Co-op is the sole provider. The CMC rated the M&S and Co-op disruption a Category 2 systemic event.",
+   "left_out": "I left out 'food availability problems across stores for weeks', because the passage does not say how long the problems lasted or describe them that way.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Service disruption hit remote and rural areas where Co-op is the sole provider.",
+     "url": "https://cybermonitoringcentre.com/2025/06/20/cyber-monitoring-centre-statement-on-ransomware-incidents-in-the-retail-sector-june-2025/",
+     "quote": "In remote and rural areas (e.g. the Highlands and Islands in Scotland), Co-op acts as a sole provider. Service disruption in these regions illustrates the broader societal impact cyber events can trigger through concentrated retail supply chains."
+    },
+    {
+     "text": "The CMC rated the M&S and Co-op disruption a Category 2 systemic event.",
+     "url": "https://cybermonitoringcentre.com/2025/06/20/cyber-monitoring-centre-statement-on-ransomware-incidents-in-the-retail-sector-june-2025/",
+     "quote": "The Cyber Monitoring Centre (CMC), in its first live public assessment of the financial impact on the UK of a cyber incident, categorises the disruption of retailers M&S and Co-op as a Category 2 systemic event."
+    }
+   ]
+  },
+  {
+   "id": "attacks.json:[22].method",
+   "date": "2026-12-04",
+   "before": "Intrusion forcing a five-week shutdown of production across the UK, Slovakia, India and Brazil from 1 September 2025; screenshots of internal SAP systems published",
+   "after": "A cyber attack on 1 Sep crippled JLR's IT and shut down its production lines across the globe. Screenshots of what looked like JLR's internal systems were posted on Telegram.",
+   "left_out": "I left out the five-week length, because the sources only say the disruption might last into October. I dropped the list of countries to keep within length, and dropped 'SAP' because the screenshots are not said to be of SAP systems.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A cyber attack on 1 Sep crippled JLR's IT and shut down its production lines across the globe.",
+     "url": "https://www.hotcars.com/jlr-cyber-attack-production-stopped/",
+     "quote": "As per a report from Autocar , the automaker shut down production lines across the globe after a cyber attack on September 1 crippled its IT infrastructure."
+    },
+    {
+     "text": "Screenshots of what looked like JLR's internal systems were posted on Telegram.",
+     "url": "https://www.hotcars.com/jlr-cyber-attack-production-stopped/",
+     "quote": "Screenshots of what looked like the company’s internal systems were even posted on Telegram."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[0].desc",
+   "date": "2026-12-04",
+   "before": "A missing bounds check in OpenSSL’s TLS heartbeat let attackers read up to 64KB of server memory per request — leaking private keys, session cookies and credentials. Foundational, and still occasionally found unpatched.",
+   "after": "A bug in OpenSSL's TLS heartbeat extension leaks memory contents from the server. Each heartbeat leaks up to 64 kilobytes, and attackers can keep asking for more. Secret keys, user names and passwords can be exposed.",
+   "left_out": "I left out session cookies and the 'foundational, still occasionally found unpatched' judgement because the passage does not support them in this form. I also shortened the text to fit the original's length.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A bug in OpenSSL's TLS heartbeat extension leaks memory contents from the server.",
+     "url": "https://heartbleed.com",
+     "quote": "Bug is in the OpenSSL's implementation of the TLS/DTLS ( transport layer security protocols ) heartbeat extension (RFC6520). When it is exploited it leads to the leak of memory contents from the server to the client and from the client to the server."
+    },
+    {
+     "text": "Each heartbeat leaks up to 64 kilobytes, and attackers can keep asking for more.",
+     "url": "https://heartbleed.com",
+     "quote": "There is no total of 64 kilobytes limitation to the attack, that limit applies only to a single heartbeat. Attacker can either keep reconnecting or during an active TLS connection keep requesting arbitrary number of 64 kilobyte chunks of memory content until enough secrets are revealed."
+    },
+    {
+     "text": "Secret keys, user names and passwords can be exposed.",
+     "url": "https://heartbleed.com",
+     "quote": "This compromises the secret keys used to identify the service providers and to encrypt the traffic, the names and passwords of the users and the actual content."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[3].desc",
+   "date": "2026-12-04",
+   "before": "Netlogon used AES-CFB8 with a fixed all-zero IV, so ~1 in 256 attempts yielded all-zero ciphertext — letting an unauthenticated attacker on the network reset the domain-controller password and seize the whole Active Directory domain in seconds.",
+   "after": "A flaw in Netlogon's cryptographic authentication lets attackers impersonate any computer, including the domain controller. Attackers can set the domain controller's password to a known value and take control of the domain controller.",
+   "left_out": "I left out the AES-CFB8, all-zero IV and 1-in-256 details and 'in seconds' because the passage does not give them. I also kept the text shorter than the original.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "A flaw in Netlogon's cryptographic authentication lets attackers impersonate any computer, including the domain controller.",
+     "url": "https://www.secura.com/blog/zero-logon",
+     "quote": "The vulnerability stems from a flaw in a cryptographic authentication scheme used by the Netlogon Remote Protocol, which among other things can be used to update computer passwords. This flaw allows attackers to impersonate any computer, including the domain controller itself, and execute remote procedure calls on their behalf."
+    },
+    {
+     "text": "Attackers can set the domain controller's password to a known value and take control of the domain controller.",
+     "url": "https://www.secura.com/blog/zero-logon",
+     "quote": "By forging an authentication token for specific Netlogon functionality, he was able to call a function to set the computer password of the Domain Controller to a known value. After that, the attacker can use this new password to take control over the domain controller and steal credentials of a domain admin."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[8].affects",
+   "date": "2026-12-04",
+   "before": "DNSSEC validating resolvers (BIND, Unbound, PowerDNS…)",
+   "after": "DNSSEC-validating resolvers (BIND, Unbound, others)",
+   "left_out": "I left out PowerDNS, because the passage does not name it.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "DNSSEC-validating resolvers (BIND, Unbound, others)",
+     "url": "https://www.huntress.com/threat-library/vulnerabilities/cve-2023-50387",
+     "quote": "CVE-2023-50387, known as KeyTrap, is a Denial-of-Service (DoS) vulnerability discovered within DNSSEC-validating DNS resolvers, including BIND, Unbound, and other recursive resolver implementations."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[14].desc",
+   "date": "2026-12-04",
+   "before": "A cross-protocol Bleichenbacher attack: an attacker uses any reachable SSLv2 endpoint sharing a server’s RSA key as an oracle to decrypt captured TLS sessions — export-grade crypto striking decades later.",
+   "after": "DROWN is a cross-protocol Bleichenbacher padding oracle attack. An SSLv2 server sharing the private key lets attackers decrypt intercepted TLS. DROWN's general form abuses 1990s-era export-grade crypto.",
+   "left_out": "I left out the judging phrase 'striking decades later', which no passage says. I tied the export-grade weakness to the source's own wording about the general variant.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "DROWN is a cross-protocol Bleichenbacher padding oracle attack.",
+     "url": "https://drownattack.com/",
+     "quote": "In technical terms, DROWN is a new form of cross-protocol Bleichenbacher padding oracle attack ."
+    },
+    {
+     "text": "An SSLv2 server sharing the private key lets attackers decrypt intercepted TLS.",
+     "url": "https://drownattack.com/",
+     "quote": "It allows an attacker to decrypt intercepted TLS connections by making specially crafted connections to an SSLv2 server that uses the same private key."
+    },
+    {
+     "text": "DROWN's general form abuses 1990s-era export-grade crypto.",
+     "url": "https://drownattack.com/",
+     "quote": "In the most general variant of DROWN, the attack exploits a fundamental weakness in the SSLv2 protocol that relates to export-grade cryptography that was introduced to comply with 1990s-era U.S. government restrictions."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[15].affects",
+   "date": "2026-12-04",
+   "before": "TLS implementations from F5, Cisco, Citrix and others using RSA PKCS#1 v1.5 key exchange",
+   "after": "Vulnerable implementations from at least seven vendors including F5, Citrix and Cisco",
+   "left_out": "Left out 'TLS' and 'RSA PKCS#1 v1.5 key exchange', because the cited sentence does not say them. Kept the qualifier that the implementations were vulnerable.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Vulnerable implementations from at least seven vendors including F5, Citrix and Cisco",
+     "url": "https://robotattack.org/",
+     "quote": "We have identifed vulnerable implementations from at least seven vendors including F5, Citrix, and Cisco."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[17].desc",
+   "date": "2026-12-04",
+   "before": "Key Reinstallation Attacks: replaying message 3 of WPA2’s four-way handshake forces nonce reuse in the encryption, letting a nearby attacker decrypt — and on some stacks inject — Wi-Fi traffic. A flaw in the protocol standard itself, not one vendor’s code.",
+   "after": "Key reinstallation attacks replay message 3 of the 4-way handshake to force nonce resets, so packets can be replayed, decrypted or forged. The vulnerabilities are in the WPA2 protocol itself.",
+   "left_out": "Left out 'nearby attacker' and 'on some stacks inject', because the quoted passages do not word them that way. Left out 'not one vendor's code' as a gloss; the source says only that the flaws are in the protocol itself.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Key reinstallation attacks replay message 3 of the 4-way handshake to force nonce resets, so packets can be replayed, decrypted or forged.",
+     "url": "https://www.krackattacks.com/",
+     "quote": "We show that an attacker can force these nonce resets by collecting and replaying retransmissions of message 3 of the 4-way handshake . By forcing nonce reuse in this manner, the encryption protocol can be attacked, e.g., packets can be replayed, decrypted, and/or forged."
+    },
+    {
+     "text": "The vulnerabilities are in the WPA2 protocol itself.",
+     "url": "https://www.krackattacks.com/",
+     "quote": "In contrast, our key reinstallation attack against the 4-way handshake (and against other handshakes) highlights vulnerabilities in the WPA2 protocol itself."
+    }
+   ]
+  },
+  {
+   "id": "vulns.json:[24].desc",
+   "date": "2026-12-04",
+   "before": "Formal verification (ProVerif) of seven industry approaches to binding remote-attestation evidence into a TLS session found that all seven fail to stop a relay attack — attestation binds to a key, not the session. The same category of flaw as TLS renegotiation (2009) and Triple Handshake (2014), found by a tool in an afternoon after years of manual review missed it. ESORICS 2026.",
+   "after": "An ESORICS 2026 paper used ProVerif to formally analyse seven industry approaches to binding attestation evidence to a TLS session. All seven fail to stop a relay attack. The flaw is the same category as two earlier TLS failures: authentication material bound to the wrong session. A tool found the flaw in an afternoon.",
+   "left_out": "I dropped 'attestation binds to a key, not the session' because the source does not put it that way. I also dropped 'after years of manual review missed it'. The 2009 and 2014 dates and the names of the earlier attacks were cut to fit the length and the quote limit.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "An ESORICS 2026 paper used ProVerif to formally analyse seven industry approaches to binding attestation evidence to a TLS session.",
+     "url": "https://hackernoon.com/attested-tls-was-supposed-to-be-the-last-trust-boundary-it-isnt-formal-methods-show-how",
+     "quote": "Their paper, accepted at ESORICS 2026 and titled \"Intra-handshake.fail\" , used the symbolic verification tool ProVerif to formally analyze seven distinct ways the industry has proposed for binding attestation evidence to a TLS session."
+    },
+    {
+     "text": "All seven fail to stop a relay attack.",
+     "url": "https://hackernoon.com/attested-tls-was-supposed-to-be-the-last-trust-boundary-it-isnt-formal-methods-show-how",
+     "quote": "All seven fail to stop a relay attack."
+    },
+    {
+     "text": "The flaw is the same category as two earlier TLS failures: authentication material bound to the wrong session.",
+     "url": "https://hackernoon.com/attested-tls-was-supposed-to-be-the-last-trust-boundary-it-isnt-formal-methods-show-how",
+     "quote": "TLS itself has been down this exact road before, twice, and both times the failure was the same category: authentication material getting bound to the wrong session."
+    },
+    {
+     "text": "A tool found the flaw in an afternoon.",
+     "url": "https://hackernoon.com/attested-tls-was-supposed-to-be-the-last-trust-boundary-it-isnt-formal-methods-show-how",
+     "quote": "A tool found it in an afternoon."
+    }
+   ]
+  },
+  {
+   "id": "evidence/items.json:items[30].evidence.claim",
+   "date": "2026-12-04",
+   "before": "Google Quantum AI demonstrated two below-threshold surface code memories on the Willow superconducting processor (Nature 638, December 2024). A distance-7 code on 101 qubits achieved logical error suppression factor Lambda=2.14+/-0.02 per two steps of code distance, with 0.143% error per cycle, exceeding the best physical qubit lifetime by 2.4+/-0.3x. He et al. (USTC/Jian-Wei Pan group, Zuchongzhi 3.2 processor, 97 qubits) demonstrated below-threshold operation on a distance-7 surface code using all-microwave leakage suppression, achieving Lambda=1.40+/-0.06 (Physical Review Letters 135, 260601, December 2025). Bluvstein et al. (Harvard/MIT/Caltech/Maryland, Nature 649, 39-46, January 2026) independently confirmed below-threshold surface code operation on neutral-atom hardware — a different platform, different institution, and different error model — achieving Lambda=2.14(13)x below-threshold performance. Three independent demonstrations across two hardware modalities establish below-threshold QEC as a platform-agnostic result.",
+   "after": "Google Quantum AI and collaborators reported quantum error correction below the surface code threshold. The work culminated in a 101-qubit distance-7 code with 0.143% ± 0.003% error per cycle of error correction. Each time the code distance increased by two, the logical error per cycle fell by more than half, and the distance-7 logical lifetime was more than double that of its best physical qubit.",
+   "left_out": "The He et al. and Bluvstein et al. results and the conclusion that the result is platform-agnostic were left out. Their sources are unreadable. The exact Lambda of 2.14, the 2.4x factor and the Nature 638 citation were also left out, because the figures are cut off or absent in the passage.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Google Quantum AI and collaborators reported quantum error correction below the surface code threshold.",
+     "url": "https://arxiv.org/pdf/2408.13687",
+     "quote": "Quantum error correction below the surface code threshold Google Quantum AI and Collaborators (Dated: August 27, 2024) Quantum error correction [1–4] provides a path to reach practical quantum computing by combining multiple physical qubits into a logical qubit, where the logical error rate is suppressed exponentially as more qubits are added."
+    },
+    {
+     "text": "The work culminated in a 101-qubit distance-7 code with 0.143% ± 0.003% error per cycle of error correction.",
+     "url": "https://arxiv.org/pdf/2408.13687",
+     "quote": "14 ± 0 . 02 when increasing the code distance by two, culminating in a 101-qubit distance-7 code with 0.143% ± 0.003% error per cycle of error correction."
+    },
+    {
+     "text": "Each time the code distance increased by two, the logical error per cycle fell by more than half, and the distance-7 logical lifetime was more than double that of its best physical qubit.",
+     "url": "https://arxiv.org/pdf/2408.13687",
+     "quote": "Each time the code distance increases by two, the logical error per cycle is reduced by more than half, culminating in a distance-7 logical lifetime more than double its best constituent physical qubit lifetime."
+    }
+   ]
+  },
+  {
+   "id": "deadlines.json:deadlines[0].what",
+   "date": "2026-12-04",
+   "before": "NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) as final standards — the point from which migration could begin against a fixed target.",
+   "after": "NIST finalised FIPS 203 (ML-KEM) for general encryption. FIPS 204 (ML-DSA) is for digital signatures. FIPS 205 (SLH-DSA) is also for digital signatures.",
+   "left_out": "I left out the framing that publication was 'the point from which migration could begin against a fixed target', because the source does not say this. The text was also shortened to fit the length limit.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "NIST finalised FIPS 203 (ML-KEM) for general encryption.",
+     "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+     "quote": "While there have been no substantive changes made to the standards since the draft versions, NIST has changed the algorithms’ names to specify the versions that appear in the three finalized standards, which are: Federal Information Processing Standard (FIPS) 203 , intended as the primary standard for general encryption. Among its advantages are comparatively small encryption keys that two parties can exchange easily, as well as its speed of operation. The standard is based on the CRYSTALS-Kyber algorithm, which has been renamed ML-KEM, short for Module-Lattice-Based Key-Encapsulation Mechanism."
+    },
+    {
+     "text": "FIPS 204 (ML-DSA) is for digital signatures.",
+     "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+     "quote": "FIPS 204 , intended as the primary standard for protecting digital signatures. The standard uses the CRYSTALS-Dilithium algorithm, which has been renamed ML-DSA, short for Module-Lattice-Based Digital Signature Algorithm."
+    },
+    {
+     "text": "FIPS 205 (SLH-DSA) is also for digital signatures.",
+     "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+     "quote": "FIPS 205 , also designed for digital signatures. The standard employs the Sphincs+ algorithm, which has been renamed SLH-DSA, short for Stateless Hash-Based Digital Signature Algorithm."
+    }
+   ]
+  },
+  {
+   "id": "deadlines.json:deadlines[1].what",
+   "date": "2026-12-04",
+   "before": "NIST CMVP will move all remaining active FIPS 140-2 validated cryptographic module certificates to Historical status on September 21, 2026. Per the NIST FIPS 140-3 transition page: \"FIPS 140-2 modules can remain active for 5 years after validation or until September 21, 2026, when the FIPS 140-2 validations will be moved to the historical list. Even on the historical list, CMVP supports the purchase and use of these modules for existing systems.\" New procurements should require FIPS 140-3 validated modules.",
+   "after": "FIPS 140-2 modules can remain active for 5 years after validation or until 21 Sep 2026, when FIPS 140-2 validations will be moved to the historical list. Even on the historical list, CMVP supports the purchase and use of these modules for existing systems.",
+   "left_out": "I left out the claim that new procurements should require FIPS 140-3 modules, because the source instead advises purchasers to consider modules validated against either standard. I also dropped the attribution of the move to CMVP, which the quoted sentence does not make.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "FIPS 140-2 modules can remain active for 5 years after validation or until 21 Sep 2026, when FIPS 140-2 validations will be moved to the historical list.",
+     "url": "https://csrc.nist.gov/projects/fips-140-3-transition-effort",
+     "quote": "FIPS 140-2 modules can remain active for 5 years after validation or until September 21, 2026, when the FIPS 140-2 validations will be moved to the historical list."
+    },
+    {
+     "text": "Even on the historical list, CMVP supports the purchase and use of these modules for existing systems.",
+     "url": "https://csrc.nist.gov/projects/fips-140-3-transition-effort",
+     "quote": "Even on the historical list, CMVP supports the purchase and use of these modules for existing systems."
+    }
+   ]
+  },
+  {
+   "id": "deadlines.json:deadlines[12].what",
+   "date": "2026-12-04",
+   "before": "The most critical systems and the longest-lived secrets migrated, with infrastructure in place and the plan refined to finish on schedule.",
+   "after": "By 2031, carry out early, highest-priority PQC migration activities and refine the plan into a thorough roadmap for completing migration.",
+   "left_out": "I left out 'most critical systems', 'longest-lived secrets', 'infrastructure in place' and 'on schedule', because the milestone wording does not state them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "By 2031, carry out early, highest-priority PQC migration activities and refine the plan into a thorough roadmap for completing migration.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "By 2031 Carry out your early, highest-priority PQC migration activities Refine your plan so that you have a thorough roadmap for completing migration"
+    }
+   ]
+  },
+  {
+   "id": "deadlines.json:deadlines[5].what",
+   "date": "2026-12-04",
+   "before": "Define migration goals, complete a full discovery of where cryptography is used, and build a prioritised plan — engaging suppliers on the post-quantum support you will need.",
+   "after": "By 2028, define migration goals, carry out a full discovery of services and infrastructure that depend on cryptography, and build an initial migration plan.",
+   "left_out": "I removed engaging suppliers on post-quantum support because the passage does not tie it to this milestone. I changed 'prioritised plan' to 'initial plan' to match the source.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "By 2028, define migration goals, carry out a full discovery of services and infrastructure that depend on cryptography, and build an initial migration plan.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "The key milestones are: By 2028 Define your migration goals Carry out a full discovery exercise (assessing your estate to understand which services and infrastructure that depend on cryptography need to be upgraded to PQC) Build an initial plan for migration By 2031 Carry out your early, highest-priority PQC migration activities Refine your plan so that you have a thorough roadmap for completing migration By 2035 Complete migration to PQC of all your systems, services and products"
+    }
+   ]
+  },
+  {
+   "id": "deadlines.json:deadlines[15].what",
+   "date": "2026-12-04",
+   "before": "Migration complete across all systems, services and products, with post-quantum cryptography the default.",
+   "after": "From 2031 to 2035, complete migration to PQC for all systems, services and products.",
+   "left_out": "I removed 'with post-quantum cryptography the default' because the passage does not say it.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "From 2031 to 2035, complete migration to PQC for all systems, services and products.",
+     "url": "https://www.ncsc.gov.uk/news/pqc-migration-roadmap-unveiled",
+     "quote": "From 2031 to 2035 – complete migration to PQC for all systems, services and products."
+    }
+   ]
+  },
+  {
+   "id": "model.json:regulations[0].milestones[1]",
+   "date": "2026-12-04",
+   "before": "2030–31: OMB M-26-15 five-phase civilian timeline (to 2035); Dept of War sets department-wide PQC key-establishment (2030) and signature (2031) gates",
+   "after": "2030–31: DoW sets department-wide 2030/2031 PQC gates for all defence systems. NSS must use CNSA 2.0 algorithms by 31 Dec 2031.",
+   "left_out": "I dropped the OMB five-phase timeline to keep the field short while adding a quote that contains 31. I also dropped the split into key establishment (2030) and signatures (2031) for the Department of War, because the source does not say that.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "DoW sets department-wide 2030/2031 PQC gates for all defence systems.",
+     "url": "https://postquantum.com/security-pqc/us-pqc-regulatory-framework-2026/",
+     "quote": "The DoW PQC Strategy set department-wide 2030/2031 gates for all defense systems."
+    },
+    {
+     "text": "NSS must use CNSA 2.0 algorithms by 31 Dec 2031.",
+     "url": "https://postquantum.com/security-pqc/us-pqc-regulatory-framework-2026/",
+     "quote": "Structural milestones from CNSSP 15 (updated 2024) include: no enforcement before December 31, 2025; all new acquisitions for NSS must be CNSA 2.0 compliant by January 1, 2027; equipment that cannot support CNSA 2.0 must be phased out by December 31, 2030; and CNSA 2.0 algorithms are mandated across NSS by December 31, 2031."
+    }
+   ]
+  },
+  {
+   "id": "model.json:regulations[1].milestones[0]",
+   "date": "2026-12-04",
+   "before": "2030: Federal high-value systems: PQC key establishment; contractors PQC-FIPS via FAR",
+   "after": "2030: HVAs: PQC key establishment. Contractors: PQC FIPS via proposed FAR rule.",
+   "left_out": "I shortened 'HVAs and high impact systems' to HVAs to keep within length. I marked the FAR change as a proposed rule, as the order does.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "HVAs: PQC key establishment.",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+     "quote": "(ii) transition all HVAs and high impact systems to use PQC for key establishment by December 31, 2030;"
+    },
+    {
+     "text": "Contractors: PQC FIPS via proposed FAR rule.",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+     "quote": "(c) Within 180 days of the date of this order, the Federal Acquisition Regulatory Council (FAR Council), in consultation with the Secretary of Homeland Security through the Director of CISA and the Director of NIST, shall publish a proposed rule amending the Federal Acquisition Regulation (FAR) to require covered contractors to comply by December 31, 2030, with NIST’s FIPS, including all applicable FIPS incorporating PQC compliant algorithms."
+    }
+   ]
+  },
+  {
+   "id": "model.json:ncsc[0].info",
+   "date": "2026-12-04",
+   "before": "NCSC’s first checkpoint: define migration goals, complete a full discovery of where cryptography is used, and build a prioritised plan — engaging suppliers on the PQC support you will need.",
+   "after": "By 2028, NCSC says organisations should define migration goals, carry out a full discovery exercise and build an initial plan for migration.",
+   "left_out": "Dropped 'first checkpoint', 'prioritised' and engaging suppliers on PQC support. The passage lists the 2028 tasks but does not use those words or set that supplier task for 2028.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "By 2028, NCSC says organisations should define migration goals, carry out a full discovery exercise and build an initial plan for migration.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "By 2028 Define your migration goals Carry out a full discovery exercise (assessing your estate to understand which services and infrastructure that depend on cryptography need to be upgraded to PQC) Build an initial plan for migration"
+    }
+   ]
+  },
+  {
+   "id": "model.json:ncsc[2].info",
+   "date": "2026-12-04",
+   "before": "The end state: migration to PQC complete across all systems, services and products, with PQC the new default and broader cyber resilience improved along the way.",
+   "after": "From 2031 to 2035, NCSC says organisations should complete migration to PQC for all systems, services and products.",
+   "left_out": "Dropped 'end state', 'PQC the new default' and improved cyber resilience. The quoted passage does not say these.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "From 2031 to 2035, NCSC says organisations should complete migration to PQC for all systems, services and products.",
+     "url": "https://www.ncsc.gov.uk/news/pqc-migration-roadmap-unveiled",
+     "quote": "From 2031 to 2035 – complete migration to PQC for all systems, services and products."
+    }
+   ]
+  },
+  {
+   "id": "const-data.json:[1].d",
+   "date": "2026-12-04",
+   "before": "The default post-quantum signature (Dilithium) for certificates and code signing.",
+   "after": "Intended as the primary standard for digital signatures; uses Dilithium.",
+   "left_out": "Dropped 'default' and the uses for certificates and code signing. The source says only that FIPS 204 is intended as the primary signature standard and does not name those uses.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Intended as the primary standard for digital signatures; uses Dilithium.",
+     "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+     "quote": "FIPS 204 , intended as the primary standard for protecting digital signatures. The standard uses the CRYSTALS-Dilithium algorithm, which has been renamed ML-DSA, short for Module-Lattice-Based Digital Signature Algorithm."
+    }
+   ]
+  },
+  {
+   "id": "const-data.json:[3].d",
+   "date": "2026-12-04",
+   "before": "Code-based backup KEM selected March 2025 — deliberate mathematical diversity if lattices ever fall.",
+   "after": "Backup for ML-KEM in case ML-KEM is weakened. Built on error-correcting codes, not lattices.",
+   "left_out": "I left out the March 2025 selection date because the date sits only in page furniture, not in a clean sentence that can be quoted. I also left out 'deliberate' and the framing that lattices 'fall', which the source does not say.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Backup for ML-KEM in case ML-KEM is weakened.",
+     "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+     "quote": "NIST has chosen a new algorithm for post-quantum encryption called HQC, which will serve as a backup for ML-KEM, the main algorithm for general encryption. HQC is based on different math than ML-KEM, which could be important if a weakness were discovered in ML-KEM."
+    },
+    {
+     "text": "Built on error-correcting codes, not lattices.",
+     "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+     "quote": "While the ML-KEM algorithm is built around a mathematical idea called structured lattices, the HQC algorithm is built around another concept called error-correcting codes , which have been used in information security for decades."
+    }
+   ]
+  },
+  {
+   "id": "cycle-data.json:[5].d",
+   "date": "2026-12-04",
+   "before": "Watch certificate estates, algorithm deprecations and cryptanalysis — and stay agile enough to swap algorithms again. This cycle is a loop, not a project.",
+   "after": "Seek cryptographic agility: the ability to readily support alternative algorithm suites. Use metrics to gauge how far migration has got.",
+   "left_out": "Watching certificate estates, algorithm deprecations and cryptanalysis is left out, as is 'a loop, not a project'. The passage does not say these things.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Seek cryptographic agility: the ability to readily support alternative algorithm suites.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "You should therefore seek solutions that offer cryptographic agility ; that is, the ability to readily support alternative suites of cryptographic algorithms, and you should identify the criteria you will use to determine when to end support for the traditional algorithms."
+    },
+    {
+     "text": "Use metrics to gauge how far migration has got.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "The metrics will help you gauge how far through migration you are, whether any remedial action is required, and when you will be able to turn off support for the traditional algorithms."
+    }
+   ]
+  },
+  {
+   "id": "const-data.json:[7].d",
+   "date": "2026-12-04",
+   "before": "US national-security suite: exclusively quantum-resistant algorithms across NSS by 2035, earlier for firmware.",
+   "after": "NSA intends all US national security systems to be fully quantum-resistant by 2035.",
+   "left_out": "'Earlier for firmware' is left out because the passage does not mention firmware. 'Exclusively' is replaced with the source's 'fully quantum-resistant', framed as what NSA intends.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "NSA intends all US national security systems to be fully quantum-resistant by 2035.",
+     "url": "https://postquantum.com/quantum-policy/nsa-cnsa-2-0-pqc/",
+     "quote": "2035 Ultimate Goal: NSA intends that all U.S. national security systems will be fully quantum-resistant by 2035, a date aligned with the White House’s NSM-10 directive for government-wide quantum security readiness."
+    }
+   ]
+  },
+  {
+   "id": "mg-fw.json:[0].d",
+   "date": "2026-12-04",
+   "before": "The key-management “bible”: cryptoperiods, key states, algorithm strengths, protection requirements.",
+   "after": "Key-management guidance: key usage, cryptoperiod length, algorithm and key size selection.",
+   "left_out": "Left out the 'bible' label and 'key states', which the passage does not mention. Protection requirements were dropped to keep the text short.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Key-management guidance: key usage, cryptoperiod length, algorithm and key size selection.",
+     "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-57pt1r5.pdf",
+     "quote": "Discusses a variety of key-management issues related to the keying material; topics discussed include key usage, cryptoperiod length, domain-parameter validation, public-key validation, key-inventory management, accountability, audit, survivability, and guidance for cryptographic algorithm and key size selection."
+    }
+   ]
+  },
+  {
+   "id": "mg-fw.json:[1].d",
+   "date": "2026-12-04",
+   "before": "Best practices for key-management organisations: policy, practice statements, planning, roles.",
+   "after": "Key-management policy documentation and practice statement requirements for organisations.",
+   "left_out": "Left out 'roles', which the passage does not mention. Planning was dropped to keep the text no longer than the original.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Key-management policy documentation and practice statement requirements for organisations.",
+     "url": "https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final",
+     "quote": "4) describes cryptographic Key Management Policy documentation that is needed by organizations that use cryptography; and 5) describes Key Management Practice Statement requirements."
+    }
+   ]
+  },
+  {
+   "id": "mg-fw.json:[2].d",
+   "date": "2026-12-04",
+   "before": "Validated cryptographic modules — the assurance regime behind HSMs and approved algorithm implementations.",
+   "after": "Validates cryptographic modules to FIPS 140-3, Security Requirements for Cryptographic Modules.",
+   "left_out": "Left out 'assurance regime behind HSMs and approved algorithm implementations': the passage does not mention HSMs or describe the programme that way.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Validates cryptographic modules to FIPS 140-3, Security Requirements for Cryptographic Modules.",
+     "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program",
+     "quote": "As of September 22, 2020, CMVP began validating cryptographic modules to Federal Information Processing Standard (FIPS) 140-3, Security Requirements for Cryptographic Modules."
+    }
+   ]
+  },
+  {
+   "id": "rec-topics.json:evidence.t",
+   "date": "2026-12-04",
+   "before": "Be ready to demonstrate cryptographic agility with evidence, not assertion: a current inventory, automated rotation you can show, tested migration playbooks and board reporting. UK, EU and US supervisors are converging on precisely these questions.",
+   "after": "Prepare a cryptographic inventory, as CISA, NSA and NIST recommend. The NCSC advises considering the agility of your systems in future.",
+   "left_out": "Automated rotation, tested playbooks, board reporting and the claim that supervisors are converging are left out because no passage supports them.",
+   "by": [
+    "claude-opus-5-5",
+    "gpt-5-2025-08-07"
+   ],
+   "parts": [
+    {
+     "text": "Prepare a cryptographic inventory, as CISA, NSA and NIST recommend.",
+     "url": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography",
+     "quote": "Quantum-Readiness: Migration to Post-Quantum Cryptography (PQC) includes recommendations to establish a Quantum-Readiness Roadmap, steps to prepare a useful cryptographic inventory, considerations for understanding and assessing supply chain, how organizations should engage with their technology vendors to discuss PQC, and responsibilities of technology vendors."
+    },
+    {
+     "text": "The NCSC advises considering the agility of your systems in future.",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "You should also consider the agility of your systems in future."
+    }
+   ]
+  },
+  {
    "id": "vendors.json:[0].prod",
    "date": "2026-12-04",
    "before": "CDN/edge network, Zero Trust (Cloudflare One, WARP, Gateway), TLS termination for ~20% of the web",
@@ -1679,97 +4065,362 @@
  "notDone": [
   {
    "id": "vendors.json:[12].crypto",
-   "why": "The passage is only the general overview page for FortiOS 7.4 new features. It says nothing about QKD key retrieval, the ETSI API or PQC/hybrid key exchange, so no part of the claim is supported.",
+   "why": "The passage is only the general overview of the FortiOS 7.4 new-features guide. It does not mention QKD key retrieval, the ETSI API or PQC/hybrid key exchange in 7.6, so it supports no part of the claim.",
    "date": "2026-12-04"
   },
   {
    "id": "vendors.json:[13].prod",
-   "why": "None of the passages mentions Honeywell, Experion, building or aero systems, or Honeywell's ownership of Quantinuum, so nothing in the claim can be supported.",
+   "why": "No passage names Honeywell, Experion, its building or aero systems, or its ownership of Quantinuum. The Quantinuum filing passage describes Quantinuum's own systems only.",
    "date": "2026-12-04"
   },
   {
    "id": "vendors.json:[15].crypto",
-   "why": "No passage mentions Schneider Electric at all. Nothing supports its post-quantum status, its IEC 62443 certifications, its secure-development practices or any press attention to it; the passages discuss IEC 62443 and OT vendors only in general.",
-   "date": "2026-12-04"
-  },
-  {
-   "id": "vendors.json:[16].crypto",
-   "why": "No passage mentions Rockwell's post-quantum work, CIP Security or TLS on its products, or its installed base. 'No post-quantum cryptography found in this analysis' is the site's own finding. The OT passage only describes legacy industrial devices in general, so using it here would wrongly suggest it is about Rockwell.",
+   "why": "No passage mentions Schneider Electric. Nothing supports its lack of shipped post-quantum cryptography, its IEC 62443 certifications, its secure-development practices or any press attention to it. The passages discuss OT vendors and IEC 62443 only in general terms.",
    "date": "2026-12-04"
   },
   {
    "id": "vendors.json:[27].crypto",
-   "why": "No passage mentions GE Vernova, its post-quantum work or its product security materials. The general OT points cannot be tied to its products, so nothing useful can be kept.",
+   "why": "No passage mentions GE Vernova, its product security materials or its post-quantum work. The sources only discuss OT and the post-quantum market in general, so nothing supports a claim about this vendor.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vendors.json:[33].crypto",
+   "why": "Neither passage mentions Yokogawa, its post-quantum work, its security services or its DCS estates. The IEC 62443 and OT material is general context about the sector, not about Yokogawa.",
    "date": "2026-12-04"
   },
   {
    "id": "vendors.json:[35].prod",
-   "why": "The two Baker Hughes pages came through empty, and the context source does not mention Baker Hughes, Bently Nevada, turbomachinery controls or Cordant, so nothing supports the list.",
+   "why": "The two Baker Hughes source passages are empty. The remaining passage is general OT context and names no Baker Hughes products, so nothing about Bently Nevada, turbomachinery controls or Cordant can be supported.",
    "date": "2026-12-04"
   },
   {
    "id": "vendors.json:[38].prod",
-   "why": "Neither passage names any Ericsson product. They do not mention 5G RAN and core, transport or managed network services as Ericsson's, so nothing in the claim can be supported.",
+   "why": "Neither passage mentions Ericsson or its products. Both discuss 5G post-quantum migration in general, and the research paper involves Nokia Bell Labs, not Ericsson.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[8].desc",
+   "why": "Claude found nothing it could support",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[9].affects",
+   "why": "Claude found nothing it could support",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[9].desc",
+   "why": "Claude found nothing it could support",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[0].evidence.claim",
-   "why": "The only cited source has an empty passage, so nothing in the claim can be supported.",
+   "why": "The cited source's passage is empty, so nothing in the claim can be supported.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[5].evidence.claim",
-   "why": "Neither source has any passage text, so nothing in the claim can be supported by a quote.",
+   "why": "Both cited sources came with no passage text. Nothing in the claim can be checked against a quote.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[6].evidence.claim",
-   "why": "Neither source has any passage text, so nothing in the claim can be supported by a quote.",
+   "why": "Both cited sources came with no passage text. None of the fidelity figures or other details can be supported by a quote.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[7].evidence.claim",
-   "why": "Neither source has any passage text, so nothing in the claim can be supported by a quote.",
+   "why": "Both cited sources came with no passage text. None of the fidelity results can be supported by a quote.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[8].evidence.claim",
-   "why": "The only source passage is empty, so nothing supports the Google surface code result or the IBM roadmap. The whole claim is left out.",
+   "why": "The only cited source has no passage text, so nothing about Google's below-threshold surface code memory or IBM's transmon roadmap can be supported.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[14].evidence.claim",
-   "why": "The cited passage is about wafer-scale fabrication of superconducting qubits, not cryo-CMOS control electronics. It does not mention Underwood et al., the 14 nm ASIC, the gate errors or the power figures, so nothing in the claim can be supported.",
+   "why": "The cited passage is about wafer-scale fabrication of superconducting qubits, not the Underwood et al. cryo-CMOS controller. None of the claim's figures or findings appear in it.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[15].evidence.claim",
-   "why": "The cited source passage is empty, so none of the claim (the ~50 qubits at 14 mK, the ~150-qubit estimate or the heat-load measurements) can be supported.",
+   "why": "The source passage is empty, so nothing in the claim can be checked: not the qubit counts, the 14 mK temperature or the heat-load measurements.",
    "date": "2026-12-04"
   },
   {
    "id": "evidence/items.json:items[31].evidence.claim",
-   "why": "The only source passage is empty, so nothing in the claim can be supported.",
+   "why": "The source passage for this claim is empty, so nothing in the claim can be checked against a quote. That covers the 448 atoms, the 2.14(13)x figure, the gates, the code blocks, the overhead claims and the publication details.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "model.json:regulations[3].milestones[3]",
+   "why": "The passage covers only NIST's plan to remove quantum-vulnerable algorithms from its standards by 2035. It says nothing about national security systems, CNSA 2.0 or NSM-10, so the claim about all NSS being quantum-resistant is unsupported.",
    "date": "2026-12-04"
   },
   {
    "id": "model.json:regulations[4].milestones[0]",
-   "why": "The passage does not mention national transition roadmaps or any 2026 milestone. Its only 2026 dates are when survey feedback was published and when the page was last updated, so nothing supports the claim.",
+   "why": "The passage does not say that national transition roadmaps are due in 2026. The only 2026 dates are a consultation-results posting and a page update.",
    "date": "2026-12-04"
   },
   {
    "id": "gantt.json:[2].marks[0]",
-   "why": "The passage does not say that member states will publish national post-quantum transition plans or align their approaches by 2026. Its only 2026 dates are when survey feedback was published and when the page was last updated.",
+   "why": "The passage does not say that member states will publish national PQC transition plans in 2026, or give any 2026 milestone. It only says the roadmap includes recommendations that member states need to implement.",
    "date": "2026-12-04"
   },
   {
    "id": "gantt.json:[2].marks[2]",
-   "why": "The passage says the roadmap and timeline were issued on 23 June 2025, but it gives no 2035 date and does not mention a complete transition across the Union. The fixed start '2035:' therefore cannot be supported.",
+   "why": "The passage says the EU roadmap and timeline were issued, but it gives no 2035 date and does not mention a complete transition across the Union. The fixed start '2035:' therefore cannot be supported.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "gantt.json:[4].marks[1]",
+   "why": "The passage gives no 2030 date and does not mention RSA-2048 or P-256. It only says quantum-vulnerable algorithms will be deprecated and removed by 2035, so the fixed start '2030:' cannot be supported.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vendors.json:[3].crypto",
+   "why": "The second AI found: sentence 1 is not supported by its quote; sentence 2 is not supported by its quote; misleading: Sentence 1 overstates what the quote says (key share prediction vs key agreement). Sentence 2 uses past tense (“changed”) while the quote says “is changing” (planned/ongoing)..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vendors.json:[10].crypto",
+   "why": "The second AI found: sentence 1 is not supported by its quote (Sentence 1 adds “NVIDIA” to cuPQC, which the quote does not state; otherwise fine.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vendors.json:[22].crypto",
+   "why": "The second AI found: sentence 4 is not supported by its quote; misleading: Sentence 4 asserts the vendor offers quantum secure VPN tunneling, but the quote only mentions it can be combined with PQC ciphers, not that F5 provides it..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vendors.json:[30].crypto",
+   "why": "The second AI found: sentence 3 is not supported by its quote (Sentence 3 is not supported: the quote does not state it is a roadmap item; others are supported.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vendors.json:[29].crypto",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 drops the “next-generation” qualifier from the source and overgeneralises which appliance includes the integration. Sentence 1 is fine..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[0].method",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 generalises from a single 2016 MSA key to consumer keys in general; the quote only supports that specific key exploiting a vulnerability..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[0].impact",
+   "why": "The second AI found: misleading: It drops qualifiers the quotes keep: that the compromised accounts were email accounts and that the ~60,000 State Department emails were unclassified..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[3].impact",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: It generalizes “Federal Civilian Executive Branch systems” to “federal civilian systems,” which is broader than the quote supports..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[4].impact",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 shifts “quickly” from researchers’ finding to the speed of adversary use, which the quote does not say. The first sentence is supported by the quote..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[8].impact",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: S1 says Maersk was hit, but the quote names APM Terminals, a Maersk subsidiary; that is a part, not the whole company. S2 is fine..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[10].impact",
+   "why": "The second AI found: sentence 2 is not supported by its quote (S2 names UnitedHealth while the quote says “They”; the quote alone doesn’t identify the payer. Others are fine.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[15].impact",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 overstates the quote: the source says MGM lost access to its entire IT infrastructure, not that it lost all IT. Sentence 2 is fine..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[18].method",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 misattributes agency; CDK shut systems down to prevent spread. Sentence 2 is supported..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "attacks.json:[20].impact",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 drops the qualifier that online sales fell to near zero only during the event/period online shopping was unavailable, making it sound absolute..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[1].affects",
+   "why": "The second AI found: misleading: It drops the YubiKey 4 version qualifier from the source and could imply broader impact than stated. The source limits affected versions and gives specific examples..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[4].desc",
+   "why": "The second AI found: sentence 1 is not supported by its quote; sentence 2 is not supported by its quote; misleading: It omits the affected version range and the condition that message lookup substitution must be enabled, overstating scope and preconditions..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[5].desc",
+   "why": "sentence 1: figures not in its quote: 509",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[6].desc",
+   "why": "The second AI found: sentence 1 is not supported by its quote (Sentence 1 uses terms (Terrapin, SSH) not present in the quote; otherwise fine.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[7].desc",
+   "why": "The second AI found: sentence 1 is not supported by its quote; sentence 2 is not supported by its quote; misleading: Sentence 1 drops the “vulnerable” qualifier; sentence 2 turns “provides capability” into actual use by LockBit 3.0 affiliates..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[11].desc",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 drops the qualifier “select” from the quote, overstating that all session content is decrypted..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[12].desc",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 drops the “vulnerable” qualifier and adds “Diffie-Hellman,” which is not in its supporting quote..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[14].affects",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 uses “or,” but the attack requires both SSLv2 support and the same private key (“and”)..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[16].affects",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Overgeneralises from “Some implementations of SSL/TLS” to generic “TLS code” and drops the qualifier. Should say some implementations..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[18].desc",
+   "why": "The second AI found: sentence 2 is not supported by its quote (Sentence 1 is fine. Sentence 2’s quote is a standalone metaphor and doesn’t, on its own, tie the phrase to the signature/flaw.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[4].evidence.claim",
+   "why": "sentence 1: names or versions not in its quote: distance-5",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "vulns.json:[22].affects",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: The quote only says which wolfSSL versions are affected; it does not mention “signature verification”. The rewritten text adds an unsupported component focus and omits that these versions are affected..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[1].evidence.claim",
+   "why": "The second AI found: sentence 6 is not supported by its quote (All but the last sentence are directly supported; the final sentence adds details (preprint, QLDPC) not present in its quote.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[11].evidence.claim",
+   "why": "sentence 4: figures not in its quote: 32",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[9].evidence.claim",
+   "why": "sentence 1: figures not in its quote: 137; sentence 3: figures not in its quote: 1; sentence 3: names or versions not in its quote: Helios-1",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[24].evidence.claim",
+   "why": "The second AI found: sentence 1 is not supported by its quote (Sentence 1’s quote shows the page date but does not explicitly say FIPS 204 itself was released on that date; sentence 2 is fully supported.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[19].evidence.claim",
+   "why": "The second AI found: sentence 3 is not supported by its quote (Sentences 1 and 2 are supported. Sentence 3 adds that the report is a draft, which is not stated in the quote.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[25].evidence.claim",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: S1 omits the qualifier “in case ML-DSA proves vulnerable.” S2’s quote gives the date but does not explicitly state that NIST released the standard on that date..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[28].evidence.claim",
+   "why": "The second AI found: sentence 1 is not supported by its quote (S1 adds the word “memory,” which is not in the quote; S2 is fully supported.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "evidence/items.json:items[34].evidence.claim",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: S1 says “codes” and “uses,” but the quote says a single code and “is based on,” which overstates the source..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "deadlines.json:deadlines[9].what",
+   "why": "The second AI found: sentence 2 is not supported by its quote (Sentence 2 adds “second milestone,” which the quote does not state; otherwise fine.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "deadlines.json:deadlines[14].what",
+   "why": "sentence 1: figures not in its quote: 31, 2035; sentence 2: figures not in its quote: 31, 2030",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "model.json:targets.ecc.src",
+   "why": "sentence 1: names or versions not in its quote: ECC-256",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "model.json:targets.rsa.src",
+   "why": "sentence 1: names or versions not in its quote: RSA-2048",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "deadlines.json:deadlines[17].what",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 strengthens “should focus on completing” to “should complete.” The other sentences match the quotes..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "model.json:regulations[4].milestones[2]",
+   "why": "The second AI found: misleading: The fragment is too vague and drops key qualifiers from the quote (completion, scope across Europe, and “as many systems as practically feasible”), which could mislead..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "const-data.json:[5].d",
+   "why": "The second AI found: misleading: Omits NCSC’s caveat that a small set of more rarely used technologies may be harder to migrate by 2035..",
    "date": "2026-12-04"
   },
   {
    "id": "const-data.json:[2].d",
-   "why": "The only cited source has an empty passage, so nothing supports the claim about SLH-DSA, SPHINCS+, firmware or roots of trust.",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Conflates the standard with the algorithm; the standard specifies SLH-DSA, it is not itself named SLH-DSA..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "const-data.json:[4].d",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Overgeneralises that all RSA are disallowed after 2035; the quote explicitly shows this for 112-bit RSA, not all RSA variants..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "const-data.json:[6].d",
+   "why": "The second AI found: sentence 2 is not supported by its quote; misleading: Sentence 2 overstates the source: the NCSC recommends PQ/T hybrids only as an interim measure if chosen; the rewrite drops “recommends”, the “if chosen” qualifier and the PQ/T scope..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "const-data.json:[8].d",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 narrows scope to only HVAs and adds “Federal”, while the source sets deadlines for “HVAs and high impact systems”; this change misstates who is covered..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "mg-fw.json:[4].d",
+   "why": "The second AI found: sentence 1 is not supported by its quote (Sentence 1 is not fully supported by its quote for the “US order” phrasing; sentence 2 is supported.).",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "rec-topics.json:algorithms.t",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 turns a list of standardised algorithms into an instruction to adopt them, which the quote does not say. Sentence 2 matches the source wording..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "rec-topics.json:governance.t",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: Sentence 1 prescribes funding a “PQC programme,” which the quote does not state; it only says to budget for potentially significant migration costs. Sentences 2 and 3 are supported..",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "text.json:strings.eccFloorNote",
+   "why": "The second AI found: sentence 1 is not supported by its quote; misleading: The sentence drops the qualifiers “may” and “roughly” and generalises ECDLP to ECC, making an estimate sound definitive and broader than the quote supports..",
    "date": "2026-12-04"
   }
  ]

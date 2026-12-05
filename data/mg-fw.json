@@ -2,21 +2,21 @@
  {
   "n": "NIST SP 800-57 Pt 1",
   "c": "#46d4c4",
-  "d": "The key-management “bible”: cryptoperiods, key states, algorithm strengths, protection requirements.",
+  "d": "Key-management guidance: key usage, cryptoperiod length, algorithm and key size selection.",
   "u": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-57pt1r5.pdf",
   "s": "NIST (PDF)"
  },
  {
   "n": "SP 800-57 Pt 2",
   "c": "#7ee081",
-  "d": "Best practices for key-management organisations: policy, practice statements, planning, roles.",
+  "d": "Key-management policy documentation and practice statement requirements for organisations.",
   "u": "https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final",
   "s": "NIST"
  },
  {
   "n": "FIPS 140-3 / CMVP",
   "c": "#ff9e3d",
-  "d": "Validated cryptographic modules — the assurance regime behind HSMs and approved algorithm implementations.",
+  "d": "Validates cryptographic modules to FIPS 140-3, Security Requirements for Cryptographic Modules.",
   "u": "https://csrc.nist.gov/projects/cryptographic-module-validation-program",
   "s": "NIST CMVP"
  },

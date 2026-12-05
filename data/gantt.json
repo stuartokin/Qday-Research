@@ -116,7 +116,7 @@
    {
     "y": 2035,
     "l": "Disallowed",
-    "d": "NIST IR 8547: quantum-vulnerable algorithms (RSA, ECDSA, EdDSA, DH) disallowed after 2035."
+    "d": "NIST IR 8547: NIST will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035."
    }
   ]
  },

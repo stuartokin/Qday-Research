@@ -76,7 +76,7 @@
   "sec": "tel",
   "score": 74,
   "conf": "High",
-  "what": "Co-founded the GSMA Post-Quantum Telco Network Taskforce (now 50+ companies); proved a quantum-safe VPN on adapted standard smartphones with SandboxAQ; 2025 PoC applying PQC to Vodafone Secure Net with IBM.",
+  "what": "Initial member of the GSMA Post-Quantum Telco Network Taskforce. Tested a quantum-safe VPN on adapted smartphones with SandboxAQ. 2025 PQC proof of concept on Vodafone Secure Net with IBM.",
   "why": "The most active operator publicly: standards leadership plus repeated hands-on trials measuring real performance impact of NIST algorithms on live-style services.",
   "ev": [
    [
@@ -98,7 +98,7 @@
   "sec": "tel",
   "score": 62,
   "conf": "Medium",
-  "what": "Rolled out a QKD-based secure VPN service for enterprise customers — quantum-secured links as a commercial product, with ID Quantique quantum RNG in handsets.",
+  "what": "Launched the Galaxy Quantum 5 smartphone with ID Quantique. The Galaxy Quantum 5 has a QRNG chipset co-developed by ID Quantique.",
   "why": "One of the few operators past pilots into commercial quantum-secured services, though centred on QKD rather than PQC migration of the estate.",
   "ev": [
    [
@@ -140,7 +140,7 @@
   "sec": "def",
   "score": 72,
   "conf": "High",
-  "what": "The NSA’s CNSA 2.0 suite mandates exclusively quantum-resistant algorithms across national security systems by 2035, with software/firmware signing transitioning first.",
+  "what": "Under CNSA 2.0, new US national security system acquisitions must support its algorithms from 1 Jan 2027, unless an exception is explicitly noted.",
   "why": "The strongest mandate-driven readiness on Earth — not announcements but requirements, with hard interim deadlines that pull the entire defence supply chain along.",
   "ev": [
    [
@@ -172,7 +172,7 @@
   "sec": "hea",
   "score": 18,
   "conf": "Low",
-  "what": "No major hospital group or health system worldwide was found to have announced a quantum-readiness programme in this analysis. The NHS is named a priority estate in NCSC guidance — direction is coming from regulators, not providers.",
+  "what": "A summary of NCSC guidance says long data retention leaves healthcare and government open to harvest-now, decrypt-later attacks. Medical records must move to quantum-safe protocols.",
   "why": "The starkest gap relative to stakes: lifetime medical records are the longest-shelf-life data there is, making healthcare the canonical harvest-now-decrypt-later victim. Scored on public absence; Low confidence.",
   "ev": [
    [
@@ -186,7 +186,7 @@
   "sec": "egy",
   "score": 20,
   "conf": "Low",
-  "what": "No grid or utility operator was found with a public quantum-readiness announcement in this analysis. Sector analyses flag SCADA, smart metering and 15–30-year field devices as the hard cases; direction comes via NCSC/EU deadlines rather than operator programmes.",
+  "what": "Energy providers face integration challenges with distributed systems and embedded devices. The NCSC has set a three-phase roadmap with 2028, 2031 and 2035 deadlines.",
   "why": "Mirrors the OT vendor picture on the chart above: the sector with some of the longest-lived cryptography has the quietest public posture. Scored on public absence — a supplier- and operator-engagement prompt, not a verdict.",
   "ev": [
    [
@@ -236,7 +236,7 @@
   "sec": "tel",
   "score": 66,
   "conf": "Medium",
-  "what": "Deployed multi-layered PQC across enterprise data lines with 300 Gbps PQC-capable private-line equipment; its PQC SDN interface and a lattice-based signature scheme were adopted as Korean TTA standards (Dec 2025); public-sector and financial pilots scheduled for 2026.",
+  "what": "Commercialised quantum-resistant cryptography-based network and digital signature technologies. Its PQC-based SDN interface and its NTRU lattice-based signature scheme, SOLMAE, were adopted as domestic standards by the Telecommunications Technology Association (TTA).",
   "why": "One of the few operators worldwide with PQC (not just QKD) in commercial network products and national standardisation — a useful non-Western counterpoint to the GSMA-centred picture. Medium confidence: sourced via industry directory rather than primary pages.",
   "ev": [
    [

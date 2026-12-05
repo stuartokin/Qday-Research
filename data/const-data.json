@@ -9,7 +9,7 @@
  {
   "g": "std",
   "n": "FIPS 204 · ML-DSA",
-  "d": "The default post-quantum signature (Dilithium) for certificates and code signing.",
+  "d": "Intended as the primary standard for digital signatures; uses Dilithium.",
   "u": "https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
   "s": "Federal Register"
  },
@@ -23,7 +23,7 @@
  {
   "g": "std",
   "n": "HQC (5th algorithm)",
-  "d": "Code-based backup KEM selected March 2025 — deliberate mathematical diversity if lattices ever fall.",
+  "d": "Backup for ML-KEM in case ML-KEM is weakened. Built on error-correcting codes, not lattices.",
   "u": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
   "s": "NIST"
  },
@@ -51,7 +51,7 @@
  {
   "g": "gov",
   "n": "NSA CNSA 2.0",
-  "d": "US national-security suite: exclusively quantum-resistant algorithms across NSS by 2035, earlier for firmware.",
+  "d": "NSA intends all US national security systems to be fully quantum-resistant by 2035.",
   "u": "https://csrc.nist.gov/projects/post-quantum-cryptography",
   "s": "NSA/NIST"
  },

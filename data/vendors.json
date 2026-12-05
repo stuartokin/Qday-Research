@@ -49,8 +49,8 @@
    15
   ],
   "conf": "High",
-  "prod": "AWS cloud (KMS, ACM, Secrets Manager, S3, CloudFront, Private CA), AWS-LC crypto library, s2n-tls",
-  "crypto": "Hybrid ML-KEM live on KMS/ACM/Secrets Manager/S3/CloudFront endpoints; ML-DSA signing in KMS and Private CA; AWS-LC was the first open-source module to include ML-KEM in a FIPS 140-3 validation.",
+  "prod": "AWS KMS, ACM, Secrets Manager, the AWS-LC crypto library and s2n. Amazon S3, CloudFront and AWS Private CA.",
+  "crypto": "Hybrid ML-KEM in KMS, S3 and CloudFront; ML-DSA in KMS and Private CA. AWS-LC was the first open-source module to include ML-KEM in a FIPS 140-3 validation.",
   "why": "GA PQC on core services plus a published, dated migration plan and a shared-responsibility model that tells customers exactly what they must do. Staff co-authored NIST submissions and NIST-workshop papers. Deduction: full endpoint coverage is still rolling out over several years.",
   "ev": [
    [
@@ -151,8 +151,8 @@
    13
   ],
   "conf": "High",
-  "prod": "Windows 11 / Windows Server 2025, Azure, SymCrypt library, CNG APIs, Active Directory / PKI stack",
-  "crypto": "ML-KEM and ML-DSA generally available in Windows CNG and certificate functions (Nov 2025 update) after SymCrypt gained ML-KEM and XMSS in 2024; TLS integration proceeding along IETF standards; firmware/identity workstreams under a public quantum-safe programme targeting completion by 2033.",
+  "prod": "Windows 11, Windows Server 2025, CNG; SymCrypt; AD Certificate Services (planned)",
+  "crypto": "ML-KEM and ML-DSA reached Windows CNG and certificate functions in the November update. SymCrypt added ML-KEM and XMSS. PQC for TLS is proceeding in line with IETF standards. Firmware, signing and identity are being readied for PQC.",
   "why": "OS-level GA of FIPS 203/204 APIs puts PQC in front of the world’s largest developer base, and Microsoft Research has a long PQ pedigree (FrodoKEM et al.). The main deduction is hygiene-by-legacy: vast backwards-compatibility surface (old TLS, NTLM, 3DES-era protocols) that Microsoft must keep alive across the installed base — also the lesson of Storm-0558 key management.",
   "ev": [
    [
@@ -183,7 +183,7 @@
   ],
   "conf": "High",
   "prod": "Luna HSMs",
-  "crypto": "Luna firmware 7.9 has native, standards-final ML-KEM and ML-DSA in the HSM (keys clonable/backupable/HA), after earlier LMS-HSS support; High Speed Encryptors support ML-KEM, ML-DSA and SLH-DSA with in-field FPGA upgrades; FIPS 140-3 validation including PQC in progress.",
+  "crypto": "Luna HSM firmware 7.9.0 or newer has ML-DSA and ML-KEM, fully compliant with FIPS standards. Luna ML-DSA and ML-KEM keys can be cloned, backed up and used in HA groups. LMS-HSS came earlier, in Luna firmware 7.8.9. Luna FIPS 140-3 Level 3 validation is in progress.",
   "why": "Hardware roots of trust are where PQC migration becomes real, and Thales shipped native FIPS 203/204 in production HSM firmware with a large validated partner ecosystem — plus co-founding the Quantum-Safe 360 Alliance. Deduction: research output is applied/whitepaper-level rather than primary cryptography.",
   "ev": [
    [
@@ -217,8 +217,8 @@
    8
   ],
   "conf": "High",
-  "prod": "iPhone/iPad/Mac, iMessage, Secure Enclave, CryptoKit",
-  "crypto": "iMessage PQ3 (2024): hybrid ML-KEM-based initial key establishment plus a post-quantum ratchet, deployed to the entire iMessage user base — with formal, published security analyses (Stebila; ETH Zürich Tamarin verification).",
+  "prod": "iMessage (iOS, iPadOS, macOS, watchOS), Secure Enclave",
+  "crypto": "iMessage PQ3 combines elliptic curve and post-quantum cryptography for initial key establishment and rekeying. Douglas Stebila's published analysis says PQ3 uses ML-KEM and Kyber.",
   "why": "PQ3 is the most rigorously analysed consumer PQC deployment, and Apple’s deprecation culture keeps legacy crypto short-lived. Deductions: enterprise migration guidance is thin, the ecosystem is closed (little reusable tooling for others), and platform-wide TLS/signature migration beyond iMessage is not yet public.",
   "ev": [
    [
@@ -243,7 +243,7 @@
   ],
   "conf": "High",
   "prod": "PAN-OS 11.1 or later; quantum-resistant IKEv2 VPNs",
-  "crypto": "Shipping post-quantum VPN in GA software: RFC 8784 PQ pre-shared keys since PAN-OS 11.1, hybrid multi-KEM IKEv2 (RFC 9242/9370, up to 7 extra KEMs incl. Kyber/ML-KEM) since 11.2, quantum-safe cipher translation for legacy internal apps, and ETSI-014 QKD integration.",
+  "crypto": "Palo Alto Networks' documentation describes implementing RFC 8784 to create quantum-resistant IKEv2 VPNs. Palo Alto Networks says its solutions to resist quantum attacks are based on open standards.",
   "why": "The most concrete PQC shipping record among the firewall vendors, with detailed, current admin documentation. Deductions: primary research contribution is limited, and the recent record of severe product vulnerabilities (independent of PQC) tempers the hygiene score.",
   "ev": [
    [
@@ -278,7 +278,7 @@
   ],
   "conf": "Medium",
   "prod": "nShield HSMs, PKI/certificate services, identity",
-  "crypto": "nShield 5 firmware line added native ML-DSA (13.8.0), ML-KEM (13.8.3) and SLH-DSA (13.9) with CAVP algorithm validation (Sep 2025); PQC-ready PKI tooling for hybrid certificates.",
+  "crypto": "Entrust nShield firmware v13.8.0 provides native ML-DSA, with ML-KEM added in v13.8.3 and SLH-DSA in v13.9. CAVP algorithm-level validation was achieved in Sep 2025.",
   "why": "Strong, early PQC delivery in hardware. The significant deduction is operational trust: in 2024 major browsers announced distrust of Entrust’s public TLS CA after repeated compliance failures (its public certificate business was subsequently taken over by SSL.com partnership) — a reminder that PQC capability and operational cryptographic discipline are different things. Confidence Medium: firmware details verified via industry compilations rather than Entrust primary pages.",
   "ev": [
    [
@@ -302,8 +302,8 @@
    10
   ],
   "conf": "High",
-  "prod": "Secure Firewall (FTD/ASA), IOS-XE routing/switching, Duo, Umbrella, collaboration",
-  "crypto": "Transitional PQC shipping now (RFC 8784 PPKs on ASA since 9.18; RFC 9242/9370 hybrid support arriving), with native ML-KEM targeted for FTD 10.5 / ASA 9.25 in late 2026; LMS-signed images and a public trust-centre PQC roadmap.",
+  "prod": "Secure Firewall (FTD and ASA), routers, campus switches",
+  "crypto": "ASA has had RFC 8784 post-quantum pre-shared keys since 9.18, and RFC 9242/9370 hybrid key exchange is supported on ASA and coming to FTD 10.5. ML-KEM is targeted for FTD 10.5 and ASA 9.25 in late 2026.",
   "why": "A credible, published roadmap and standards work (Cisco engineers co-authored key IETF PQ/hash-signature RFCs), but native FIPS-203 shipping lags the leaders, and Cisco’s enormous legacy installed base necessarily keeps deprecated protocols alive for years.",
   "ev": [
    [
@@ -365,7 +365,7 @@
   ],
   "conf": "Medium",
   "prod": "Junos routers/switches, SRX firewalls, Mist",
-  "crypto": "Documented quantum-safe IPsec VPN support in Junos (RFC 8784-style PPKs and related mechanisms) per its official VPN user guide.",
+  "crypto": "Juniper's Junos IPsec VPN guide describes a feature with RFC 8784 compliance to stop attackers eavesdropping and intercepting keys.",
   "why": "Solid transitional VPN support, but no verified native FIPS-203 GA yet, and the hygiene score carries the long shadow of the 2015 ScreenOS incident, in which an unauthorised Dual_EC backdoor sat in shipping VPN crypto — a documented historical failure of cryptographic supply-chain control (widely reported; not re-verified in this session).",
   "ev": [
    [
@@ -391,7 +391,7 @@
    8
   ],
   "conf": "Low",
-  "prod": "FortiGate firewalls (FortiOS), FortiClient, secure SD-WAN",
+  "prod": "FortiGate (FortiOS)",
   "crypto": "FortiOS 7.4+ documents QKD key retrieval via the ETSI standard API, and 7.6-era releases add PQC/hybrid key exchange options for IPsec (the QKD document is the piece verified in this session).",
   "why": "Moving, but publicly thinner than its firewall peers on shipped FIPS-203 detail and PQC guidance, and its history of repeatedly exploited product flaws (again independent of PQC) tempers the hygiene view. Confidence Low: score rests on limited verified primary documentation.",
   "ev": [
@@ -419,7 +419,7 @@
   ],
   "conf": "Low",
   "prod": "Process control (Experion), building/aero systems; majority owner of Quantinuum",
-  "crypto": "No GA post-quantum cryptography found in its OT product lines; however its majority-owned Quantinuum runs a serious quantum-security business — Quantum Origin randomness, PQC research, and co-founding the Quantum-Safe 360 Alliance with Thales, Keyfactor and IBM Consulting.",
+  "crypto": "Quantinuum joined Thales, Keyfactor and IBM Consulting to form the QSafe 360 Alliance, focused on crypto-agile security for the quantum era.",
   "why": "The research/ecosystem credit is real but sits in the quantum subsidiary rather than the installed OT base, where long-lived controllers and legacy protocols dominate. Scored on the OT business with credit for the Quantinuum capability; confidence Low — public evidence for the OT lines is thin.",
   "ev": [
    [
@@ -468,7 +468,7 @@
    5
   ],
   "conf": "Low",
-  "prod": "EcoStruxure, Modicon PLCs, grid and building management",
+  "prod": "Modicon PLCs. EcoStruxure Control Expert software for Modicon applications.",
   "crypto": "No shipped post-quantum cryptography found in this analysis; security posture centres on IEC 62443 certifications and secure-development practices, with industry press noting early-stage quantum-safe attention.",
   "why": "Similar structural position to Siemens with less public PQC signal. The score reflects absence of evidence rather than evidence of absence — hence Low confidence — and the reality that grid-connected installed bases carry very long-lived classical cryptography, precisely the estate NCSC’s 2035 deadline is aimed at.",
   "ev": [
@@ -493,8 +493,8 @@
    4
   ],
   "conf": "Low",
-  "prod": "Allen-Bradley/Logix controllers, FactoryTalk, CIP/EtherNet-IP ecosystem",
-  "crypto": "No post-quantum cryptography found in this analysis. Modern lines offer CIP Security (TLS-based) over EtherNet/IP, but the installed base leans heavily on legacy industrial protocols that carry no cryptography at all — the pre-quantum problem is still being solved.",
+  "prod": "Allen-Bradley PLCs. Logix controllers. EtherNet/IP and CIP.",
+  "crypto": "Across operational technology in general, many legacy industrial devices use little to no encryption.",
   "why": "Lowest score in the set: no PQC signal found, minimal published crypto research, and an ecosystem where unauthenticated protocols remain common. Good IEC 62443/CIP Security documentation earns its guidance points. Absence-of-evidence caveat and Low confidence apply as for the other OT entries.",
   "ev": [
    [
@@ -550,7 +550,7 @@
   ],
   "conf": "High",
   "prod": "Signal messenger and the Signal Protocol (also the basis of WhatsApp and Messenger encryption)",
-  "crypto": "PQXDH (2023) added hybrid Kyber/ML-KEM to session establishment against harvest-now-decrypt-later; the Sparse Post-Quantum Ratchet (SPQR, 2025) extends quantum resistance to ongoing forward secrecy and post-compromise security — the “Triple Ratchet”.",
+  "crypto": "In 2023, Signal replaced its X3DH handshake with PQXDH. PQXDH guards new chat sessions against harvest-now-decrypt-later attacks. SPQR (Oct 2025) adds quantum resilience while keeping forward secrecy and post-compromise security.",
   "why": "A small non-profit that has twice moved the entire secure-messaging field, with designs published openly and analysed by external cryptographers. Deductions are structural: minimal enterprise guidance (not its job) and a narrow product surface — but within that surface it is state of the art.",
   "ev": [
    [
@@ -585,7 +585,7 @@
   ],
   "conf": "High",
   "prod": "RHEL 10, RHEL 9, upstream OpenSSL, NSS and Linux kernel work",
-  "crypto": "RHEL 10 enables ML-KEM key exchange across OpenSSL, GnuTLS, NSS and OpenSSH; RHEL 10.1 puts PQC in the DEFAULT crypto policy and became the first major distribution to sign RPM packages with ML-DSA; OpenShift 4.20+ adds PQC to control-plane TLS. Signature support is staged honestly as Tech Preview while IETF formats settle.",
+  "crypto": "From RHEL 10.1, the DEFAULT crypto policy prefers hybrid key exchange, such as ML-KEM with classical curves, for TLS and SSH. Core libraries in scope are OpenSSL 3.5+, GnuTLS and NSS. Post-quantum cryptography in RHEL 10.2 is fully supported and uses IETF-defined identifiers and file formats.",
   "why": "The enterprise-Linux migration path in practice: candid, detailed interoperability documentation (including what is NOT yet supported — Go toolchain limits, FIPS-provider gaps), plus real upstream contribution. Deduction: full GA of signatures trails key exchange, by design.",
   "ev": [
    [
@@ -624,7 +624,7 @@
   ],
   "conf": "High",
   "prod": "DigiCert Private CA (not public CAs); Device Trust, Software Trust and Trust Lifecycle; Quantum Central; PQC Labs",
-  "crypto": "Private CA issues ML-DSA, SLH-DSA and ML-KEM certificates in production today (with honest caveats: CRL supported, OCSP for ML-DSA not yet, pending RFCs); public CertCentral certificates remain classical while browser/CA-forum standards land; PQC Labs offers composite and FN-DSA experimentation.",
+  "crypto": "DigiCert supports private certificates with ML-DSA, SLH-DSA and ML-KEM, but CertCentral currently doesn't issue public ones with them. ML-DSA and SLH-DSA certificates support CRL checking but not yet OCSP. PQC Labs lets users evaluate Composite ML-KEM and FN-DSA.",
   "why": "Certificates are the slowest, hardest part of the migration and DigiCert is shipping the private-PKI half now with unusually clear documentation of what does not work yet. Deduction: research contribution is applied rather than primary, and public-web PQC certs remain blocked on ecosystem standards (not solely in its control).",
   "ev": [
    [
@@ -655,7 +655,7 @@
   ],
   "conf": "High",
   "prod": "Java and Oracle AI Database 26ai. OCI.",
-  "crypto": "JDK 24 shipped ML-KEM (JEP 496) and ML-DSA (JEP 497) in the standard Java crypto APIs — putting FIPS 203/204 in front of millions of developers — with hybrid TLS 1.3 key exchange following via JEP 527; Database 26ai adds PQC TLS; Oracle’s stated approach is hybrid key establishment across TLS, SSH and IKEv2.",
+  "crypto": "Java 27 adds post-quantum hybrid key exchange for TLS 1.3 through JEP 527. Oracle Jipher 20 adds support for the ML-KEM and ML-DSA post-quantum algorithms.",
   "why": "Java’s reach makes this one of the most consequential PQC deliveries of 2025–26, and the security blog sets out a coherent programme. Deductions: an immense legacy estate (decades of Java deployments pinned to old crypto), and platform-wide product coverage beyond Java/Database is still emerging.",
   "ev": [
    [
@@ -705,7 +705,7 @@
   ],
   "conf": "Medium",
   "prod": "Tools to provision, secure, run and connect cloud-computing infrastructure; owned by IBM since 27 Feb 2025.",
-  "crypto": "Vault Enterprise 1.19 added ML-DSA support in the transit secrets engine, with SLH-DSA following and a published staged plan to bring all three NIST algorithms and hybrids into Vault — partly gated on Go-language PQC maturity.",
+  "crypto": "Vault's transit engine has had experimental ML-DSA and SLH-DSA support since 1.19 in Enterprise and since 1.21 in Community. Vault's PKI engine has no PQC support, and ML-KEM is not implemented anywhere in Vault.",
   "why": "Secrets managers sit at the centre of enterprise crypto, so even test-grade PQC here matters, and the published prioritisation guidance is genuinely useful. Deductions: delivery is early-stage relative to the leaders and dependent on upstream Go; research contribution minimal.",
   "ev": [
    [
@@ -730,7 +730,7 @@
   ],
   "conf": "Medium",
   "prod": "SAP ERP and S/4HANA",
-  "crypto": "SAP Cryptographic Library 8.6 (late 2025) introduces quantum-safe cryptography and a FIPS 140-3 mode to the library that underpins TLS, SNC and SSF across the SAP estate — the key verified signal. Third-party assessments still class the deployed SAP landscape as not yet quantum-safe.",
+  "crypto": "SAP cannot be given a platform-wide quantum-safety verdict from a product or brand name alone. A post-quantum feature on one boundary does not establish end-to-end coverage.",
   "why": "The CommonCryptoLib move is exactly the right lever — one library feeding the whole product line — but public detail on rollout, defaults and product uptake is thin, and enterprise SAP estates carry decades-long data shelf-lives (severe HNDL exposure). Confidence Medium: one strong primary source.",
   "ev": [
    [
@@ -779,7 +779,7 @@
    4
   ],
   "conf": "Low",
-  "prod": "Grid automation and protection (MicroSCADA, Relion), HVDC, transformers — core UK/EU grid supply chain",
+  "prod": "Relion 670 series protection and control relays. Power transformers. HVDC converter transformers.",
   "crypto": "Hitachi Energy aims to lead in certification to cyber-security standards such as ISO/IEC 27001 and IEC 62443. Hitachi Energy says it builds the latest cybersecurity standards into its grid automation products and systems.",
   "why": "Grid protection and HVDC control equipment is precisely the long-lived, hard-to-patch estate the NCSC 2035 deadline is aimed at, and no public PQC delivery signal was found. Slightly ahead of pure absence on guidance thanks to strong grid-security standards engagement. Low confidence.",
   "ev": [
@@ -829,8 +829,8 @@
    11
   ],
   "conf": "High",
-  "prod": "EJBCA (CA/PKI), SignServer, Keyfactor Command; steward of the Bouncy Castle crypto libraries",
-  "crypto": "EJBCA issues ML-DSA, SLH-DSA and composite/hybrid certificates in production, with PQC keys held in Thales, Utimaco, Entrust and other FIPS HSMs (EJBCA 9.4); SignServer 7.1 signs with ML-DSA/SLH-DSA; Command inventories PQC certificates; Bouncy Castle carries the standardised algorithms across the Java/C# ecosystem.",
+  "prod": "Keyfactor Command, Keyfactor EJBCA and Bouncy Castle.",
+  "crypto": "EJBCA lists ML-DSA and SLH-DSA as CA signature algorithms. EJBCA 9.4 extends ML-DSA key support to HSMs including Thales Luna 7, Utimaco and Entrust nShield, inside FIPS-validated hardware. Command 25.1 is to inventory PQC certificates. Bouncy Castle keeps adding PQC algorithms as they are standardised.",
   "why": "A genuinely full PQC PKI stack — issuance, signing, inventory and the underlying open-source crypto library — plus a free PQC Lab and IETF interoperability work, and honest documentation of what is not ready (OCSP, CRL-size pitfalls). Deduction: primary cryptographic research is limited; strength is engineering and stewardship.",
   "ev": [
    [
@@ -864,7 +864,7 @@
    11
   ],
   "conf": "Medium",
-  "prod": "u.trust General Purpose HSMs, SecurityServer firmware, payment HSMs",
+  "prod": "u.trust GP HSMs and SecurityServer GP HSM firmware",
   "crypto": "u.trust GP HSMs are in-field upgradable to ML-KEM and ML-DSA, hold CAVP algorithm certification for ML-KEM/ML-DSA/SLH-DSA, and back PQC certificate issuance in EJBCA hardware appliances — hardware root-of-trust delivery comparable to Thales.",
   "why": "Strong, shipping PQC in validated hardware with a crypto-agility (field-upgrade) design well suited to long-lived deployments. Confidence Medium: evidence in this analysis comes mainly through partner announcements and industry validation trackers rather than Utimaco primary pages.",
   "ev": [
@@ -930,8 +930,8 @@
    8
   ],
   "conf": "High",
-  "prod": "Zero Trust Exchange (ZIA/ZPA), Client Connector, cloud security proxy",
-  "crypto": "ZIA performs inline inspection of hybrid ML-KEM TLS with policy enforcement and re-encryption, and ships a PQC Visibility Report classifying every session as PQC/hybrid/classical — turning its proxy position into a customer crypto-inventory tool; platform-wide PQC-readiness programme published.",
+  "prod": "Zero Trust Exchange, ZIA, Client Connector, Cloud Connector",
+  "crypto": "ZIA can inspect PQC traffic in real time and enforce policy before forwarding it. ZIA auto-detects post-quantum key exchange such as ML-KEM. Zscaler has launched reporting on post-quantum ciphers in use. Zscaler says it is working to make all its products PQC-ready.",
   "why": "The visibility angle is genuinely useful for migration programmes (it operationalises the CBOM problem for traffic), and inline PQC inspection is shipping. Deductions: post-quantum signatures across the platform are a later phase, and research contribution is thin.",
   "ev": [
    [
@@ -959,7 +959,7 @@
    5
   ],
   "conf": "Low",
-  "prod": "Factory automation (MELSEC PLCs, e-F@ctory), power systems, building and transport systems",
+  "prod": "Factory automation, e-F@ctory integrated solution",
   "crypto": "In May 2006 Mitsubishi Electric, NEC and the University of Tokyo's Institute of Industrial Science interconnected quantum cryptography systems developed by Mitsubishi Electric and NEC.",
   "why": "The research pedigree is real and earns credit, but there is no public evidence it has reached the installed OT base, which shares the sector’s long-lifecycle classical-crypto profile. Low confidence; absence-of-evidence caveat applies.",
   "ev": [
@@ -984,7 +984,7 @@
    4
   ],
   "conf": "Low",
-  "prod": "CENTUM VP DCS, OpreX portfolio, process instrumentation — core process-industry supplier",
+  "prod": "CENTUM distributed control system (DCS). OpreX Universal Autonomous Control System.",
   "crypto": "No post-quantum cryptography found in this analysis. Security posture centres on IEC 62443 practice and plant-security services; DCS estates typically run very long lifecycles on classical or unauthenticated protocols.",
   "why": "Scored on absence of public PQC evidence, consistent with its process-automation peers. Low confidence — treat as a supplier-engagement prompt rather than a verdict.",
   "ev": [
@@ -1076,7 +1076,7 @@
    8
   ],
   "conf": "Medium",
-  "prod": "Optical and IP transport, 5G core and RAN, Bell Labs research",
+  "prod": "Mobile radio access networks, IP routing, optical transport, and 5G core and cloud software",
   "crypto": "Nokia has begun publishing quantum-security roadmaps and prototypes.",
   "why": "Real research pedigree (Bell Labs) and published direction, but shipped PQC across the product estate is less visible than the network-security peers scored above it. Confidence Medium — evidence partly via survey literature.",
   "ev": [
@@ -1127,7 +1127,7 @@
   ],
   "conf": "High",
   "prod": "ST54M secure mobile chip, a single die with a post-quantum cryptography hardware accelerator combined with NFC, secure element and eSIM functionality.",
-  "crypto": "Shipped the world’s first single-die mobile secure chip with a dedicated hardware PQC accelerator (ML-KEM and ML-DSA, with side-channel and fault-injection protections); EUCC and EMVCo certification with production from July 2026; certified PQC software libraries already in its STM32 line.",
+  "crypto": "ST's single-die mobile chip has a PQC hardware accelerator. ST's accelerator supports ML-KEM and ML-DSA and helps protect against side-channel and fault-injection attacks. EUCC and EMVCo certifications target July 2026. Chip production is targeted for July 2026.",
   "why": "PQC in silicon for phones, payment terminals, transit and car keys is what makes end-user migration physically possible at consumer scale — a genuine first, aimed squarely at the ~2030 mandate horizon. Deduction: one product family so far; broader estate coverage to prove.",
   "ev": [
    [

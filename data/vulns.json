@@ -6,7 +6,7 @@
   "cvss": 7.5,
   "cat": "lib",
   "affects": "OpenSSL 1.0.1–1.0.1f (TLS heartbeat)",
-  "desc": "A missing bounds check in OpenSSL’s TLS heartbeat let attackers read up to 64KB of server memory per request — leaking private keys, session cookies and credentials. Foundational, and still occasionally found unpatched.",
+  "desc": "A bug in OpenSSL's TLS heartbeat extension leaks memory contents from the server. Each heartbeat leaks up to 64 kilobytes, and attackers can keep asking for more. Secret keys, user names and passwords can be exposed.",
   "fix": "Upgrade OpenSSL to 1.0.1g or later, then revoke and reissue certificates and rotate any keys, passwords or session tokens that could have leaked.",
   "url": "https://heartbleed.com",
   "src": "heartbleed.com"
@@ -18,7 +18,7 @@
   "cvss": 5.9,
   "cat": "pki",
   "affects": "Infineon RSA key generation (TPMs, smartcards, YubiKeys, national eID)",
-  "desc": "A flaw in Infineon’s RSA key generation made public keys factorable, so the private key could be recovered from the public key alone. It forced re-keying of ~750,000 Estonian national ID cards.",
+  "desc": "The Infineon RSA library mishandles RSA key generation, making it easier for attackers to defeat various cryptographic protection mechanisms via targeted attacks.",
   "fix": "Apply Infineon firmware updates and regenerate the affected RSA keys on new hardware, then re-issue certificates (as Estonia did for ~750,000 ID cards).",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-15361",
   "src": "NVD"
@@ -30,7 +30,7 @@
   "cvss": 8.1,
   "cat": "pki",
   "affects": "Windows CryptoAPI (Crypt32.dll) ECC certificate validation",
-  "desc": "Windows failed to fully validate ECC certificate parameters (the curve generator), letting an attacker forge certificates that chain to a trusted root — spoofing code-signing and TLS. The first Windows bug publicly credited to the NSA.",
+  "desc": "A flaw in the Windows CryptoAPI (Crypt32.dll) in the method used for Elliptic Curve Cryptography (ECC) certificate validation. Microsoft patched the Curveball flaw in Jan 2020.",
   "fix": "Apply Microsoft’s January 2020 update, which makes CryptoAPI fully validate ECC certificate parameters; the NSA urged immediate patching.",
   "url": "https://unit42.paloaltonetworks.com/threat-brief-windows-cryptoapi-spoofing-vulnerability-cve-2020-0601/",
   "src": "Unit 42"
@@ -42,7 +42,7 @@
   "cvss": 10,
   "cat": "proto",
   "affects": "Windows Netlogon (MS-NRPC), AES-CFB8",
-  "desc": "Netlogon used AES-CFB8 with a fixed all-zero IV, so ~1 in 256 attempts yielded all-zero ciphertext — letting an unauthenticated attacker on the network reset the domain-controller password and seize the whole Active Directory domain in seconds.",
+  "desc": "A flaw in Netlogon's cryptographic authentication lets attackers impersonate any computer, including the domain controller. Attackers can set the domain controller's password to a known value and take control of the domain controller.",
   "fix": "Install Microsoft’s August 2020 and February 2021 updates and enforce signed/sealed secure Netlogon channels (domain-controller enforcement mode).",
   "url": "https://www.secura.com/blog/zero-logon",
   "src": "Secura"
@@ -104,7 +104,7 @@
   "year": 2024,
   "cvss": 7.5,
   "cat": "proto",
-  "affects": "DNSSEC validating resolvers (BIND, Unbound, PowerDNS…)",
+  "affects": "DNSSEC-validating resolvers (BIND, Unbound, others)",
   "desc": "A single crafted DNSSEC response could force a validating resolver into extreme CPU exhaustion, stalling it for minutes — a design-level flaw the researchers described as one of the worst ever found in DNS.",
   "fix": "Update DNSSEC-validating resolver software (BIND 9, Unbound, PowerDNS and Knot released fixes in February 2024).",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-50387",
@@ -170,7 +170,7 @@
   "cvssNote": "Analysis-rated: no NVD v3 score; a passive VPN-decryption backdoor merits high severity",
   "cat": "os",
   "affects": "Juniper devices using ScreenOS 6.2.0r15 through 6.3.0r20",
-  "desc": "Unauthorised code changed the Dual_EC random-number generator’s Q parameter in shipping firewall firmware, letting whoever held the matching secret passively decrypt VPN traffic — a supply-chain compromise of the cryptography itself.",
+  "desc": "The flaw let passive attackers monitor VPN-encrypted traffic and decrypt all of it without prior knowledge of the key materials. Recorded network traffic from packet captures can also be decrypted.",
   "fix": "Emergency ScreenOS updates (Dec 2015); treat all prior VPN traffic as compromised and rotate exposed credentials — and never field non-verifiable RNG designs.",
   "url": "https://circl.lu/pub/tr-42/",
   "src": "CIRCL TR-42"
@@ -182,7 +182,7 @@
   "cvss": 5.9,
   "cat": "proto",
   "affects": "~33% of HTTPS servers at disclosure, via SSLv2 support or shared RSA keys",
-  "desc": "A cross-protocol Bleichenbacher attack: an attacker uses any reachable SSLv2 endpoint sharing a server’s RSA key as an oracle to decrypt captured TLS sessions — export-grade crypto striking decades later.",
+  "desc": "DROWN is a cross-protocol Bleichenbacher padding oracle attack. An SSLv2 server sharing the private key lets attackers decrypt intercepted TLS. DROWN's general form abuses 1990s-era export-grade crypto.",
   "fix": "Disable SSLv2 everywhere and stop sharing RSA keys/certificates across servers and protocols; patched OpenSSL removed SSLv2 export ciphers.",
   "url": "https://drownattack.com/",
   "src": "drownattack.com"
@@ -194,8 +194,8 @@
   "cvss": 9.1,
   "cvssNote": "CVE shown is the F5 exemplar; ROBOT affected many vendors’ TLS stacks",
   "cat": "lib",
-  "affects": "TLS implementations from F5, Cisco, Citrix and others using RSA PKCS#1 v1.5 key exchange",
-  "desc": "The Return Of Bleichenbacher’s Oracle Threat: 19-year-old padding-oracle countermeasures were implemented incorrectly across the industry, allowing RSA decryption and signing with the server’s private key — a third of the top-100 domains were affected.",
+  "affects": "Vulnerable implementations from at least seven vendors including F5, Citrix and Cisco",
+  "desc": "ROBOT is the return of a 19-year-old vulnerability that allows RSA decryption and signing operations with the private key of a TLS server. Vulnerable subdomains were found on 27 of the top 100 domains as ranked by Alexa.",
   "fix": "Apply vendor patches and disable RSA encryption-based key exchange (PKCS#1 v1.5) in favour of forward-secret (EC)DHE — removed entirely in TLS 1.3.",
   "url": "https://robotattack.org/",
   "src": "robotattack.org"
@@ -208,7 +208,7 @@
   "cvssNote": "NVD v2 base (no v3 assigned)",
   "cat": "proto",
   "affects": "TLS clients/servers accepting 1990s export-grade 512-bit RSA",
-  "desc": "Factoring RSA Export Keys: a man-in-the-middle downgrades TLS to deliberately weakened export-grade RSA, then factors the 512-bit key — like Logjam and DROWN, Cold-War crypto policy detonating decades later.",
+  "desc": "Factoring RSA Export Keys: a downgrade attack that forces TLS onto weak export cipher suites and small keys. An attacker can then intercept and decrypt HTTPS traffic. The weakness was deliberate, to meet rules on exporting cryptography.",
   "fix": "Disable export cipher suites everywhere and update TLS libraries (OpenSSL, SChannel, Secure Transport all patched in 2015).",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-0204",
   "src": "NVD"
@@ -221,7 +221,7 @@
   "cvssNote": "Headline CVE of ten covering the key-reinstallation family",
   "cat": "proto",
   "affects": "Likely any correct WPA2 implementation, since the weaknesses are in the Wi-Fi standard itself",
-  "desc": "Key Reinstallation Attacks: replaying message 3 of WPA2’s four-way handshake forces nonce reuse in the encryption, letting a nearby attacker decrypt — and on some stacks inject — Wi-Fi traffic. A flaw in the protocol standard itself, not one vendor’s code.",
+  "desc": "Key reinstallation attacks replay message 3 of the 4-way handshake to force nonce resets, so packets can be replayed, decrypted or forged. The vulnerabilities are in the WPA2 protocol itself.",
   "fix": "Apply client and AP patches (the fix is backwards-compatible); WPA3 and always-on TLS/VPN above the Wi-Fi layer provide defence in depth.",
   "url": "https://www.krackattacks.com/",
   "src": "krackattacks.com"
@@ -246,7 +246,7 @@
   "cvssNote": "Analysis-rated: authentication bypass exploited in the wild against fully patched devices",
   "cat": "os",
   "affects": "FortiOS devices using FortiCloud single sign-on (Jan 2026)",
-  "desc": "A flaw in the FortiCloud SSO implementation allowed unauthorised administrator-account creation on fully patched FortiGate firewalls — one of the overlapping compromise waves whose harvested configurations later fed the FortiBleed credential dataset.",
+  "desc": "A flaw in FortiCloud’s SSO implementation allowed unauthorised admin account creation on fully patched FortiOS devices. The flaw was exploited during several overlapping exploitation efforts against Fortinet devices.",
   "fix": "Apply Fortinet’s fixes, audit for unauthorised admin accounts (e.g. forticloud/fortiuser variants), and treat exposed management interfaces as an architecture fault, not a setting.",
   "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-fortibleed-default-credentials-20260620-cs/",
   "src": "Cloud Security Alliance research note",
@@ -314,7 +314,7 @@
   "cvssNote": "Three further related CVEs (~9.1 expected) remain in responsible disclosure",
   "cat": "proto",
   "affects": "Attested TLS as implemented across confidential-computing / TEE products (IETF RATS-style bindings)",
-  "desc": "Formal verification (ProVerif) of seven industry approaches to binding remote-attestation evidence into a TLS session found that all seven fail to stop a relay attack — attestation binds to a key, not the session. The same category of flaw as TLS renegotiation (2009) and Triple Handshake (2014), found by a tool in an afternoon after years of manual review missed it. ESORICS 2026.",
+  "desc": "An ESORICS 2026 paper used ProVerif to formally analyse seven industry approaches to binding attestation evidence to a TLS session. All seven fail to stop a relay attack. The flaw is the same category as two earlier TLS failures: authentication material bound to the wrong session. A tool found the flaw in an afternoon.",
   "fix": "Track vendor patches for affected confidential-computing stacks and ask one question of any “attested” product: is attestation bound to the full session, or just to a key? Fund formal verification before shipping, not after the CVE.",
   "url": "https://hackernoon.com/attested-tls-was-supposed-to-be-the-last-trust-boundary-it-isnt-formal-methods-show-how",
   "src": "ESORICS 2026 research (via HackerNoon)"

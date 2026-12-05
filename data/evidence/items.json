@@ -1782,7 +1782,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "CISA, NSA, and NIST jointly published a quantum-readiness factsheet that names supply chain assessment, technology vendor engagement, and vendor responsibilities as explicit guidance sections. The NCSC March 2025 PQC migration timeline guidance states that an organisation's quantum readiness depends on its supply chain and supplier readiness. Neither document provides empirical measurement of current supplier readiness rates; both establish this as a formal risk management requirement.",
+    "claim": "A factsheet by CISA, NSA and NIST, published on 21 Aug 2023, covers assessing the supply chain, engaging technology vendors on PQC, and the responsibilities of technology vendors. NCSC guidance on PQC migration timelines says that, when developing a migration plan, organisations will have identified their supply chains and service providers.",
     "level": "E2",
     "verified": "2026-08-08",
     "sources": [
@@ -2033,7 +2033,7 @@
    "qdayImpact": 0,
    "qdayReasoning": null,
    "evidence": {
-    "claim": "NIST submitted the FN-DSA (FIPS 206) draft standard for approval on August 28, 2025. Ray Perlner (NIST) presented FIPS 206 status at the Sixth PQC Standardization Conference (September 25, 2025), confirming the IPD was 'basically written, awaiting approval'; a March 2025 NIST news release had already stated the draft would be 'released shortly' alongside the HQC selection. FIPS 206 specifies FN-DSA based on the FALCON submission: an NTRU-lattice hash-then-sign scheme producing smaller signatures and public keys than ML-DSA, at the cost of floating-point arithmetic in signing. The NIST CSRC PQC project page describes FIPS 206 as 'in development' as of August 2026. Public review of approximately one year places the final standard in late 2026 or early 2027. No Federal Register notice for a final FIPS 206 has been published as of 2026-08-19.",
+    "claim": "NIST's project page says FALCON was selected and will be published in FIPS 206, which is still in development. Ray Perlner of NIST presented on FIPS 206: FN-DSA (Falcon) at the Sixth PQC Standardization Conference on 25 Sep 2025.",
     "level": "E3",
     "verified": "2026-10-26",
     "sources": [
@@ -2358,7 +2358,7 @@
    "qdayImpact": 2,
    "qdayReasoning": "Below-threshold operation is a necessary prerequisite for scalable fault-tolerant quantum computation. Demonstrating it on multiple platforms removes a foundational uncertainty. It does not imply a CRQC is near — millions of physical qubits and many further engineering steps remain. But it moves Q-Day forecasts from speculative to physically grounded. Score 2: meaningfully tightens the credible lower bound on Q-Day timelines without resolving the vast gap between current demonstrated scale and what a CRQC requires.",
    "evidence": {
-    "claim": "Google Quantum AI demonstrated two below-threshold surface code memories on the Willow superconducting processor (Nature 638, December 2024). A distance-7 code on 101 qubits achieved logical error suppression factor Lambda=2.14+/-0.02 per two steps of code distance, with 0.143% error per cycle, exceeding the best physical qubit lifetime by 2.4+/-0.3x. He et al. (USTC/Jian-Wei Pan group, Zuchongzhi 3.2 processor, 97 qubits) demonstrated below-threshold operation on a distance-7 surface code using all-microwave leakage suppression, achieving Lambda=1.40+/-0.06 (Physical Review Letters 135, 260601, December 2025). Bluvstein et al. (Harvard/MIT/Caltech/Maryland, Nature 649, 39-46, January 2026) independently confirmed below-threshold surface code operation on neutral-atom hardware — a different platform, different institution, and different error model — achieving Lambda=2.14(13)x below-threshold performance. Three independent demonstrations across two hardware modalities establish below-threshold QEC as a platform-agnostic result.",
+    "claim": "Google Quantum AI and collaborators reported quantum error correction below the surface code threshold. The work culminated in a 101-qubit distance-7 code with 0.143% ± 0.003% error per cycle of error correction. Each time the code distance increased by two, the logical error per cycle fell by more than half, and the distance-7 logical lifetime was more than double that of its best physical qubit.",
     "level": "E4",
     "verified": "2026-08-11",
     "sources": [
