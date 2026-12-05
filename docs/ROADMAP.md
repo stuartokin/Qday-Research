@@ -147,8 +147,9 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- **Article (Dec 2026):** pack sent 4 Dec (Word document, images, video, post, timing). Needs Richard Horne's exact
-  NCSC quote pasted in, and DJ's cover image. Suggested posting: Tue 8 Dec 08:00 UK.
+- **Article (Dec 2026):** pack sent 4 Dec, updated 5 Dec (Stuart's NCSC quote in, new `3b-exposure.png`, video shot
+  29–37 s re-cut to the new Your exposure). Still needs DJ's cover image (or keep the text card). Posting: Tue 8 Dec
+  08:00 UK; video Wed 9 Dec noon.
 - **Healthcare and similar findings lost in the rewording:** bring back as labelled assessments? (asked 5 Dec 2026)
 - **LinkedIn link:** done by switching over; link https://stuartokin.github.io/Qday-Research/.
 - **Quantum Observatory retirement (asked 4 Dec 2026):** replace its page with one pointing here, remove its hub

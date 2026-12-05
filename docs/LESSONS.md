@@ -167,3 +167,12 @@
     (stuartokin/energy-resilience, `components/present/voice.ts`) works: it ranks Sonia/Libby first and queues every
     sentence at once after cancel. The tour now does the same. `voicetest.html` (not linked) tries a voice several ways
     and shows which work, for the next time a voice fails on a device we cannot test.
+61. **Questions that make people stop beat questions that measure** (5 Dec 2026, 5.11.0). The persona questions were
+    rewritten from specialists' frameworks (NCSC timelines, CISA/NSA/NIST factsheet, Dutch PQC Migration Handbook,
+    MITRE PQC Coalition, QRAMM). What worked: a concrete scenario ("could you tell the board within a week"), an honest
+    "Don't know" that scores lowest, and one "Why we ask" line with its source. Saved answers are kept by question
+    position, so a reorder needs a new storage key (`qday_assess2`), or old answers land on new questions.
+62. **Edit Stuart's copy, not ours** (5 Dec 2026). He had pasted the NCSC quote into the article pack, so the update went
+    into his uploaded Word file (python-docx: replace runs, add the image, add table rows), not a regenerated one. In
+    this sandbox a long-running local web server can be refused; start a small server inside the capture script
+    instead, as the test rig does.
