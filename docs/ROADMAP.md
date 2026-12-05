@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-05: **5.10.0** Your exposure redesigned (Stuart chose option A with the deadline ring, quick check folded
+  into the timeline, Clocks left alone): one live result with an animated timeline beside the questions.
 - 2026-12-05: **5.9.2–5.9.5**: the tour's voice works in Stuart's Edge (Sonia, spoken as the energy app; Voice list on
   the tour bar; failing voice hands over; `voicetest.html`). **5.9.3** Your exposure: question cards fit their box and
   are numbered once, Mosca Y starts at the years to the NCSC deadline (as the Clocks headroom), clearer wording.
@@ -114,6 +116,8 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-05: Your exposure: option A (live result beside the questions) with the deadline ring; the quick Mosca
+  test lives in the timeline (drag the bars); the Clocks tab does not show the personal deadline (Stuart).
 - 2026-12-04 (Stuart): from the review, do 1 (calmer clock), 2 (two Threats stories), 4 (Mosca headroom), 7 (more
   confirmed claims, say which tabs rest on judgement) and 8 (small fixes); not 3, 5 or 6. Not concerned about
   cryptocurrency. Vendor scores hidden until the reader accepts they are AI-managed, with a right of reply.
@@ -140,8 +144,6 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   if needed. Keys added to this repo's secrets (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`).
 
 ## Waiting on Stuart
-- **Your exposure, proofs (5 Dec 2026):** 3) hide the weight sliders behind "Adjust weights"; 5) a result strip at the
-  top of the tab. Send proof images before building. (Items 1, 2 and 4 are done in 5.9.3.)
 - **Article (Dec 2026):** pack sent 4 Dec (Word document, images, video, post, timing). Needs Richard Horne's exact
   NCSC quote pasted in, and DJ's cover image. Suggested posting: Tue 8 Dec 08:00 UK.
 - **Healthcare and similar findings lost in the rewording:** bring back as labelled assessments? (asked 5 Dec 2026)

@@ -1115,11 +1115,12 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
 
   <section class="view" id="view-exposure">
     <div class="vhead"><span class="lab" id="expTitle">Your exposure</span></div>
-    <p class="vdesc" id="expIntro"></p>
-    <div class="expgrid">
-      <div class="pcard expcard" id="expQuick"><h3 id="expQuickTitle"></h3><p class="csub" id="expQuickSub"></p></div>
-      <div class="pcard expcard" id="expFull"></div>
+    <div class="exphead"><div class="exptxt"><h2 id="expH"></h2><p class="vdesc" id="expIntro"></p></div><div class="expseg" id="expSeg"></div></div>
+    <div class="expgrid2">
+      <div class="pcard expcard expleft" id="expFull"></div>
+      <div class="expright"><div class="pcard eres2" id="expRes"></div></div>
     </div>
+    <div id="expHold" hidden></div>
   </section>
 
   <section class="view" id="view-learn">

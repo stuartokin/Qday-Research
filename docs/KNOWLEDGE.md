@@ -273,6 +273,28 @@ The AIs are asked for the same format (RULES.md rule 11).
 - **Your Exposure**: persona questionnaire (`#assessBox`, app.js) is step 1 inside `#expPersona`; `exposure.json`
   holds the four shared questions, levels and actions per persona (`persona`, `p`, `when`, `lvlMax`).
 
+### Your exposure, one live result (version 5.10.0) — `exposure.js`, `data/exposure.json`
+- **Layout**: heading and persona buttons (`.seg` moved into `#expSeg`, labels count the questions shown) over
+  two columns, `#expFull` (questions) and `.expright > #expRes` (result; sticky from 1100 px). The old `#moscaBox`
+  (with `#assessBox` and `#moscaForm`) sits in hidden `#expHold`: `mosca()` still writes there and Clocks still reads
+  `#mX`/`#mY`. Moved out: the persona pieces (`#aresetBtn`, `#aPick`, `#aNote`, `#assessQs`) into section 2, the X/Y
+  sliders (`.mgrid`) into the result, the Mosca source and NCSC guidance into "Details and method".
+- **Sections**: 1 Your data (`#expQs`, four questions), 2 your role's questions (`#assessQs`, built by app.js;
+  `buildAssess` is wrapped to hide the persona's `dim: "shelf"` question, since data lifetime is Your data question
+  3, to renumber, and to put each weight row behind a `.qwbtn` "⚙ ×1.4"), 3 suppliers (closed at first).
+- **X and Y**: the last change wins. Answers set them (X from `life`, Y from `aY`); a slider or a dragged bar end
+  sets `own.x`/`own.y` (via the wrapped `mosca(true)`); a changed answer clears that `own`. "Use my answers"
+  (`data-act="apply"`) appears when own values differ. Stored in `localStorage.qday_exposure` as `{a, v, own, la, m}`
+  (`la` = last answer values, `m` = persona). With nothing answered: X 10, Y = years to the NCSC deadline.
+- **Result**: verdict (X + Y − years to Q-Day, one decimal), the timeline (`drawTl`: today, Q-Day range and most
+  likely, your plan's deadline, Y bar then X bar, red "readable" part past Q-Day, your deadline diamond, two drag
+  handles with arrow keys), source line, three tiles (finish by with a ring of years left out of 15; readiness
+  level; exposure level), five actions (two shown, "Show all"), Print, Copy, Clear, Details (`#erDet` rebuilt,
+  `#erDetFix` moved elements). `play()` animates: a reveal the first time the tab opens (Y grows, then X, then the
+  verdict fades in), a short tween on every change; none with reduced motion.
+- **Under 1100 px**: the result is a sticky strip (`.mini`: verdict and a small timeline; "Details" expands it) and
+  the questions come one at a time (`.esteps`, `.ecur`, Back/Next, moves on when answered; "Show all questions").
+
 ### Clocks hero, interactive charts, Your exposure (version 5.1.0)
 - **Clocks hero** (`heroBuild`, `heroOrder`, `heroUpdate` in `dash.js`): moves `.clocks` (and the scenario
   buttons) to the top, wraps each clock's tag/sub/date in `.clhead` with a `.cring` (SVG ring: share of time gone
@@ -284,7 +306,7 @@ The AIs are asked for the same format (RULES.md rule 11).
   mouse hover / click acts; touch first tap tip, second tap acts), keyboard (`dKey`: Enter, arrows) and open
   `dDrawer(title, groups, sub)` — one side panel `#ddrawer` for every chart. `dGrow` animates `.dbar`/`.dbarh`/
   `.dseg` once per card when it scrolls into view. Donut → `evKind(k)` filters Evidence by month and the ticker.
-- **Your exposure** (`exposure.js`, loaded after `dash.js`; data `data/exposure.json`): moves `#moscaBox` into
+- **Your exposure** (5.1; replaced by the 5.10 layout above) (`exposure.js`, loaded after `dash.js`): moved `#moscaBox` into
   `#expQuick`; renders the questions into `#expQs`, suppliers into `#expVend`, result into `#expRes`; answers in
   `localStorage.qday_exposure`. `goMosca` now opens this tab. Personal deadline = min(plan deadline, Q-Day year − X).
   `showView` is wrapped to redraw the Clocks timeline on return. Learn: `.mlearn` menu item, tab hidden under 700px.

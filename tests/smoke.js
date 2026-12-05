@@ -342,11 +342,12 @@ const tabText = page => page.evaluate(() => {
       showView('vendors'); document.querySelectorAll('#dHeat .hs')[0]?.click(); const first = document.querySelector('#dHeat .hc span')?.textContent; const col = [...document.querySelectorAll('#dHeat .hgrid')][0];
       r.sorted = !!first; document.querySelector('#dHeat .hs[data-c="-1"]')?.click();
       document.querySelector('#chartOrgs .secbar')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); r.sector = D() && !D().hidden ? D().querySelectorAll('.ditem').length : 0; dDrawerClose();
-      showView('clocks'); goMosca(); r.mosca = curView() === 'exposure' && !!document.querySelector('#expQuick #moscaForm');
+      showView('clocks'); goMosca(); r.mosca = curView() === 'exposure' && !!document.querySelector('#expRes #erSvg') && !!document.querySelector('#expRes #mX') && !document.querySelector('#expHold #moscaForm')?.offsetParent;
       const pick = (q, i) => document.querySelectorAll(`#expQs .eq[data-q="${q}"] .eopt`)[i].click();
       setAssess('tech'); [...document.querySelectorAll('#assessQs button[onclick^="pickAns"]')].filter(b => /pickAns\(\d+,0,/.test(b.getAttribute('onclick'))).forEach(b => b.click());
       r.persona = document.querySelectorAll('#expPersona #assessQs .q, #expPersona #assessQs fieldset, #expPersona #assessQs > div').length; r.aY = aY;
       pick('sector', 0); pick('country', 0); pick('life', 1); pick('hndl', 1);
+      const more = document.getElementById('erMore'); if (document.getElementById('expRes').classList.contains('mini')) more.click();
       r.res = document.getElementById('expRes').innerText; r.stored = !!localStorage.getItem('qday_exposure');
       document.querySelector('#expRes button[data-act="apply"]').click(); r.x = +document.getElementById('mX').value; r.y = +document.getElementById('mY').value;
       document.querySelector('#expRes button[data-act="clear"]').click(); r.cleared = /Choose who you are/.test(document.getElementById('expRes').innerText);
@@ -360,7 +361,7 @@ const tabText = page => page.evaluate(() => {
     T(dev.name, 'charts', 'side panel: larger text and Keep open are remembered; a tap outside leaves it open', v51.panel, JSON.stringify(v51.panel));
     T(dev.name, 'charts', 'vendor grid sorts by a column; a sector opens its examples', v51.sorted && v51.sector > 0, JSON.stringify([v51.sorted, v51.sector]));
     T(dev.name, 'exposure', 'the Mosca test lives on Your exposure; the button goes there', v51.mosca);
-    T(dev.name, 'exposure', 'fuller check: result, deadline, actions; stored; applies X and Y; clears', /Exposure: /.test(v51.res) && /deadline/i.test(v51.res) && /Five things/i.test(v51.res) && v51.stored && v51.x === 4 && v51.y === v51.aY && v51.aY > 0 && v51.cleared && /Readiness level/.test(v51.res), v51.res.slice(0, 120) + JSON.stringify([v51.x, v51.y, v51.cleared]));
+    T(dev.name, 'exposure', 'fuller check: result, deadline, actions; stored; applies X and Y; clears', /Exposure: /.test(v51.res) && /deadline/i.test(v51.res) && /Five things/i.test(v51.res) && v51.stored && v51.x === 4 && v51.y === v51.aY && v51.aY > 0 && v51.cleared && /Readiness level/i.test(v51.res) && /Exposed by|On track/.test(v51.res), v51.res.slice(0, 120) + JSON.stringify([v51.x, v51.y, v51.cleared]));
     T(dev.name, 'exposure', 'Learn is a tab from tablet up and in the menu on phones', v51.learnTab === (dev.viewport.width >= 700) && v51.learnMenu === (dev.viewport.width < 700), JSON.stringify([v51.learnTab, v51.learnMenu]));
     T(dev.name, 'clocks', 'the timeline is drawn at full width after coming back to Clocks', Math.abs(v51.tlW - v51.boxW) < 60, JSON.stringify([v51.tlW, v51.boxW]));
     // 5.2: Clocks decluttered; scenario buttons in the clock; month precision; probability curve; page text size; tab name; weak sectors
@@ -586,6 +587,47 @@ const tabText = page => page.evaluate(() => {
     const r = await page.evaluate(() => [...document.querySelectorAll('#out tr td:nth-child(2)')].map(t => t.textContent));
     T('laptop', 'voice test', 'the voice test page runs all its tests', r.length === 8 && r.every(x => x === 'played') && !errors.length, r.join(',') + errors.join(' | '));
     await ctx.close(); }
+  // 5.10: Your exposure: one result beside the questions that stays in view; data lifetime asked once; dragging a bar
+  // end sets your own X or Y and "Use my answers" puts the answers back; phones: a result strip and one question at a time
+  { const ctx = await browser.newContext({ viewport: { width: 1899, height: 950 } }); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_exposure'); localStorage.removeItem('qday_mosca_set'); } catch (e) {} });
+    await page.goto(base + '/?tab=exposure'); await page.waitForTimeout(900);
+    const r = await page.evaluate(async () => { const w = ms => new Promise(f => setTimeout(f, ms)), o = {};
+      const pick = (q, i) => document.querySelectorAll(`#expQs .eq[data-q="${q}"] .eopt`)[i].click();
+      pick('sector', 0); pick('country', 0); pick('life', 1); pick('hndl', 1); setAssess('tech');
+      assess.tech.forEach((q, i) => { if (q.dim !== 'shelf') pickAns(i, 1, q.o[1][1]); }); await w(700);
+      o.shelfShown = [...document.querySelectorAll('#assessQs .aq')].filter((q, i) => assess.tech[i].dim === 'shelf' && q.offsetParent).length;
+      o.label = document.getElementById('segTech').textContent; o.quickGone = !document.querySelector('#expQuick');
+      o.x = +mX.value; o.y = +mY.value; o.aY = aY; o.v1 = document.getElementById('erVb').textContent;
+      scrollTo(0, document.documentElement.scrollHeight); await w(300); const rt = document.getElementById('expRes').getBoundingClientRect(); o.sticky = rt.top >= 0 && rt.top < 200;
+      scrollTo(0, 0); await w(200);
+      const svg = document.getElementById('erSvg'), h = svg.querySelector('.erh[data-k="y"]'), b = svg.getBoundingClientRect(), hb = h.getBoundingClientRect();
+      const ev = (t, x) => svg.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x, clientY: hb.top + hb.height / 2, pointerId: 1 }));
+      h.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: hb.left + hb.width / 2, clientY: hb.top + hb.height / 2, pointerId: 1 }));
+      ev('pointermove', hb.left - b.width * 0.15); ev('pointerup', hb.left - b.width * 0.15); await w(600);
+      o.yDrag = +mY.value; o.v2 = document.getElementById('erVb').textContent; o.own = JSON.parse(localStorage.getItem('qday_exposure') || '{}').own;
+      const ap = document.querySelector('#expRes [data-act="apply"]'); o.applyShown = !ap.hidden; ap.click(); await w(600); o.yBack = +mY.value;
+      o.hk = !!svg.querySelector('.erh[data-k="x"]'); return o; });
+    T('desktop-1899', 'exposure', 'data lifetime is asked once; the persona buttons count the questions shown', r.shelfShown === 0 && /9 questions/.test(r.label) && r.quickGone, JSON.stringify(r).slice(0, 300));
+    T('desktop-1899', 'exposure', 'answers set X and Y; the result stays in view while scrolling the questions', r.x === 4 && r.y === r.aY && r.sticky && /Exposed by|On track/.test(r.v1), JSON.stringify(r).slice(0, 300));
+    T('desktop-1899', 'exposure', 'dragging the end of the Y bar sets your own Y; "Use my answers" puts it back', r.yDrag < r.y && r.v2 !== r.v1 && r.own && r.own.y === r.yDrag && r.applyShown && r.yBack === r.y && r.hk && !errors.length, JSON.stringify(r).slice(0, 300) + errors.join(' | '));
+    await ctx.close(); }
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_exposure'); } catch (e) {} });
+    await page.goto(base + '/?tab=exposure'); await page.waitForTimeout(900);
+    const r = await page.evaluate(async () => { const w = ms => new Promise(f => setTimeout(f, ms)), o = {}, vis = () => [...document.querySelectorAll('#expQs .eq, #assessQs .aq')].filter(e => e.offsetParent);
+      o.mini = document.getElementById('expRes').classList.contains('mini'); o.shown1 = vis().length; o.n1 = document.getElementById('expStepN').textContent;
+      vis()[0].querySelector('.eopt').click(); await w(600); o.n2 = document.getElementById('expStepN').textContent; o.shown2 = vis().length;
+      document.getElementById('expListTog').click(); await w(100); const t0 = document.getElementById('expRes').getBoundingClientRect().top + scrollY; scrollTo(0, t0 + 600); await w(200);
+      o.scrolled = scrollY; o.stripTop = document.getElementById('expRes').getBoundingClientRect().top; document.getElementById('expListTog').click(); await w(100);
+      document.getElementById('expListTog').click(); await w(100); o.listAll = vis().length; document.getElementById('expListTog').click();
+      document.getElementById('erMore').click(); await w(200); o.expanded = !document.getElementById('expRes').classList.contains('mini') && !!document.querySelector('#erT1').offsetParent;
+      return o; });
+    T('phone', 'exposure', 'phones: a result strip that stays at the top; one question at a time, moving on when answered; "show all" lists them; Details opens the full result',
+      r.mini && r.shown1 === 1 && r.shown2 === 1 && r.n1 !== r.n2 && r.scrolled > 300 && r.stripTop >= 0 && r.stripTop < 120 && r.listAll >= 4 && r.expanded && !errors.length, JSON.stringify(r) + errors.join(' | '));
+    await ctx.close(); }
   // 5.9.3: Your exposure at Stuart's 1899-wide window: the question cards stay inside their box with a persona chosen,
   // and with no saved Mosca values Y starts at the years to the NCSC deadline, saying so under the scale
   { const ctx = await browser.newContext({ viewport: { width: 1899, height: 950 } }); const page = await ctx.newPage(); const errors = [];
@@ -621,7 +663,7 @@ const tabText = page => page.evaluate(() => {
       // 5.6: the Threats chart's instructions were rewritten (one tap opens the side panel; the key sits above the chart)
       // 5.9.3: Your exposure says "the quick check (the Mosca test)"; Y now starts at the years to the NCSC deadline,
       // so the archive's default Y (5y) and its verdict differ on purpose
-      const rewritten = t => /double-tap to open its card · ransomware layer starts hidden|apply to the Mosca test below|^\d+y$|^Exposed — X \+ Y > Z by|^You need ~\d+ years \(X \d+ \+ Y \d+\)/.test(t);
+      const rewritten = t => /double-tap to open its card · ransomware layer starts hidden|apply to the Mosca test below|^\d+y$|^Exposed — X \+ Y > Z by|^You need ~\d+ years \(X \d+ \+ Y \d+\)|^(Executive|Technical|Auditor) · \d+$/.test(t);
       // 5.8.0: Q-Day dates are shown to the quarter, so the archive's "1 Jan 2038" is "Q1 2038" now
       const MQ = { Jan: 1, Feb: 1, Mar: 1, Apr: 2, May: 2, Jun: 2, Jul: 3, Aug: 3, Sep: 3, Oct: 4, Nov: 4, Dec: 4 }, asQ = t => { const m = /^(?:\d{1,2} )?([A-Z][a-z]{2}) (\d{4})$/.exec(t); return m && MQ[m[1]] ? `Q${MQ[m[1]]} ${m[2]}` : null; };
       // 5.9.0: claims reworded to say no more than their sources (data/reword.json) no longer read as the archive did

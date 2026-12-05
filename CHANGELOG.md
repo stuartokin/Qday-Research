@@ -3,6 +3,22 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-05 — Version 5.10.0: Your exposure, one live result
+- **One result beside the questions**, which stays in view as you scroll and builds as you answer: the verdict
+  ("Exposed by 3.0 years" or "On track"), a timeline of your migration (Y) then your data's secret life (X) against
+  the Q-Day range, the most likely date and your plan's deadline, with the part readable after Q-Day in red and your
+  deadline marked; three tiles (finish by, with a ring of years left; readiness level; exposure); five things to do
+  first; Print, Copy, Clear; details and method.
+- **Animated**: the bars grow from today when you open the tab, then the verdict appears; every answer moves them.
+- **The quick Mosca test is the timeline**: drag the end of either bar, or use the sliders, to try your own X and Y.
+  Answers set X and Y; whichever you changed last wins, and "Use my answers" puts the answers back.
+- **Asked once**: how long your data must stay secret is Your data question 3 (each role's own copy is hidden), so
+  the roles now have 3, 9 and 6 questions. Weights are behind "⚙ ×1.4" on each question, still adjustable.
+- **No more two results that disagree** (the quick check and the fuller check used different X and Y).
+- **Phones and tablets**: the result is a strip at the top (Details opens it); questions one at a time, moving on
+  when answered, or "Show all questions".
+- Clocks unchanged. Five new rig checks.
+
 ## 2026-12-05 — Version 5.9.5: the tour speaks like the energy app
 - **The automatic voice is Sonia (or Libby, Maisie), not Edge's "Ada Multilingual"**, which would not speak for the
   page on Stuart's laptop. Voices are ranked as in the energy app, whose narration works in the same Edge.

@@ -32,8 +32,8 @@
   {"tab": "plan", "el": "#chartGantt", "t": "Plan races each country's migration deadlines against Q-Day. {nPlans} national plans are tracked, each with its source."},
   {"tab": "threats", "el": "#chartVuln", "t": "Threats maps {nFlaws} serious flaws in today's encryption and the attacks that used them. New records from the US vulnerability database and CISA are added every week. Tap any point for the details."},
   {"tab": "vendors", "el": "#chartVendors", "t": "Readiness scores {nVend} suppliers, and organisations by sector, on their public post-quantum plans."},
-  {"tab": "exposure", "el": "#expQuick", "t": "Your Exposure applies the Mosca test to your own data. If its shelf-life plus your migration time is longer than the time to Q-Day, you are already exposed."},
-  {"tab": "exposure", "el": "#expFull", "t": "The fuller check asks questions for your role, then gives your deadline and five things to do first. Your answers stay on your device."},
+  {"tab": "exposure", "el": "#expRes", "t": "Your Exposure puts your own data on the Q-Day timeline. Your migration time, then the years your data must stay secret: if that runs past Q-Day, you are already exposed. Drag the bars to try your own figures."},
+  {"tab": "exposure", "el": "#expFull", "t": "The questions for your role set your migration time and readiness, and the result builds as you answer: your deadline and five things to do first. Your answers stay on your device."},
   {"tab": "clocks", "el": ".clocks", "t": "Everything here updates every week from checked sources, each with its source and date. Thanks for watching."}
  ]
 }
