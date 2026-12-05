@@ -877,13 +877,13 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
       <div class="disc-body" id="assessBox" hidden>
         <div class="assess">
           <h3>Readiness assessment</h3>
-          <p class="asub">This maps you to a 5-level maturity model, then suggests starting values for X (data shelf-life) and Y (migration time) that you can apply to the Mosca test below. Optional, nothing is stored, and it's a self-assessment prompt — not an audit.</p>
+          <p class="asub">This maps you to a 5-level maturity model, then suggests starting values for X (data shelf-life) and Y (migration time) that you can apply to the quick check (the Mosca test). Optional, nothing is stored, and it's a self-assessment prompt — not an audit.</p>
           <div class="apicker">
             <span class="picklab"><span class="picknum">1</span> Choose the persona that fits you</span>
             <div class="seg" role="group" aria-label="Assessment persona">
-              <button id="segExec" onclick="setAssess('exec')">Executive · 4</button>
-              <button id="segTech" onclick="setAssess('tech')">Technical · 10</button>
-              <button id="segAuditor" onclick="setAssess('auditor')">Auditor · 7</button>
+              <button id="segExec" onclick="setAssess('exec')">Executive · 4 questions</button>
+              <button id="segTech" onclick="setAssess('tech')">Technical · 10 questions</button>
+              <button id="segAuditor" onclick="setAssess('auditor')">Auditor · 7 questions</button>
             </div>
             <button class="areset" id="aresetBtn" onclick="resetAssess()" hidden>Reset answers</button>
           </div>
@@ -919,6 +919,7 @@ svg [tabindex]:focus-visible{outline:2px solid var(--defence);outline-offset:2px
         </div>
         <div class="mbar" aria-hidden="true"><i class="x" id="barX"></i><i class="y" id="barY"></i></div>
         <div class="mscale" aria-hidden="true"><span>now</span><span id="zScale"></span></div>
+        <p class="massume" id="mAssume"></p>
         <div class="mresult ok" id="mResult"><div class="verdict" id="mVerdict"></div><div class="detail" id="mDetail"></div></div>
         <p class="minifoot" style="text-align:left;margin-top:10px" data-t="p-7"></p>
         <div class="controls" style="margin-top:10px"><button class="disc" onclick="copyMosca(this)"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg><span>Copy result as text</span></button></div>

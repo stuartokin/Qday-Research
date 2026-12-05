@@ -3,6 +3,15 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-05 — Version 5.9.3: Your exposure tidy-up
+- **Question cards fit their box** on wide screens (Stuart's 1899-wide window): the weight row wraps instead of
+  pushing the card out, and the grid fits as many columns as there is room for. Each question is numbered once (the
+  number was shown twice).
+- **Mosca Y starts at the NCSC deadline**: with no values of your own, Y is the years left to the NCSC deadline, the
+  same assumption as the headroom on the Clocks tab, and a line under the scale says so (or that Y is your own).
+- **Wording**: "the quick check (the Mosca test)" instead of "the Mosca test below"; persona buttons say "4 questions"
+  etc.; the small grey text is a little larger. Two new rig checks (cards inside the box and numbered once; Y default).
+
 ## 2026-12-05 — Version 5.9.2: the tour's voice
 - **The guided tour speaks again** (Stuart heard nothing). It uses the browser's own voice, and Chrome and Edge were
   dropping it: speech started straight after cancelling the last step is often ignored, long sentences can stop

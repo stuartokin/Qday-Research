@@ -543,6 +543,20 @@ const tabText = page => page.evaluate(() => {
     else T('laptop', 'tour voice', 'a failing voice is retried with the default voice, then the bar says so and captions carry on',
       r.spoke.length === 2 && r.spoke[0].voice && r.spoke[1].voice === null && /did not play the voice \(synthesis-failed\)/.test(r.note) && r.cap.length > 20 && !errors.length, JSON.stringify(r).slice(0, 300));
     await ctx.close(); }
+  // 5.9.3: Your exposure at Stuart's 1899-wide window: the question cards stay inside their box with a persona chosen,
+  // and with no saved Mosca values Y starts at the years to the NCSC deadline, saying so under the scale
+  { const ctx = await browser.newContext({ viewport: { width: 1899, height: 950 } }); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_mosca_set'); } catch (e) {} });
+    await page.goto(base + '/?tab=exposure'); await page.waitForTimeout(600);
+    const r = await page.evaluate(() => { setAssess('tech'); const box = document.getElementById('assessQs').getBoundingClientRect(); let out = [];
+      document.querySelectorAll('#assessQs .aq, #assessQs .aq *').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && (b.right > box.right + 1 || b.left < box.left - 1)) out.push(e.className || e.tagName); });
+      const yrs = Math.min(15, Math.max(1, Math.round((nTarget - Date.now()) / 864e5 / 365.25)));
+      const dup = [...document.querySelectorAll('#assessQs .qt')].filter(q => /^\d+\s*·/.test(q.children[1].textContent)).length;
+      return { dup, out: out.slice(0, 5), y: +document.getElementById('mY').value, yrs, note: document.getElementById('mAssume').textContent }; });
+    T('desktop-1899', 'exposure', 'question cards stay inside their box with a persona chosen, numbered once', r.out.length === 0 && r.dup === 0 && !errors.length, 'dup ' + r.dup + ' ' + r.out.join(' | ') + errors.join(' | '));
+    T('desktop-1899', 'exposure', 'Y starts at the years to the NCSC deadline and says so', r.y === r.yrs && /NCSC deadline/.test(r.note), JSON.stringify(r).slice(0, 300));
+    await ctx.close(); }
   // 5.9.1: every window width between phone and laptop: never wider than the screen, the menu reachable, the name on one line
   { const ctx = await browser.newContext({ viewport: { width: 700, height: 800 } }); const page = await ctx.newPage();
     await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); } catch (e) {} });
@@ -562,7 +576,9 @@ const tabText = page => page.evaluate(() => {
       if (!v['/v3/']) continue;
       // 5.2: the Q-Day date is shown as a month ("Jan 2038", not "1 Jan 2038"), as the estimate is to the month
       // 5.6: the Threats chart's instructions were rewritten (one tap opens the side panel; the key sits above the chart)
-      const rewritten = t => /double-tap to open its card · ransomware layer starts hidden/.test(t);
+      // 5.9.3: Your exposure says "the quick check (the Mosca test)"; Y now starts at the years to the NCSC deadline,
+      // so the archive's default Y (5y) and its verdict differ on purpose
+      const rewritten = t => /double-tap to open its card · ransomware layer starts hidden|apply to the Mosca test below|^\d+y$|^Exposed — X \+ Y > Z by|^You need ~\d+ years \(X \d+ \+ Y \d+\)/.test(t);
       // 5.8.0: Q-Day dates are shown to the quarter, so the archive's "1 Jan 2038" is "Q1 2038" now
       const MQ = { Jan: 1, Feb: 1, Mar: 1, Apr: 2, May: 2, Jun: 2, Jul: 3, Aug: 3, Sep: 3, Oct: 4, Nov: 4, Dec: 4 }, asQ = t => { const m = /^(?:\d{1,2} )?([A-Z][a-z]{2}) (\d{4})$/.exec(t); return m && MQ[m[1]] ? `Q${MQ[m[1]]} ${m[2]}` : null; };
       // 5.9.0: claims reworded to say no more than their sources (data/reword.json) no longer read as the archive did
