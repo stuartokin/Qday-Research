@@ -529,7 +529,7 @@ const tabText = page => page.evaluate(() => {
   // 5.9.5: the tour speaks as the energy app does (cancel, then every sentence queued at once); the automatic voice is
   // Sonia, not Edge's "Multilingual" voice; a failing voice hands over to the next best for the rest of the visit; the
   // bar's Voice list sets and remembers the voice
-  for (const mode of ['ok', 'fail', 'allfail', 'pick', 'mid', 'late', 'dup', 'twice']) {
+  for (const mode of ['ok', 'fail', 'allfail', 'pick', 'mid', 'late', 'dup', 'twice', 'cold']) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(m => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_demo'); } catch (e) {}
@@ -545,9 +545,12 @@ const tabText = page => page.evaluate(() => {
         if (m === 'dup' && opening && !log.dupDone) { log.dupDone = true; setTimeout(() => { st(u); setTimeout(() => { st(u); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); }, 10); return; }
         setTimeout(() => { if (bad) { busy = false; q = []; u.onerror && u.onerror({ error: 'synthesis-failed' }); return; }
           st(u); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); };
-      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => vs, addEventListener() {}, resume() { log.resumed = true; },
+      // 'cold': the voices arrive late, as in Edge just after a refresh
+      let ready = m !== 'cold'; const ls = []; if (!ready) setTimeout(() => { ready = true; ls.forEach(f => f()); }, 400);
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => ready ? vs : [], addEventListener(t, f) { if (t === 'voiceschanged') ls.push(f); }, resume() { log.resumed = true; },
         cancel() { const old = q; q = []; old.forEach(u => u.onerror && u.onerror({ error: 'canceled' })); },
-        speak(u) { log.spoke.push({ text: u.text, voice: u.voice ? u.voice.name : null }); q.push(u); next(); } } }); }, mode);
+        speak(u) { if (u.volume === 0) { log.warm = (log.warm || []).concat((u.voice ? u.voice.name : '-').slice(10, 15) + '@' + log.started.length); setTimeout(() => u.onend && u.onend(), 5); return; }
+          log.spoke.push({ text: u.text, voice: u.voice ? u.voice.name : null }); q.push(u); next(); } } }); }, mode);
     await page.goto(base + '/'); await page.waitForFunction(() => typeof window.startDemo === 'function');
     const r = await page.evaluate(async m => { const w = ms => new Promise(f => setTimeout(f, ms)); startDemo(); await w(m === 'fail' ? 300 : 900);
       const n = document.getElementById('dmNote'), sel = document.getElementById('dmVoice');
@@ -559,6 +562,7 @@ const tabText = page => page.evaluate(() => {
         stopDemo(); __tts.spoke = []; startDemo(ai); await w(400); out.ai = __tts.spoke.map(x => x.text); out.aiCap = demoState().cap; }
       if (m === 'mid') { await w(400); out.all = __tts.spoke.map(x => x.text); }
       if (m === 'late' || m === 'dup') { await w(400); out.all = __tts.started.slice(); out.state = demoState(); }
+      if (m === 'cold') { await w(900); out.all = __tts.started.slice(); out.warm = __tts.warm; }
       if (m === 'twice') { stopDemo(); __tts.spoke = []; startDemo(); startDemo(); await w(500); out.all = __tts.spoke.map(x => x.text); }
       if (m === 'pick') { __tts.spoke = []; sel.value = 'Other Voice - English (United States)'; sel.dispatchEvent(new Event('change')); await w(300);
         out.picked = __tts.spoke.slice(0, 1); out.saved = JSON.parse(localStorage.getItem('qday_demo') || '{}').voice; }
@@ -576,6 +580,8 @@ const tabText = page => page.evaluate(() => {
       r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && r.all.filter(x => /^The left clock/.test(x)).length === 1 && r.all.some(x => /^The left clock.*\|Sonia/.test(x)) && !errors.length, JSON.stringify(r.all).slice(0, 400));
     if (mode === 'dup') T('laptop', 'tour voice', 'if the browser starts the same sentence twice, the tour moves on and says the rest once each',
       r.all.filter(x => /^The left clock/.test(x)).length === 1 && r.all.filter(x => /^The right clock/.test(x)).length === 1 && r.state.on && !errors.length, JSON.stringify(r.all).slice(0, 400));
+    if (mode === 'cold') T('laptop', 'tour voice', 'first tour after a refresh: waits for the voices, warms the voice up silently once, then says the opening line once with Sonia',
+      r.warm && r.warm.length === 1 && /^Sonia@0$/.test(r.warm[0]) && r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && /\|Sonia/.test(r.all[0] || '') && !errors.length, JSON.stringify(r.warm) + JSON.stringify(r.all).slice(0, 300));
     if (mode === 'twice') T('laptop', 'tour voice', 'starting the tour twice in a moment says the opening line once',
       r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && !errors.length, JSON.stringify(r.all).slice(0, 300));
     if (mode === 'mid') T('laptop', 'tour voice', 'a voice that fails partway through a step hands over from that sentence: the opening line is heard once',

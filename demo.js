@@ -77,7 +77,17 @@
   const DBG=/[?&]tourdebug\b/.test(location.search),dlog=[];
   function dbg(what,k,v){if(!DBG)return;dlog.push(`${i + 1}.${k + 1} ${what}${v?' ('+v.name.replace(/^Microsoft\s+/,'').slice(0,18)+')':''}`);const n=$('dmNote');if(n){n.hidden=false;n.textContent=dlog.slice(-6).join(' · ');}}
   function note(t){if(DBG&&dlog.length)return;const n=$('dmNote');if(n){n.textContent=t||'';n.hidden=!t;}}
-  function speak(txt){const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
+  // 5.11.4: the first time a page speaks, Edge can say the opening line twice (Stuart's video: only on the first tour
+  // after a refresh; a second run is fine). So once per page the tour waits for the voices (at most 2 s), then says a
+  // silent "." with the chosen voice (at most 2.5 s) before the first real sentence: any replay is of the silent one.
+  let warmed=false,warming=false,warmCb=null;
+  function warm(done){warmCb=done;if(warming)return;warming=true;let fin=false;
+    const go2=()=>{if(fin)return;fin=true;warmed=true;warming=false;const f=warmCb;warmCb=null;if(f)f();};
+    const say=()=>{voice=pickVoice();voiceList();try{const u=new SpeechSynthesisUtterance('.');if(voice){u.voice=voice;u.lang=voice.lang;}u.volume=0;u.rate=2;
+      u.onend=()=>setTimeout(go2,150);u.onerror=()=>go2();SY.speak(u);}catch(e){go2();return;}setTimeout(go2,2500);};
+    if(allVoices().length){say();return;}let did=false;const once=()=>{if(did)return;did=true;say();};
+    try{SY.addEventListener('voiceschanged',once,{once:true});}catch(e){}setTimeout(once,2000);}
+  function speak(txt){if(!warmed&&SY&&!pref.mute){const c=chain;warm(()=>{if(c===chain&&on&&!paused)speak(txt);});return;}const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
     const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
     if(pref.mute){note(ux('muted'));timer=setTimeout(nxt,ms);return;}
     if(!SY){timer=setTimeout(nxt,ms);return;}

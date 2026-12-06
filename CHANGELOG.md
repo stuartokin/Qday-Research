@@ -3,6 +3,13 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-06 — Version 5.11.4: no repeat on the first tour after a refresh
+- Stuart's video: the opening line was still said twice, but only on the first tour after a page refresh; a second
+  run was fine. So the first time a page speaks, the tour now waits for the voices to load (at most 2 s) and says a
+  silent "." with the chosen voice before the first real sentence. If Edge replays its first sentence while the
+  online voice starts up, it replays the silent one.
+- Rig: voices that arrive late (first tour after a refresh): one silent warm-up with Sonia, opening line said once.
+
 ## 2026-12-06 — Version 5.11.3: tour says each sentence once
 - Stuart still heard "This is the Q-Day Observatory" twice in Edge. Not reproducible here, so every route to a repeat
   is closed: an error after a sentence has started (Edge's online voices can report one at the end) now carries on

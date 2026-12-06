@@ -186,3 +186,9 @@
     for the repeated opening line handed over "from the failed sentence", but Edge can report an error after the
     sentence was said, so it was said again. Treat an error after onstart as "carry on with the next sentence", guard
     against a second onstart and a double start, and add `?tourdebug` so Stuart's next report shows what happened.
+
+66. **"Only the first time" points at start-up, not at the logic** (6 Dec 2026, 5.11.4). Three rounds of guards on the
+   sentence queue did not stop the repeated opening line, because it only happened on the first tour after a refresh:
+   Edge's online voice was still starting (voices not loaded, first utterance replayed). A short video and "it is
+   fine the second time" was the clue. Fix: wait for the voices and speak a silent warm-up once per page before the
+   first real sentence. Ask early whether a fault happens every time or only the first time.

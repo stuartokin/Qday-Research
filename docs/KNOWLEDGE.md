@@ -519,6 +519,8 @@ addresses are case-sensitive). `.nojekyll` so files are served as they are. Vide
   `data/demo.json` (pairs of pattern and replacement, e.g. "AIs" → "AI models") to the voice, never the caption.
 - A voice that fails before a sentence starts hands over with `run(voice, k)`; an error after the sentence started
   carries on with `run(v, k + 1)`, same voice; a second onstart for a sentence is skipped; `go()` ignores the same
-  step twice within 1.5 s. `?tourdebug` shows start/end/error per sentence on the tour bar (5.11.3).
+  step twice within 1.5 s. `?tourdebug` shows start/end/error per sentence on the tour bar (5.11.3). The first time a page
+  speaks, `warm()` waits for the voices (2 s at most) and says a silent "." with the chosen voice before the first
+  sentence, because Edge replayed its first utterance while the online voice started up (5.11.4).
 - Author pane (`panes.author` in `data/text.json`): LinkedIn feedback card and the HorizonQ card (`.wcard.wthumb`,
   picture `img/horizonq-hub.jpg`, retake it if the hub changes a lot).
