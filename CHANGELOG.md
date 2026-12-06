@@ -3,6 +3,16 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-06 — Version 5.11.3: tour says each sentence once
+- Stuart still heard "This is the Q-Day Observatory" twice in Edge. Not reproducible here, so every route to a repeat
+  is closed: an error after a sentence has started (Edge's online voices can report one at the end) now carries on
+  from the next sentence with the same voice instead of handing over and saying it again; a sentence the browser
+  starts a second time is skipped; the same step asked for twice within 1.5 seconds is ignored. `?tourdebug` on the
+  address shows on the tour bar what the voice did (start, end, error per sentence), for the next report.
+- Your exposure step reworded (Stuart): "There are role-specific questions to show your readiness, and the result
+  builds as you answer, giving your deadline and five things to prioritise. Your answers stay on your device."
+- Rig: late error, double start of a sentence, tour started twice.
+
 ## 2026-12-06 — Weekly run: the cap goes back to £10 in January by itself
 - `agents/models.json`: standing `capGBP` is £10 again; `capByMonth` keeps £60 for December 2026 only. Every script
   reads the cap for the current month (`withMonthCap` in scripts/ai.mjs). Page unchanged (no version bump).

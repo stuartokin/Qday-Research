@@ -517,6 +517,8 @@ addresses are case-sensitive). `.nojekyll` so files are served as they are. Vide
 ### Tour voice details (5.11.2)
 - `sentences()` in demo.js splits at a full stop (or ! ?) followed by a space only; `spoken()` applies `sayFix` from
   `data/demo.json` (pairs of pattern and replacement, e.g. "AIs" → "AI models") to the voice, never the caption.
-- A failing voice hands over with `run(voice, k)`: from the sentence that failed.
+- A voice that fails before a sentence starts hands over with `run(voice, k)`; an error after the sentence started
+  carries on with `run(v, k + 1)`, same voice; a second onstart for a sentence is skipped; `go()` ignores the same
+  step twice within 1.5 s. `?tourdebug` shows start/end/error per sentence on the tour bar (5.11.3).
 - Author pane (`panes.author` in `data/text.json`): LinkedIn feedback card and the HorizonQ card (`.wcard.wthumb`,
   picture `img/horizonq-hub.jpg`, retake it if the hub changes a lot).

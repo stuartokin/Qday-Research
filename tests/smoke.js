@@ -529,7 +529,7 @@ const tabText = page => page.evaluate(() => {
   // 5.9.5: the tour speaks as the energy app does (cancel, then every sentence queued at once); the automatic voice is
   // Sonia, not Edge's "Multilingual" voice; a failing voice hands over to the next best for the rest of the visit; the
   // bar's Voice list sets and remembers the voice
-  for (const mode of ['ok', 'fail', 'allfail', 'pick', 'mid']) {
+  for (const mode of ['ok', 'fail', 'allfail', 'pick', 'mid', 'late', 'dup', 'twice']) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(m => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_demo'); } catch (e) {}
@@ -537,11 +537,14 @@ const tabText = page => page.evaluate(() => {
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
       const vs = [{ name: 'Microsoft Ada Multilingual Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
         { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' }, { name: 'Other Voice - English (United States)', lang: 'en-US' }];
-      let q = [], busy = false;
+      let q = [], busy = false; log.started = []; const st = u => { log.started.push(u.text + '|' + (u.voice ? u.voice.name : '-').slice(10, 15)); u.onstart && u.onstart(); };
       const next = () => { if (busy || !q.length) return; busy = true; const u = q.shift();
         const bad = (m === 'fail' && u.voice && /Sonia/.test(u.voice.name)) || (m === 'allfail' && u.voice) || (m === 'mid' && u.voice && /Sonia/.test(u.voice.name) && !/^This is/.test(u.text));
+        const opening = /^This is/.test(u.text);
+        if (m === 'late' && opening && u.voice && /Sonia/.test(u.voice.name)) { setTimeout(() => { st(u); setTimeout(() => { busy = false; q = []; u.onerror && u.onerror({ error: 'synthesis-failed' }); }, 20); }, 10); return; }
+        if (m === 'dup' && opening && !log.dupDone) { log.dupDone = true; setTimeout(() => { st(u); setTimeout(() => { st(u); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); }, 10); return; }
         setTimeout(() => { if (bad) { busy = false; q = []; u.onerror && u.onerror({ error: 'synthesis-failed' }); return; }
-          u.onstart && u.onstart(); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); };
+          st(u); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); };
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => vs, addEventListener() {}, resume() { log.resumed = true; },
         cancel() { const old = q; q = []; old.forEach(u => u.onerror && u.onerror({ error: 'canceled' })); },
         speak(u) { log.spoke.push({ text: u.text, voice: u.voice ? u.voice.name : null }); q.push(u); next(); } } }); }, mode);
@@ -552,9 +555,11 @@ const tabText = page => page.evaluate(() => {
         opts: sel ? sel.options.length : 0, shown: sel ? !sel.closest('label').hidden : false };
       if (m === 'fail') { __tts.spoke = []; document.querySelector('#demoBar [data-a="next"]').click(); await w(300); out.next = __tts.spoke.slice(0, 1); }
       if (m === 'ok') { const st = demo.steps, two = st.findIndex(x => /headroom/.test(x.t)), ai = st.findIndex(x => /AI models|AIs/.test(x.t));
-        __tts.spoke = []; startDemo(two); await w(400); out.head = __tts.spoke.map(x => x.text);
-        __tts.spoke = []; startDemo(ai); await w(400); out.ai = __tts.spoke.map(x => x.text); out.aiCap = demoState().cap; }
+        stopDemo(); __tts.spoke = []; startDemo(two); await w(400); out.head = __tts.spoke.map(x => x.text);
+        stopDemo(); __tts.spoke = []; startDemo(ai); await w(400); out.ai = __tts.spoke.map(x => x.text); out.aiCap = demoState().cap; }
       if (m === 'mid') { await w(400); out.all = __tts.spoke.map(x => x.text); }
+      if (m === 'late' || m === 'dup') { await w(400); out.all = __tts.started.slice(); out.state = demoState(); }
+      if (m === 'twice') { stopDemo(); __tts.spoke = []; startDemo(); startDemo(); await w(500); out.all = __tts.spoke.map(x => x.text); }
       if (m === 'pick') { __tts.spoke = []; sel.value = 'Other Voice - English (United States)'; sel.dispatchEvent(new Event('change')); await w(300);
         out.picked = __tts.spoke.slice(0, 1); out.saved = JSON.parse(localStorage.getItem('qday_demo') || '{}').voice; }
       stopDemo(); return out; }, mode);
@@ -567,6 +572,12 @@ const tabText = page => page.evaluate(() => {
     if (mode === 'ok') { T('laptop', 'tour voice', 'a decimal ("1.9 years") stays in one sentence and nothing before it is dropped',
       r.head.length >= 2 && r.head.some(x => /headroom: \d+(\.\d+)? years today/.test(x)), JSON.stringify(r.head));
       T('laptop', 'tour voice', 'says "AI models", never "AIs"', r.ai.length && !r.ai.some(x => /\bAIs\b/.test(x)) && r.ai.some(x => /AI models/.test(x)) && !/\bAIs\b/.test(r.aiCap), JSON.stringify(r.ai)); }
+    if (mode === 'late') T('laptop', 'tour voice', 'a voice that reports an error after it has said the opening line carries on with the next sentence, same voice: the line is not repeated',
+      r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && r.all.filter(x => /^The left clock/.test(x)).length === 1 && r.all.some(x => /^The left clock.*\|Sonia/.test(x)) && !errors.length, JSON.stringify(r.all).slice(0, 400));
+    if (mode === 'dup') T('laptop', 'tour voice', 'if the browser starts the same sentence twice, the tour moves on and says the rest once each',
+      r.all.filter(x => /^The left clock/.test(x)).length === 1 && r.all.filter(x => /^The right clock/.test(x)).length === 1 && r.state.on && !errors.length, JSON.stringify(r.all).slice(0, 400));
+    if (mode === 'twice') T('laptop', 'tour voice', 'starting the tour twice in a moment says the opening line once',
+      r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && !errors.length, JSON.stringify(r.all).slice(0, 300));
     if (mode === 'mid') T('laptop', 'tour voice', 'a voice that fails partway through a step hands over from that sentence: the opening line is heard once',
       r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && r.all.length >= 3 && !errors.length, JSON.stringify(r.all).slice(0, 400));
     if (mode === 'allfail') T('laptop', 'tour voice', 'when no voice plays, the bar says so and the captions carry on',

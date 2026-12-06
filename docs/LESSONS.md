@@ -182,3 +182,7 @@
     needed a space after the full stop; "headroom: 1.9 years" failed it and the words before the decimal were silently
     skipped, not spoken. Split only at "full stop + space". And a failing voice must carry on from the sentence that
     failed, not start the step again (Stuart heard the opening line twice).
+65. **A fix you cannot reproduce needs every route closed, and a way to see** (6 Dec 2026, 5.11.3). The 5.11.2 fix
+    for the repeated opening line handed over "from the failed sentence", but Edge can report an error after the
+    sentence was said, so it was said again. Treat an error after onstart as "carry on with the next sentence", guard
+    against a second onstart and a double start, and add `?tourdebug` so Stuart's next report shows what happened.

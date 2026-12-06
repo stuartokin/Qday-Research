@@ -56,7 +56,9 @@
     else ring.style.opacity=0;raf=requestAnimationFrame(place);}
   function target(s){const q=String(s.el||'').split(',').map(x=>x.trim());for(const x of q){const e=document.querySelector(x);if(e&&e.getBoundingClientRect().width)return e;}return null;}
   function clear(){chain++;clearTimeout(timer);clearTimeout(safety);if(SY){try{SY.cancel();}catch(e){}}utt=null;}
-  function go(k,again){clear();if(k>=S.length){end();return;}i=k;const s=S[i];
+  // the same step asked for twice within a moment (e.g. two starts) is ignored, so it is not said twice
+  let lastGo=0;
+  function go(k,again){if(!again&&on&&k===i&&Date.now()-lastGo<1500)return;lastGo=Date.now();clear();if(k>=S.length){end();return;}i=k;const s=S[i];
     if(typeof curView==='function'&&curView()!==s.tab)showView(s.tab);
     // let the tab draw, then bring the part into view under the header
     setTimeout(()=>{const t=target(s);if(t){const y=t.getBoundingClientRect().top+scrollY-Math.max(70,(innerHeight-t.getBoundingClientRect().height)/3);
@@ -72,20 +74,28 @@
   // the words before a decimal point); the pronunciation list (demo.json "sayFix") changes what is spoken, not the caption
   function sentences(t){return String(t).split(/(?<=[.!?]["')\]]?)\s+/).map(x=>x.trim()).filter(Boolean);}
   function spoken(t){return (demo.sayFix||[]).reduce((a,[re,to])=>a.replace(new RegExp(re,'g'),to),String(t));}
-  function note(t){const n=$('dmNote');if(n){n.textContent=t||'';n.hidden=!t;}}
+  const DBG=/[?&]tourdebug\b/.test(location.search),dlog=[];
+  function dbg(what,k,v){if(!DBG)return;dlog.push(`${i + 1}.${k + 1} ${what}${v?' ('+v.name.replace(/^Microsoft\s+/,'').slice(0,18)+')':''}`);const n=$('dmNote');if(n){n.hidden=false;n.textContent=dlog.slice(-6).join(' · ');}}
+  function note(t){if(DBG&&dlog.length)return;const n=$('dmNote');if(n){n.textContent=t||'';n.hidden=!t;}}
   function speak(txt){const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
     const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
     if(pref.mute){note(ux('muted'));timer=setTimeout(nxt,ms);return;}
     if(!SY){timer=setTimeout(nxt,ms);return;}
     const parts=sentences(spoken(txt)),first=voice;
-    // a failing voice hands over from the sentence that failed, not from the start (5.11.2: the first sentence was
-    // heard twice when Edge's first voice failed partway through a step)
-    const run=(v,from)=>{const my=++chain;let failed=false;
+    // Each sentence is said once (5.11.3; Stuart still heard the opening line twice in Edge after 5.11.2). A voice that
+    // fails before a sentence starts hands over from that sentence; an error after a sentence has started (Edge's online
+    // voices can report one at the end) carries on from the next sentence with the same voice; if a sentence starts a
+    // second time, the queue is cleared and the tour goes on from the next one. ?tourdebug shows what happened.
+    const said=new Set();
+    const run=(v,from)=>{if(from>=parts.length){nxt();return;}const my=++chain;let failed=false;
       parts.forEach((p,k)=>{if(k<from)return;const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=pref.rate;
-        if(k===from)u.onstart=()=>{if(my===chain)note(!v?'':v!==first&&first?ux('voiceSwap',{v:first.name,w:v.name}):ux('voice',{v:v.name}));};
-        if(k===parts.length-1)u.onend=()=>{if(my===chain&&!failed)nxt();};
-        u.onerror=e=>{if(my!==chain||failed||/interrupted|canceled/.test(e.error||''))return;failed=true;
+        u.onstart=()=>{if(my!==chain)return;dbg('start',k,v);
+          if(said.has(k)){dbg('again',k,v);failed=true;try{SY.cancel();}catch(x){}run(v,k+1);return;}
+          said.add(k);if(k===from)note(!v?'':v!==first&&first?ux('voiceSwap',{v:first.name,w:v.name}):ux('voice',{v:v.name}));};
+        u.onend=()=>{if(my!==chain)return;dbg('end',k,v);if(k===parts.length-1&&!failed)nxt();};
+        u.onerror=e=>{if(my!==chain||failed||/interrupted|canceled/.test(e.error||''))return;failed=true;dbg('error '+(e.error||'?'),k,v);
           try{SY.cancel();}catch(x){}
+          if(said.has(k)){run(v,k+1);return;}
           if(v){bad.add(v.name);voice=pickVoice();voiceList();if(voice){run(voice,k);return;}}
           note(ux('voiceFail',{why:e.error||'?'}));clearTimeout(safety);timer=setTimeout(nxt,ms);};
         try{SY.speak(u);}catch(x){u.onerror({error:String(x&&x.message||x)});}});};
@@ -99,7 +109,7 @@
     else if(e.key===' '&&e.target.closest&&e.target.closest('#demoBar')==null){e.preventDefault();paused?resume():pause();}else if(e.key==='Escape')stopDemo();}
   window.startDemo=function(from){if(!box)build();on=true;paused=false;box.hidden=false;ring.hidden=false;document.body.classList.add('demoing');
     document.addEventListener('keydown',keys);cancelAnimationFrame(raf);raf=requestAnimationFrame(place);go(from||0);};
-  window.stopDemo=function(){on=false;clear();cancelAnimationFrame(raf);if(box)box.hidden=true;if(ring)ring.hidden=true;document.body.classList.remove('demoing');document.removeEventListener('keydown',keys);};
+  window.stopDemo=function(){on=false;lastGo=0;clear();cancelAnimationFrame(raf);if(box)box.hidden=true;if(ring)ring.hidden=true;document.body.classList.remove('demoing');document.removeEventListener('keydown',keys);};
   window.demoState=()=>({on,paused,i,n:S.length,cap:box?$('dmCap').textContent:'',mute:pref.mute,rate:pref.rate,voice:voice?voice.name:null});
   // the ⋮ menu's "Take the tour" starts the demo
   const _hm=window.hmenuAct;window.hmenuAct=function(a){if(a==='tour'){const m=$('hmenu');m.hidden=true;$('menuBtn').setAttribute('aria-expanded','false');startDemo();return;}return _hm.apply(this,arguments);};
