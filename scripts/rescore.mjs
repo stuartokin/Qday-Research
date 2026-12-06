@@ -9,7 +9,7 @@
 // Settings: "rescore" in agents/models.json; prompt agents/prompts/rescore.md. History: data/scores.json.
 import fs from 'node:fs';
 import path from 'node:path';
-import { Meter, CapReached, makeAsk } from './ai.mjs';
+import { Meter, CapReached, makeAsk, withMonthCap } from './ai.mjs';
 import { monthSpent } from './weekly.mjs';
 import { current } from './opinions.mjs';
 
@@ -64,7 +64,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
   const F = f => path.join(ROOT, f), J = f => JSON.parse(fs.readFileSync(F(f), 'utf8'));
-  const base = J('agents/models.json'), set = base.rescore || {};
+  const base = withMonthCap(J('agents/models.json'), today.slice(0, 7)), set = base.rescore || {};
   const runs = J('data/run.json').runs, left = Math.max(0, base.capGBP - monthSpent(runs, today.slice(0, 7)));
   const budget = Math.min(+(arg('budget') || set.weeklyBudgetGBP || 0.5), left);
   console.log(`Budget £${budget.toFixed(2)} (£${left.toFixed(2)} left of this month's £${base.capGBP} cap).`);

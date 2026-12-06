@@ -8,7 +8,7 @@ import path from 'node:path';
 import { norm } from './verify.mjs';
 import { load, save, counts, claimStatus } from './claims.mjs';
 import { assess, cached } from './sources-check.mjs';
-import { Meter, CapReached, makeAsk } from './ai.mjs';
+import { Meter, CapReached, makeAsk, withMonthCap } from './ai.mjs';
 import { monthSpent } from './weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -65,7 +65,7 @@ const x_text = x => x.page.text;
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
-  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'agents', 'models.json'), 'utf8'));
+  const cfg = withMonthCap(JSON.parse(fs.readFileSync(path.join(ROOT, 'agents', 'models.json'), 'utf8')), today.slice(0, 7));
   // Never more than is left of the month's cap (every job counts toward it)
   const runs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'run.json'), 'utf8')).runs;
   const left = Math.max(0, cfg.capGBP - monthSpent(runs, today.slice(0, 7)));

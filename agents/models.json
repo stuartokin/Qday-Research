@@ -1,5 +1,5 @@
 {
- "_readme": "Which AI models the weekly run uses, and what they cost. Model names live here, never in code. Prices are list prices per million tokens in US dollars, typed in on 3 Dec 2026 (Anthropic from its model table; OpenAI from the prices energy-resilience uses, on Stuart's list to check against platform.openai.com/pricing). usdToGbp is a round rate for the estimate only. The cap stops the run before the month's estimated spend passes capGBP. Cap raised from £10 to £20 on 3 Dec 2026, then to £35 the same day, at Stuart's request while he is building (to finish Readiness now), then to £45 on 4 Dec 2026 (Stuart), then to £60 for December on 4 Dec 2026 (Stuart); back to £10 in January unless Stuart says otherwise.",
+ "_readme": "Which AI models the weekly run uses, and what they cost. Model names live here, never in code. Prices are list prices per million tokens in US dollars, typed in on 3 Dec 2026 (Anthropic from its model table; OpenAI from the prices energy-resilience uses, on Stuart's list to check against platform.openai.com/pricing). usdToGbp is a round rate for the estimate only. The cap stops the run before the month's estimated spend passes capGBP. Cap raised from £10 to £20 on 3 Dec 2026, then to £35 the same day, at Stuart's request while he is building (to finish Readiness now), then to £45 on 4 Dec 2026 (Stuart), then to £60 for December on 4 Dec 2026 (Stuart). Standing cap back to £10 (Stuart, 6 Dec 2026); December 2026 keeps £60 through capByMonth, so January is £10 by itself. A month in capByMonth overrides capGBP for that month only.",
  "claude": {
   "model": "claude-opus-5-5",
   "effort": "medium",
@@ -25,7 +25,8 @@
   }
  },
  "usdToGbp": 0.8,
- "capGBP": 60,
+ "capGBP": 10,
+ "capByMonth": { "2026-12": 60 },
  "warnAt": 0.75,
  "quotes": {
   "effort": "low",

@@ -13,7 +13,7 @@ import { readSource, SourceError, fingerprint } from './text.mjs';
 import { load, save, counts, claimStatus } from './claims.mjs';
 import { assess, cacheFile, cached, readVia, CACHE } from './sources-check.mjs';
 import { backfill } from './claims-backfill.mjs';
-import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
+import { Meter, CapReached, makeAsk, makeSearch, withMonthCap } from './ai.mjs';
 import { monthSpent } from './weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -129,7 +129,7 @@ export async function searchAll({ claims, search, ask, prompts, today, cfg, max 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
-  const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'agents', 'models.json'), 'utf8'));
+  const base = withMonthCap(JSON.parse(fs.readFileSync(path.join(ROOT, 'agents', 'models.json'), 'utf8')), today.slice(0, 7));
   // Never more than is left of the month's cap (every job counts toward it)
   const runs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'run.json'), 'utf8')).runs;
   const left = Math.max(0, base.capGBP - monthSpent(runs, today.slice(0, 7)));

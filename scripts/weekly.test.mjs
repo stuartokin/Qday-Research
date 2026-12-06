@@ -1,8 +1,9 @@
 // node --test scripts/  — the whole week with stand-in AIs (no network, no cost)
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { runWeek, loadData, loadPrompts, SCHEMA } from './weekly.mjs';
-import { Meter, CapReached } from './ai.mjs';
+import { Meter, CapReached, monthCap } from './ai.mjs';
 
 const today = new Date('2026-12-07T05:00:00Z');
 const docs = [
@@ -148,3 +149,13 @@ test('preprints alone are weak evidence and move the clock by only a few months'
   assert.ok(Math.abs(months(weak.position.likely, prev.likely)) <= 3, 'weak evidence moved more than 3 months');
   assert.ok(Math.abs(months(strong.position.likely, prev.likely)) >= Math.abs(months(weak.position.likely, prev.likely)));
 });
+
+test('a raised cap for one month ends with the month (capByMonth), then the standing cap applies', () => {
+  const cfg = { capGBP: 10, capByMonth: { '2026-12': 60 } };
+  assert.equal(monthCap(cfg, '2026-12'), 60);
+  assert.equal(monthCap(cfg, '2027-01'), 10);
+  assert.equal(monthCap({ capGBP: 10 }, '2026-12'), 10);
+  const real = JSON.parse(require_('../agents/models.json'));
+  assert.equal(monthCap(real, '2027-01'), 10, 'Stuart: back to £10 from January 2027');
+});
+function require_(p) { return readFileSync(new URL(p, import.meta.url), 'utf8'); }

@@ -28,6 +28,11 @@ export class Meter {
 
 export class CapReached extends Error {}
 
+// The monthly cap for a month ("YYYY-MM"): capByMonth[month] when set (e.g. a raised cap while Stuart is building),
+// otherwise the standing capGBP. So a raise for one month ends by itself when the month does.
+export function monthCap(cfg, month) { const m = cfg.capByMonth || {}; return m[month] != null ? m[month] : cfg.capGBP; }
+export function withMonthCap(cfg, month) { return { ...cfg, capGBP: monthCap(cfg, month) }; }
+
 export function makeAsk(cfg, meter, env = process.env) {
   const claude = env.ANTHROPIC_API_KEY ? new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 3, timeout: 10 * 60 * 1000 }) : null;
   let openaiModel = cfg.openai.model, openaiNote = '';

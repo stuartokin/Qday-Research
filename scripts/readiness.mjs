@@ -13,7 +13,7 @@ import { norm, numbersIn } from './verify.mjs';
 import { readPage } from './source-search.mjs';
 import { passages } from './claims-backfill.mjs';
 import { entities, host, ownHost } from './opinions.mjs';
-import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
+import { Meter, CapReached, makeAsk, makeSearch, withMonthCap } from './ai.mjs';
 import { monthSpent } from './weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -115,7 +115,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
   const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-  const base = J('agents/models.json');
+  const base = withMonthCap(J('agents/models.json'), today.slice(0, 7));
   const runs = J('data/run.json').runs;
   const left = Math.max(0, base.capGBP - monthSpent(runs, today.slice(0, 7)));
   const budget = Math.min(+(arg('budget') || base.readiness.weeklyBudgetGBP || 1), left);

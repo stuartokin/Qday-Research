@@ -3,6 +3,11 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-06 — Weekly run: the cap goes back to £10 in January by itself
+- `agents/models.json`: standing `capGBP` is £10 again; `capByMonth` keeps £60 for December 2026 only. Every script
+  reads the cap for the current month (`withMonthCap` in scripts/ai.mjs). Page unchanged (no version bump).
+- Test: a month's raise ends with the month.
+
 ## 2026-12-06 — Version 5.11.2: author pane, tour voice
 - **Feedback & more from the author** (⋮ menu): keeps "Feedback welcome — connect on LinkedIn"; the three LinkedIn
   articles are replaced by one **HorizonQ Observatories** card with a picture of the hub (`img/horizonq-hub.jpg`),

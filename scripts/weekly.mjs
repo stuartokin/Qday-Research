@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import { fetchText, htmlToText, parseFeed, pageDate, titleOf, fingerprint } from './text.mjs';
 import { checkItem, checkPoint, excerpt, norm, DIRECTIONS, KINDS, SERIES, TARGETS } from './verify.mjs';
 import { combine, reviewDue, strongEvidence, isPreprint } from './clock.mjs';
-import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
+import { Meter, CapReached, makeAsk, makeSearch, withMonthCap } from './ai.mjs';
 import { threatSearch, deepSearch } from './threat-search.mjs';
 import { takeawayPass } from './takeaways.mjs';
 import { entities, verdictPass, stackPass, stackDue } from './opinions.mjs';
@@ -255,7 +255,7 @@ async function main() {
   const dry = args.has('--dry'), collectOnly = args.has('--collect-only'), deep = args.has('--deep');
   const today = new Date();
   const day = today.toISOString().slice(0, 10), month = day.slice(0, 7);
-  const cfg = readJson('agents/models.json'), sources = readJson('agents/sources.json');
+  const cfg = withMonthCap(readJson('agents/models.json'), month), sources = readJson('agents/sources.json');
   const data = loadData();
   const last = data.run.runs.find(r => !r.job);
   const deepCfg = deep ? readJson('agents/deep.json') : null;

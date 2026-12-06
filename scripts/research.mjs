@@ -13,7 +13,7 @@ import path from 'node:path';
 import { norm, numbersIn } from './verify.mjs';
 import { readPage } from './source-search.mjs';
 import { passages } from './claims-backfill.mjs';
-import { Meter, CapReached, makeAsk, makeSearch } from './ai.mjs';
+import { Meter, CapReached, makeAsk, makeSearch, withMonthCap } from './ai.mjs';
 import { monthSpent } from './weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -136,7 +136,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
   const today = new Date().toISOString().slice(0, 10);
   const F = f => path.join(ROOT, f), J = f => JSON.parse(fs.readFileSync(F(f), 'utf8'));
-  const base = J('agents/models.json'), set = base.research || {}, R = J('agents/research.json');
+  const base = withMonthCap(J('agents/models.json'), today.slice(0, 7)), set = base.research || {}, R = J('agents/research.json');
   const runs = J('data/run.json').runs, left = Math.max(0, base.capGBP - monthSpent(runs, today.slice(0, 7)));
   const budget = Math.min(+(arg('budget') || set.weeklyBudgetGBP || 0.5), left);
   console.log(`Budget £${budget.toFixed(2)} (£${left.toFixed(2)} left of this month's £${base.capGBP} cap).`);

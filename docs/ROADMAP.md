@@ -121,6 +121,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-06 (Stuart): cost cap back to £10 from January; December keeps £60 (`capByMonth` in agents/models.json, ends by itself).
 - 2026-12-06 (Stuart): Quantum Observatory: no card, no workflows; keep its site online (he may come back to it).
 - 2026-12-05 (Stuart): take all the question-review recommendations and both extras ("Don't know", "Why we ask").
 - 2026-12-05: Your exposure: option A (live result beside the questions) with the deadline ring; the quick Mosca
@@ -157,8 +158,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - **Healthcare and similar findings lost in the rewording:** bring back as labelled assessments? (asked 5 Dec 2026)
 - **LinkedIn link:** done by switching over; link https://stuartokin.github.io/Qday-Research/.
 
-- **Cost cap:** the plan said back to £10 at switchover; Stuart raised it to £45 on 4 Dec 2026 while building.
-  Raised to £60 for December the same day; set it back to £10 in January unless he says otherwise.
+
 - **Sector trends:** need the weekly run to re-score sectors over time (no history yet).
 - UI proofs sent 4 Dec 2026 (Plan tab mock-up on five screens): plain sentence → Explain it → Tech details → Ask AI;
   tab names unchanged (Stuart). Earlier proposals: a plain sentence per section with details behind ⓘ, different layouts per
