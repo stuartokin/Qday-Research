@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" font-family="DejaVu Sans, Liberation Sans, sans-serif">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1316"/><stop offset="1" stop-color="#101d21"/></linearGradient></defs>
 <rect width="1200" height="627" fill="url(#bg)"/><rect x="0" y="0" width="1200" height="6" fill="#46d4c4"/>
-<text x="80" y="82" fill="#46d4c4" font-size="22" font-family="DejaVu Sans Mono, monospace" letter-spacing="3">Q-DAY OBSERVATORY · WEEK OF 4 Dec 2026</text>
+<text x="80" y="82" fill="#46d4c4" font-size="22" font-family="DejaVu Sans Mono, monospace" letter-spacing="3">Q-DAY OBSERVATORY · WEEK OF 6 Dec 2026</text>
 <text x="80" y="168" fill="#ff9e3d" font-size="64" font-weight="bold">Most likely Q-Day: Q4 2037</text>
 <text x="80" y="218" fill="#e8f1ef" font-size="26">Range Q1 2035 to Q1 2041 · moved 1 month earlier since 16 Jul 2026</text>
 <text x="80" y="300" fill="#46d4c4" font-size="34" font-weight="bold">Headroom against the NCSC's 2035 deadline: +1.9 years</text>
@@ -18,5 +18,5 @@
 <text x="80" y="526" fill="#8fa7a3" font-size="19">Estimates, not predictions · AI-assisted from checked public sources, each with its source and date</text>
 <text x="80" y="560" fill="#e8f1ef" font-size="19">Stuart Okin</text>
 <text x="80" y="596" fill="#8fa7a3" font-size="16">Written in a personal capacity and do not represent the position of any organisation I am engaged with.</text>
-<text x="1120" y="560" fill="#46d4c4" font-size="22" text-anchor="end" font-weight="bold">stuartokin.github.io/Qday-Research</text>
+<text x="1120" y="560" fill="#46d4c4" font-size="22" text-anchor="end" font-weight="bold">horizonqltd.com/Qday-Research</text>
 </svg>

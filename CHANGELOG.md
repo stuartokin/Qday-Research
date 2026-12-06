@@ -3,6 +3,10 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-06 — Version 5.11.1: the site's address is horizonqltd.com
+- The weekly share image and link previews (og:url, og:image, twitter:image) now give
+  horizonqltd.com/Qday-Research, not the GitHub address (`shareUrl` in `data/text.json`; share image rebuilt).
+
 ## 2026-12-05 — Version 5.11.0: persona questions rewritten
 - **Shorter, sharper questions, based on what PQC specialists ask** (NCSC timelines, the CISA/NSA/NIST
   quantum-readiness factsheet, the Dutch PQC Migration Handbook, the MITRE PQC Coalition roadmap, the QRAMM board brief):

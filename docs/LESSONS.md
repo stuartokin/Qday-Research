@@ -176,3 +176,5 @@
     into his uploaded Word file (python-docx: replace runs, add the image, add table rows), not a regenerated one. In
     this sandbox a long-running local web server can be refused; start a small server inside the capture script
     instead, as the test rig does.
+63. **The public address is horizonqltd.com** (6 Dec 2026). Stuart wants horizonqltd.com/Qday-Research on anything
+    readers see (images, video, article, link previews), never stuartokin.github.io. Check `shareUrl` and the og tags.
