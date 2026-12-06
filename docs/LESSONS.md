@@ -178,3 +178,7 @@
     instead, as the test rig does.
 63. **The public address is horizonqltd.com** (6 Dec 2026). Stuart wants horizonqltd.com/Qday-Research on anything
     readers see (images, video, article, link previews), never stuartokin.github.io. Check `shareUrl` and the og tags.
+64. **Test the sentence splitter with numbers** (6 Dec 2026, 5.11.2). The tour split sentences with a pattern that
+    needed a space after the full stop; "headroom: 1.9 years" failed it and the words before the decimal were silently
+    skipped, not spoken. Split only at "full stop + space". And a failing voice must carry on from the sentence that
+    failed, not start the step again (Stuart heard the opening line twice).

@@ -21,6 +21,7 @@
     "voiceAuto": "Automatic (British natural voice)",
   "end": "Demo finished. Replay it from the ⋮ menu."
  },
+ "sayFix": [["\\bAIs\\b", "AI models"], ["\\bAIs'", "AI models'"]],
  "steps": [
   {"tab": "clocks", "el": ".clocks", "t": "This is the Q-Day Observatory. The left clock counts down to the most likely date a quantum computer could break today's encryption: {qday}. The right clock counts down to the NCSC's deadline for finishing the move to post-quantum cryptography: {ncsc}."},
   {"tab": "clocks", "el": "#buffer", "t": "The gap between the two is the headroom: {head} years today. If Q-Day were to come first, it would turn red."},
@@ -28,7 +29,7 @@
   {"tab": "clocks", "el": "#qTimeline", "t": "The timeline puts the dates side by side, and the line below it says how the estimate has moved since the first one."},
   {"tab": "clocks", "el": "#dProb", "t": "Experts surveyed by the Global Risk Institute put the chance of Q-Day by the NCSC deadline at about {pNcsc} percent."},
   {"tab": "trends", "el": "#chartCollapse", "t": "Trends shows why. The qubits needed to break RSA keep falling, while the machines being built keep growing. On current roadmaps they meet around {cross}."},
-  {"tab": "stack", "el": "#view-stack .chart, #dash-stack", "t": "Stack breaks a quantum computer into its layers and shows how ready each one is. Both AIs give their view, labelled as opinion."},
+  {"tab": "stack", "el": "#view-stack .chart, #dash-stack", "t": "Stack breaks a quantum computer into its layers and shows how ready each one is. Both AI models give their view, labelled as opinion."},
   {"tab": "plan", "el": "#chartGantt", "t": "Plan races each country's migration deadlines against Q-Day. {nPlans} national plans are tracked, each with its source."},
   {"tab": "threats", "el": "#chartVuln", "t": "Threats maps {nFlaws} serious flaws in today's encryption and the attacks that used them. New records from the US vulnerability database and CISA are added every week. Tap any point for the details."},
   {"tab": "vendors", "el": "#chartVendors", "t": "Readiness scores {nVend} suppliers, and organisations by sector, on their public post-quantum plans."},

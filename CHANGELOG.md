@@ -3,6 +3,17 @@
 Newest first. The page shows its version at the foot of every tab and in the change log (`appVersion` in
 `data/text.json`; bump it on every release). The old v3.5 page is kept, marked archived, at `/v3/`.
 
+## 2026-12-06 — Version 5.11.2: author pane, tour voice
+- **Feedback & more from the author** (⋮ menu): keeps "Feedback welcome — connect on LinkedIn"; the three LinkedIn
+  articles are replaced by one **HorizonQ Observatories** card with a picture of the hub (`img/horizonq-hub.jpg`),
+  linking to horizonqltd.com; the standard personal-capacity wording at the foot. On phones the heading no longer
+  runs under the Close button.
+- **Tour voice**: a voice that fails partway through a step hands over from that sentence, so the opening line is not
+  heard twice; sentences are split only at a full stop and a space, so "1.9 years" is said whole (the words before a
+  decimal point were being dropped); "AIs" is said "AI models" (caption reworded, and a pronunciation list,
+  `sayFix` in `data/demo.json`, changes only what is spoken).
+- Rig: author pane on laptop and phone; tour handover from the failed sentence; decimals; no "AIs" spoken.
+
 ## 2026-12-06 — Version 5.11.1: the site's address is horizonqltd.com
 - The weekly share image and link previews (og:url, og:image, twitter:image) now give
   horizonqltd.com/Qday-Research, not the GitHub address (`shareUrl` in `data/text.json`; share image rebuilt).

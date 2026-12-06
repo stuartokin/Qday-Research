@@ -1,14 +1,14 @@
 # CLAUDE.md — read this first
 
 This repo is **Q-Day Observatory**: what breaking RSA and elliptic-curve cryptography with a quantum computer would take, and how close it is.
-Owner: Stuart Okin (GitHub `stuartokin`). Live: https://stuartokin.github.io/Qday-Research/ (GitHub Pages from `main`, no build step).
-It appears as a card on the hub, HorizonQ Observatories (https://stuartokin.github.io/).
+Owner: Stuart Okin (GitHub `stuartokin`). Live: https://horizonqltd.com/Qday-Research/ (GitHub Pages from `main`, no build step).
+It appears as a card on the hub, HorizonQ Observatories (https://horizonqltd.com/); always give readers the horizonqltd.com address.
 
 ## Rebuilt (switched over 4 Dec 2026)
 
 The rebuild described in **`docs/PLAN-REBUILD.md`** is now the main page (version 5.0.0): it updates itself weekly
 from sourced evidence and labelled AI opinion (Claude and OpenAI), with nothing hard-coded. The old v3.5 page is
-archived at `/v3/`; `/next/` forwards to `/`. Still open from the plan: retiring the Quantum Observatory (ask Stuart).
+archived at `/v3/`; `/next/` forwards to `/`. The Quantum Observatory is retired (6 Dec 2026): no hub card, all its workflows disabled, its site left online.
 
 ## How it is built
 

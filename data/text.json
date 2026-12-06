@@ -2,12 +2,10 @@
  "_readme": "Words on the page that carry figures, kept out of the code (Stuart, 3 Dec 2026: no figures in code). html: sentences in the page markup (an element marked data-t=\"key\" is filled from here before the page starts); panes: the reference drawer's sections; {{name}} is filled by the page with a live value (checked date, vendor count, scenario rows, source checks, source list, glossary). sources: the links each passage cites; its claims are in data/claims.json.",
  "panes": {
   "author": {
-   "html": "<h2>Feedback &amp; more from the author</h2><p>This observatory is a personal project — thoughts, corrections and challenge are all gratefully received.</p>\n<div class=\"wmore\" style=\"margin-top:14px\">\n  <a class=\"wcard\" href=\"https://www.linkedin.com/in/stuart-okin-b37ab69\" target=\"_blank\" rel=\"noopener\"><b>Feedback welcome — connect on LinkedIn</b><span>The best route for comments, corrections and conversation.</span></a>\n  <a class=\"wcard\" href=\"https://www.linkedin.com/pulse/ai-finding-zero-day-bugs-fast-stuart-okin-khv1e/\" target=\"_blank\" rel=\"noopener\"><b>AI is finding zero-day bugs — fast</b><span>How AI-assisted research is rewriting vulnerability discovery.</span></a>\n  <a class=\"wcard\" href=\"https://www.linkedin.com/pulse/mapping-ai-governance-standards-stuart-okin-w8oqe/\" target=\"_blank\" rel=\"noopener\"><b>Mapping AI governance &amp; standards</b><span>Making sense of the UK and international AI governance landscape.</span></a>\n  <a class=\"wcard\" href=\"https://www.linkedin.com/pulse/ai-models-learn-basics-decide-ecosystem-you-need-understand-okin-od7he\" target=\"_blank\" rel=\"noopener\"><b>AI models — learn the basics, decide your ecosystem</b><span>Understand how to secure AI, align with standards and regulation, and plan the business change.</span></a>\n</div><p style=\"margin-top:16px;color:var(--faint)\">Written in a personal capacity; views are the author’s own.</p>",
+   "html": "<h2>Feedback &amp; more from the author</h2><p>This observatory is a personal project — thoughts, corrections and challenge are all gratefully received.</p>\n<div class=\"wmore\" style=\"margin-top:14px\">\n  <a class=\"wcard\" href=\"https://www.linkedin.com/in/stuart-okin-b37ab69\" target=\"_blank\" rel=\"noopener\"><b>Feedback welcome — connect on LinkedIn</b><span>The best route for comments, corrections and conversation.</span></a>\n  <a class=\"wcard wthumb\" href=\"https://horizonqltd.com/\" target=\"_blank\" rel=\"noopener\"><img src=\"img/horizonq-hub.jpg\" alt=\"The HorizonQ Observatories page: research boards shown as a 3D carousel\" width=\"720\" height=\"450\" loading=\"lazy\"><b>HorizonQ Observatories</b><span>All my research boards and apps in one place.</span></a>\n</div><p style=\"margin-top:16px;color:var(--faint)\">Written in a personal capacity and do not represent the position of any organisation I am engaged with.</p>",
    "sources": [
     "https://www.linkedin.com/in/stuart-okin-b37ab69",
-    "https://www.linkedin.com/pulse/ai-finding-zero-day-bugs-fast-stuart-okin-khv1e/",
-    "https://www.linkedin.com/pulse/mapping-ai-governance-standards-stuart-okin-w8oqe/",
-    "https://www.linkedin.com/pulse/ai-models-learn-basics-decide-ecosystem-you-need-understand-okin-od7he"
+    "https://horizonqltd.com/"
    ]
   },
   "applog": {
@@ -695,7 +693,7 @@
   "tlMoscaLabShort": "Your data: X + Y from today",
   "mAssumeDeadline": "Y starts at {y} years: finishing at the NCSC deadline ({ncsc}), the same assumption as the headroom on the Clocks tab. Move it to your own estimate.",
   "mAssumeOwn": "Y is your own estimate. The Clocks tab assumes you finish at the NCSC deadline instead, so its figures can differ.",
-  "appVersion": "5.11.1",
+  "appVersion": "5.11.2",
   "appVersionDate": "4 Dec 2026",
   "footVersion": "Version {v} · updated weekly, last run {d} · written in a personal capacity and do not represent the position of any organisation I am engaged with",
   "footVersionNoRun": "Version {v} · updated weekly · written in a personal capacity and do not represent the position of any organisation I am engaged with",

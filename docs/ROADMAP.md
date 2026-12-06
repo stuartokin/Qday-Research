@@ -3,6 +3,9 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-06: **5.11.2** author pane (LinkedIn feedback and the HorizonQ hub, standard wording); tour voice fixes
+  (opening line once, decimals whole, "AI models"). Quantum Observatory card removed from the hub and all its
+  workflows disabled; its site stays online.
 - 2026-12-05: **5.11.0** persona questions rewritten from a review against specialists' frameworks (Exec 4,
   Technical 8, Auditor 6), with "Don't know", "Why we ask" and three new actions.
 - 2026-12-05: **5.10.0** Your exposure redesigned (Stuart chose option A with the deadline ring, quick check folded
@@ -118,6 +121,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 - Steps 6 (visitors' own keys) and 7 (switchover) as in the plan.
 
 ## Decisions (with dates)
+- 2026-12-06 (Stuart): Quantum Observatory: no card, no workflows; keep its site online (he may come back to it).
 - 2026-12-05 (Stuart): take all the question-review recommendations and both extras ("Don't know", "Why we ask").
 - 2026-12-05: Your exposure: option A (live result beside the questions) with the deadline ring; the quick Mosca
   test lives in the timeline (drag the bars); the Clocks tab does not show the personal deadline (Stuart).
@@ -152,8 +156,7 @@ The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
   08:00 UK; video Wed 9 Dec noon.
 - **Healthcare and similar findings lost in the rewording:** bring back as labelled assessments? (asked 5 Dec 2026)
 - **LinkedIn link:** done by switching over; link https://stuartokin.github.io/Qday-Research/.
-- **Quantum Observatory retirement (asked 4 Dec 2026):** replace its page with one pointing here, remove its hub
-  card, archive the repo (read-only)? Waiting on Stuart.
+
 - **Cost cap:** the plan said back to £10 at switchover; Stuart raised it to £45 on 4 Dec 2026 while building.
   Raised to £60 for December the same day; set it back to £10 in January unless he says otherwise.
 - **Sector trends:** need the weekly run to re-score sectors over time (no history yet).

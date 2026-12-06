@@ -529,7 +529,7 @@ const tabText = page => page.evaluate(() => {
   // 5.9.5: the tour speaks as the energy app does (cancel, then every sentence queued at once); the automatic voice is
   // Sonia, not Edge's "Multilingual" voice; a failing voice hands over to the next best for the rest of the visit; the
   // bar's Voice list sets and remembers the voice
-  for (const mode of ['ok', 'fail', 'allfail', 'pick']) {
+  for (const mode of ['ok', 'fail', 'allfail', 'pick', 'mid']) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(m => { try { localStorage.setItem('qday_welcomed', '1'); localStorage.removeItem('qday_demo'); } catch (e) {}
@@ -539,7 +539,7 @@ const tabText = page => page.evaluate(() => {
         { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' }, { name: 'Other Voice - English (United States)', lang: 'en-US' }];
       let q = [], busy = false;
       const next = () => { if (busy || !q.length) return; busy = true; const u = q.shift();
-        const bad = (m === 'fail' && u.voice && /Sonia/.test(u.voice.name)) || (m === 'allfail' && u.voice);
+        const bad = (m === 'fail' && u.voice && /Sonia/.test(u.voice.name)) || (m === 'allfail' && u.voice) || (m === 'mid' && u.voice && /Sonia/.test(u.voice.name) && !/^This is/.test(u.text));
         setTimeout(() => { if (bad) { busy = false; q = []; u.onerror && u.onerror({ error: 'synthesis-failed' }); return; }
           u.onstart && u.onstart(); setTimeout(() => { busy = false; u.onend && u.onend(); next(); }, 20); }, 10); };
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => vs, addEventListener() {}, resume() { log.resumed = true; },
@@ -551,6 +551,10 @@ const tabText = page => page.evaluate(() => {
       const out = { spoke: __tts.spoke.slice(0, 6), queued: __tts.spoke.length, resumed: !!__tts.resumed, note: n && !n.hidden ? n.textContent : '', cap: demoState().cap,
         opts: sel ? sel.options.length : 0, shown: sel ? !sel.closest('label').hidden : false };
       if (m === 'fail') { __tts.spoke = []; document.querySelector('#demoBar [data-a="next"]').click(); await w(300); out.next = __tts.spoke.slice(0, 1); }
+      if (m === 'ok') { const st = demo.steps, two = st.findIndex(x => /headroom/.test(x.t)), ai = st.findIndex(x => /AI models|AIs/.test(x.t));
+        __tts.spoke = []; startDemo(two); await w(400); out.head = __tts.spoke.map(x => x.text);
+        __tts.spoke = []; startDemo(ai); await w(400); out.ai = __tts.spoke.map(x => x.text); out.aiCap = demoState().cap; }
+      if (m === 'mid') { await w(400); out.all = __tts.spoke.map(x => x.text); }
       if (m === 'pick') { __tts.spoke = []; sel.value = 'Other Voice - English (United States)'; sel.dispatchEvent(new Event('change')); await w(300);
         out.picked = __tts.spoke.slice(0, 1); out.saved = JSON.parse(localStorage.getItem('qday_demo') || '{}').voice; }
       stopDemo(); return out; }, mode);
@@ -560,6 +564,11 @@ const tabText = page => page.evaluate(() => {
     if (mode === 'fail') { T('laptop', 'tour voice', 'a failing voice hands over to the next best voice, and the bar says so',
       /Sonia/.test(r.spoke[0].voice || '') && r.spoke.some(x => /Ada/.test(x.voice || '')) && /Sonia.*did not play here.*Ada/.test(r.note) && !errors.length, J);
       T('laptop', 'tour voice', 'the next step goes straight to the voice that worked', r.next && r.next[0] && /Ada/.test(r.next[0].voice || ''), J); }
+    if (mode === 'ok') { T('laptop', 'tour voice', 'a decimal ("1.9 years") stays in one sentence and nothing before it is dropped',
+      r.head.length >= 2 && r.head.some(x => /headroom: \d+(\.\d+)? years today/.test(x)), JSON.stringify(r.head));
+      T('laptop', 'tour voice', 'says "AI models", never "AIs"', r.ai.length && !r.ai.some(x => /\bAIs\b/.test(x)) && r.ai.some(x => /AI models/.test(x)) && !/\bAIs\b/.test(r.aiCap), JSON.stringify(r.ai)); }
+    if (mode === 'mid') T('laptop', 'tour voice', 'a voice that fails partway through a step hands over from that sentence: the opening line is heard once',
+      r.all.filter(x => /^This is the Q-Day Observatory/.test(x)).length === 1 && r.all.length >= 3 && !errors.length, JSON.stringify(r.all).slice(0, 400));
     if (mode === 'allfail') T('laptop', 'tour voice', 'when no voice plays, the bar says so and the captions carry on',
       /did not play the voice \(synthesis-failed\)/.test(r.note) && r.cap.length > 20 && !errors.length, J);
     if (mode === 'pick') T('laptop', 'tour voice', 'choosing a voice on the bar uses it straight away and remembers it',
@@ -612,6 +621,20 @@ const tabText = page => page.evaluate(() => {
     T('desktop-1899', 'exposure', 'data lifetime is asked once; the persona buttons count the questions shown', r.shelfShown === 0 && /8 questions/.test(r.label) && r.quickGone, JSON.stringify(r).slice(0, 300));
     T('desktop-1899', 'exposure', 'answers set X and Y; the result stays in view while scrolling the questions', r.x === 4 && r.y === r.aY && r.sticky && /Exposed by|On track/.test(r.v1), JSON.stringify(r).slice(0, 300));
     T('desktop-1899', 'exposure', 'dragging the end of the Y bar sets your own Y; "Use my answers" puts it back', r.yDrag < r.y && r.v2 !== r.v1 && r.own && r.own.y === r.yDrag && r.applyShown && r.yBack === r.y && r.hk && !errors.length, JSON.stringify(r).slice(0, 300) + errors.join(' | '));
+    await ctx.close(); }
+  // 5.11.2: Feedback & more from the author: LinkedIn feedback and a HorizonQ Observatories card with a picture of the
+  // hub; no other LinkedIn articles; the standard personal-capacity wording
+  for (const dev of DEVICES.filter(d => ['laptop', 'phone'].includes(d.name))) { const vp = { n: dev.name };
+    const { name: _n, ...opts } = dev; const ctx = await browser.newContext(opts); const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { try { localStorage.setItem('qday_welcomed', '1'); } catch (e) {} });
+    await page.goto(base + '/'); await page.waitForFunction(() => typeof window.open_ === 'function'); await page.evaluate(() => open_('author')); await page.waitForTimeout(800);
+    const r = await page.evaluate(() => { const b = document.getElementById('paneBody'), cards = [...b.querySelectorAll('.wcard')], img = b.querySelector('.wthumb img');
+      return { cards: cards.map(c => c.getAttribute('href')), pulse: b.querySelectorAll('a[href*="linkedin.com/pulse"]').length, img: img ? img.naturalWidth : 0,
+        inside: img ? img.getBoundingClientRect().right <= b.getBoundingClientRect().right + 1 : false, text: b.innerText, wide: document.documentElement.scrollWidth - innerWidth }; });
+    T(vp.n, 'author', 'feedback on LinkedIn and a HorizonQ card with a picture of the hub; no other articles; standard wording',
+      r.cards.length === 2 && /linkedin\.com\/in\//.test(r.cards[0]) && r.cards[1] === 'https://horizonqltd.com/' && r.pulse === 0 && r.img > 0 && r.inside && r.wide <= 1
+      && /Written in a personal capacity and do not represent the position of any organisation I am engaged with\./.test(r.text) && !errors.length, JSON.stringify({ ...r, text: '' }) + errors.join(' | '));
     await ctx.close(); }
   // 5.11: the persona questions were rewritten (4 executive, 8 technical, 6 auditor): every one starts with "Don't know"
   // (scored as the lowest answer) and has a "Why we ask" line; the actions include the new exceptions and signing-root steps
@@ -673,6 +696,8 @@ const tabText = page => page.evaluate(() => {
   if (COMPARE) for (const dev of DEVICES) {
     const all = Object.entries(texts).filter(([k]) => k.startsWith(dev.name + ' ') && !k.includes('pane:')).map(([, v]) => (v['/'] || []).join(' ')).join(' ');
     for (const [k, v] of Object.entries(texts).filter(([k]) => k.startsWith(dev.name + ' '))) {
+      // 5.11.2: the author pane was rewritten on purpose (LinkedIn feedback and the HorizonQ hub only); checked on its own
+      if (k.includes('pane:author')) continue;
       if (k.includes('pane:')) { const [a, b] = [v['/v3/'], v['/']]; let i = 0; while (i < a.length && a[i] === b[i]) i++;
         T(dev.name, 'compare', `${k.split(' ')[1]} reads the same as the archived page`, a === b, `first difference at ${i}: "${a.slice(i, i + 60)}" vs "${b.slice(i, i + 60)}"`); continue; }
       if (!v['/v3/']) continue;

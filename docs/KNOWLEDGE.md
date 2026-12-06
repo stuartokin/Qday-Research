@@ -513,3 +513,10 @@ the original clock; `/next/?live` on the real data; a made-up moved clock), `fig
 GitHub Pages from `main`, repo root, at `https://horizonqltd.com/Qday-Research/` (capital letters matter: Pages
 addresses are case-sensitive). `.nojekyll` so files are served as they are. Videos `QDayDemo.mp4`,
 `QDayIntro.mp4` sit at the root; `/v3/` points to them with `../`.
+
+### Tour voice details (5.11.2)
+- `sentences()` in demo.js splits at a full stop (or ! ?) followed by a space only; `spoken()` applies `sayFix` from
+  `data/demo.json` (pairs of pattern and replacement, e.g. "AIs" → "AI models") to the voice, never the caption.
+- A failing voice hands over with `run(voice, k)`: from the sentence that failed.
+- Author pane (`panes.author` in `data/text.json`): LinkedIn feedback card and the HorizonQ card (`.wcard.wthumb`,
+  picture `img/horizonq-hub.jpg`, retake it if the hub changes a lot).

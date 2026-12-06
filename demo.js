@@ -68,24 +68,29 @@
   // step at once with the voice, its language and the speed (no pause, no resume). Short sentences, because a long
   // utterance can stop partway. If a voice fails, the next best voice takes over (the bar says so) and the failed one
   // is skipped for the rest of the visit; with none left, the captions carry on.
-  function sentences(t){return (String(t).match(/[^.!?]+[.!?]+["')\]]*(?=\s|$)|[^.!?]+$/g)||[t]).map(x=>x.trim()).filter(Boolean);}
+  // 5.11.2: split only where a full stop is followed by a space, so "1.9 years" stays whole (the old pattern dropped
+  // the words before a decimal point); the pronunciation list (demo.json "sayFix") changes what is spoken, not the caption
+  function sentences(t){return String(t).split(/(?<=[.!?]["')\]]?)\s+/).map(x=>x.trim()).filter(Boolean);}
+  function spoken(t){return (demo.sayFix||[]).reduce((a,[re,to])=>a.replace(new RegExp(re,'g'),to),String(t));}
   function note(t){const n=$('dmNote');if(n){n.textContent=t||'';n.hidden=!t;}}
   function speak(txt){const words=txt.split(/\s+/).length,ms=words/2.6*1000/pref.rate+900;   // about 155 words a minute
     const nxt=()=>{clear();if(on&&!paused)timer=setTimeout(()=>go(i+1),650);};
     if(pref.mute){note(ux('muted'));timer=setTimeout(nxt,ms);return;}
     if(!SY){timer=setTimeout(nxt,ms);return;}
-    const parts=sentences(txt),first=voice;
-    const run=v=>{const my=++chain;let failed=false;
-      parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=pref.rate;
-        if(k===0)u.onstart=()=>{if(my===chain)note(!v?'':v!==first&&first?ux('voiceSwap',{v:first.name,w:v.name}):ux('voice',{v:v.name}));};
+    const parts=sentences(spoken(txt)),first=voice;
+    // a failing voice hands over from the sentence that failed, not from the start (5.11.2: the first sentence was
+    // heard twice when Edge's first voice failed partway through a step)
+    const run=(v,from)=>{const my=++chain;let failed=false;
+      parts.forEach((p,k)=>{if(k<from)return;const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=pref.rate;
+        if(k===from)u.onstart=()=>{if(my===chain)note(!v?'':v!==first&&first?ux('voiceSwap',{v:first.name,w:v.name}):ux('voice',{v:v.name}));};
         if(k===parts.length-1)u.onend=()=>{if(my===chain&&!failed)nxt();};
         u.onerror=e=>{if(my!==chain||failed||/interrupted|canceled/.test(e.error||''))return;failed=true;
           try{SY.cancel();}catch(x){}
-          if(v){bad.add(v.name);voice=pickVoice();voiceList();if(voice){run(voice);return;}}
+          if(v){bad.add(v.name);voice=pickVoice();voiceList();if(voice){run(voice,k);return;}}
           note(ux('voiceFail',{why:e.error||'?'}));clearTimeout(safety);timer=setTimeout(nxt,ms);};
         try{SY.speak(u);}catch(x){u.onerror({error:String(x&&x.message||x)});}});};
     safety=setTimeout(()=>{if(on&&!paused)nxt();},ms*2+4000);
-    run(voice);}
+    run(voice,0);}
   function pause(){paused=true;clear();labels();}
   function resume(){paused=false;labels();go(i,true);}
   function end(){clear();paused=true;labels();$('dmCap').textContent=ux('end');ring.style.opacity=0;}
