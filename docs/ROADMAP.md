@@ -3,6 +3,8 @@
 The rebuild plan, its decisions and its order of work: `docs/PLAN-REBUILD.md`.
 
 ## Done
+- 2026-12-06: **5.11.3–5.11.4** tour says each sentence once; the first tour after a refresh warms the voice up
+  silently first (Edge replayed its first sentence). Confirmed fixed by Stuart in Edge, 6 Dec 2026.
 - 2026-12-06: **5.11.2** author pane (LinkedIn feedback and the HorizonQ hub, standard wording); tour voice fixes
   (opening line once, decimals whole, "AI models"). Quantum Observatory card removed from the hub and all its
   workflows disabled; its site stays online.
