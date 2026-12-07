@@ -1,6 +1,42 @@
 {
  "_readme": "What the weekly run has already read (so it is not read twice) and fingerprints of official pages.",
  "seen": [
+  "https://arxiv.org/abs/2612.06370",
+  "https://eprint.iacr.org/2026/3174",
+  "https://thequantuminsider.com/2026/12/07/kqc-korea-kepco-kdn-quantum-security-computing-mou/",
+  "https://arxiv.org/abs/2612.06371",
+  "https://eprint.iacr.org/2026/3177",
+  "https://thequantuminsider.com/2026/12/07/qiz-security-raises-19-million-in-team8-led-series-a/",
+  "https://arxiv.org/abs/2612.06438",
+  "https://eprint.iacr.org/2026/3175",
+  "https://arxiv.org/abs/2612.06457",
+  "https://eprint.iacr.org/2026/3172",
+  "https://arxiv.org/abs/2612.06468",
+  "https://eprint.iacr.org/2026/3166",
+  "https://arxiv.org/abs/2612.06511",
+  "https://eprint.iacr.org/2026/3163",
+  "https://arxiv.org/abs/2612.06558",
+  "https://eprint.iacr.org/2026/3150",
+  "https://arxiv.org/abs/2612.06602",
+  "https://eprint.iacr.org/2026/3155",
+  "https://arxiv.org/abs/2612.06639",
+  "https://eprint.iacr.org/2026/3154",
+  "https://arxiv.org/abs/2612.06657",
+  "https://arxiv.org/abs/2612.06689",
+  "https://arxiv.org/abs/2612.06716",
+  "https://arxiv.org/abs/2612.07095",
+  "https://arxiv.org/abs/2612.07175",
+  "https://arxiv.org/abs/2612.07301",
+  "https://arxiv.org/abs/2612.07315",
+  "https://arxiv.org/abs/2612.07326",
+  "https://arxiv.org/abs/2612.07350",
+  "https://arxiv.org/abs/2612.07454",
+  "https://arxiv.org/abs/2612.07540",
+  "https://arxiv.org/abs/2612.07544",
+  "https://arxiv.org/abs/2612.07575",
+  "https://arxiv.org/abs/2612.07706",
+  "https://arxiv.org/abs/2612.07952",
+  "https://arxiv.org/abs/2612.07974",
   "https://arxiv.org/abs/2612.04638",
   "https://eprint.iacr.org/2026/3134",
   "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
@@ -103,22 +139,22 @@
  "pages": {
   "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
    "fingerprint": "89c1c6b497ce79a1",
-   "checked": "2026-12-04",
+   "checked": "2026-12-07",
    "changed": null
   },
   "https://csrc.nist.gov/projects/post-quantum-cryptography": {
-   "fingerprint": "8cabd95bf3563e76",
-   "checked": "2026-12-04",
-   "changed": null
+   "fingerprint": "52fb117b4bf1472c",
+   "checked": "2026-12-07",
+   "changed": "2026-12-07"
   },
   "https://csrc.nist.gov/pubs/ir/8547/ipd": {
    "fingerprint": "3baa50c313334ad1",
-   "checked": "2026-12-03",
+   "checked": "2026-12-07",
    "changed": null
   },
   "https://www.cisa.gov/quantum": {
    "fingerprint": "9238db50f9d594a7",
-   "checked": "2026-12-04",
+   "checked": "2026-12-07",
    "changed": null
   }
  }

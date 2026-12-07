@@ -350,6 +350,76 @@
     }
    ],
    "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
+  },
+  {
+   "date": "2026-12-07",
+   "models": [
+    {
+     "provider": "openai",
+     "model": "gpt-5-2025-08-07",
+     "components": [
+      {
+       "name": "Logical qubits",
+       "gauge": 8,
+       "change": "same",
+       "why": "No new public results increased the count of encoded logical qubits. Recent work focused on error rates and decoders rather than scaling the number of logical qubits.",
+       "signals": [
+        "sig-20261207-f03461ba",
+        "sig-20261016-0dfd73f7"
+       ]
+      },
+      {
+       "name": "Physical scale",
+       "gauge": 5,
+       "change": "same",
+       "why": "There was no new record in physical‑qubit counts. A Fermilab study highlights cooling constraints as systems scale.",
+       "signals": [
+        "sig-20261203-40600507"
+       ]
+      },
+      {
+       "name": "Error correction",
+       "gauge": 25,
+       "change": "same",
+       "why": "Decoding and code‑performance results improved on paper and in small experiments, lowering logical error rates. These results do not expand the demonstrated size or stability of a fault‑tolerant system.",
+       "signals": [
+        "sig-20261207-f03461ba",
+        "sig-20261016-0dfd73f7"
+       ]
+      },
+      {
+       "name": "Gate fidelity",
+       "gauge": 34,
+       "change": "same",
+       "why": "No new peer‑reviewed measurements improved the best reported single‑ and two‑qubit gate fidelities this week. The new work targets architecture, compilers, and cooling rather than raw gate error.",
+       "signals": []
+      },
+      {
+       "name": "Depth & speed",
+       "gauge": 8,
+       "change": "up",
+       "why": "New work cuts the overhead of preparing non‑Clifford resources, reducing space‑time per magic state. Together with earlier improvements in magic‑state quality, this supports lower runtime and factory load at scale, though not yet in a full cryptanalytic demonstration.",
+       "signals": [
+        "sig-20261204-20a1b6d5",
+        "sig-20261017-b29886ca"
+       ]
+      },
+      {
+       "name": "Algorithm & stack",
+       "gauge": 19,
+       "change": "up",
+       "why": "Algorithmic and architectural refinements continue to trim resources for Shor‑style attacks. A proposal for topological non‑Clifford gates reports qubit savings for RSA‑2048, and compiler and circuit advances reduce gate counts; these are promising but remain designs or simulations.",
+       "signals": [
+        "sig-20261207-2a956910",
+        "sig-20261101-bc5939aa",
+        "sig-20261101-0941be42",
+        "sig-20261203-6c5f85e6"
+       ]
+      }
+     ]
+    }
+   ],
+   "label": "AI opinion, not checked by a person: each AI’s view of how far along this part is, citing checked evidence."
   }
  ]
 }

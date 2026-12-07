@@ -2,6 +2,62 @@
  "_readme": "Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.",
  "held": [
   {
+   "date": "2026-12-07",
+   "url": "https://thequantuminsider.com/2026/12/07/qiz-security-raises-19-million-in-team8-led-series-a/",
+   "title": "NSA urges US national security systems to speed up move to post-quantum cryptography",
+   "quote": "The funding comes days after the National Security Agency urged owners, operators and vendors of U.S. national security systems to accelerate their transition to post-quantum cryptography. QIZ said the Dec. 2 guidance followed disclosures to the U.S. government from advanced AI developers about cryptographic systems in use today.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://eprint.iacr.org/2026/3166",
+   "title": "Side-channel attack recovers ML-KEM keys from one power trace using the self-test",
+   "quote": "We present One for One, which turns this mandatory check into a profiling trace to recover the secret from one attack trace. The attack recovers 93.80% of secret keys on wolfSSL and 86.60% on OpenSSL.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://eprint.iacr.org/2026/3150",
+   "title": "New F4 analysis puts a UOV parameter set below its security target",
+   "quote": "With homogeneous learning and affine replay, the estimated matrix cost for the uov-Ip square core at ω = 2.81 is 2^128.96 field operations, or 2^136.05 gate equivalents, below the 2^143-gate security target.",
+   "reason": "second AI (gpt-5-2025-08-07): not about Q-Day: This preprint estimates an F4 attack cost for a UOV core (2^136.05 gates vs a 2^143 target), which is about PQC multivariate security rather than breaking RSA or elliptic curves, so it is out of Q-Day scope; the quoted numbers match and no qubit data point was provided.",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-07",
+   "url": null,
+   "title": "Takeaway (stack): The best public result is 94 logical qubits made from 98 physical qubits. That is still far below what breaking RSA-2048 would need.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 2048",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-07",
+   "url": null,
+   "title": "Takeaway (plan): Nearer steps are close. From 1 Jan 2027, new US national security system purchases must support CNSA 2.0, and EU member states should have national roadmaps by the end of 2026.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 2026",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-07",
+   "url": null,
+   "title": "Takeaway (plan)",
+   "quote": null,
+   "reason": "second AI: The NCSC and NIST statements, and the specific 2030/2031/2035 timelines, are accurately sourced. But saying “Most deadlines ask …” generalises beyond the two cited policies, so that claim is not fully supported by the items given.",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-07",
+   "url": null,
+   "title": "Takeaway (threats)",
+   "quote": null,
+   "reason": "second AI: The US agencies’ assessment and the lattice‑attack resource estimates are reported faithfully, and the HQC/BIKE implementation attacks are correctly framed. However, “many new flaws involve skipped certificate or signature checks” is supported by only one cited example, and the blanket “No quantum break of RSA or elliptic curves has been shown” is broader than the specific item substantiates.",
+   "by": "takeaways"
+  },
+  {
    "date": "2026-12-04",
    "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
    "title": "AWS backs new NSA guidance urging companies to adopt post-quantum cryptography",

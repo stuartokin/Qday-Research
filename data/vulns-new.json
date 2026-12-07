@@ -1,8 +1,113 @@
 {
- "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV, kept 90 days (scripts/vulns-new.mjs, no AI). desc is the official record's own words.",
- "updated": "2026-12-04",
+ "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV (scripts/vulns-new.mjs, no AI). Kept for good when scored at least foreverScore or in KEV (kept: true); others for keepDays. desc is the official record's own words.",
+ "updated": "2026-12-07",
  "showDays": 30,
  "items": [
+  {
+   "name": "DooTask 0.25.39 certificate flaw",
+   "cve": "CVE-2026-146610",
+   "year": 2026,
+   "date": "2026-12-07",
+   "cvss": 9.2,
+   "cat": "pki",
+   "cwes": [
+    "CWE-321"
+   ],
+   "affects": "See the record",
+   "desc": "DooTask 0.25.39 through 1.11.0 contains a session token forgery vulnerability that allows attackers to impersonate users because Doo::tokenEncode uses a hard-coded 3DES-ECB key without nonce or MAC. Attackers who know a target's userid, email, encrypt salt and last login time can compute the issued token and authenticate as that user, including administrators.",
+   "quote": "DooTask 0.25.39 through 1.11.0 contains a session token forgery vulnerability that allows attackers to impersonate users because Doo::tokenEncode uses a hard-coded 3DES-ECB key without nonce or MAC.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146610",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
+  },
+  {
+   "name": "Assinador Serpro certificate flaw",
+   "cve": "CVE-2026-145826",
+   "year": 2026,
+   "date": "2026-12-06",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Assinador Serpro before 4.6.0 contains an improper certificate validation vulnerability that allows network-positioned attackers to intercept HTTPS traffic by exploiting disabled TLS certificate and hostname checks. Attackers can present self-signed certificates to impersonate update, CRL, OCSP and timestamp authority hosts, forging revocation status and timestamps or tampering with downloaded content.",
+   "quote": "Assinador Serpro before 4.6.0 contains an improper certificate validation vulnerability that allows network-positioned attackers to intercept HTTPS traffic by exploiting disabled TLS certificate and",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145826",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-145755",
+   "cve": "CVE-2026-145755",
+   "year": 2026,
+   "date": "2026-12-06",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3.6.1 on Windows), combines message processing and security features in a way that lets an unauthenticated remote attacker submit forged SAML assertions to the SAML 2 Enhanced Client/Proxy (ECP) endpoint, which is enabled by default. The forged messages can appear to come from any trusted Identity Provider and contain any …",
+   "quote": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3.6.1 on Windows), combines message processing and security features in a way that lets an",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145755",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
+  },
+  {
+   "name": "Hoverfly certificate flaw",
+   "cve": "CVE-2026-144956",
+   "year": 2026,
+   "date": "2026-12-04",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Hoverfly before 1.12.17 contains an improper certificate validation vulnerability in GetHttpClient in core/http.go that disables upstream TLS verification when -client-authentication-ca-cert is unset. Network attackers intercepting traffic can impersonate upstream hosts with arbitrary certificates to read client-certificate-authenticated requests and return forged responses recorded into simulations.",
+   "quote": "Hoverfly before 1.12.17 contains an improper certificate validation vulnerability in GetHttpClient in core/http.go that disables upstream TLS verification when -client-authentication-ca-cert is",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144956",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-115977",
+   "cve": "CVE-2026-115977",
+   "year": 2026,
+   "date": "2026-12-04",
+   "cvss": 9.2,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "Improper verification of SAML responses in the bundled dotSAML plugin in dotCMS versions prior to 26.10.22-01, and 25.07.10 LTS prior to v24, allows an unauthenticated remote attacker to sign in as any user, including an administrator, on sites where SAML authentication is configured. The SAML app's default Validation Type was \"None\", which skipped signature verification of the SAML response and assertion, and the …",
+   "quote": "Improper verification of SAML responses in the bundled dotSAML plugin in dotCMS versions prior to 26.10.22-01, and 25.07.10 LTS prior to v24, allows an unauthenticated remote attacker to sign in as",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115977",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
+  },
   {
    "name": "Certifi certificate flaw",
    "cve": "CVE-2026-144304",
@@ -21,7 +126,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Synology MailPlus Server crypto flaw",
@@ -41,7 +147,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "SimpleSAMLphp SAML2 library certificate flaw",
@@ -61,7 +168,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Cesanta Mongoose",
@@ -81,7 +189,29 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
+  },
+  {
+   "name": "HTTPS session creation in Canonical pylxd certificate flaw",
+   "cve": "CVE-2026-140083",
+   "year": 2026,
+   "date": "2026-12-01",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Improper certificate validation in HTTPS session creation in Canonical pylxd before 2.4.3 allows an active network attacker to impersonate the LXD endpoint and read and alter API requests and responses, including credentials, secrets, and instance data, via man-in-the-middle interception of HTTPS traffic whose server certificate verification is disabled by default.",
+   "quote": "Improper certificate validation in HTTPS session creation in Canonical pylxd before 2.4.3 allows an active network attacker to impersonate the LXD endpoint and read and alter API requests and",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140083",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
   },
   {
    "name": "Dell Secure Connect Gateway - Virtual Edition certificate flaw",
@@ -101,7 +231,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Enclave OS Mini certificate flaw",
@@ -122,7 +253,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Rejetto HTTP File Server (HFS)",
@@ -142,7 +274,8 @@
    "src": "CISA KEV and NVD",
    "kev": true,
    "kevAdded": "2026-11-30",
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "react-native-pure-jwt certificate flaw",
@@ -162,7 +295,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Canonical pylxd certificate flaw",
@@ -182,7 +316,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Strong::Random crypto flaw",
@@ -202,7 +337,8 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
   },
   {
    "name": "Oracle Jdk",
@@ -222,7 +358,29 @@
    "src": "NVD",
    "kev": false,
    "kevAdded": null,
-   "found": "2026-12-04"
+   "found": "2026-12-04",
+   "kept": true
+  },
+  {
+   "name": "Oracle Graalvm",
+   "cve": "CVE-2026-91403",
+   "year": 2026,
+   "date": "2026-10-21",
+   "cvss": 9.1,
+   "cat": "proto",
+   "cwes": [
+    "CWE-327"
+   ],
+   "affects": "Oracle Graalvm; Oracle Graalvm For Jdk; Oracle Jdk",
+   "desc": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE). Supported versions that are affected are Oracle Java SE: 8u511, 8u511-perf, 11.0.33, 17.0.21, 21.0.13, 25.0.5, 27.0.1; Oracle GraalVM for JDK: 17.0.21 and 21.0.13; Oracle GraalVM Enterprise Edition: 21.3.20. Easily exploitable vulnerability allows unauthenticated attacker with …",
+   "quote": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE). Supported versions that are affected are Oracle Java SE:",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-91403",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-07",
+   "kept": true
   }
  ]
 }

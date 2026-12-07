@@ -945,6 +945,170 @@
    },
    "checked": "2026-12-04",
    "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261207-16223b15",
+   "date": "2026-12-07",
+   "direction": "none",
+   "kind": "deadline",
+   "title": "South Korea brings forward its PQC target for critical infrastructure to 2031",
+   "summary": "A press release reports that South Korea has moved its post-quantum cryptography target for critical infrastructure from 2035 to 2031. The report is second-hand, inside a company announcement, and gives no detail of the government policy itself.",
+   "why": "A national government has shortened its migration deadline, which shows how soon it expects the quantum threat to matter.",
+   "source": {
+    "url": "https://thequantuminsider.com/2026/12/07/kqc-korea-kepco-kdn-quantum-security-computing-mou/",
+    "title": "KQC Korea and KEPCO KDN Sign MoU on Quantum Security and Computing",
+    "publisher": "The Quantum Insider",
+    "date": "2026-12-07",
+    "quote": "The collaboration comes as South Korea accelerates its national transition to post-quantum cryptography, moving its target for critical infrastructure from 2035 to 2031."
+   },
+   "about": [
+    "mig-crypto-agility"
+   ],
+   "threat": "warning",
+   "meaning": "A four-year earlier deadline puts pressure on critical infrastructure operators to plan now, though it does not show any new quantum capability.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The article explicitly says South Korea moved its critical‑infrastructure PQC target from 2035 to 2031, but provides no detail on the underlying government policy and is a secondary report tied to a company MOU."
+   },
+   "checked": "2026-12-07",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261207-f03461ba",
+   "date": "2026-12-07",
+   "direction": "none",
+   "kind": "other",
+   "title": "Stochastic decoder cuts qLDPC logical error rates in simulation",
+   "summary": "A preprint presents a stochastic decoder that reduces logical error rates relative to BP by up to four orders of magnitude on Surface, Gross and Two-Gross codes in circuit-level simulations. It is simulation only and matches or surpasses Relay-BP rather than setting a clear new record.",
+   "why": "Fast, accurate decoding of error-correcting codes is needed for a fault-tolerant machine able to run Shor's algorithm.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.06457",
+    "title": "Stochastic Decoding of Quantum LDPC Codes",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-07",
+    "quote": "In circuit-level quantum memory experiments on the rotated Surface, Gross, and Two-Gross codes, the proposed decoder reduces logical error rates relative to BP by up to four orders of magnitude and matches or surpasses Relay-BP."
+   },
+   "about": [
+    "qec-realtime-decoding",
+    "qec-qldpc-bivariate-bicycle",
+    "qec-surface-code"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "It reports circuit-level (simulation) decoder improvements—up to four-order reductions vs BP and matching or surpassing Relay-BP—without hardware demonstration or resource implications, so it does not shift Q-Day."
+   },
+   "checked": "2026-12-07",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261207-2a956910",
+   "date": "2026-12-07",
+   "direction": "closer",
+   "kind": "estimate",
+   "title": "Topological non-Clifford gates could save up to 11% of qubits for RSA-2048",
+   "summary": "A preprint finds that D_4 and CCZ gates from non-Abelian topological order could save up to 11% of qubits for RSA-2048, compared with Cain et al.'s magic-state factory, at suppression factors 20-30. It is a theoretical analysis; it gives no total qubit count and demonstrates no hardware.",
+   "why": "A smaller qubit count for the gate factories lowers the estimated size of a machine able to break RSA-2048.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.07095",
+    "title": "Exact non-Clifford gates from non-Abelian topological order",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-07",
+    "quote": "For RSA-2048, at suppression factors 20-30, the related $D_4$ and CCZ gates save up to 11% of qubits against Cain et al.'s factory."
+   },
+   "about": [
+    "algo-resource-estimation",
+    "algo-shor",
+    "crqc"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "This is a modest, unreviewed trim to one part of the cost of breaking RSA-2048, not a step change, and it does not show such a machine is any nearer to being built; migration plans need not change.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "closer",
+    "reason": "The abstract explicitly states that for RSA-2048 at suppression factors 20–30, related D4 and CCZ gates save up to 11% of qubits against Cain et al.’s factory, which bears on Q-Day resource needs but reports no hardware."
+   },
+   "checked": "2026-12-07",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261207-8cc6d306",
+   "date": "2026-12-07",
+   "direction": "disputed",
+   "kind": "estimate",
+   "title": "ECC-256 attack estimated on a neutral-atom qLDPC architecture",
+   "summary": "A preprint estimates an attack on ECC-256 with 1200 logical qubits would take 180 days and $101{,}900$ physical qubits on a neutral-atom array using a qLDPC code. This is a paper estimate, not a demonstration, and the long runtime comes mainly from atom movement.",
+   "why": "It gives a physical-qubit count for breaking 256-bit elliptic-curve cryptography on a specific hardware platform.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.07454",
+    "title": "Hardware-Aware Scheduling and Resource Estimates with qLDPC Codes on Neutral-Atom Arrays",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-07",
+    "quote": "For a low-qubit ECC-256 algorithm ($1200$ logical qubits, $9\\times10^7$ Toffoli gates) in a $[[510,16,24]]$ GB code architecture, after some space-time tradeoffs made possible by an explicit breakdown, we report an implementation cost of $180$ days and $101{,}900$ physical qubits that we compare against existing literature."
+   },
+   "about": [
+    "algo-resource-estimation",
+    "algo-shor",
+    "arch-neutral-atom",
+    "qec-qldpc-bivariate-bicycle",
+    "crqc"
+   ],
+   "threat": "quantum-cryptanalysis",
+   "meaning": "It suggests elliptic-curve keys might fall to a machine of around a hundred thousand physical qubits, though at a runtime of months, and no such machine exists yet.",
+   "meaningLabel": "What this means for Q-Day: AI opinion (claude-opus-5-5), not checked by a person",
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The paper (a preprint) reports 1200 logical qubits, 180 days, and 101,900 physical qubits for an ECC-256 attack on a neutral-atom qLDPC architecture with runtime dominated by atom movement, but as an estimate it does not demonstrate or show a clear reduction versus prior results to move Q-Day."
+   },
+   "disputed": "claude-opus-5-5 says closer; gpt-5-2025-08-07 says none",
+   "point": {
+    "series": "qubits-required",
+    "target": "ecc-256",
+    "year": 2026,
+    "qubits": 101,
+    "as": "101{,}900",
+    "kind": "logical"
+   },
+   "checked": "2026-12-07",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
+  },
+  {
+   "id": "sig-20261207-d8caf760",
+   "date": "2026-12-07",
+   "direction": "none",
+   "kind": "survey",
+   "title": "Interview study of 20 security staff finds uneven progress on post-quantum migration",
+   "summary": "Researchers interviewed 20 IT security professionals and managers about moving to post-quantum cryptography. Some organisations are finished or nearly so, others are only starting, and a full cryptographic inventory was named as the main help. It is a small qualitative study and says nothing about when a quantum computer could break RSA or elliptic curves.",
+   "why": "It shows how ready organisations are to migrate before a cryptographically relevant quantum computer arrives.",
+   "source": {
+    "url": "https://arxiv.org/abs/2612.07544",
+    "title": "Exploring The Industry Transition To Post-Quantum Cryptography",
+    "publisher": "arXiv new: quant-ph and cs.CR",
+    "date": "2026-12-07",
+    "quote": "While some organizations are already finished or close to finishing, others are just starting with internal discussions. Our participants mentioned a comprehensive cryptographic inventory as the main technical facilitator for a swift transition."
+   },
+   "about": [
+    "mig-discovery",
+    "crypto-bill-of-materials",
+    "cnsa-2-timeline",
+    "harvest-now-decrypt-later"
+   ],
+   "by": "claude-opus-5-5",
+   "second": {
+    "model": "gpt-5-2025-08-07",
+    "direction": "none",
+    "reason": "The abstract reports a qualitative interview study on PQC migration showing uneven progress and citing cryptographic inventory as the main facilitator, without any results on quantum-breaking capability or timelines, so it does not move Q-Day."
+   },
+   "checked": "2026-12-07",
+   "label": "Found by AI; quote and figures checked against the source automatically; second opinion from another AI; not checked by a person"
   }
  ]
 }

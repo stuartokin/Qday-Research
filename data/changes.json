@@ -2,6 +2,48 @@
  "_readme": "What's changed, newest first. Written by the weekly run.",
  "changes": [
   {
+   "date": "2026-12-07",
+   "kind": "signal",
+   "ref": "sig-20261207-16223b15",
+   "text": "New evidence (none): South Korea brings forward its PQC target for critical infrastructure to 2031"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "signal",
+   "ref": "sig-20261207-f03461ba",
+   "text": "New evidence (none): Stochastic decoder cuts qLDPC logical error rates in simulation"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "signal",
+   "ref": "sig-20261207-2a956910",
+   "text": "New evidence (closer): Topological non-Clifford gates could save up to 11% of qubits for RSA-2048"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "signal",
+   "ref": "sig-20261207-8cc6d306",
+   "text": "New evidence (disputed): ECC-256 attack estimated on a neutral-atom qLDPC architecture"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "signal",
+   "ref": "sig-20261207-d8caf760",
+   "text": "New evidence (none): Interview study of 20 security staff finds uneven progress on post-quantum migration"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "takeaways",
+   "ref": "2026-12-07",
+   "text": "This week's takeaways rewritten: clocks, trends, stack, vendors."
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "stack",
+   "ref": "2026-12-07",
+   "text": "Stack: both AIs gave their view of each part."
+  },
+  {
    "date": "2026-12-04",
    "kind": "signal",
    "ref": "sig-20261202-af89ddb5",
