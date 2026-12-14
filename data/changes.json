@@ -2,6 +2,36 @@
  "_readme": "What's changed, newest first. Written by the weekly run.",
  "changes": [
   {
+   "date": "2026-12-14",
+   "kind": "verdict",
+   "ref": "vendor:Cisco",
+   "text": "Cisco: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "verdict",
+   "ref": "vendor:AWS",
+   "text": "AWS: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "verdict",
+   "ref": "vendor:IBM",
+   "text": "IBM: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "verdict",
+   "ref": "vendor:F5",
+   "text": "F5: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "verdict",
+   "ref": "vendor:Keyfactor",
+   "text": "Keyfactor: no change (AI opinion)"
+  },
+  {
    "date": "2026-12-07",
    "kind": "signal",
    "ref": "sig-20261207-16223b15",

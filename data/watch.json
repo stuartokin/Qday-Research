@@ -1,6 +1,37 @@
 {
  "_readme": "What the weekly run has already read (so it is not read twice) and fingerprints of official pages.",
  "seen": [
+  "https://arxiv.org/abs/2612.17450",
+  "https://eprint.iacr.org/2026/3348",
+  "https://thequantuminsider.com/2026/12/14/c12-three-advances-carbon-nanotube-quantum-computing/",
+  "https://arxiv.org/abs/2612.17488",
+  "https://eprint.iacr.org/2026/3346",
+  "https://thequantuminsider.com/2026/12/14/qedma-banana-codes-quantum-error-correction/",
+  "https://eprint.iacr.org/2026/3343",
+  "https://arxiv.org/abs/2612.17507",
+  "https://eprint.iacr.org/2026/3341",
+  "https://arxiv.org/abs/2612.17638",
+  "https://eprint.iacr.org/2026/3336",
+  "https://arxiv.org/abs/2612.17642",
+  "https://eprint.iacr.org/2026/3334",
+  "https://arxiv.org/abs/2612.17726",
+  "https://eprint.iacr.org/2026/3329",
+  "https://arxiv.org/abs/2612.17780",
+  "https://arxiv.org/abs/2612.17839",
+  "https://eprint.iacr.org/2026/3323",
+  "https://arxiv.org/abs/2612.17841",
+  "https://arxiv.org/abs/2612.17936",
+  "https://eprint.iacr.org/2026/3318",
+  "https://arxiv.org/abs/2612.17937",
+  "https://eprint.iacr.org/2026/3317",
+  "https://arxiv.org/abs/2612.17940",
+  "https://eprint.iacr.org/2026/3310",
+  "https://arxiv.org/abs/2612.17988",
+  "https://eprint.iacr.org/2026/3308",
+  "https://arxiv.org/abs/2612.18058",
+  "https://arxiv.org/abs/2612.18225",
+  "https://eprint.iacr.org/2026/3298",
+  "https://eprint.iacr.org/2026/3257",
   "https://arxiv.org/abs/2612.06370",
   "https://eprint.iacr.org/2026/3174",
   "https://thequantuminsider.com/2026/12/07/kqc-korea-kepco-kdn-quantum-security-computing-mou/",
@@ -139,7 +170,7 @@
  "pages": {
   "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
    "fingerprint": "89c1c6b497ce79a1",
-   "checked": "2026-12-07",
+   "checked": "2026-12-14",
    "changed": null
   },
   "https://csrc.nist.gov/projects/post-quantum-cryptography": {
@@ -154,7 +185,7 @@
   },
   "https://www.cisa.gov/quantum": {
    "fingerprint": "9238db50f9d594a7",
-   "checked": "2026-12-07",
+   "checked": "2026-12-14",
    "changed": null
   }
  }

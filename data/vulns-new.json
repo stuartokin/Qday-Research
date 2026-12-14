@@ -1,8 +1,197 @@
 {
  "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV (scripts/vulns-new.mjs, no AI). Kept for good when scored at least foreverScore or in KEV (kept: true); others for keepDays. desc is the official record's own words.",
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "showDays": 30,
  "items": [
+  {
+   "name": "YurunHttp certificate flaw",
+   "cve": "CVE-2026-151181",
+   "year": 2026,
+   "date": "2026-12-14",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "YurunHttp before 5.2.0 contains an improper certificate validation vulnerability because HttpRequest::$isVerifyCA defaults to false, disabling TLS verification. Attackers in a man-in-the-middle position can present any certificate to intercept and modify HTTPS traffic, including credentials and API responses.",
+   "quote": "YurunHttp before 5.2.0 contains an improper certificate validation vulnerability because HttpRequest::$isVerifyCA defaults to false, disabling TLS verification. Attackers in a man-in-the-middle",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151181",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "YurunHttp certificate flaw",
+   "cve": "CVE-2026-151184",
+   "year": 2026,
+   "date": "2026-12-14",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "YurunHttp before 5.1.1 contains an improper certificate validation vulnerability in the Swoole handler that skips TLS verification for HTTP/2 requests even when isVerifyCA is enabled. SwooleHttp2ConnectionPool::createConnection() performs the TLS handshake before ssl_verify_peer and ssl_cafile settings are applied, letting network-positioned attackers present any certificate to intercept and modify HTTP/2 traffic.",
+   "quote": "YurunHttp before 5.1.1 contains an improper certificate validation vulnerability in the Swoole handler that skips TLS verification for HTTP/2 requests even when isVerifyCA is enabled.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151184",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-125937",
+   "cve": "CVE-2026-125937",
+   "year": 2026,
+   "date": "2026-12-11",
+   "cvss": 9.3,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "In Sungrow Logger1000A, an authenticated attacker may be able to upload and install a malicious firmware package, resulting in arbitrary code execution with elevated privileges.",
+   "quote": "In Sungrow Logger1000A, an authenticated attacker may be able to upload and install a malicious firmware package, resulting in arbitrary code execution with elevated privileges.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125937",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-125938",
+   "cve": "CVE-2026-125938",
+   "year": 2026,
+   "date": "2026-12-11",
+   "cvss": 9.9,
+   "cat": "pki",
+   "cwes": [
+    "CWE-321"
+   ],
+   "affects": "See the record",
+   "desc": "In Sungrow Logger1000A, the password recovery mechanism relies on hardcoded cryptographic material and predictable inputs. An attacker with knowledge of device-specific information may be able to generate valid password reset credentials and gain unauthorized access to privileged accounts.",
+   "quote": "In Sungrow Logger1000A, the password recovery mechanism relies on hardcoded cryptographic material and predictable inputs. An attacker with knowledge of device-specific information may be able to",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125938",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-10728",
+   "cve": "CVE-2026-10728",
+   "year": 2026,
+   "date": "2026-12-10",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "Incorrect interpretation of the BasicConstraints extension in certain X.509 certificates when the CA Boolean field is omitted and pathLenConstraint is included. Under specific conditions, the library might treat a certificate that is not a certificate authority as one and accept certificates signed by it. Exploitation of this vulnerability could allow for TLS service spoofing and compromise the confidentiality or …",
+   "quote": "Incorrect interpretation of the BasicConstraints extension in certain X.509 certificates when the CA Boolean field is omitted and pathLenConstraint is included. Under specific conditions, the library",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10728",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-133559",
+   "cve": "CVE-2026-133559",
+   "year": 2026,
+   "date": "2026-12-10",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "When configured to use a remote NetBox instance, Malcolm fails to validate TLS certificates for certain NetBox API communications, causing authentication tokens to be transmitted over unverified HTTPS connections. A man-in-the-middle attacker could intercept or manipulate these connections to obtain NetBox API credentials. Additionally, the site-list functionality follows server-supplied pagination URLs while …",
+   "quote": "When configured to use a remote NetBox instance, Malcolm fails to validate TLS certificates for certain NetBox API communications, causing authentication tokens to be transmitted over unverified",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133559",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "Microsoft Teams SDK certificate flaw",
+   "cve": "CVE-2026-139933",
+   "year": 2026,
+   "date": "2026-12-10",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
+   "quote": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139933",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "Palo Alto Networks PAN-OS",
+   "cve": "CVE-2026-0342",
+   "year": 2026,
+   "date": "2026-12-09",
+   "cvss": 8.3,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "Palo Alto Networks PAN-OS",
+   "desc": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+   "quote": "An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial of service (DoS) by sending a specially",
+   "fix": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or …",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+   "src": "CISA KEV and NVD",
+   "kev": true,
+   "kevAdded": "2026-12-10",
+   "found": "2026-12-14",
+   "kept": true
+  },
+  {
+   "name": "HEOS (AIOS-6) firmware certificate flaw",
+   "cve": "CVE-2026-143944",
+   "year": 2026,
+   "date": "2026-12-08",
+   "cvss": 9.3,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "HEOS (AIOS-6) firmware before 3.139.175 does not verify the authenticity of the root filesystem contained in firmware update packages. An unauthenticated attacker with network access to the device can install a modified firmware package and execute arbitrary code as root, persistently.",
+   "quote": "HEOS (AIOS-6) firmware before 3.139.175 does not verify the authenticity of the root filesystem contained in firmware update packages. An unauthenticated attacker with network access to the device",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143944",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
+   "kept": true
+  },
   {
    "name": "DooTask 0.25.39 certificate flaw",
    "cve": "CVE-2026-146610",
@@ -22,6 +211,27 @@
    "kev": false,
    "kevAdded": null,
    "found": "2026-12-07",
+   "kept": true
+  },
+  {
+   "name": "uv certificate flaw",
+   "cve": "CVE-2026-119327",
+   "year": 2026,
+   "date": "2026-12-07",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "uv is a Python package and project manager written in Rust. Prior to 0.13.4, the default bundled certificate store trusts emSign ECC Root CA - G3, which issued intermediate CA certificates whose private keys are compromised. An attacker using those keys can issue certificates and impersonate websites during HTTPS connections that rely on the affected trust chain, enabling man-in-the-middle attacks against connection …",
+   "quote": "uv is a Python package and project manager written in Rust. Prior to 0.13.4, the default bundled certificate store trusts emSign ECC Root CA - G3, which issued intermediate CA certificates whose",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119327",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-14",
    "kept": true
   },
   {
