@@ -2,6 +2,24 @@
  "_readme": "What's changed, newest first. Written by the weekly run.",
  "changes": [
   {
+   "date": "2026-12-21",
+   "kind": "verdict",
+   "ref": "vendor:AWS",
+   "text": "AWS: moved forward (AI opinion)"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "verdict",
+   "ref": "vendor:Cisco",
+   "text": "Cisco: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "verdict",
+   "ref": "vendor:Keyfactor",
+   "text": "Keyfactor: no change (AI opinion)"
+  },
+  {
    "date": "2026-12-14",
    "kind": "verdict",
    "ref": "vendor:Cisco",

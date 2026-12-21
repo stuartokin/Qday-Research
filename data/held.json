@@ -2,6 +2,246 @@
  "_readme": "Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.",
  "held": [
   {
+   "date": "2026-12-21",
+   "url": "https://arxiv.org/abs/2612.29725",
+   "title": "Lattice surgery compiler reports better surface-code schedules than four other tools",
+   "quote": "We present Shelob, the first routing-level surface code compiler that schedules by Pauli flow, taking full advantage of lattice surgery while remaining valid under merge corrections. Shelob performs $1.48\\times$ to $2.72\\times$ better than all other tools and validates each schedule against the input circuit and its Pauli flow, which together show it is correct on every measurement outcome.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://arxiv.org/abs/2612.30844",
+   "title": "Small Shor and Grover kernels run on 156-qubit IBM processors; estimates unchanged",
+   "quote": "We report a pre-registered study that measures textbook-scale cryptographic kernels (Grover search, toy-cipher key search, order finding and small discrete logarithms) on two 156-qubit IBM Heron r2 processors through the free IBM Quantum Open Plan, and asks whether their success can be predicted before they run. The measurements do not change any published estimate of when RSA-2048 or 256-bit elliptic curve keys could be attacked.",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://thequantuminsider.com/2026/12/21/ai-change-testing-post-quantum-cryptography/",
+   "title": "Guest post reports AI-assisted theoretical quantum attack on lattice problems",
+   "quote": "Nov. 30, 2026: Anthropic disclosed AI-assisted research describing a new theoretical quantum attack against certain lattice-related mathematical problems. The research drew significant attention because lattice-based mathematics underpins two important post-quantum schemes: ML-KEM and ML-DSA.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+   "title": "AWS aims to finish post-quantum key exchange on public endpoints by March 2027",
+   "quote": "Ninety percent of our services already provide PQ key exchange on their public endpoints . We expect to complete the PQ key exchange migration across all public service TLS endpoints and across all protocols by March 2027.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+   "title": "Microsoft brings forward its quantum-safe target from 2029 to end of 2027",
+   "quote": "In June, I wrote that the quantum-safe timeline had changed and our target to transition critical products and services was 2029. To mitigate this new risk we are taking several actions, starting with the acceleration of our target to end of 2027.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://thequantuminsider.com/2026/12/18/alice-bob-reduces-logical-qubits-rsa-2048-factoring/",
+   "title": "Alice & Bob paper cuts logical qubits for factoring RSA-2048 to 1,388",
+   "quote": "Its time-efficient design requires 1,388 logical qubits, while a space-efficient alternative reduces the requirement to approximately 1,200 at the cost of more Toffoli gates and quantum runs.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://thequantuminsider.com/2026/12/18/eigenorbit-quantum-resource-estimates-rsa-2048-lattice-attacks/",
+   "title": "Independent rerun reproduces Gidney's RSA-2048 estimate of 1,399 logical qubits",
+   "quote": "The code scans 534,240 parameter choices and selects the configuration the paper reports: 1,399 logical qubits and 6.5 billion Toffoli gates.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://thequantuminsider.com/2026/12/18/eigenorbit-quantum-resource-estimates-rsa-2048-lattice-attacks/",
+   "title": "Google, Microsoft, Mozilla and Apple to stop trusting P-256 CA keys on 15 Mar 2027",
+   "quote": "Google, Microsoft, Mozilla and Apple have announced they will stop trusting P-256 CA keys on 15 March 2027.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+   "title": "NSA urges National Security Systems to speed up move to post-quantum cryptography",
+   "quote": "On December 2, 2026, the National Security Agency (NSA) urged owners, operators, and vendors of National Security Systems to accelerate their transition to post-quantum cryptography.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://eprint.iacr.org/2026/3401",
+   "title": "Study: quantum theft of exposed early bitcoins would be hard to hide",
+   "quote": "A hidden thief is therefore limited to about 5,700 bitcoins in a year, one third of a percent of the exposed coins, and in the long run to about 2,200 a year, so that removing a tenth of them unnoticed would take most of a century.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://eprint.iacr.org/2026/3399",
+   "title": "Preprint lowers classical security estimates for ML-DSA signatures",
+   "quote": "Composed with dimensions for free via unprojected leading-sublattice sieving, Split-Sieve avoids Babai-lift pool thinning and lowers the ML-DSA-65 and ML-DSA-87 strong-unforgeability estimates to 165.3 and 235.2 classical Core-SVP bits at nominal slack 1.0 (6.5 and 12.6 bits below the prior D4f record, and 167.6 and 239.6 at physical slack $\\sqrt{4/3}$).",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://eprint.iacr.org/2026/3388",
+   "title": "NIST validation vectors miss three ML-DSA verification faults",
+   "quote": "Over eleven states of ACVP-Server, three implementations and the live NIST Demo server, three ML-DSA verification checks carry a fault that no vector in the published sets detects at any state we measure, among them the hint-ordering fault behind CVE-2026-24850, which an independent community vector set catches.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://arxiv.org/abs/2612.30844",
+   "title": "Scan of 100 repositories finds 106 uses of quantum-vulnerable public-key crypto",
+   "quote": "Outside test, example and vendored paths, 106 uses of RSA, elliptic curve, Diffie-Hellman or DSA occur in 15 repositories, 61 of them in one; a single-annotator check judged 47 of 50 sampled findings correct. Under illustrative inputs, 64% of these uses should start migrating now, a share set by their use mix, not by measured risk.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://eprint.iacr.org/2026/3387",
+   "title": "Proofs of Bitcoin key ownership that do not reveal the public key",
+   "quote": "Conventional mechanisms for proving ownership or verifying key backups reveal the public key, thereby making the corresponding funds vulnerable to a quantum attacker. We construct a practical non-interactive proof of knowledge of a private key corresponding to a Bitcoin address without revealing the corresponding public key.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://eprint.iacr.org/2026/3384",
+   "title": "Benchmark: ML-KEM-512 is faster than RSA-2048 and X25519 but uses more bandwidth",
+   "quote": "On an Intel Core i5-10300H under WSL2, ML-KEM-512 key generation takes 11.9 microseconds, against 88.7 microseconds for X25519 and 53.4 milliseconds for RSA-2048. Decapsulation takes 13.8 microseconds, against 716 microseconds for RSA-2048 decryption. The cost moves to bandwidth: the 800-byte public key and 768-byte ciphertext are about 3 times RSA-2048's and about 25 times X25519's.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "title": "NCSC keeps UK post-quantum migration milestones of 2028, 2031 and 2035",
+   "quote": "By 2035\nComplete migration to PQC of all your systems, services and products",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+   "title": "NIST restates plan to remove quantum-vulnerable algorithms from its standards by 2035",
+   "quote": "Under the transition timeline in NIST IR 8547 , NIST will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035, with high-risk systems transitioning much earlier.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+   "title": "Microsoft: announced only",
+   "quote": "To mitigate this new risk we are taking several actions, starting with the acceleration of our target to end of 2027.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations)",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Fortinet: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Vodafone: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/",
+   "title": "Cloudflare: moved forward",
+   "quote": "Cloudflare is adopting ML-DSA ↗︎ , the post-quantum digital signature algorithm selected by NIST in FIPS 204 ↗︎ , for authentication, certificates, and signatures. Today this support covers authentication on the connection between Cloudflare and your origin server (refer to PQC to your origin ).",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations)",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "IBM: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "F5: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (plan): Nearer steps: EU member states should have initial national roadmaps by 31 Dec 2026, and from 1 Jan 2027 new US national security system purchases must support CNSA 2.0.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 31, 2026",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (clocks)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (trends)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (stack)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (plan)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (threats)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-21",
+   "url": null,
+   "title": "Takeaway (vendors)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
    "date": "2026-12-14",
    "url": "https://thequantuminsider.com/2026/12/14/qedma-banana-codes-quantum-error-correction/",
    "title": "Qedma proposes high-rate planar 'Banana' error-correcting codes, simulation only",

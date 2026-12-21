@@ -66,6 +66,21 @@
     "by": "claude-opus-5-5",
     "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
     "agreed": true
+   },
+   {
+    "date": "2026-12-21",
+    "verdict": "no change",
+    "summary": "The changed pages restate PQC support already noted: EJBCA product documentation covering ML-DSA, SLH-DSA and ML-KEM, and the EJBCA 9.4 blog from Dec 2025 on ML-DSA keys in HSMs. The documentation also covers issuing certificates for post-quantum KEM keys, but the passages do not show that this is new this week.",
+    "source": {
+     "url": "https://docs.keyfactor.com/ejbca/latest/post-quantum-cryptography-keys-and-signatures",
+     "title": "Post-Quantum Cryptography Keys and Signatures | EJBCA | Keyfactor Docs",
+     "date": "2026-12-21",
+     "quote": "Post-quantum KEM keys cannot be used for signature generation, and therefore, PKCS#10 CSRs that require signature proof of possession (POP) cannot be used. Instead, CRMF messages using the RA Verified POP method can be used.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
    }
   ],
   "vendor:Check Point": [
@@ -261,6 +276,21 @@
     "by": "claude-opus-5-5",
     "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
     "agreed": true
+   },
+   {
+    "date": "2026-12-21",
+    "verdict": "moved forward",
+    "summary": "AWS says most of its services already support post-quantum cryptography on their public endpoints, and that CloudHSM now supports ML-DSA signatures alongside ML-KEM and ML-DSA in KMS and ML-DSA in Private CA. It has also brought forward its goal for issuing post-quantum certificates in ACM to the end of 2027, but that part, and the Merkle Tree Certificate testing, remain plans.",
+    "source": {
+     "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+     "title": "Accelerating PQC migration on AWS",
+     "date": "2026-12-17",
+     "quote": "Ninety percent of our services already support post-quantum cryptography on their public endpoints, and we’re accelerating our plans to complete this migration.",
+     "from": "feed"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
    }
   ],
   "vendor:Cisco": [
@@ -272,6 +302,21 @@
      "url": "https://www.cisco.com/site/us/en/about/trust-center/post-quantum-cryptography.html",
      "title": "Post-Quantum Cryptography: Build Quantum Resilience - Cisco",
      "date": "2026-12-14",
+     "quote": "Supported Cisco routers have documented support for hybrid post-quantum key establishment.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
+   },
+   {
+    "date": "2026-12-21",
+    "verdict": "no change",
+    "summary": "Cisco's updated trust-centre page gives general guidance and says supported routers have documented hybrid post-quantum key establishment. It does not show new shipping of the ML-KEM support targeted for FTD and ASA.",
+    "source": {
+     "url": "https://www.cisco.com/site/us/en/about/trust-center/post-quantum-cryptography.html",
+     "title": "Post-Quantum Cryptography: Build Quantum Resilience - Cisco",
+     "date": "2026-12-21",
      "quote": "Supported Cisco routers have documented support for hybrid post-quantum key establishment.",
      "from": "own page (changed this week)"
     },

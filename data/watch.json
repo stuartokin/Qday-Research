@@ -1,6 +1,34 @@
 {
  "_readme": "What the weekly run has already read (so it is not read twice) and fingerprints of official pages.",
  "seen": [
+  "https://arxiv.org/abs/2612.29517",
+  "https://eprint.iacr.org/2026/3403",
+  "https://arxiv.org/abs/2612.29527",
+  "https://eprint.iacr.org/2026/3380",
+  "https://arxiv.org/abs/2612.29531",
+  "https://arxiv.org/abs/2612.29563",
+  "https://eprint.iacr.org/2026/3400",
+  "https://thequantuminsider.com/2026/12/18/scientists-demonstrate-quantum-spin-control-inside-living-human-cells-at-room-temperature/",
+  "https://arxiv.org/abs/2612.29668",
+  "https://arxiv.org/abs/2612.29678",
+  "https://eprint.iacr.org/2026/3396",
+  "https://arxiv.org/abs/2612.29725",
+  "https://eprint.iacr.org/2026/3393",
+  "https://arxiv.org/abs/2612.29908",
+  "https://eprint.iacr.org/2026/3392",
+  "https://arxiv.org/abs/2612.29978",
+  "https://eprint.iacr.org/2026/3391",
+  "https://arxiv.org/abs/2612.29986",
+  "https://eprint.iacr.org/2026/3390",
+  "https://arxiv.org/abs/2612.30073",
+  "https://arxiv.org/abs/2612.30469",
+  "https://arxiv.org/abs/2612.30548",
+  "https://eprint.iacr.org/2026/3386",
+  "https://arxiv.org/abs/2612.30993",
+  "https://eprint.iacr.org/2026/3383",
+  "https://arxiv.org/abs/2612.31358",
+  "https://eprint.iacr.org/2026/3349",
+  "https://arxiv.org/abs/2612.29654",
   "https://arxiv.org/abs/2612.17450",
   "https://eprint.iacr.org/2026/3348",
   "https://thequantuminsider.com/2026/12/14/c12-three-advances-carbon-nanotube-quantum-computing/",
@@ -169,23 +197,23 @@
  ],
  "pages": {
   "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
-   "fingerprint": "89c1c6b497ce79a1",
-   "checked": "2026-12-14",
-   "changed": null
+   "fingerprint": "290d0d4807015dd1",
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
   },
   "https://csrc.nist.gov/projects/post-quantum-cryptography": {
-   "fingerprint": "52fb117b4bf1472c",
-   "checked": "2026-12-07",
-   "changed": "2026-12-07"
+   "fingerprint": "f2cd36161acfd727",
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
   },
   "https://csrc.nist.gov/pubs/ir/8547/ipd": {
    "fingerprint": "3baa50c313334ad1",
-   "checked": "2026-12-07",
+   "checked": "2026-12-21",
    "changed": null
   },
   "https://www.cisa.gov/quantum": {
    "fingerprint": "9238db50f9d594a7",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "changed": null
   }
  }

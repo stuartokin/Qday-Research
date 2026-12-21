@@ -1,8 +1,94 @@
 {
  "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV (scripts/vulns-new.mjs, no AI). Kept for good when scored at least foreverScore or in KEV (kept: true); others for keepDays. desc is the official record's own words.",
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "showDays": 30,
  "items": [
+  {
+   "name": "CVE-2026-155991",
+   "cve": "CVE-2026-155991",
+   "year": 2026,
+   "date": "2026-12-20",
+   "cvss": 9.3,
+   "cat": "pki",
+   "cwes": [
+    "CWE-345",
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "A weakness has been identified in Linksys MR6350 up to 1.1.3.216943. Affected by this vulnerability is the function verify_linksys_header of the file /usr/sbin/fwcc of the component Firmware Update. This manipulation causes improper verification of cryptographic signature. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks.",
+   "quote": "A weakness has been identified in Linksys MR6350 up to 1.1.3.216943. Affected by this vulnerability is the function verify_linksys_header of the file /usr/sbin/fwcc of the component Firmware Update.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155991",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-21",
+   "kept": true
+  },
+  {
+   "name": "OpenTofu certificate flaw",
+   "cve": "CVE-2026-156109",
+   "year": 2026,
+   "date": "2026-12-20",
+   "cvss": 9,
+   "cat": "pki",
+   "cwes": [
+    "CWE-322"
+   ],
+   "affects": "See the record",
+   "desc": "OpenTofu before 1.12.13 and 1.13.0 before 1.13.11 does not enforce the configured bastion_host_key in its SSH communicator, because the bastion SSH client configuration is built with the target's host_key instead. Attackers able to impersonate or redirect the bastion endpoint can present a different host key and forward the connection to an attacker-controlled target, receiving provisioner commands and uploaded …",
+   "quote": "OpenTofu before 1.12.13 and 1.13.0 before 1.13.11 does not enforce the configured bastion_host_key in its SSH communicator, because the bastion SSH client configuration is built with the target's",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156109",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-21",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-154860",
+   "cve": "CVE-2026-154860",
+   "year": 2026,
+   "date": "2026-12-17",
+   "cvss": 9.3,
+   "cat": "pki",
+   "cwes": [
+    "CWE-320",
+    "CWE-321"
+   ],
+   "affects": "See the record",
+   "desc": "A vulnerability was found in BiJetSoft BIOS Report 6.1 B20240815/7.0 B20260212. Impacted is an unknown function of the file bios/platform/common/f/u.class of the component Authentication Remember-Me Cookie Handler. The manipulation results in use of hard-coded cryptographic key . The attack may be performed from remote. The exploit has been made public and could be used. The vendor was contacted early about this …",
+   "quote": "A vulnerability was found in BiJetSoft BIOS Report 6.1 B20240815/7.0 B20260212. Impacted is an unknown function of the file bios/platform/common/f/u.class of the component Authentication Remember-Me",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154860",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-21",
+   "kept": true
+  },
+  {
+   "name": "SAP NetWeaver AS ABAP and ABAP Platform",
+   "cve": "CVE-2026-120017",
+   "year": 2026,
+   "date": "2026-11-10",
+   "cvss": 10,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "SAP NetWeaver AS ABAP and ABAP Platform",
+   "desc": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+   "quote": "SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially",
+   "fix": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or …",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
+   "src": "CISA KEV and NVD",
+   "kev": true,
+   "kevAdded": "2026-12-16",
+   "found": "2026-12-21",
+   "kept": true
+  },
   {
    "name": "YurunHttp certificate flaw",
    "cve": "CVE-2026-151181",
