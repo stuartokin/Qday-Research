@@ -81,6 +81,21 @@
     "by": "claude-opus-5-5",
     "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
     "agreed": true
+   },
+   {
+    "date": "2026-12-28",
+    "verdict": "no change",
+    "summary": "The changed page is the EJBCA 9.4 release post dated 15 Dec 2025. It describes ML-DSA key support across several HSMs, which the site already records. It shows nothing new about Keyfactor's PQC work this week.",
+    "source": {
+     "url": "https://www.keyfactor.com/blog/whats-new-in-keyfactor-ejbca-9-4-quantum-safe-planet-scale-appliance-ready/",
+     "title": "What’s New in Keyfactor EJBCA 9.4: Quantum-Safe, Planet-Scale, and Appliance-Ready | Keyfactor",
+     "date": "2026-12-28",
+     "quote": "EJBCA 9.4 expands support for quantum-safe cryptography with broader ML-DSA key support across the industry’s leading HSMs, including: Thales Luna 7 Utimaco u.trust Anchor Entrust nShield Connect AWS KMS Fortanix DSM Securosys Primus",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
    }
   ],
   "vendor:Check Point": [
@@ -217,6 +232,21 @@
     "by": "claude-opus-5-5",
     "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
     "agreed": true
+   },
+   {
+    "date": "2026-12-28",
+    "verdict": "no change",
+    "summary": "The changed DevCentral article, dated 5 Aug 2025, repeats that BIG-IP TMOS 17.5.1 supports hybrid TLS using ML-KEM for session keys, with classical certificates for authentication. This is already recorded, and nothing new is shown.",
+    "source": {
+     "url": "https://community.f5.com/kb/technicalarticles/future-proofing-your-network-enabling-quantum-ciphers-on-f5-big-ip-tmos-17-5-1/342586",
+     "title": "Future-Proofing Your Network: Enabling Quantum Ciphers on F5 BIG-IP TMOS 17.5.1 - DevCentral",
+     "date": "2026-12-28",
+     "quote": "The current implementation is a hybrid approach where classical and post quantum algorithms run in parallel. So you would use “classical” RSA/ECDSA certificates for the server authentication, but the actual TLS handshake would use ML-KEM for establishing quantum-safe session keys.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
    }
   ],
   "vendor:Cloudflare": [
@@ -318,6 +348,23 @@
      "title": "Post-Quantum Cryptography: Build Quantum Resilience - Cisco",
      "date": "2026-12-21",
      "quote": "Supported Cisco routers have documented support for hybrid post-quantum key establishment.",
+     "from": "own page (changed this week)"
+    },
+    "by": "claude-opus-5-5",
+    "label": "AI opinion, not checked by a person. Quote checked word for word against the source; a change needs two AIs to agree.",
+    "agreed": true
+   }
+  ],
+  "vendor:Juniper Networks": [
+   {
+    "date": "2026-12-28",
+    "verdict": "no change",
+    "summary": "The changed Junos page still describes quantum-safe IPsec VPNs that use a Post-quantum Pre-shared Key (PPK) or QKD-supplied keys. It shows nothing new, and it does not mention post-quantum algorithms such as ML-KEM.",
+    "source": {
+     "url": "https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/quantum-safe-ipsec-vpn.html",
+     "title": "Quantum Safe IPsec VPN | Junos OS | Hewlett Packard Enterprise",
+     "date": "2026-12-28",
+     "quote": "The out-of-band method adds a secret key at the initiator and the responder. The secret key is Post-quantum Pre-shared Key (PPK). You can use the PPK in addition to the authentication method in IKEv2.",
      "from": "own page (changed this week)"
     },
     "by": "claude-opus-5-5",

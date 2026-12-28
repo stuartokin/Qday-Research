@@ -1,6 +1,31 @@
 {
  "_readme": "What the weekly run has already read (so it is not read twice) and fingerprints of official pages.",
  "seen": [
+  "https://eprint.iacr.org/2026/3640",
+  "https://thequantuminsider.com/2026/12/28/sealsq-earmarks-150-million-for-u-s-expansion-and-quantum-investments/",
+  "https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html",
+  "https://eprint.iacr.org/2026/3637",
+  "https://thequantuminsider.com/2026/12/23/audc-quantum-chain-post-quantum-stablecoin-infrastructure/",
+  "https://eprint.iacr.org/2026/3635",
+  "https://eprint.iacr.org/2026/3627",
+  "https://eprint.iacr.org/2026/3625",
+  "https://eprint.iacr.org/2026/3624",
+  "https://eprint.iacr.org/2026/3614",
+  "https://eprint.iacr.org/2026/3612",
+  "https://eprint.iacr.org/2026/3610",
+  "https://eprint.iacr.org/2026/3608",
+  "https://eprint.iacr.org/2026/3607",
+  "https://eprint.iacr.org/2026/3605",
+  "https://eprint.iacr.org/2026/3604",
+  "https://eprint.iacr.org/2026/3589",
+  "https://eprint.iacr.org/2026/3596",
+  "https://eprint.iacr.org/2026/3591",
+  "https://eprint.iacr.org/2026/3585",
+  "https://eprint.iacr.org/2026/3559",
+  "https://eprint.iacr.org/2026/3599",
+  "https://eprint.iacr.org/2026/3598",
+  "https://eprint.iacr.org/2026/3597",
+  "https://eprint.iacr.org/2026/3486",
   "https://arxiv.org/abs/2612.29517",
   "https://eprint.iacr.org/2026/3403",
   "https://arxiv.org/abs/2612.29527",
@@ -198,17 +223,17 @@
  "pages": {
   "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
    "fingerprint": "290d0d4807015dd1",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "changed": "2026-12-21"
   },
   "https://csrc.nist.gov/projects/post-quantum-cryptography": {
    "fingerprint": "f2cd36161acfd727",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "changed": "2026-12-21"
   },
   "https://csrc.nist.gov/pubs/ir/8547/ipd": {
    "fingerprint": "3baa50c313334ad1",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "changed": null
   },
   "https://www.cisa.gov/quantum": {

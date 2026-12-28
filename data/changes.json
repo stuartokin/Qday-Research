@@ -2,6 +2,24 @@
  "_readme": "What's changed, newest first. Written by the weekly run.",
  "changes": [
   {
+   "date": "2026-12-28",
+   "kind": "verdict",
+   "ref": "vendor:Juniper Networks",
+   "text": "Juniper Networks: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "verdict",
+   "ref": "vendor:F5",
+   "text": "F5: no change (AI opinion)"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "verdict",
+   "ref": "vendor:Keyfactor",
+   "text": "Keyfactor: no change (AI opinion)"
+  },
+  {
    "date": "2026-12-21",
    "kind": "verdict",
    "ref": "vendor:AWS",

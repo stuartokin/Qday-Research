@@ -2,6 +2,325 @@
  "_readme": "The weekly run's log: what it read, what it found, what it cost. Written by scripts/weekly.mjs.",
  "runs": [
   {
+   "date": "2026-12-28",
+   "job": "research",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [],
+   "costGBP": 0,
+   "monthGBP": null,
+   "capGBP": 0.6,
+   "notes": [
+    "Research: 0 tasks; cost £0.00 (budget £0.60)."
+   ],
+   "calls": []
+  },
+  {
+   "date": "2026-12-28",
+   "job": "rescore",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [],
+   "costGBP": 0,
+   "monthGBP": null,
+   "capGBP": 0.5,
+   "notes": [
+    "Re-score: 0 vendors, 0 waiting; cost £0.00 (budget £0.50)."
+   ],
+   "calls": []
+  },
+  {
+   "date": "2026-12-28",
+   "job": "readiness",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [],
+   "costGBP": 0,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Readiness: 0 done, 0 sentences held back, 0 waiting; cost £0.00 (budget £1.00)."
+   ],
+   "calls": []
+  },
+  {
+   "date": "2026-12-28",
+   "job": "source search",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+   ],
+   "costGBP": 0.8073,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Searched for sources for 24 claims (35 web searches); 29 still waiting; cost £0.81 (budget £1)."
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 36930,
+     "out": 924,
+     "searches": 6,
+     "costGBP": 0.1145
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 48899,
+     "out": 1094,
+     "searches": 6,
+     "costGBP": 0.135
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 60561,
+     "out": 1081,
+     "searches": 6,
+     "costGBP": 0.1535
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 28561,
+     "out": 878,
+     "searches": 5,
+     "costGBP": 0.0927
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 37042,
+     "out": 733,
+     "searches": 6,
+     "costGBP": 0.1131
+    },
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "source search",
+     "in": 38622,
+     "out": 1331,
+     "searches": 6,
+     "costGBP": 0.1204
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 14430,
+     "out": 1254,
+     "costGBP": 0.0662
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 2993,
+     "out": 136,
+     "costGBP": 0.0118
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "job": "quote finder",
+   "read": 0,
+   "signals": 0,
+   "held": 0,
+   "clockMoved": false,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "costGBP": 0.3276,
+   "monthGBP": null,
+   "capGBP": 1,
+   "notes": [
+    "Asked about 51 claims."
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8321,
+     "out": 387,
+     "costGBP": 0.0328
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 15521,
+     "out": 827,
+     "costGBP": 0.0629
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 12651,
+     "out": 352,
+     "costGBP": 0.0461
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8066,
+     "out": 764,
+     "costGBP": 0.038
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 10874,
+     "out": 568,
+     "costGBP": 0.0439
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 3302,
+     "out": 114,
+     "costGBP": 0.0124
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 8326,
+     "out": 455,
+     "costGBP": 0.0339
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "quotes",
+     "in": 14931,
+     "out": 607,
+     "costGBP": 0.0575
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "read": 28,
+   "signals": 0,
+   "held": 14,
+   "verdicts": 3,
+   "stack": false,
+   "clockMoved": false,
+   "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+   ],
+   "costGBP": 0.6712,
+   "monthGBP": 57.5615,
+   "capGBP": 60,
+   "warning": "Over 75% of the monthly cap",
+   "stopped": null,
+   "notes": [
+    "threat search: 0 pages proposed, 0 new and read (5 searches)",
+    "The clock is reviewed once a month; the next review is on or after 2027-01-01. This week's evidence is kept for it.",
+    "takeaways: 0 tabs written (none), 7 held"
+   ],
+   "calls": [
+    {
+     "provider": "search",
+     "model": "claude-sonnet-5-5",
+     "job": "threat search",
+     "in": 43399,
+     "out": 747,
+     "searches": 5,
+     "costGBP": 0.1154
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 17510,
+     "out": 311,
+     "costGBP": 0.061
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 13027,
+     "out": 2439,
+     "costGBP": 0.0807
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 9864,
+     "out": 142,
+     "costGBP": 0.0338
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 10609,
+     "out": 746,
+     "costGBP": 0.0459
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "extract",
+     "in": 7894,
+     "out": 1493,
+     "costGBP": 0.0491
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "verdicts",
+     "in": 5316,
+     "out": 1374,
+     "costGBP": 0.039
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "verdicts",
+     "in": 2807,
+     "out": 503,
+     "costGBP": 0.017
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "job": "takeaways",
+     "in": 43978,
+     "out": 5526,
+     "costGBP": 0.2291
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "job": "research",
    "read": 0,

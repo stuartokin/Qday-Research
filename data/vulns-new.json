@@ -1,8 +1,219 @@
 {
  "_readme": "New vulnerabilities in cryptography, certificates and keys, from NVD and CISA KEV (scripts/vulns-new.mjs, no AI). Kept for good when scored at least foreverScore or in KEV (kept: true); others for keepDays. desc is the official record's own words.",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "showDays": 30,
  "items": [
+  {
+   "name": "ITfoxtec.Identity.Saml2 certificate flaw",
+   "cve": "CVE-2026-160694",
+   "year": 2026,
+   "date": "2026-12-28",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "ITfoxtec.Identity.Saml2 before 4.23.1 verifies the signature of an HTTP-Redirect binding message over a query string rebuilt by its own regex-based parser, but reads the SAML message itself from the web framework's parsed query collection. A remote attacker who holds any HTTP-Redirect SAMLResponse signed by a trusted identity provider, for example a signed LogoutResponse, can place a forged, unsigned SAMLResponse in …",
+   "quote": "ITfoxtec.Identity.Saml2 before 4.23.1 verifies the signature of an HTTP-Redirect binding message over a query string rebuilt by its own regex-based parser, but reads the SAML message itself from the",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160694",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "eventsource 1.0.0 certificate flaw",
+   "cve": "CVE-2023-54430",
+   "year": 2026,
+   "date": "2026-12-26",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "eventsource 1.0.0 before 3.0.0 contains an improper certificate validation vulnerability in the EventSource constructor that disables TLS verification when eventSourceInitDict omits rejectUnauthorized. Network-positioned attackers can impersonate the event stream server with any certificate to read credentials in request headers and inject forged events.",
+   "quote": "eventsource 1.0.0 before 3.0.0 contains an improper certificate validation vulnerability in the EventSource constructor that disables TLS verification when eventSourceInitDict omits",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54430",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "ServerSession that accepts any TLS certificate certificate flaw",
+   "cve": "CVE-2026-160212",
+   "year": 2026,
+   "date": "2026-12-26",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-295"
+   ],
+   "affects": "See the record",
+   "desc": "MySqlConnector 2.4.0 before 3.1.0 contains an improper certificate validation vulnerability in ServerSession that accepts any TLS certificate before authentication with SslMode=VerifyCA or VerifyFull. Network-positioned attackers can present any certificate, relay the server scramble and replay the client response to obtain authenticated database sessions as the application's account.",
+   "quote": "MySqlConnector 2.4.0 before 3.1.0 contains an improper certificate validation vulnerability in ServerSession that accepts any TLS certificate before authentication with SslMode=VerifyCA or",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160212",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "jackc pgx 5.0.0 certificate flaw",
+   "cve": "CVE-2026-160082",
+   "year": 2026,
+   "date": "2026-12-26",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-297"
+   ],
+   "affects": "See the record",
+   "desc": "jackc pgx 5.0.0 before 5.14.0 contains an improper certificate host validation vulnerability in configTLS() in pgconn/config.go when sslmode=verify-ca is used without a root certificate. Network attackers holding any publicly trusted certificate can impersonate the PostgreSQL server to capture client passwords and read or alter query traffic.",
+   "quote": "jackc pgx 5.0.0 before 5.14.0 contains an improper certificate host validation vulnerability in configTLS() in pgconn/config.go when sslmode=verify-ca is used without a root certificate. Network",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160082",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "PruvaSoft Apinizer API GW certificate flaw",
+   "cve": "CVE-2026-160189",
+   "year": 2026,
+   "date": "2026-12-26",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+   "quote": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160189",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "xmlseclibs certificate flaw",
+   "cve": "CVE-2026-160417",
+   "year": 2026,
+   "date": "2026-12-26",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 contains an improper signature verification vulnerability in XMLSecurityKey::verifySignature() that accepts empty or unset HMAC-SHA1 keys. Unauthenticated attackers can compute a valid HMAC with the publicly known empty key to have forged XML, such as authentication assertions, accepted as signed.",
+   "quote": "xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 contains an improper signature verification vulnerability in XMLSecurityKey::verifySignature() that accepts empty or unset HMAC-SHA1 keys.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160417",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "PruvaSoft Apinizer API GW certificate flaw",
+   "cve": "CVE-2026-160191",
+   "year": 2026,
+   "date": "2026-12-26",
+   "cvss": 9.8,
+   "cat": "pki",
+   "cwes": [
+    "CWE-321"
+   ],
+   "affects": "See the record",
+   "desc": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+   "quote": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160191",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "Certimate certificate flaw",
+   "cve": "CVE-2026-159426",
+   "year": 2026,
+   "date": "2026-12-24",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-322"
+   ],
+   "affects": "See the record",
+   "desc": "Certimate through 0.4.42 contains a key exchange without entity authentication vulnerability that allows network attackers to impersonate SSH targets because the internal/tools/ssh client uses ssh.InsecureIgnoreHostKey() and defaults host key checking to none. Man-in-the-middle attackers between Certimate and a deployment target can capture configured SSH passwords, receive deployed certificate private keys, and run …",
+   "quote": "Certimate through 0.4.42 contains a key exchange without entity authentication vulnerability that allows network attackers to impersonate SSH targets because the internal/tools/ssh client uses",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159426",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-156911",
+   "cve": "CVE-2026-156911",
+   "year": 2026,
+   "date": "2026-12-22",
+   "cvss": 9.3,
+   "cat": "pki",
+   "cwes": [
+    "CWE-345",
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "A vulnerability was found in Edimax BR-6428nS 1.16. This impacts the function formUpload of the file /bin/webs of the component Web Server. The manipulation of the argument binary results in improper verification of cryptographic signature. The attack may be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "quote": "A vulnerability was found in Edimax BR-6428nS 1.16. This impacts the function formUpload of the file /bin/webs of the component Web Server. The manipulation of the argument binary results in improper",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156911",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
+  {
+   "name": "CVE-2026-152139",
+   "cve": "CVE-2026-152139",
+   "year": 2026,
+   "date": "2026-12-22",
+   "cvss": 9.1,
+   "cat": "pki",
+   "cwes": [
+    "CWE-347"
+   ],
+   "affects": "See the record",
+   "desc": "Improper verification of cryptographic signature vulnerability in Apache Syncope. Apache Syncope's MSEntraJWTSSOProvider resolves a JWT to the configured internal user even when the token's audience does not include the configured Microsoft Entra application ID or when its iat, nbf, or exp claims are missing or outside the permitted validity period. An attacker possessing a valid Microsoft Entra token issued for …",
+   "quote": "Improper verification of cryptographic signature vulnerability in Apache Syncope. Apache Syncope's MSEntraJWTSSOProvider resolves a JWT to the configured internal user even when the token's audience",
+   "fix": "",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152139",
+   "src": "NVD",
+   "kev": false,
+   "kevAdded": null,
+   "found": "2026-12-28",
+   "kept": true
+  },
   {
    "name": "CVE-2026-155991",
    "cve": "CVE-2026-155991",

@@ -2,6 +2,118 @@
  "_readme": "Items an AI put forward that failed a check. Never shown on the page; kept so the checks can be seen working.",
  "held": [
   {
+   "date": "2026-12-28",
+   "url": "https://eprint.iacr.org/2026/3598",
+   "title": "Classical attack cuts BN254 pairing curve security to 67.8 bits",
+   "quote": "Originally designed for 128-bit security, BN254 has seen its classical safety margin steadily eroded by the Tower Number Field Sieve, most recently to roughly 78 bits in the academic literature and 74 bits on public benchmarks. By unlocking a twelve-fold algebraic symmetry of BN254 that shrinks the linear-algebra matrix twelvefold--cutting quadratic solver work by a factor of 144--and performing sparse linear algebra without big-integer multiplications, we lower BN254's one-time precomputation cost to 67.8 bits of elliptic-curve work (66.2 bits under benchmark calibration).",
+   "reason": "quote not found word for word in the source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": "https://thequantuminsider.com/2026/12/22/from-submarine-detection-to-stolen-data-congressional-report-outlines-chinas-growing-quantum-ambitions/",
+   "title": "US commission says China is harvesting encrypted US data to decrypt later",
+   "quote": "“China’s ‘harvest now, decrypt later’ (HNDL) operations collect vast amounts of encrypted data today in anticipation of near-future decryption capabilities of quantum computers,” the commission writes. “While the exact arrival date of cryptographically relevant quantum computers remains unclear, the convergence of AI and quantum is likely to shorten the window.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": "https://thequantuminsider.com/2026/12/22/from-submarine-detection-to-stolen-data-congressional-report-outlines-chinas-growing-quantum-ambitions/",
+   "title": "Congressional commission says US federal post-quantum response lags the threat",
+   "quote": "“Post-quantum risk is coming faster than the government is acting, and the federal response does not yet match the threat. China is investing heavily in quantum computing and has demonstrated sustained, large-scale collection against U.S. government networks,” the analysts write.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": "https://eprint.iacr.org/2026/3634",
+   "title": "Preprint narrows logical qubits for Shor's attack on binary elliptic curves",
+   "quote": "On NIST~B-233 with measurement-free lookups, our circuits require $1{,}177$ qubits at full quantum phase estimation (QPE) precision and $1{,}178$ ($5n$) or $945$ ($4n$) qubits under shortened QPE with ideal rotations and bounded classical postprocessing---reducing logical width by $18.0\\%$--$34.2\\%$ below Kim and Hong ($1{,}437$ qubits) and by $61.2\\%$--$68.9\\%$ below Garn and Kan ($3{,}036$ qubits).",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": "https://eprint.iacr.org/2026/3601",
+   "title": "Side-channel attack recovers ML-KEM secret coefficients despite timing countermeasures",
+   "quote": "Correlation power analysis (CPA) recovers the secret coefficients of the ML- KEM pair-pointwise multiplication, but it needs aligned traces, which random delays and clock jitter break. We use the wavelet scattering transform (WST) as a non-profiled preprocessing before CPA.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); will try again",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption",
+   "title": "Thales: moved forward",
+   "quote": "Unlike theoretical or experimental approaches, Luna HSM v7.9 offers native support for: ML-KEM (FIPS 203) and ML-DSA (FIPS 204) — fully integrated into firmware, eliminating the need for external functionality modules.",
+   "reason": "no second opinion (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations)",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Fortinet: no change",
+   "quote": null,
+   "reason": "no such source",
+   "by": "claude-opus-5-5"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (clocks): This site's Q-Day estimate, last updated on 4 Dec 2026, puts the most likely date in late 2037, within a range from 2035 to 2041; the first estimate was 2038.",
+   "quote": null,
+   "reason": "figures not in the cited quotes: 4, 2026",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (clocks)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (trends)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (stack)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (plan)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (threats)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
+   "date": "2026-12-28",
+   "url": null,
+   "title": "Takeaway (vendors)",
+   "quote": null,
+   "reason": "no review (OpenAI 404: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations); last week's kept",
+   "by": "takeaways"
+  },
+  {
    "date": "2026-12-21",
    "url": "https://arxiv.org/abs/2612.29725",
    "title": "Lattice surgery compiler reports better surface-code schedules than four other tools",
